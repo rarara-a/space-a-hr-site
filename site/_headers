@@ -1,0 +1,6 @@
+# 試用期間中は検索エンジンに載せない（一般公開時にこの行を外す）
+/*
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

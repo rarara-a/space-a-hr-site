@@ -1,0 +1,28 @@
+# 記事（content/articles）が変わったら、サイトのページを作り直してコミットする。
+# コミットされると、Cloudflare Pages が自動で公開する。
+name: build-site
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/**"
+      - "build.py"
+  workflow_dispatch: {}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python build.py
+      - name: 作ったページをコミット
+        run: |
+          git config user.name "hr-site-bot"
+          git config user.email "hr-site-bot@users.noreply.github.com"
+          git add site
+          git diff --cached --quiet || git commit -m "サイトのページを更新（自動）"
+          git push

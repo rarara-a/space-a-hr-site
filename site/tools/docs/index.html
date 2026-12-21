@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>書類のかんたん作成（試作）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Be+Vietnam+Pro:wght@400;600;700&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a1a);--ink:light-dark(#1f2a2a,#e4eded);--sub:light-dark(#5a6868,#9fb3b3);--main:#336666;--teal:#279F9F;--sand:light-dark(#F7F1E8,#1a2626);--apr:#E8A65D;--line:light-dark(#dde6e6,#2a3a3a);--card:light-dark(#fff,#152222);--red:light-dark(#b3402a,#f08a72);--hl:light-dark(#fff3dc,#3a2f18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2{line-height:1.2;margin:0}
+button,input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--apr);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--main);color:#fff;padding:26px 0 0}
+header h1{font-size:clamp(26px,4vw,38px);font-weight:900}
+header p{margin:8px 0 18px;color:#d5e8e8;max-width:760px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.lang{display:flex;background:rgba(255,255,255,.14);border-radius:99px;padding:4px}
+.lang button{min-height:40px;border:0;border-radius:99px;padding:6px 16px;background:transparent;color:#fff;font-weight:700;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--main)}
+.tabs button{min-height:44px;border:0;border-radius:12px 12px 0 0;padding:10px 14px;font-size:14px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--main)}
+:root[data-theme=dark] .tabs button[aria-selected=true]{color:#8fd0d0}
+</style>
+<header><div class="wrap">
+<div class="top"><h1 id="h1">項目を入れるだけで、日越の書類ができる。</h1><div class="lang" role="group" aria-label="言語 / Ngôn ngữ"><button type="button" id="lJa" aria-pressed="true">日本語</button><button type="button" id="lVi" aria-pressed="false">Tiếng Việt</button></div></div>
+<p id="lead">書式集の10種類に対応。会社名や日付を入れると、日本語とベトナム語を並べた書類が右にできあがります。文面をコピーして、社内の書式に貼り付けて使います。</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+</div></header>
+
+<style>
+.grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:28px;padding:26px 0 60px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--sand);border-radius:18px;padding:20px;align-self:start}
+@media(min-width:901px){form{position:sticky;top:16px}}
+form h2{font-size:19px;color:var(--main);margin-bottom:4px}
+:root[data-theme=dark] form h2{color:#8fd0d0}
+label{display:block;font-size:14px;font-weight:700;margin:12px 0 5px}
+form input,form select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.hint{font-size:13px;color:var(--sub);margin-top:4px}
+.check{margin-top:14px;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:700}
+.check.ok{background:#d9efe9;color:#1e5a4e}.check.ng{background:#f9dcd4;color:#8a2c18}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.btn{min-height:44px;padding:8px 18px;border-radius:99px;border:0;background:var(--main);color:#fff;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--main);border:1.5px solid var(--main)}
+:root[data-theme=dark] .btn.ghost{color:#8fd0d0;border-color:#8fd0d0}
+#msg{color:var(--sub);font-size:14px}
+.paper{border:1px solid var(--line);border-radius:6px;background:light-dark(#fff,#111d1d);box-shadow:0 8px 30px rgba(0,0,0,.06);overflow:hidden}
+.paper table{width:100%;border-collapse:collapse;table-layout:fixed}
+.paper th{background:light-dark(#eef4f4,#1b2b2b);font-size:13px;color:var(--sub);text-align:left;padding:8px 14px}
+.paper td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top;font-size:15px}
+.paper td.vi{font-family:"Be Vietnam Pro","Noto Sans JP",sans-serif}
+.paper tr.t td{font-weight:700;font-size:16.5px;text-align:center;padding:16px 14px}
+.paper mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
+.paper mark.empty{color:var(--red)}
+@media(max-width:600px){.paper table,.paper tbody,.paper tr,.paper td{display:block}.paper thead{display:none}.paper td:first-child{border-top:1px solid var(--line)}.paper td:last-child{border-top:0;padding-top:0;color:var(--sub)}}
+.notes{margin-top:14px;font-size:14px;color:var(--sub)}
+.views{display:inline-flex;background:var(--sand);border-radius:99px;padding:4px;margin-bottom:12px;flex-wrap:wrap}
+.views button{min-height:40px;border:0;border-radius:99px;padding:6px 16px;background:transparent;color:var(--ink);font-weight:700;cursor:pointer}
+.views button[aria-pressed=true]{background:var(--main);color:#fff}
+.a4set{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px 12px;background:var(--sand);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.a4set label{margin:0;font-size:13px}.a4set input{width:100%;min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin-top:4px}
+.a4set .ck{display:flex;gap:8px;align-items:center;grid-column:1/-1}.a4set .ck input{width:20px;min-height:0;margin:0}
+#a4pages{background:light-dark(#e9eded,#0b1414);border-radius:10px;padding:18px;overflow-x:auto}
+.a4{width:794px;min-height:1123px;margin:0 auto 18px;background:#fff;color:#000;padding:76px 64px 76px 120px;font:17px/1.5 Tinos,"Times New Roman",serif;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+.a4[lang=ja]{font-family:Tinos,"Times New Roman","Noto Serif JP","Noto Sans JP",serif}
+.a4 .hd{display:grid;grid-template-columns:40% 60%;text-align:center;gap:6px}
+.a4 .hd .l,.a4 .hd .q,.a4 .qh{display:flex;flex-direction:column;align-items:center}
+.a4 .u{font-size:16px;text-transform:uppercase}.a4 .tn{font-size:17px;display:inline-block;border-bottom:1px solid #000;padding-bottom:2px}
+.a4 .rule{display:block;width:40%;border-top:1px solid #000;margin:4px 0 8px}
+.a4 .dt{font-style:italic;margin:12px 0 0}.a4 .c{text-align:center}.a4 .r{text-align:right}
+.a4 h3{text-align:center;font-size:18px;font-weight:700;text-transform:uppercase;margin:34px 0 22px;line-height:1.35}
+.a4 p{margin:0 0 8px;text-align:justify}
+.a4 .empty{color:#b3402a}
+.a4 .sgs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}.a4 .sgs.one{grid-template-columns:1fr 1fr}.a4 .sgs.one .sg{grid-column:2}
+.a4 .sg{display:flex;flex-direction:column;align-items:center;text-align:center}.a4 .sg i{font-size:15px}.a4 .sg .nm{margin-top:72px;font-weight:700}
+.a4 .nr{display:flex;flex-direction:column;font-size:14px}.a4 .nr b{font-size:15px}
+.a4bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+#a4state,#dlmsg{font-size:14px;color:var(--sub)}
+.a4.editing{outline:3px dashed var(--apr);outline-offset:-6px;cursor:text}
+.refl{text-align:center;color:var(--sub);font-size:14px;margin:6px 0 10px}
+.notes li{margin:3px 0}
+</style>
+<div class="wrap grid">
+<form id="f" autocomplete="off" onsubmit="return false">
+<h2 id="ftitle"></h2>
+<div class="hint" id="fdesc"></div>
+<div id="fields"></div>
+<div id="check"></div>
+<p class="hint" style="margin-top:14px" id="sample">最初に入っている会社名・人名・金額は、動きを見るためのサンプルです。</p>
+</form>
+<main>
+<div class="bar"><button class="btn" type="button" id="cpJa">日本語をコピー</button><button class="btn" type="button" id="cpVi">ベトナム語をコピー</button><button class="btn ghost" type="button" id="cpBoth">日越の表をコピー</button><span id="msg" aria-live="polite"></span></div>
+<div class="views" role="group"><button type="button" id="vPair" aria-pressed="true" data-ja="日越の対訳で見る" data-vi="Xem song ngữ">日越の対訳で見る</button><button type="button" id="vA4" aria-pressed="false" data-ja="ベトナムの書式（A4）で見る" data-vi="Xem theo thể thức Việt Nam (A4)">ベトナムの書式（A4）で見る</button></div>
+<div id="pairbox"><div class="paper"><table><thead><tr><th id="th1">日本語</th><th id="th2">Tiếng Việt</th></tr></thead><tbody id="doc"></tbody></table></div>
+<ul class="notes" id="notes"></ul></div>
+<div id="a4box" hidden>
+<div class="a4set">
+<label><span data-ja="所在地（ベトナム語）" data-vi="Địa danh (tiếng Việt)">所在地（ベトナム語）</span><input id="fPlaceV" value="Đà Nẵng"></label>
+<label><span data-ja="所在地（日本語）" data-vi="Địa danh (tiếng Nhật)">所在地（日本語）</span><input id="fPlaceJ" value="ダナン"></label>
+<label><span data-ja="文書番号" data-vi="Số văn bản">文書番号</span><input id="fNo" value="01/2027"></label>
+<label><span data-ja="署名者の職位（ベトナム語）" data-vi="Chức vụ người ký (tiếng Việt)">署名者の職位（ベトナム語）</span><input id="fRole" value="GIÁM ĐỐC"></label>
+<label><span data-ja="署名者の職位（日本語）" data-vi="Chức vụ người ký (tiếng Nhật)">署名者の職位（日本語）</span><input id="fRoleJ" value="社長"></label>
+<label class="ck"><input type="checkbox" id="fJa"><span data-ja="日本語の参考訳も同じ書式で並べる" data-vi="Thêm bản dịch tiếng Nhật cùng thể thức">日本語の参考訳も同じ書式で並べる</span></label>
+</div>
+<div class="a4bar"><button type="button" class="btn ghost" id="bEdit" data-ja="書類を直接編集する" data-vi="Chỉnh sửa trực tiếp">書類を直接編集する</button><button type="button" class="btn" id="bOk" hidden data-ja="確定する" data-vi="Chốt nội dung">確定する</button><button type="button" class="btn ghost" id="bCancel" hidden data-ja="編集をやめる" data-vi="Hủy chỉnh sửa">編集をやめる</button><button type="button" class="btn ghost" id="bReset" hidden data-ja="入力欄の内容から作り直す" data-vi="Tạo lại từ ô nhập">入力欄の内容から作り直す</button><span id="a4state"></span></div>
+<div class="a4bar dl"><button type="button" class="btn" id="bDocx" hidden data-ja="Word（.docx）でダウンロード" data-vi="Tải về Word (.docx)">Word（.docx）でダウンロード</button><button type="button" class="btn" id="bPdf" hidden data-ja="PDFでダウンロード" data-vi="Tải về PDF">PDFでダウンロード</button><span id="dlmsg" aria-live="polite"></span></div>
+<div id="a4pages"></div>
+<p class="notes" data-ja="書式は政令30/2020の行政文書の形（A4・Times New Roman系・左に会社名と番号、右に国号・標語と日付、右下に署名）にならっています。企業の文書は政令30の対象外ですが、ベトナムで広く使われている形です。" data-vi="Trình bày theo thể thức văn bản hành chính tại Nghị định 30/2020 (A4, phông Times New Roman, bên trái tên công ty và số, bên phải Quốc hiệu – Tiêu ngữ và ngày tháng, chữ ký bên phải). Doanh nghiệp không bắt buộc áp dụng Nghị định 30 nhưng đây là thể thức được dùng phổ biến."></p>
+</div>
+</main>
+</div>
+
+<script>
+{
+const MW={I:5700000,II:5080000,III:4450000,IV:4040000};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=s=>{const v=parseFloat(String(s).replace(/[^\d.]/g,''));return isNaN(v)?0:v};
+const ja=n=>Math.round(n).toLocaleString('en-US');
+const vi=n=>Math.round(n).toLocaleString('en-US').replace(/,/g,'.');
+const dj=s=>{if(!s)return'';const[y,m,d]=s.split('-');return`${y}年${+m}月${+d}日`};
+const dv=s=>{if(!s)return'';const[y,m,d]=s.split('-');return`${d}/${m}/${y}`};
+const wj=s=>s?'（'+'日月火水木金土'[new Date(s+'T00:00:00').getDay()]+'）':'';
+const wv=s=>s?['Chủ nhật','thứ Hai','thứ Ba','thứ Tư','thứ Năm','thứ Sáu','thứ Bảy'][new Date(s+'T00:00:00').getDay()]+' ':'';
+const addDays=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const days=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5)+1;
+const wdays=(a,b)=>{let n=0;const d=new Date(a+'T00:00:00'),e=new Date(b+'T00:00:00');while(d<e){d.setDate(d.getDate()+1);const w=d.getDay();if(w&&w<6)n++}return n};
+const hrs=(a,b)=>{if(!a||!b)return 0;const[h1,m1]=a.split(':').map(Number),[h2,m2]=b.split(':').map(Number);let x=(h2*60+m2)-(h1*60+m1);if(x<0)x+=1440;return x/60};
+const CL=[['a','使用者の名称・住所、署名する代表者の氏名と職位','Tên, địa chỉ của người sử dụng lao động; họ tên, chức danh của người giao kết'],['b','労働者の氏名・生年月日・性別・住所・身分証明書の番号','Họ tên, ngày tháng năm sinh, giới tính, nơi cư trú, số giấy tờ tùy thân của người lao động'],['c','仕事の内容と勤務場所','Công việc và địa điểm làm việc'],['d','契約期間','Thời hạn của hợp đồng lao động'],['đ','賃金（職務・職位ごとの額）、支払方法、支払期限、手当とその他の支給','Mức lương theo công việc hoặc chức danh, hình thức trả lương, thời hạn trả lương, phụ cấp lương và các khoản bổ sung khác'],['e','昇進・昇給の制度','Chế độ nâng bậc, nâng lương'],['g','労働時間・休憩時間','Thời giờ làm việc, thời giờ nghỉ ngơi'],['h','労働者用の保護具','Trang bị bảo hộ lao động cho người lao động'],['i','社会保険・健康保険・失業保険','Bảo hiểm xã hội, bảo hiểm y tế và bảo hiểm thất nghiệp'],['k','研修・能力開発','Đào tạo, bồi dưỡng, nâng cao trình độ, kỹ năng nghề']];
+const MORE=[
+{id:'check',tab:'1 契約書チェック',title:'労働契約書の必須記載事項チェックリスト',desc:'新しい契約書を作るとき、最低賃金の改定で見直すときに使います（書式1）。',
+ fields:[['co','会社名','ABC Vietnam Co., Ltd'],['emp','確認する労働者','Nguyễn Thị Lan'],['cno','労働契約の番号','125/2024/HĐLĐ'],['by','確認した人','Pham Thu Ha']],
+ rows:v=>[[`<b>労働契約書 必須記載事項チェック</b>`,`<b>DANH MỤC KIỂM TRA NỘI DUNG BẮT BUỘC CỦA HỢP ĐỒNG LAO ĐỘNG</b>`,1],[`会社：${v.co}　労働者：${v.emp}　契約番号：${v.cno}`,`Công ty: ${v.co} Người lao động: ${v.emp} Số HĐLĐ: ${v.cno}`],...CL.map(c=>[`☐ ${c[0]}　${c[1]}`,`☐ ${c[0]}　${c[2]}`]),[`確認者：${v.by}`,`Người kiểm tra: ${v.by}`]],
+ check:v=>['ok','労働法典2019第21条第1項の10項目を、上から順に確認します。'],
+ notes:['「đ 賃金」が地域別最低賃金を下回る場合は「3 最低賃金の付属書」で改定します。','契約期間を定める契約は最長36か月です。','根拠：労働法典2019 第21条（L-017）']},
+{id:'consent',tab:'4 個人データ同意書',title:'個人データ処理への同意書（従業員向け）',desc:'個人データ保護法（91/2025）と政令356/2025に沿って同意を取ります（書式4）。',
+ fields:[['co','会社名・住所・連絡先','ABC Vietnam Co., Ltd（Da Nang）'],['extra','追加するデータ（日本語）','健康診断の結果'],['extrav','追加するデータ（ベトナム語）','kết quả khám sức khỏe'],['recv','追加の提供先（日本語）','給与計算の委託先'],['recvv','追加の提供先（ベトナム語）','đơn vị được thuê tính lương'],['years','保管期間（退職後の年数）','5'],['dept','申し出先（日本語）','管理部 hr@example.vn'],['deptv','申し出先（ベトナム語）','Phòng Hành chính hr@example.vn']],
+ rows:v=>[[`<b>個人データの処理に関する同意書</b>`,`<b>VĂN BẢN ĐỒNG Ý XỬ LÝ DỮ LIỆU CÁ NHÂN</b>`,1],[`1. 処理する会社：${v.co}`,`1. Bên xử lý dữ liệu: ${v.co}`],[`2. 対象のデータ：氏名、生年月日、身分証明書番号、住所、連絡先、口座番号、給与、社会保険番号、扶養家族の情報、${v.extra}`,`2. Loại dữ liệu: họ tên, ngày sinh, số giấy tờ tùy thân, địa chỉ, thông tin liên lạc, số tài khoản, tiền lương, mã số BHXH, thông tin người phụ thuộc, ${v.extrav}`],[`3. 利用目的：労働契約の管理、給与の支払、社会保険と個人所得税の手続き、研修の実施`,`3. Mục đích: quản lý hợp đồng lao động, trả lương, thực hiện thủ tục BHXH và thuế TNCN, tổ chức đào tạo`],[`4. 提供先：社会保険機関、税務当局、給与振込の銀行、${v.recv}`,`4. Bên nhận dữ liệu: cơ quan BHXH, cơ quan thuế, ngân hàng trả lương, ${v.recvv}`],[`5. 保管期間：退職後${v.years}年`,`5. Thời gian lưu trữ: ${v.years} năm sau khi chấm dứt hợp đồng`],[`6. 本人の権利：処理の内容を知ること、同意しないこと・同意を取り消すこと、閲覧・訂正・削除・処理の制限を求めることなど。申し出先：${v.dept}`,`6. Quyền của chủ thể dữ liệu: được biết về hoạt động xử lý; đồng ý hoặc không đồng ý, rút lại sự đồng ý; truy cập, sửa đổi, yêu cầu xóa, hạn chế xử lý dữ liệu. Liên hệ: ${v.deptv}`],[`上記の内容を理解し、個人データの処理に同意します。☐ 同意する`,`Tôi đã đọc, hiểu và đồng ý cho phép xử lý dữ liệu cá nhân theo nội dung trên. ☐ Đồng ý`],[`日付 ＿＿＿＿　従業員の署名 ＿＿＿＿＿＿`,`Ngày ＿＿＿＿ Chữ ký người lao động ＿＿＿＿＿＿`]],
+ check:v=>/健康|病|sức khỏe/.test(v.extra+v.extrav)?['ng','健康に関するデータはセンシティブなデータです。その旨を別に書き、扱いを弁護士に確認してください。']:['ok','「同意する」の欄は空けたまま渡し、本人が記入します。'],
+ notes:['「同意する」に初めから印を付けた形は、政令330/2026で罰則の対象です。','同意した記録（日時・方法）を保管します。','海外の本社へデータを送る場合は、国外移転の手続きが別に必要です。','根拠：L-012・L-013・L-014｜確認：VNスタッフ＋弁護士']},
+{id:'ot',tab:'5 残業の同意書',title:'残業への同意書',desc:'残業のたびに本人の同意を取ります（書式5・政令145/2020 様式01/PLIV）。',
+ fields:[['emp','氏名','Lê Văn Hùng'],['dept','部署（日本語）','製造部'],['deptv','部署（ベトナム語）','Phòng Sản xuất'],['from','残業する期間（初日）','2027-01-18','date'],['to','残業する期間（最終日）','2027-01-22','date'],['st','開始時刻','17:00','time'],['et','終了時刻','19:00','time'],['job','場所・業務（日本語）','第2工場・出荷の検品'],['jobv','場所・業務（ベトナム語）','Xưởng 2, kiểm hàng xuất'],['sign','署名する日','2027-01-15','date']],
+ rows:v=>[[`<b>残業への同意書</b>`,`<b>VĂN BẢN THỎA THUẬN LÀM THÊM GIỜ</b>`,1],[`氏名：${v.emp}　部署：${v.dept}`,`Họ tên: ${v.emp} Bộ phận: ${v.deptv}`],[`私は、次の条件で残業することに同意します。`,`Tôi đồng ý làm thêm giờ theo nội dung sau:`],[`残業する日：${v.from_j}〜${v.to_j}`,`Thời gian làm thêm: từ ngày ${v.from_v} đến ngày ${v.to_v}`],[`時間帯：${v.st}〜${v.et}（1日${v.h}時間）`,`Khung giờ: từ ${v.st} đến ${v.et} (${v.h} giờ/ngày)`],[`場所・業務：${v.job}`,`Địa điểm, công việc: ${v.jobv}`],[`賃金は法令どおり割増して支払われます（平日150%・週休日200%・祝日300%以上）。`,`Tiền lương làm thêm giờ được trả theo quy định (ngày thường ít nhất 150%, ngày nghỉ hằng tuần 200%, ngày lễ, Tết 300%).`],[`${v.sign_j}　本人の署名 ＿＿＿＿＿＿`,`${v.sign_v} Chữ ký người lao động ＿＿＿＿＿＿`]],
+ pre:(raw,v)=>{v.h=hrs(raw.st,raw.et)},
+ check:v=>{const h=hrs(v.st,v.et),n=v.from&&v.to?wdays(v.from,v.to)+1:0,ng=[];if(h>4)ng.push(`1日の残業${h}時間は、平日の所定8時間の50%（4時間）を超えます。`);if(h*n>40)ng.push(`期間の合計${h*n}時間は、月40時間の上限を超えるおそれがあります。`);return ng.length?['ng',ng.join('')]:['ok',`1日${h}時間・期間の合計 約${h*n}時間。上限（1日の50%・月40時間）の内側です。`]},
+ notes:['22時〜翌6時の残業は割増率が上がります（HR計算ツールの「残業代・深夜」）。','年の合計は200時間（特例業種300時間）までです。','根拠：労働法典2019 第98・107条、政令145/2020 第59〜60条']},
+{id:'ot200',tab:'6 200時間超の届出',title:'年200時間を超える残業の届出',desc:'特例業種で年200〜300時間の残業をするときの届出です（書式6・様式02/PLIV）。',
+ fields:[['prov','宛先の省・市（日本語）','ダナン市'],['provv','宛先の省・市（ベトナム語）','thành phố Đà Nẵng'],['co','会社名・住所','ABC Vietnam Co., Ltd'],['reason','理由（業種・業務）日本語','電子部品の製造で、受注が集中するため'],['reasonv','理由（ベトナム語）','sản xuất linh kiện điện tử, đơn hàng tăng đột biến'],['cnt','対象の人数','45'],['start','200時間を超えて残業を始めた日','2027-09-01','date'],['end','実施の終わり','2027-12-31','date'],['meas','健康・安全の措置（日本語）','月1回の健康チェックと交代制'],['measv','措置（ベトナム語）','kiểm tra sức khỏe hằng tháng và làm việc luân phiên'],['sub','届け出る日','2027-09-10','date']],
+ rows:v=>[[`<b>年200時間を超える残業の実施についての届出</b>`,`<b>THÔNG BÁO VỀ VIỆC TỔ CHỨC LÀM THÊM TỪ TRÊN 200 GIỜ ĐẾN 300 GIỜ TRONG MỘT NĂM</b>`,1],[`宛先：${v.prov}内務局`,`Kính gửi: Sở Nội vụ ${v.provv}`],[`会社名・住所：${v.co}`,`Tên, địa chỉ doanh nghiệp: ${v.co}`],[`1. 200時間を超える理由：${v.reason}`,`1. Trường hợp làm thêm từ trên 200 giờ đến 300 giờ: ${v.reasonv}`],[`2. 対象の人数：${v.cnt}人　実施期間：${v.start_j}〜${v.end_j}`,`2. Số người lao động làm thêm: ${v.cnt} người. Thời gian thực hiện: từ ${v.start_v} đến ${v.end_v}`],[`3. 健康と安全を守る措置：${v.meas}`,`3. Cam kết bảo đảm sức khỏe, an toàn: ${v.measv}`],[`${v.sub_j}　代表者の署名・社印`,`${v.sub_v} Người đại diện ký, đóng dấu`]],
+ check:v=>{if(!v.start||!v.sub)return['ng','日付を入れてください。'];const d=days(v.start,v.sub)-1;return d<=15?['ok',`残業を始めてから${d}日目の届出です（15日以内）。`]:['ng',`残業を始めてから${d}日たっています。15日以内に届け出る必要があります。`]},
+ notes:['自社の業種が年300時間まで残業できる特例に当たるかを、先に確認します。','本社と工場が違う省にある場合は、両方に出します。','根拠：政令145/2020 第61・62条｜確認：弁護士']},
+{id:'prob',tab:'7 試用期間の結果',title:'試用期間の結果通知',desc:'試用期間が終わったら、結果を本人に知らせます（書式7・労働法典第27条）。',
+ fields:[['emp','氏名','Võ Thị Mai'],['pos','職種（日本語）','経理スタッフ'],['posv','職種（ベトナム語）','Nhân viên kế toán'],['from','試用期間の初日','2027-01-04','date'],['to','試用期間の最終日','2027-03-04','date'],['res','結果','合格','sel',['合格','不合格']],['cmt','評価の要点（日本語）','月次決算を期限どおりに担当できた'],['cmtv','評価の要点（ベトナム語）','Hoàn thành công việc quyết toán tháng đúng hạn'],['cno','労働契約の番号','012/2027/HĐLĐ'],['start','本採用の開始日','2027-03-05','date'],['co','会社名・代表者','ABC Vietnam Co., Ltd　Tanaka Ichiro'],['issue','通知する日','2027-03-04','date']],
+ rows:v=>[[`<b>試用期間の結果のお知らせ</b>`,`<b>THÔNG BÁO KẾT QUẢ THỬ VIỆC</b>`,1],[`${v.emp}様　職種：${v.pos}`,`Kính gửi Ông/Bà ${v.emp} Vị trí: ${v.posv}`],[`試用期間：${v.from_j}〜${v.to_j}`,`Thời gian thử việc: từ ${v.from_v} đến ${v.to_v}`],[`結果：${v.res==='合格'?'☑ 合格　☐ 不合格':'☐ 合格　☑ 不合格'}`,`Kết quả: ${v.res==='合格'?'☑ Đạt ☐ Không đạt':'☐ Đạt ☑ Không đạt'}`],[`評価の要点：${v.cmt}`,`Nhận xét: ${v.cmtv}`],...(v.res==='合格'?[[`${v.start_j}から労働契約第${v.cno}号に基づき勤務します。`,`Tiếp tục làm việc theo Hợp đồng lao động số ${v.cno} từ ngày ${v.start_v}.`]]:[[`試用期間の終了をもって、雇用を終了します。`,`Chấm dứt thỏa thuận thử việc khi kết thúc thời gian thử việc.`]]),[`${v.issue_j}　${v.co}`,`${v.issue_v} ${v.co}`]],
+ pre:(raw,v)=>{v.res=raw.res},
+ check:v=>{if(!v.from||!v.to)return['ng','日付を入れてください。'];const d=days(v.from,v.to);return d<=60?['ok',`試用期間は${d}日です（専門職の上限60日以内）。`]:d<=180?['ng',`試用期間は${d}日です。60日を超えられるのは管理職（180日まで）だけです。`]:['ng',`試用期間は${d}日で、上限の180日を超えています。`]},
+ notes:['上限：管理職180日、専門職60日、技能職30日、その他6営業日。','試用期間中は、どちらからも予告なしに終了できます。','根拠：労働法典2019 第25〜27条（L-017）']},
+{id:'disc',tab:'9 懲戒会議の通知',title:'懲戒を話し合う会議の通知',desc:'会議の少なくとも5営業日前に、本人と従業員代表の組織に知らせます（書式9）。',
+ fields:[['emp','本人の氏名','Đặng Văn Tú'],['org','従業員代表の組織（日本語）','社内労働組合'],['orgv','従業員代表の組織（ベトナム語）','Công đoàn cơ sở'],['day','会議の日','2027-04-20','date'],['tm','会議の時刻','14:00','time'],['place','場所','本社 会議室A / Phòng họp A'],['act','対象の行為（日本語）','2027年3月に無断で3日間欠勤した'],['actv','対象の行為（ベトナム語）','Tự ý nghỉ việc 03 ngày trong tháng 3/2027'],['art','就業規則の条','12'],['co','会社名・代表者','ABC Vietnam Co., Ltd　Tanaka Ichiro'],['issue','通知する日','2027-04-12','date']],
+ rows:v=>[[`<b>懲戒を話し合う会議の通知</b>`,`<b>THÔNG BÁO HỌP XỬ LÝ KỶ LUẬT LAO ĐỘNG</b>`,1],[`宛先：${v.emp}、${v.org}`,`Kính gửi: ${v.emp}, ${v.orgv}`],[`日時：${v.day_j}${v.day_w} ${v.tm}　場所：${v.place}`,`Thời gian: ${v.tm} ${v.day_vw}ngày ${v.day_v} Địa điểm: ${v.place}`],[`対象の行為：${v.act}`,`Hành vi vi phạm: ${v.actv}`],[`根拠：就業規則 第${v.art}条`,`Căn cứ: Điều ${v.art} Nội quy lao động`],[`本人は、自分で説明するか、弁護士や組合などに弁護を頼むことができます。`,`Người lao động có quyền tự bào chữa hoặc nhờ luật sư, tổ chức đại diện người lao động bào chữa.`],[`${v.issue_j}　${v.co}`,`${v.issue_v} ${v.co}`]],
+ check:v=>{if(!v.issue||!v.day)return['ng','日付を入れてください。'];const n=wdays(v.issue,v.day)-1;return n>=5?['ok',`通知から会議まで、間に${n}営業日あります（5営業日以上）。`]:['ng',`通知から会議までの間が${n}営業日しかありません。5営業日以上あけてください。`]},
+ notes:['懲戒の理由は、登録済みの就業規則に書かれた行為に限られます。','処分の時効は行為から6か月（財務・財産・秘密の漏えいなどは12か月）です。','「5営業日前」の数え方（通知日・会議日を含めるか）は、弁護士に確認してください。','根拠：労働法典2019 第122〜124条、政令145/2020 第70条｜確認：弁護士']},
+{id:'dlg',tab:'10 定期対話の議事録',title:'職場の定期対話の議事録',desc:'少なくとも年1回、従業員側と定期対話を開きます（書式10）。',
+ fields:[['day','開催日','2027-12-10','date'],['place','場所','本社 会議室A / Phòng họp A'],['att1','出席者（会社側）','Tanaka Ichiro, Pham Thu Ha'],['att2','出席者（従業員側）','Nguyễn Văn Long, Trần Thị Hoa'],['i1','会社からの説明（日本語）','2028年の賃金改定とテト賞与の方針'],['i1v','会社からの説明（ベトナム語）','Phương án điều chỉnh lương năm 2028 và thưởng Tết'],['i2','従業員からの意見（日本語）','夜勤の手当を上げてほしい'],['i2v','従業員からの意見（ベトナム語）','Đề nghị tăng phụ cấp ca đêm'],['i3','合意したこと・期限（日本語）','夜勤手当を2028年3月までに見直す'],['i3v','合意したこと・期限（ベトナム語）','Xem xét lại phụ cấp ca đêm trước tháng 3/2028'],['i4','合意できなかったこと（日本語）','なし'],['i4v','合意できなかったこと（ベトナム語）','Không có']],
+ rows:v=>[[`<b>職場の定期対話 議事録</b>`,`<b>BIÊN BẢN ĐỐI THOẠI ĐỊNH KỲ TẠI NƠI LÀM VIỆC</b>`,1],[`日時：${v.day_j}　場所：${v.place}`,`Thời gian: ${v.day_v} Địa điểm: ${v.place}`],[`出席者（会社側）：${v.att1}　（従業員側）：${v.att2}`,`Thành phần (người sử dụng lao động): ${v.att1} (người lao động): ${v.att2}`],[`1. 会社からの説明：${v.i1}`,`1. Nội dung người sử dụng lao động thông tin: ${v.i1v}`],[`2. 従業員からの意見・要望：${v.i2}`,`2. Ý kiến, kiến nghị của người lao động: ${v.i2v}`],[`3. 合意した事項と期限：${v.i3}`,`3. Nội dung đã thống nhất và thời hạn thực hiện: ${v.i3v}`],[`4. 合意できなかった事項：${v.i4}`,`4. Nội dung chưa thống nhất: ${v.i4v}`],[`会社側の署名 ＿＿＿＿＿＿　従業員側の署名 ＿＿＿＿＿＿`,`Đại diện người sử dụng lao động ký ＿＿＿＿＿＿ Đại diện người lao động ký ＿＿＿＿＿＿`]],
+ check:v=>['ok','議事録は従業員に公開します。年1回以上開いた記録として保管します。'],
+ notes:['対話の進め方は、職場の民主規約（社内の決まり）に書いておきます。','根拠：政令145/2020 第63・64条（L-018）']}];
+
+const BASE=[
+{id:'annex',tab:'3 最低賃金の付属書',title:'最低賃金改定に伴う労働契約の付属書',desc:'2027年1月からの最低賃金を下回る人の給与を上げるときに使います（書式集の書式3）。',
+ fields:[['co','会社名','ABC Vietnam Co., Ltd'],['rep','代表者（氏名・職位）','Tanaka Ichiro・社長'],['no','付属書の番号','01/2027/PLHĐ'],['cno','労働契約の番号','125/2024/HĐLĐ'],['cdate','労働契約の締結日','2024-03-01','date'],['emp','労働者の氏名','Nguyễn Thị Lan'],['idno','身分証明書番号','079301234567'],['region','勤務地の地域','II','sel',['I','II','III','IV']],['old','変更前の給与（ドン／月）','4,900,000'],['neu','変更後の給与（ドン／月）','5,200,000'],['eff','効力の開始日','2027-01-01','date']],
+ rows:v=>[[`<b>労働契約付属書 第${v.no}号</b>`,`<b>PHỤ LỤC HỢP ĐỒNG LAO ĐỘNG SỐ ${v.no}</b>`,1],
+  [`労働契約第${v.cno}号（${v.cdate_j}締結）に付属する`,`Kèm theo Hợp đồng lao động số ${v.cno} ký ngày ${v.cdate_v}`],
+  [`使用者：${v.co}　代表者：${v.rep}`,`Người sử dụng lao động: ${v.co} Đại diện: ${v.rep}`],
+  [`労働者：${v.emp}　身分証明書番号：${v.idno}`,`Người lao động: ${v.emp} Số giấy tờ tùy thân: ${v.idno}`],
+  [`第1条 政令399/2026/NĐ-CPに基づき、労働契約の賃金を次のとおり変更する。変更前：${v.old_j}ドン／月 → 変更後：${v.neu_j}ドン／月`,`Điều 1. Căn cứ Nghị định 399/2026/NĐ-CP, mức lương trong hợp đồng lao động được điều chỉnh như sau: Mức cũ: ${v.old_v} đồng/tháng → Mức mới: ${v.neu_v} đồng/tháng`],
+  [`第2条 本付属書は${v.eff_j}から効力を生じる。`,`Điều 2. Phụ lục này có hiệu lực từ ngày ${v.eff_v}.`],
+  [`第3条 本付属書に定めない事項は、労働契約の定めによる。手当その他の支給は減額しない。`,`Điều 3. Các nội dung khác giữ nguyên theo hợp đồng lao động; không cắt giảm phụ cấp và các khoản bổ sung khác.`],
+  [`第4条 本付属書は2通作成し、双方が1通ずつ保管する。`,`Điều 4. Phụ lục được lập thành 02 bản, mỗi bên giữ 01 bản.`],
+  [`労働者 ＿＿＿＿＿＿　　使用者 ＿＿＿＿＿＿`,`Người lao động ＿＿＿＿＿＿ Người sử dụng lao động ＿＿＿＿＿＿`]],
+ check:v=>{const m=MW[v.region],n=num(v.neu);return n>=m?['ok',`変更後の給与は地域${v.region}の最低賃金（${ja(m)}ドン）以上です。`]:['ng',`変更後の給与が地域${v.region}の最低賃金（${ja(m)}ドン）を ${ja(m-n)}ドン 下回っています。`]},
+ notes:['社会保険の算定給与も変わるため、社会保険の届出を忘れずに行います。','第3条の文言は、公開前に弁護士が確認します。','根拠：政令399/2026（L-001）、労働法典2019 第22条（付属書）']},
+{id:'tet',tab:'2 テト休暇のお知らせ',title:'テト休暇のお知らせ（社内掲示）',desc:'休暇が始まる30日前までに、従業員に知らせます（書式集の書式2）。',
+ fields:[['co','会社名','ABC Vietnam Co., Ltd'],['rep','代表者','Tanaka Ichiro'],['from','休暇の初日','2027-02-04','date'],['to','休暇の最終日','2027-02-10','date'],['dept','休暇中の連絡担当部署','管理部'],['deptv','連絡担当部署（ベトナム語）','Phòng Hành chính'],['issue','掲示する日','2027-01-04','date']],
+ rows:v=>[[`<b>テト（旧正月）2027年 休暇のお知らせ</b>`,`<b>THÔNG BÁO LỊCH NGHỈ TẾT NGUYÊN ĐÁN ĐINH MÙI 2027</b>`,1],
+  [`従業員各位`,`Kính gửi: Toàn thể người lao động`],
+  [`労働法典2019第112条に基づき、当社のテト休暇を次のとおりとします。`,`Căn cứ Điều 112 Bộ luật Lao động 2019, Công ty thông báo lịch nghỉ Tết Nguyên đán như sau:`],
+  [`休暇期間：${v.from_j}${v.from_w}〜${v.to_j}${v.to_w}の${v.n}日間`,`Thời gian nghỉ: từ ${v.from_vw}ngày ${v.from_v} đến hết ${v.to_vw}ngày ${v.to_v} (${v.n} ngày)`],
+  [`うちテト5日間は有給。週休日と重なる分は振替休日とします。`,`Trong đó 5 ngày nghỉ Tết hưởng nguyên lương; các ngày trùng ngày nghỉ hằng tuần được nghỉ bù.`],
+  [`業務再開：${v.back_j}${v.back_w}`,`Ngày làm việc trở lại: ${v.back_vw}ngày ${v.back_v}`],
+  [`休暇中に出勤が必要な場合は、${v.dept}から個別に連絡します。祝日の出勤には法令どおり割増賃金を支払います。`,`Trường hợp cần làm việc trong thời gian nghỉ, ${v.deptv} sẽ thông báo riêng. Người lao động làm việc vào ngày Tết được trả lương làm thêm theo quy định.`],
+  [`${v.issue_j}　${v.co}　${v.rep}`,`${v.issue_v} ${v.co} ${v.rep}`]],
+ check:v=>{if(!v.from||!v.issue)return['ng','日付を入れてください。'];const d=days(v.issue,v.from)-1;return d>=30?['ok',`休暇の初日まで${d}日あります（30日前までの通知を満たしています）。`]:['ng',`休暇の初日まで${d}日しかありません。30日前までに知らせるのが目安です。`]},
+ notes:['週休が土日でない会社は、振替休日の数が変わります。','2027年のテトは旧暦元日が2月6日（土）です。','根拠：労働法典2019 第112条（L-017）・HR年間カレンダー2027']},
+{id:'end',tab:'8 契約終了の合意書',title:'労働契約終了の合意書',desc:'会社と本人が合意して契約を終えるときに使います（書式集の書式8）。退職手当を自動で計算します。',
+ fields:[['co','会社名','ABC Vietnam Co., Ltd'],['emp','労働者の氏名','Trần Văn Minh'],['cno','労働契約の番号','045/2021/HĐLĐ'],['cdate','労働契約の締結日','2021-04-01','date'],['start','入社日','2021-04-01','date'],['end','契約の終了日','2027-03-31','date'],['ui','失業保険に入っていた期間（月）','0'],['avg','退職前6か月の平均給与（ドン）','18,000,000'],['leave','未消化の年次休暇（日）','3'],['wd','月の所定労働日数','26']],
+ calc:v=>{let m=(new Date(v.end).getFullYear()-new Date(v.start).getFullYear())*12+(new Date(v.end).getMonth()-new Date(v.start).getMonth());if(new Date(v.end).getDate()+1<new Date(v.start).getDate())m--;const left=Math.max(0,m-num(v.ui)),y=Math.floor(left/12),r=left%12,yrs=y+(r===0?0:r<=6?.5:1),sev=m>=12?yrs*num(v.avg)/2:0,lv=num(v.avg)/Math.max(1,num(v.wd))*num(v.leave);return{m,yrs,sev,lv}},
+ rows:v=>[[`<b>労働契約終了についての合意書</b>`,`<b>BIÊN BẢN THỎA THUẬN CHẤM DỨT HỢP ĐỒNG LAO ĐỘNG</b>`,1],
+  [`使用者：${v.co}　労働者：${v.emp}`,`Người sử dụng lao động: ${v.co} Người lao động: ${v.emp}`],
+  [`労働契約第${v.cno}号（${v.cdate_j}締結）について、双方は労働法典2019第34条第3項に基づき、次のとおり合意する。`,`Căn cứ khoản 3 Điều 34 Bộ luật Lao động 2019, hai bên thỏa thuận chấm dứt Hợp đồng lao động số ${v.cno} ký ngày ${v.cdate_v} như sau:`],
+  [`第1条 労働契約は${v.end_j}に終了する。`,`Điều 1. Hợp đồng lao động chấm dứt từ ngày ${v.end_v}.`],
+  [`第2条 会社は次の額を支払う。退職手当：${ja(v.c.sev)}ドン（計算に使う年数 ${v.c.yrs}年）／未消化の年次休暇${v.leave}日分：${ja(v.c.lv)}ドン／${v.end_j}までの未払い給与`,`Điều 2. Công ty thanh toán: Trợ cấp thôi việc: ${vi(v.c.sev)} đồng (số năm tính trợ cấp ${v.c.yrs} năm); Tiền lương ${v.leave} ngày nghỉ hằng năm chưa nghỉ: ${vi(v.c.lv)} đồng; Tiền lương còn lại đến ngày ${v.end_v}.`],
+  [`第3条 精算は終了日から14営業日以内に行い、社会保険の加入期間の確認と書類の返却をする。`,`Điều 3. Việc thanh toán thực hiện trong 14 ngày làm việc kể từ ngày chấm dứt; xác nhận thời gian đóng BHXH và trả lại giấy tờ.`],
+  [`第4条 双方は、本合意のほかに請求するものがないことを確認する。`,`Điều 4. Hai bên xác nhận không còn yêu cầu nào khác ngoài nội dung trên.`],
+  [`労働者 ＿＿＿＿＿＿　　使用者 ＿＿＿＿＿＿`,`Người lao động ＿＿＿＿＿＿ Người sử dụng lao động ＿＿＿＿＿＿`]],
+ check:v=>v.c.m>=12?['ok',`勤続 ${Math.floor(v.c.m/12)}年${v.c.m%12}か月。退職手当は ${v.c.yrs}年 × 平均給与の半月分で計算しました。`]:['ng','勤続12か月未満のため、退職手当はありません（0ドン）。'],
+ notes:['退職手当は、失業保険に入っていなかった期間1年につき平均給与の半月分です。端数の月は6か月以下を0.5年、6か月超を1年と数えます。','未消化の年次休暇の金額は、平均給与÷所定労働日数で出した目安です。','第4条（ほかに請求しない）の書き方は、弁護士の確認を通します。','根拠：労働法典2019 第34・46・48条、政令145/2020 第8条']}];
+const DOCS=['check','tet','annex','consent','ot','ot200','prob','end','disc','dlg'].map(id=>[...BASE,...MORE].find(d=>d.id===id));
+let lang='ja';
+const L=(j,v)=>lang==='vi'?v:j;
+const UI={
+ h1:['項目を入れるだけで、日越の書類ができる。','Chỉ cần nhập thông tin, có ngay văn bản song ngữ Nhật – Việt.'],
+ lead:['書式集の10種類に対応。会社名や日付を入れると、日本語とベトナム語を並べた書類が右にできあがります。文面をコピーして、社内の書式に貼り付けて使います。','Hỗ trợ 10 mẫu trong bộ biểu mẫu. Nhập tên công ty, ngày tháng… văn bản song ngữ Nhật – Việt sẽ hiện ở bên phải. Sao chép nội dung và dán vào mẫu của công ty để sử dụng.'],
+ sample:['最初に入っている会社名・人名・金額は、動きを見るためのサンプルです。','Tên công ty, tên người và số tiền nhập sẵn chỉ là dữ liệu mẫu để xem cách hoạt động.'],
+ cpJa:['日本語をコピー','Sao chép tiếng Nhật'],cpVi:['ベトナム語をコピー','Sao chép tiếng Việt'],cpBoth:['日越の表をコピー','Sao chép bảng song ngữ'],
+ ok:['コピーしました','Đã sao chép'],ng:['コピーできませんでした。書類を選択してコピーしてください','Không sao chép được. Vui lòng chọn văn bản và sao chép thủ công'],
+ jaCol:['日本語','Tiếng Nhật'],viCol:['Tiếng Việt','Tiếng Việt']};
+const VI={
+ check:{tab:'1 Kiểm tra HĐLĐ',title:'Danh mục kiểm tra nội dung bắt buộc của HĐLĐ',desc:'Dùng khi soạn hợp đồng mới hoặc rà soát khi lương tối thiểu thay đổi (Mẫu 1).',labels:{co:'Tên công ty',emp:'Người lao động cần kiểm tra',cno:'Số HĐLĐ',by:'Người kiểm tra'},notes:['Nếu mục "đ Tiền lương" thấp hơn lương tối thiểu vùng, điều chỉnh bằng "3 Phụ lục lương tối thiểu".','HĐLĐ xác định thời hạn tối đa 36 tháng.','Căn cứ: Điều 21 Bộ luật Lao động 2019 (L-017)']},
+ tet:{tab:'2 Thông báo nghỉ Tết',title:'Thông báo lịch nghỉ Tết (niêm yết nội bộ)',desc:'Thông báo cho người lao động ít nhất 30 ngày trước kỳ nghỉ (Mẫu 2).',labels:{co:'Tên công ty',rep:'Người đại diện',from:'Ngày bắt đầu nghỉ',to:'Ngày nghỉ cuối cùng',dept:'Bộ phận liên hệ (tiếng Nhật)',deptv:'Bộ phận liên hệ (tiếng Việt)',issue:'Ngày thông báo'},notes:['Công ty không nghỉ thứ Bảy, Chủ nhật sẽ có số ngày nghỉ bù khác.','Mùng 1 Tết năm 2027 là thứ Bảy 06/02.','Căn cứ: Điều 112 Bộ luật Lao động 2019 (L-017), Lịch HR 2027']},
+ annex:{tab:'3 Phụ lục lương tối thiểu',title:'Phụ lục HĐLĐ điều chỉnh theo lương tối thiểu',desc:'Dùng khi tăng lương cho người lao động có mức lương thấp hơn lương tối thiểu từ 01/2027 (Mẫu 3).',labels:{co:'Tên công ty',rep:'Người đại diện (họ tên, chức danh)',no:'Số phụ lục',cno:'Số HĐLĐ',cdate:'Ngày ký HĐLĐ',emp:'Họ tên người lao động',idno:'Số giấy tờ tùy thân',region:'Vùng nơi làm việc',old:'Mức lương cũ (đồng/tháng)',neu:'Mức lương mới (đồng/tháng)',eff:'Ngày có hiệu lực'},notes:['Tiền lương đóng BHXH cũng thay đổi, nhớ báo tăng với cơ quan BHXH.','Câu chữ Điều 3 sẽ được luật sư kiểm tra trước khi công bố.','Căn cứ: Nghị định 399/2026 (L-001), Điều 22 Bộ luật Lao động 2019 (phụ lục)']},
+ consent:{tab:'4 Đồng ý xử lý DLCN',title:'Văn bản đồng ý xử lý dữ liệu cá nhân (người lao động)',desc:'Lấy sự đồng ý theo Luật Bảo vệ DLCN (91/2025) và Nghị định 356/2025 (Mẫu 4).',labels:{co:'Tên, địa chỉ, liên hệ công ty',extra:'Dữ liệu bổ sung (tiếng Nhật)',extrav:'Dữ liệu bổ sung (tiếng Việt)',recv:'Bên nhận bổ sung (tiếng Nhật)',recvv:'Bên nhận bổ sung (tiếng Việt)',years:'Thời gian lưu trữ (số năm sau khi nghỉ việc)',dept:'Nơi tiếp nhận yêu cầu (tiếng Nhật)',deptv:'Nơi tiếp nhận yêu cầu (tiếng Việt)'},notes:['Đánh dấu sẵn ô "Đồng ý" bị xử phạt theo Nghị định 330/2026.','Lưu lại bằng chứng đồng ý (thời gian, cách thức).','Chuyển dữ liệu sang công ty mẹ ở nước ngoài cần thủ tục chuyển dữ liệu xuyên biên giới riêng.','Căn cứ: L-012, L-013, L-014 | Kiểm tra: nhân viên VN + luật sư']},
+ ot:{tab:'5 Đồng ý làm thêm giờ',title:'Văn bản thỏa thuận làm thêm giờ',desc:'Lấy sự đồng ý của người lao động mỗi lần làm thêm giờ (Mẫu 5, Mẫu 01/PLIV NĐ 145/2020).',labels:{emp:'Họ tên',dept:'Bộ phận (tiếng Nhật)',deptv:'Bộ phận (tiếng Việt)',from:'Ngày bắt đầu',to:'Ngày kết thúc',st:'Giờ bắt đầu',et:'Giờ kết thúc',job:'Địa điểm, công việc (tiếng Nhật)',jobv:'Địa điểm, công việc (tiếng Việt)',sign:'Ngày ký'},notes:['Làm thêm từ 22h đến 6h có tỷ lệ cao hơn (xem "Làm thêm giờ, ban đêm" trong Công cụ tính HR).','Tổng số giờ làm thêm tối đa 200 giờ/năm (ngành đặc thù 300 giờ).','Căn cứ: Điều 98, 107 BLLĐ 2019; Điều 59–60 NĐ 145/2020']},
+ ot200:{tab:'6 Thông báo trên 200 giờ',title:'Thông báo làm thêm từ trên 200 giờ đến 300 giờ/năm',desc:'Thông báo khi ngành đặc thù tổ chức làm thêm 200–300 giờ/năm (Mẫu 6, Mẫu 02/PLIV).',labels:{prov:'Tỉnh, thành phố nhận (tiếng Nhật)',provv:'Tỉnh, thành phố nhận (tiếng Việt)',co:'Tên, địa chỉ công ty',reason:'Lý do (tiếng Nhật)',reasonv:'Lý do (tiếng Việt)',cnt:'Số người lao động',start:'Ngày bắt đầu làm thêm trên 200 giờ',end:'Ngày kết thúc',meas:'Biện pháp bảo đảm sức khỏe (tiếng Nhật)',measv:'Biện pháp bảo đảm sức khỏe (tiếng Việt)',sub:'Ngày nộp thông báo'},notes:['Kiểm tra trước ngành nghề của công ty có thuộc trường hợp được làm thêm đến 300 giờ hay không.','Nếu trụ sở và nhà máy ở tỉnh khác nhau, gửi cho cả hai nơi.','Căn cứ: Điều 61, 62 NĐ 145/2020 | Kiểm tra: luật sư']},
+ prob:{tab:'7 Kết quả thử việc',title:'Thông báo kết quả thử việc',desc:'Kết thúc thời gian thử việc, công ty thông báo kết quả cho người lao động (Mẫu 7, Điều 27 BLLĐ).',labels:{emp:'Họ tên',pos:'Vị trí (tiếng Nhật)',posv:'Vị trí (tiếng Việt)',from:'Ngày bắt đầu thử việc',to:'Ngày kết thúc thử việc',res:'Kết quả',cmt:'Nhận xét (tiếng Nhật)',cmtv:'Nhận xét (tiếng Việt)',cno:'Số HĐLĐ',start:'Ngày làm việc chính thức',co:'Tên công ty, người đại diện',issue:'Ngày thông báo'},notes:['Tối đa: quản lý 180 ngày, chuyên môn 60 ngày, kỹ thuật 30 ngày, công việc khác 6 ngày làm việc.','Trong thời gian thử việc, mỗi bên có quyền hủy bỏ mà không cần báo trước.','Căn cứ: Điều 25–27 BLLĐ 2019 (L-017)']},
+ end:{tab:'8 Thỏa thuận chấm dứt HĐLĐ',title:'Biên bản thỏa thuận chấm dứt HĐLĐ',desc:'Dùng khi hai bên thỏa thuận chấm dứt hợp đồng (Mẫu 8). Tự động tính trợ cấp thôi việc.',labels:{co:'Tên công ty',emp:'Họ tên người lao động',cno:'Số HĐLĐ',cdate:'Ngày ký HĐLĐ',start:'Ngày vào làm',end:'Ngày chấm dứt',ui:'Thời gian đóng BHTN (tháng)',avg:'Lương bình quân 6 tháng trước khi nghỉ (đồng)',leave:'Số ngày phép năm chưa nghỉ',wd:'Số ngày làm việc trong tháng'},notes:['Trợ cấp thôi việc: mỗi năm không đóng BHTN được 1/2 tháng lương bình quân. Tháng lẻ ≤ 6 tháng tính 1/2 năm, > 6 tháng tính 1 năm.','Tiền phép năm chưa nghỉ là số ước tính = lương bình quân ÷ số ngày làm việc.','Câu chữ Điều 4 (không còn yêu cầu khác) sẽ được luật sư kiểm tra.','Căn cứ: Điều 34, 46, 48 BLLĐ 2019; Điều 8 NĐ 145/2020']},
+ disc:{tab:'9 Thông báo họp kỷ luật',title:'Thông báo họp xử lý kỷ luật lao động',desc:'Thông báo cho người lao động và tổ chức đại diện ít nhất 5 ngày làm việc trước cuộc họp (Mẫu 9).',labels:{emp:'Họ tên người lao động',org:'Tổ chức đại diện (tiếng Nhật)',orgv:'Tổ chức đại diện (tiếng Việt)',day:'Ngày họp',tm:'Giờ họp',place:'Địa điểm',act:'Hành vi vi phạm (tiếng Nhật)',actv:'Hành vi vi phạm (tiếng Việt)',art:'Điều trong nội quy',co:'Tên công ty, người đại diện',issue:'Ngày thông báo'},notes:['Chỉ được xử lý kỷ luật với hành vi có quy định trong nội quy lao động đã đăng ký.','Thời hiệu xử lý: 6 tháng kể từ ngày vi phạm (12 tháng với tài chính, tài sản, bí mật…).','Cách tính "5 ngày làm việc" (có tính ngày thông báo, ngày họp hay không) cần luật sư xác nhận.','Căn cứ: Điều 122–124 BLLĐ 2019; Điều 70 NĐ 145/2020 | Kiểm tra: luật sư']},
+ dlg:{tab:'10 Biên bản đối thoại',title:'Biên bản đối thoại định kỳ tại nơi làm việc',desc:'Tổ chức đối thoại định kỳ với người lao động ít nhất 1 lần/năm (Mẫu 10).',labels:{day:'Ngày đối thoại',place:'Địa điểm',att1:'Thành phần (phía công ty)',att2:'Thành phần (phía người lao động)',i1:'Công ty thông tin (tiếng Nhật)',i1v:'Công ty thông tin (tiếng Việt)',i2:'Ý kiến người lao động (tiếng Nhật)',i2v:'Ý kiến người lao động (tiếng Việt)',i3:'Nội dung thống nhất, thời hạn (tiếng Nhật)',i3v:'Nội dung thống nhất, thời hạn (tiếng Việt)',i4:'Nội dung chưa thống nhất (tiếng Nhật)',i4v:'Nội dung chưa thống nhất (tiếng Việt)'},notes:['Cách tổ chức đối thoại được quy định trong quy chế dân chủ tại nơi làm việc.','Căn cứ: Điều 63, 64 NĐ 145/2020 (L-018)']}};
+const CHK={
+ check:v=>['ok',L('労働法典2019第21条第1項の10項目を、上から順に確認します。','Kiểm tra lần lượt 10 nội dung theo khoản 1 Điều 21 BLLĐ 2019.')],
+ tet:v=>{if(!v.from||!v.issue)return['ng',L('日付を入れてください。','Vui lòng nhập ngày.')];const d=days(v.issue,v.from)-1;return d>=30?['ok',L(`休暇の初日まで${d}日あります（30日前までの通知を満たしています）。`,`Còn ${d} ngày đến ngày bắt đầu nghỉ (đạt yêu cầu thông báo trước 30 ngày).`)]:['ng',L(`休暇の初日まで${d}日しかありません。30日前までに知らせるのが目安です。`,`Chỉ còn ${d} ngày đến ngày nghỉ. Nên thông báo trước ít nhất 30 ngày.`)]},
+ annex:v=>{const m=MW[v.region],n=num(v.neu);return n>=m?['ok',L(`変更後の給与は地域${v.region}の最低賃金（${ja(m)}ドン）以上です。`,`Mức lương mới không thấp hơn lương tối thiểu vùng ${v.region} (${vi(m)} đồng).`)]:['ng',L(`変更後の給与が地域${v.region}の最低賃金（${ja(m)}ドン）を ${ja(m-n)}ドン 下回っています。`,`Mức lương mới thấp hơn lương tối thiểu vùng ${v.region} (${vi(m)} đồng) ${vi(m-n)} đồng.`)]},
+ consent:v=>/健康|病|sức khỏe/.test(v.extra+v.extrav)?['ng',L('健康に関するデータはセンシティブなデータです。その旨を別に書き、扱いを弁護士に確認してください。','Dữ liệu sức khỏe là dữ liệu cá nhân nhạy cảm. Cần ghi rõ riêng và xin ý kiến luật sư.')]:['ok',L('「同意する」の欄は空けたまま渡し、本人が記入します。','Để trống ô "Đồng ý" để người lao động tự đánh dấu.')],
+ ot:v=>{const h=hrs(v.st,v.et),n=v.from&&v.to?wdays(v.from,v.to)+1:0,ng=[];if(h>4)ng.push(L(`1日の残業${h}時間は、平日の所定8時間の50%（4時間）を超えます。`,`${h} giờ làm thêm/ngày vượt 50% giờ làm việc bình thường (4 giờ).`));if(h*n>40)ng.push(L(`期間の合計${h*n}時間は、月40時間の上限を超えるおそれがあります。`,`Tổng ${h*n} giờ có thể vượt giới hạn 40 giờ/tháng.`));return ng.length?['ng',ng.join(' ')]:['ok',L(`1日${h}時間・期間の合計 約${h*n}時間。上限（1日の50%・月40時間）の内側です。`,`${h} giờ/ngày, tổng khoảng ${h*n} giờ. Trong giới hạn (50%/ngày, 40 giờ/tháng).`)]},
+ ot200:v=>{if(!v.start||!v.sub)return['ng',L('日付を入れてください。','Vui lòng nhập ngày.')];const d=days(v.start,v.sub)-1;return d<=15?['ok',L(`残業を始めてから${d}日目の届出です（15日以内）。`,`Nộp thông báo sau ${d} ngày kể từ khi bắt đầu (trong 15 ngày).`)]:['ng',L(`残業を始めてから${d}日たっています。15日以内に届け出る必要があります。`,`Đã ${d} ngày kể từ khi bắt đầu. Phải thông báo trong 15 ngày.`)]},
+ prob:v=>{if(!v.from||!v.to)return['ng',L('日付を入れてください。','Vui lòng nhập ngày.')];const d=days(v.from,v.to);return d<=60?['ok',L(`試用期間は${d}日です（専門職の上限60日以内）。`,`Thời gian thử việc ${d} ngày (trong giới hạn 60 ngày với chuyên môn).`)]:d<=180?['ng',L(`試用期間は${d}日です。60日を超えられるのは管理職（180日まで）だけです。`,`Thời gian thử việc ${d} ngày. Chỉ chức danh quản lý được quá 60 ngày (tối đa 180 ngày).`)]:['ng',L(`試用期間は${d}日で、上限の180日を超えています。`,`Thời gian thử việc ${d} ngày, vượt mức tối đa 180 ngày.`)]},
+ end:v=>v.c.m>=12?['ok',L(`勤続 ${Math.floor(v.c.m/12)}年${v.c.m%12}か月。退職手当は ${v.c.yrs}年 × 平均給与の半月分で計算しました。`,`Thời gian làm việc ${Math.floor(v.c.m/12)} năm ${v.c.m%12} tháng. Trợ cấp = ${v.c.yrs} năm × 1/2 tháng lương bình quân.`)]:['ng',L('勤続12か月未満のため、退職手当はありません（0ドン）。','Làm việc chưa đủ 12 tháng nên không có trợ cấp thôi việc (0 đồng).')],
+ disc:v=>{if(!v.issue||!v.day)return['ng',L('日付を入れてください。','Vui lòng nhập ngày.')];const n=wdays(v.issue,v.day)-1;return n>=5?['ok',L(`通知から会議まで、間に${n}営業日あります（5営業日以上）。`,`Giữa ngày thông báo và ngày họp có ${n} ngày làm việc (từ 5 ngày trở lên).`)]:['ng',L(`通知から会議までの間が${n}営業日しかありません。5営業日以上あけてください。`,`Chỉ có ${n} ngày làm việc trước cuộc họp. Cần ít nhất 5 ngày làm việc.`)]},
+ dlg:v=>['ok',L('議事録は従業員に公開します。年1回以上開いた記録として保管します。','Công khai biên bản cho người lao động và lưu làm bằng chứng đối thoại ít nhất 1 lần/năm.')]};
+
+const VNF={
+ check:{type:'internal',date:null,sign:[['NGƯỜI KIỂM TRA','確認者','by']]},
+ tet:{type:'notice',sym:'TB',date:'issue',recv:[['Toàn thể người lao động;','従業員各位'],['Lưu: VT, HCNS.','保管：総務・人事']]},
+ annex:{type:'agree',date:'eff'},
+ consent:{type:'form',date:null,sign:[['NGƯỜI LAO ĐỘNG','従業員',null]]},
+ ot:{type:'form',date:'sign',sign:[['NGƯỜI LAO ĐỘNG','従業員','emp']]},
+ ot200:{type:'notice',sym:'TB',date:'sub',recv:[['Như trên;','宛先のとおり'],['Lưu: VT, HCNS.','保管：総務・人事']]},
+ prob:{type:'notice',sym:'TB',date:'issue',recv:[['Người lao động;','本人'],['Lưu: Hồ sơ nhân sự.','保管：人事記録']]},
+ end:{type:'agree',date:'end'},
+ disc:{type:'notice',sym:'TB',date:'issue',recv:[['Như trên;','宛先のとおり'],['Lưu: VT, HCNS.','保管：総務・人事']]},
+ dlg:{type:'minutes',date:'day'}};
+const FMT={placeV:'Đà Nẵng',placeJ:'ダナン',no:'01/2027',role:'GIÁM ĐỐC',roleJ:'社長',coTop:'',jaRef:false};
+let view='pair';
+const strip2=h=>{const t=document.createElement('div');t.innerHTML=h;return t.textContent};
+const coName=raw=>(FMT.coTop||raw.co||'ABC Vietnam Co., Ltd').split(/[　（(]/)[0].trim();
+const repName=raw=>raw.rep?raw.rep.split('・')[0]:(raw.co&&raw.co.includes('　')?raw.co.split('　').pop():'');
+function dateLine(raw,f,isVi){const s=f.date&&raw[f.date];if(!s)return isVi?`${FMT.placeV}, ngày ..... tháng ..... năm .....`:`${FMT.placeJ}、　　年　　月　　日`;const[y,m,d]=s.split('-');return isVi?`${FMT.placeV}, ngày ${d} tháng ${m} năm ${y}`:`${FMT.placeJ}、${y}年${+m}月${+d}日`}
+function signBlock(role,roleJ,name,isVi,stamp){return`<div class="sg"><b>${isVi?role:roleJ}</b><i>${isVi?(stamp?'(Ký, ghi rõ họ tên, đóng dấu)':'(Ký, ghi rõ họ tên)'):(stamp?'（署名・氏名・社印）':'（署名・氏名）')}</i><span class="nm">${esc(name||'')}</span></div>`}
+function a4(isVi){const d=DOCS[cur],raw=vals[cur],f=VNF[d.id],rows=d.rows((()=>{const v={};for(const[k,x]of Object.entries(raw))v[k]=x?esc(x):'<span class="empty">..........</span>';for(const fd of d.fields)if(fd[3]==='date'){const s=raw[fd[0]];v[fd[0]+'_j']=s?dj(s):'....';v[fd[0]+'_v']=s?dv(s):'....';v[fd[0]+'_w']=wj(s);v[fd[0]+'_vw']=wv(s)}for(const k of['old','neu','avg'])if(k in raw){v[k+'_j']=ja(num(raw[k]));v[k+'_v']=vi(num(raw[k]))}if(d.id==='tet'&&raw.from&&raw.to){v.n=days(raw.from,raw.to);const b=addDays(raw.to,1);v.back_j=dj(b);v.back_w=wj(b);v.back_v=dv(b);v.back_vw=wv(b)}if(d.calc){v.c=d.calc(raw);v.leave=raw.leave}if(d.pre)d.pre(raw,v);return v})());
+ const i=isVi?1:0,title=strip2(rows[0][i]),body=rows.slice(1,-1).map(r=>r[i]);
+ const QH=isVi?'CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM':'ベトナム社会主義共和国',TN=isVi?'Độc lập - Tự do - Hạnh phúc':'独立・自由・幸福';
+ const co=coName(raw),dl=dateLine(raw,f,isVi);
+ let head;
+ if(f.type==='agree')head=`<div class="qh c"><b class="u">${QH}</b><b class="tn">${TN}</b></div><p class="dt r">${dl}</p>`;
+ else head=`<div class="hd"><div class="l"><b class="u">${esc(co.toUpperCase())}</b><span class="rule"></span>${f.sym?`<span>${isVi?'Số':'番号'}: ${esc(FMT.no)}/${f.sym}-${esc(co.split(' ')[0].toUpperCase())}</span>`:''}</div><div class="q"><b class="u">${QH}</b><b class="tn">${TN}</b><p class="dt">${dl}</p></div></div>`;
+ const bodyHtml=body.map(t=>{const p=strip2(t);return/^(Kính gửi|宛先|.*様　職種|Kính gửi Ông)/.test(p)?`<p class="c">${t}</p>`:`<p>${t}</p>`}).join('');
+ let sign;
+ if(f.type==='agree')sign=`<div class="sgs">${signBlock('NGƯỜI LAO ĐỘNG','労働者',raw.emp,isVi,false)}${signBlock('NGƯỜI SỬ DỤNG LAO ĐỘNG','使用者',repName(raw),isVi,true)}</div>`;
+ else if(f.type==='minutes')sign=`<div class="sgs">${signBlock('ĐẠI DIỆN NGƯỜI LAO ĐỘNG','従業員側の代表',(raw.att2||'').split(',')[0],isVi,false)}${signBlock('ĐẠI DIỆN NGƯỜI SỬ DỤNG LAO ĐỘNG','会社側の代表',(raw.att1||'').split(',')[0],isVi,true)}</div>`;
+ else if(f.sign)sign=`<div class="sgs one">${f.sign.map(s=>signBlock(s[0],s[1],s[2]?raw[s[2]]:'',isVi,false)).join('')}</div>`;
+ else sign=`<div class="sgs">${f.recv?`<div class="nr"><b><i>${isVi?'Nơi nhận:':'送付先：'}</i></b>${f.recv.map(x=>`<span>- ${isVi?x[0]:x[1]}</span>`).join('')}</div>`:'<div></div>'}<div class="sg"><b>${isVi?'TM. CÔNG TY':'会社を代表して'}</b><b>${esc(isVi?FMT.role:FMT.roleJ)}</b><i>${isVi?'(Ký, ghi rõ họ tên, đóng dấu)':'（署名・氏名・社印）'}</i><span class="nm">${esc(repName(raw))}</span></div></div>`;
+ return`<article class="a4" lang="${isVi?'vi':'ja'}">${head}<h3>${esc(title)}</h3>${bodyHtml}${sign}</article>`}
+function renderA4(){const box=document.getElementById('a4box');if(view!=='a4'){box.hidden=true;document.getElementById('pairbox').hidden=false;return}
+ box.hidden=false;document.getElementById('pairbox').hidden=true;
+ if(editing)return setEditUI();const id=DOCS[cur].id;document.getElementById('a4pages').innerHTML=EDITED[id]||(a4(true)+(FMT.jaRef?`<p class="refl">${L('参考：日本語訳（同じ書式）','Tham khảo: bản dịch tiếng Nhật (cùng thể thức)')}</p>`+a4(false):''));setEditUI()}
+
+const EDITED={};let editing=false,DL=null;
+const xe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function wrun(t,o,jaDoc){return`<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="${jaDoc?'MS Mincho':'Times New Roman'}"/>${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}${o.u?'<w:u w:val="single"/>':''}<w:sz w:val="${o.sz||26}"/><w:szCs w:val="${o.sz||26}"/></w:rPr><w:t xml:space="preserve">${xe(t)}</w:t></w:r>`}
+function wpara(t,o,jaDoc){return`<w:p><w:pPr><w:spacing w:before="${o.before||0}" w:after="${o.after==null?60:o.after}" w:line="${o.line||276}" w:lineRule="auto"/><w:jc w:val="${o.al||'both'}"/></w:pPr>${t?wrun(t,o,jaDoc):''}</w:p>`}
+function wtable(cols,widths){const nb='<w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(k=>`<w:${k} w:val="nil"/>`).join('')+'</w:tblBorders>';return`<w:tbl><w:tblPr><w:tblW w:w="${widths.reduce((a,b)=>a+b,0)}" w:type="dxa"/>${nb}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${widths.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid><w:tr>${cols.map((c,i)=>`<w:tc><w:tcPr><w:tcW w:w="${widths[i]}" w:type="dxa"/></w:tcPr>${c||'<w:p/>'}</w:tc>`).join('')}</w:tr></w:tbl>`}
+const TW=9355;
+function lines(el,jaDoc,al){return[...el.children].filter(c=>!c.classList.contains('rule')).map(c=>{const t=c.textContent.trim();if(!t)return'';const o={al:al||'center',after:20};if(c.tagName==='B')o.b=true;if(c.tagName==='I'||c.classList.contains('dt'))o.i=true;if(c.classList.contains('tn')){o.u=true;o.sz=26}if(c.classList.contains('u'))o.sz=24;if(c.classList.contains('dt'))o.before=160;if(c.classList.contains('nm')){o.b=true;o.before=1300}if(el.classList.contains('nr')){o.al='left';o.sz=22}return wpara(t,o,jaDoc)}).join('')}
+function articleXml(a){const jaDoc=a.lang==='ja';let x='';
+ for(const c of a.children){const t=c.textContent.trim();
+  if(c.classList.contains('hd'))x+=wtable([lines(c.querySelector('.l'),jaDoc),lines(c.querySelector('.q'),jaDoc)],[Math.round(TW*.4),TW-Math.round(TW*.4)]);
+  else if(c.classList.contains('qh'))x+=lines(c,jaDoc);
+  else if(c.classList.contains('sgs')){const kids=[...c.children],cell=k=>k?lines(k,jaDoc,k.classList.contains('nr')?'left':'center'):'';const L2=c.classList.contains('one')?['',cell(kids[0])]:[cell(kids[0]),cell(kids[1])];x+=wpara('',{after:240},jaDoc)+wtable(L2,[TW/2,TW/2])}
+  else if(c.tagName==='H3')x+=wpara(t.toUpperCase(),{al:'center',b:true,sz:28,before:360,after:280},jaDoc);
+  else if(c.tagName==='P'&&c.classList.contains('dt'))x+=wpara(t,{al:c.classList.contains('r')?'right':'center',i:true,before:120,after:120},jaDoc);
+  else if(c.tagName==='P')x+=wpara(t,{al:c.classList.contains('c')?'center':'both',after:100},jaDoc)}
+ return x}
+async function loadScript(src){await new Promise((ok,ng)=>{if([...document.scripts].some(s=>s.src===src))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ng(new Error('load'));document.head.appendChild(s)})}
+async function makeDocx(){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+ const arts=[...document.querySelectorAll('#a4pages .a4')];
+ const body=arts.map(articleXml).join('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
+ const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1247" w:right="850" w:bottom="1247" w:left="1701" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+ const z=new JSZip();
+ z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+ z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+ z.file('word/document.xml',doc);
+ return z.generateAsync({type:'blob'})}
+async function makePdf(){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+ const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'});let first=true;
+ for(const a of document.querySelectorAll('#a4pages .a4')){const cv=await html2canvas(a,{scale:2,backgroundColor:'#ffffff'});const pageH=Math.round(cv.width*297/210);
+  for(let y=0;y<cv.height-4;y+=pageH){const h=Math.min(pageH,cv.height-y),c=document.createElement('canvas');c.width=cv.width;c.height=pageH;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
+   if(!first)pdf.addPage();first=false;pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,210,297)}}
+ return pdf.output('blob')}
+
+const fname=ext=>{const d=DOCS[cur];return (L(d.title,VI[d.id].title)).replace(/[^\p{L}\p{N} ._-]/gu,' ').replace(/\s+/g,' ').trim()+'.'+ext};
+function setEditUI(){const s=id=>document.getElementById(id),id=DOCS[cur].id;s('bEdit').hidden=editing;s('bOk').hidden=!editing;s('bCancel').hidden=!editing;s('bReset').hidden=editing||!EDITED[id];
+ s('a4state').textContent=editing?L('編集中：書類の文字を直接書き換えられます','Đang chỉnh sửa: có thể sửa trực tiếp trên văn bản'):EDITED[id]?L('確定済み：入力欄を変えても、この書類は変わりません','Đã chốt: thay đổi ô nhập không làm thay đổi văn bản này'):L('入力欄の内容から自動で作っています','Văn bản được tạo tự động từ ô nhập');
+ document.querySelectorAll('#a4pages .a4').forEach(a=>{a.contentEditable=editing?'true':'false';a.classList.toggle('editing',editing)})}
+
+let cur=0;
+const tabs=document.getElementById('tabs');
+function drawTabs(){tabs.innerHTML=DOCS.map((d,i)=>`<button role="tab" type="button" id="t${i}" aria-selected="${i===cur}">${L(d.tab,VI[d.id].tab)}</button>`).join('')}
+const vals=DOCS.map(d=>Object.fromEntries(d.fields.map(f=>[f[0],f[2]])));
+function form(){editing=false;const d=DOCS[cur],tr=VI[d.id];drawTabs();document.getElementById('ftitle').textContent=L(d.title,tr.title);document.getElementById('fdesc').textContent=L(d.desc,tr.desc);
+ document.getElementById('fields').innerHTML=d.fields.map(([k,l,def,t,opts])=>`<label for="x-${d.id}-${k}">${L(l,tr.labels[k]||l)}</label>`+(t==='sel'?`<select id="x-${d.id}-${k}" data-k="${k}">${opts.map(o=>`<option ${vals[cur][k]===o?'selected':''}>${o}</option>`).join('')}</select>`:`<input id="x-${d.id}-${k}" data-k="${k}" ${t==='date'?'type="date"':t==='time'?'type="time"':'inputmode="text"'} value="${esc(vals[cur][k])}">`)).join('');
+ render()}
+let plainJa='',plainVi='',plainBoth='';
+function render(){const d=DOCS[cur],raw=vals[cur],v={};
+ for(const[k,x]of Object.entries(raw)){const e=esc(x);v[k]=x?`<mark>${e}</mark>`:`<mark class="empty">【　】</mark>`}
+ for(const f of d.fields)if(f[3]==='date'){const s=raw[f[0]];v[f[0]+'_j']=s?`<mark>${dj(s)}</mark>`:'<mark class="empty">【日付】</mark>';v[f[0]+'_v']=s?`<mark>${dv(s)}</mark>`:'<mark class="empty">【ngày】</mark>';v[f[0]+'_w']=wj(s);v[f[0]+'_vw']=wv(s)}
+ for(const k of['old','neu','avg'])if(k in raw){v[k+'_j']=`<mark>${ja(num(raw[k]))}</mark>`;v[k+'_v']=`<mark>${vi(num(raw[k]))}</mark>`}
+ if(d.id==='tet'&&raw.from&&raw.to){v.n=days(raw.from,raw.to);const b=addDays(raw.to,1);v.back_j=`<mark>${dj(b)}</mark>`;v.back_w=wj(b);v.back_v=`<mark>${dv(b)}</mark>`;v.back_vw=wv(b)}
+ if(d.calc){v.c=d.calc(raw);v.leave=raw.leave}
+ if(d.pre)d.pre(raw,v);
+ const rows=d.rows(v);
+ document.getElementById('doc').innerHTML=rows.map(r=>{const a=`<td>${r[0]}</td>`,b=`<td class="vi">${r[1]}</td>`;return`<tr${r[2]?' class="t"':''}>${lang==='vi'?b+a:a+b}</tr>`}).join('');
+ const strip=h=>{const t=document.createElement('div');t.innerHTML=h;return t.textContent};
+ plainJa=rows.map(r=>strip(r[0])).join('\n');plainVi=rows.map(r=>strip(r[1])).join('\n');plainBoth=rows.map(r=>strip(r[0])+'\t'+strip(r[1])).join('\n');
+ const c=CHK[d.id](Object.assign({},raw,{c:v.c}));document.getElementById('check').innerHTML=`<div class="check ${c[0]}">${esc(c[1])}</div>`;
+ document.getElementById('notes').innerHTML=L(d.notes,VI[d.id].notes).map(n=>`<li>${esc(n)}</li>`).join('');renderA4()}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.id.slice(1);form()});
+document.getElementById('fields').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;vals[cur][k]=e.target.value;render()});
+const msg=document.getElementById('msg');
+const cp=async t=>{try{await navigator.clipboard.writeText(t);msg.textContent=L(...UI.ok)}catch(e){msg.textContent=L(...UI.ng)}};
+function setLang(l){lang=l;document.documentElement.lang=l;for(const[id,k]of[['h1','h1'],['lead','lead'],['sample','sample'],['cpJa','cpJa'],['cpVi','cpVi'],['cpBoth','cpBoth']])document.getElementById(id).textContent=L(...UI[k]);document.getElementById('th1').textContent=l==='vi'?'Tiếng Việt':'日本語';document.getElementById('th2').textContent=l==='vi'?'Tiếng Nhật':'Tiếng Việt';document.getElementById('lJa').setAttribute('aria-pressed',l==='ja');document.getElementById('lVi').setAttribute('aria-pressed',l==='vi');document.querySelectorAll('[data-ja]').forEach(e=>e.textContent=L(e.dataset.ja,e.dataset.vi));msg.textContent='';try{localStorage.setItem('dg-lang',l)}catch(e){}form()}
+document.getElementById('lJa').addEventListener('click',()=>setLang('ja'));
+const A=id=>document.getElementById(id),pages=A('a4pages');
+const confirmEdit=()=>{if(!editing)return;pages.querySelectorAll('[contenteditable]').forEach(x=>{x.removeAttribute('contenteditable');x.classList.remove('editing')});EDITED[DOCS[cur].id]=pages.innerHTML;editing=false;renderA4()};
+A('bEdit').addEventListener('click',()=>{editing=true;setEditUI();pages.querySelector('.a4')?.focus()});
+A('bOk').addEventListener('click',confirmEdit);
+A('bCancel').addEventListener('click',()=>{editing=false;renderA4()});
+A('bReset').addEventListener('click',()=>{delete EDITED[DOCS[cur].id];renderA4()});
+pages.addEventListener('paste',e=>{if(!editing)return;e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'))});
+const dlmsg=A('dlmsg');
+async function doDl(kind){confirmEdit();if(!DL){dlmsg.textContent=L('この画面ではダウンロードできません。claude.aiでこのページを開いてください。','Không tải được trong màn hình này. Vui lòng mở trang trên claude.ai.');return}
+ dlmsg.textContent=L('ファイルを作っています…','Đang tạo tệp…');
+ try{const blob=kind==='docx'?await makeDocx():await makePdf();dlmsg.textContent='';await DL.save({filename:fname(kind),data:blob});dlmsg.textContent=L('保存しました','Đã lưu')}
+ catch(err){const c=err&&err.code;dlmsg.textContent=c==='declined'?L('保存を取りやめました','Đã hủy lưu'):c==='rate_limited'?L('少し待ってからもう一度押してください','Vui lòng đợi một chút rồi thử lại'):c==='host_unavailable'?L('このアプリでは保存できません。ブラウザかパソコンで開いてください。','Ứng dụng này không lưu được tệp. Vui lòng mở bằng trình duyệt hoặc máy tính.'):L('ファイルを作れませんでした。もう一度お試しください。','Không tạo được tệp. Vui lòng thử lại.')}}
+A('bDocx').addEventListener('click',()=>doDl('docx'));A('bPdf').addEventListener('click',()=>doDl('pdf'));
+(async()=>{try{DL=await self.claude?.use?.('downloads')}catch(e){DL=null}if(!DL)DL={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}};if(DL){A('bDocx').hidden=false;A('bPdf').hidden=false}else dlmsg.textContent=L('Word・PDFのダウンロードは、claude.aiでこのページを開くと使えます。','Tải Word/PDF dùng được khi mở trang trên claude.ai.')})();
+const setView=w=>{view=w;document.getElementById('vPair').setAttribute('aria-pressed',w==='pair');document.getElementById('vA4').setAttribute('aria-pressed',w==='a4');renderA4()};
+document.getElementById('vPair').addEventListener('click',()=>setView('pair'));document.getElementById('vA4').addEventListener('click',()=>setView('a4'));
+for(const[id,k]of[['fPlaceV','placeV'],['fPlaceJ','placeJ'],['fNo','no'],['fRole','role'],['fRoleJ','roleJ']])document.getElementById(id).addEventListener('input',e=>{FMT[k]=e.target.value;renderA4()});
+document.getElementById('fJa').addEventListener('change',e=>{FMT.jaRef=e.target.checked;renderA4()});document.getElementById('lVi').addEventListener('click',()=>setLang('vi'));
+document.getElementById('cpJa').addEventListener('click',()=>cp(plainJa));
+document.getElementById('cpVi').addEventListener('click',()=>cp(plainVi));
+document.getElementById('cpBoth').addEventListener('click',()=>cp(plainBoth));
+try{const h=window.claude?.hot;h?.snapshot(()=>({vals,cur,lang,view,FMT,EDITED}));const start=d=>{if(d&&d.vals){d.vals.forEach((o,i)=>Object.assign(vals[i],o));cur=d.cur|0;if(d.FMT)Object.assign(FMT,d.FMT);if(d.EDITED)Object.assign(EDITED,d.EDITED);if(d.view)view=d.view}let l=d&&d.lang;if(!l){try{l=localStorage.getItem('dg-lang')}catch(e){}}setLang(l==='vi'?'vi':'ja')};h?.ready?h.ready(start):start(h?.data)}catch(e){form()}
+}
+</script>
+</body>
+</html>

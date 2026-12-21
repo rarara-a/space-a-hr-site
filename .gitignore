@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+.DS_Store
+node_modules/
+# 個人情報・利用者データは置かない（docs/PORTABILITY.md）
+*.sqlite
+*.db
+exports/

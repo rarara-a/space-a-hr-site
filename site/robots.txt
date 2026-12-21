@@ -1,0 +1,3 @@
+# 試用期間中は検索エンジンに載せない
+User-agent: *
+Disallow: /

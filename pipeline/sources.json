@@ -1,0 +1,5 @@
+[
+ {"name": "国家法令データベース（司法省）", "type": "html", "url": "https://vbpl.moj.gov.vn/TW/Pages/vanbanmoi.aspx", "base": "https://vbpl.moj.gov.vn", "item_selector": "TO_CONFIRM", "note": "新着一覧のURLと、リンクを拾うCSSセレクタは公開前に確認する（1A-02の弁護士確認と同時に）"},
+ {"name": "政府ポータル（chinhphu.vn）", "type": "html", "url": "https://chinhphu.vn/he-thong-van-ban", "base": "https://chinhphu.vn", "item_selector": "TO_CONFIRM", "note": "同上"},
+ {"name": "官報（congbao.chinhphu.vn）", "type": "html", "url": "https://congbao.chinhphu.vn", "base": "https://congbao.chinhphu.vn", "item_selector": "TO_CONFIRM", "note": "同上"}
+]

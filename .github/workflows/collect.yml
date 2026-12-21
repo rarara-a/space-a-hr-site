@@ -1,0 +1,30 @@
+# 法令の自動収集（TODO 1A-01）
+# 収集元サイトの利用規約の確認（TODO 1A-02）が済むまでは、手動実行だけにしている。
+# 確認が済んだら、下の schedule の2行のコメント（#）を外すと、毎週月曜7:00（ベトナム時間）に自動で動く。
+name: collect-laws
+on:
+  # schedule:
+  #   - cron: "0 0 * * 1"   # UTC 0:00 = ベトナム 7:00
+  workflow_dispatch: {}
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4 feedparser
+      - run: python collect.py
+      - name: 候補をコミット
+        run: |
+          git config user.name "hr-site-bot"
+          git config user.email "hr-site-bot@users.noreply.github.com"
+          git add data/candidates.json
+          git diff --cached --quiet || git commit -m "法令候補を追加（自動収集）"
+          git push

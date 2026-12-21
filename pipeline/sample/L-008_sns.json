@@ -1,0 +1,11 @@
+{
+ "facebook_vi": "Doanh nghiệp chậm đóng BHXH có thể bị phạt 12–15% số tiền chậm đóng 📌\nTừ 10/9/2026, Nghị định 283/2026 về xử phạt trong lĩnh vực lao động, BHXH đã có hiệu lực. Mức phạt ghi trong Nghị định là mức cho cá nhân, tổ chức bị phạt gấp 2 lần.\nViệc nên làm ngay: rà soát hạn đóng BHXH (cuối tháng tiếp theo) trong 6 tháng gần nhất.\nXem đồ họa chi tiết: https://example.vn/articles/L-008\n#HRVietNam #BaoHiemXaHoi #NhanSu",
+ "zalo_vi": "Hạn đóng BHXH: cuối tháng tiếp theo. Chậm đóng có thể bị phạt 12–15% số tiền chậm đóng (NĐ 283/2026). Việc cần làm: kiểm tra lịch thanh toán BHXH 6 tháng gần nhất. Chi tiết: https://example.vn/articles/L-008",
+ "newsletter": {
+  "title_ja": "社会保険の遅納、罰金は遅れた額の12〜15%",
+  "body_ja": "政令283/2026が2026年9月10日から適用されています。社会保険料を翌月末までに納めているか、過去6か月分を確認しましょう。",
+  "title_vi": "Chậm đóng BHXH: phạt 12–15% số tiền chậm đóng",
+  "body_vi": "Nghị định 283/2026 có hiệu lực từ 10/9/2026. Hãy kiểm tra việc đóng BHXH đúng hạn (cuối tháng tiếp theo) trong 6 tháng gần nhất."
+ },
+ "_note": "見本。承認前の記事から作っているため、実運用では approved: true の記事からだけ作ります。"
+}
