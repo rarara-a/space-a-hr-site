@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="250" viewBox="0 0 170 250" aria-hidden="true">
+          <ellipse cx="88" cy="240" rx="56" ry="7" fill="#1F4545" opacity="0.45"/>
+          <rect x="6" y="40" width="64" height="56" rx="6" fill="#FFFFFF"/>
+          <rect x="6" y="40" width="64" height="14" rx="6" fill="#279F9F"/>
+          <rect x="6" y="48" width="64" height="6" fill="#279F9F"/>
+          <circle cx="20" cy="66" r="3" fill="#9FD3D3"/><circle cx="32" cy="66" r="3" fill="#9FD3D3"/><circle cx="44" cy="66" r="3" fill="#E8A65D"/><circle cx="56" cy="66" r="3" fill="#9FD3D3"/>
+          <circle cx="20" cy="80" r="3" fill="#9FD3D3"/><circle cx="32" cy="80" r="3" fill="#9FD3D3"/><circle cx="44" cy="80" r="3" fill="#9FD3D3"/><circle cx="56" cy="80" r="3" fill="#9FD3D3"/>
+          <rect x="102" y="14" width="62" height="40" rx="12" fill="#FFFFFF"/>
+          <path d="M116 54l-6 12 16-12z" fill="#FFFFFF"/>
+          <path d="M120 24l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#279F9F"/>
+          <rect x="138" y="28" width="18" height="4" rx="2" fill="#9FD3D3"/><rect x="138" y="36" width="12" height="4" rx="2" fill="#9FD3D3"/>
+          <rect x="70" y="186" width="15" height="50" rx="5" fill="#1A2222"/>
+          <rect x="91" y="186" width="15" height="50" rx="5" fill="#1A2222"/>
+          <path d="M58 196c0-38 10-66 30-66s30 28 30 66z" fill="#CFE3E3"/>
+          <rect x="82" y="112" width="12" height="18" rx="4" fill="#F2C9A0"/>
+          <circle cx="88" cy="98" r="22" fill="#F2C9A0"/>
+          <path d="M66 96c0-16 10-24 22-24s22 8 22 22c-6-6-16-8-28-6-6 1-12 4-16 8z" fill="#1A2222"/>
+          <circle cx="81" cy="101" r="2" fill="#1A2222"/><circle cx="95" cy="101" r="2" fill="#1A2222"/>
+          <path d="M83 109q5 4 10 0" stroke="#1A2222" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <rect x="62" y="146" width="52" height="38" rx="4" fill="#FFFFFF" stroke="#1F4545" stroke-width="2"/>
+          <rect x="68" y="153" width="24" height="4" rx="2" fill="#279F9F"/><rect x="68" y="161" width="38" height="3" rx="1.5" fill="#9FD3D3"/><rect x="68" y="168" width="30" height="3" rx="1.5" fill="#9FD3D3"/><rect x="68" y="175" width="34" height="3" rx="1.5" fill="#9FD3D3"/>
+          <circle cx="62" cy="172" r="7" fill="#F2C9A0"/><circle cx="114" cy="172" r="7" fill="#F2C9A0"/>
+        </svg>

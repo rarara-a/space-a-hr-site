@@ -39,3 +39,8 @@ python3 build.py                  # 承認済みの記事だけでページを�
 python3 build.py --include-drafts # 下書きも「確認中」として出す（関係者の確認用。コミットしない）
 cd site && python3 -m http.server 8000   # http://localhost:8000 で確認
 ```
+
+## デザインと写真
+- デザインは全体図の「HRポータル サイトデザイン Ver0.3」（日本語・ベトナム語）と同じトーン。色・部品は `site/assets/site.css`
+- イラスト：`site/assets/illust/`（モックアップと同じもの）
+- 写真：`site/assets/img/`（Unsplash：TRAN NHU TUAN、BaljkanN4、Mimi Thian）。イメージ写真のため、公開時は実際のスタッフの写真に差し替える。クレジットはフッターに表示している
