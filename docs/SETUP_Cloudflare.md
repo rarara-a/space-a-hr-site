@@ -32,6 +32,16 @@
 .vn ドメインを取得したら、Pages のプロジェクト →「Custom domains」から追加します。
 DNS を Cloudflare で管理すれば、利用者から見た URL を変えずに、後で公開先（サーバー）を移せます。
 
+## （別の方法）Workers として作った場合
+最近の Cloudflare では「Create application」から Workers 用の画面になることがあります。その場合もこのリポジトリはそのまま公開できます（`wrangler.jsonc` が site/ を公開する設定）。
+| 項目 | 値 |
+|---|---|
+| Build command | 空欄 |
+| Deploy command | `npx wrangler deploy` |
+
+デプロイが終わったら、Worker の「Settings」→「Domains & Routes」で `workers.dev` を「Enable」にすると、`https://space-a-hr-site.（アカウント名）.workers.dev` で見られます。
+Worker の名前を `space-a-hr-site` 以外にした場合は、`wrangler.jsonc` の `name` をその名前に合わせる。
+
 ## うまくいかないとき
 - ページが真っ白：Build output directory が `site` になっているか確認
 - 古いページが出る：「Deployments」で最新のデプロイが成功しているか確認
