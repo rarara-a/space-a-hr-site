@@ -98,7 +98,7 @@ def page(title_ja, body, depth=0, desc=""):
 <footer class="site-foot"><div class="wrap">
 <div class="cols">
 <div><div class="brand">SPACE A</div><div class="lines" style="margin-top:10px">SPACE A Co.,Ltd<br>132 Le Quang Dao, Ngu Hanh Son, Da Nang</div></div>
-<div><b>{t("信頼への取り組み", "Cam kết tin cậy")}</b><div class="lines"><a href="{up}index.html#process">{t("解説ができるまで", "Quy trình làm bài")}</a><br><a href="{up}index.html#team">{t("つくっている人", "Đội ngũ")}</a><br><a href="{up}legal/index.html">{t("ご利用について", "Điều khoản sử dụng")}</a></div></div>
+<div><b>{t("信頼への取り組み", "Cam kết tin cậy")}</b><div class="lines"><a href="{up}index.html#team">{t("つくっている人", "Đội ngũ")}</a><br><a href="{up}legal/index.html">{t("ご利用について", "Điều khoản sử dụng")}</a></div></div>
 <div><b>{t("データの扱い", "Xử lý dữ liệu")}</b><div class="lines">{t("個人情報は集めていません", "Không thu thập thông tin cá nhân")}<br>{t("入力はブラウザの中だけで処理", "Dữ liệu nhập chỉ xử lý trong trình duyệt")}</div></div>
 <div><b>{t("無料の道具", "Công cụ miễn phí")}</b><div class="lines"><a href="{up}tools/calc/index.html">{t("計算ツール", "Công cụ tính toán")}</a><br><a href="{up}tools/reports/index.html">{t("年次報告の提出準備", "Chuẩn bị báo cáo định kỳ")}</a><br><a href="{up}tools/docs/index.html">{t("書類のかんたん作成", "Lập văn bản nhanh")}</a></div></div>
 </div>
@@ -260,10 +260,6 @@ def index_page(items):
 </div>
 </div></section>
 
-<section class="pad" id="process" style="padding-bottom:24px"><div class="wrap">
-<div class="sec-head"><div><div class="kicker">OUR PROCESS</div>{t("解説ができるまで", "Quy trình làm bài giải thích", "h2")}</div>{t("AIだけで公開することはありません。すべての解説を人が確かめてから届けます。", "Chúng tôi không bao giờ đăng bài chỉ do AI viết. Mọi bài đều được con người kiểm tra trước khi đăng.", "p")}</div>
-<div class="steps">{steph}</div>
-</div></section>
 
 <section class="pad" id="new"><div class="wrap">
 <div class="sec-head"><div>{t("今週、確認しておきたいこと", "Những điều cần nắm tuần này", "h2")}</div><a href="articles/index.html" style="font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;gap:6px;align-items:center">{t("すべての解説", "Tất cả bài viết")}{ic("arrow", 16, "#336666", 2.2)}</a></div>
