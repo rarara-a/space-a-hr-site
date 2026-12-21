@@ -100,7 +100,7 @@ def page(title_ja, body, depth=0, desc=""):
 <div><div class="brand">SPACE A</div><div class="lines" style="margin-top:10px">SPACE A Co.,Ltd<br>132 Le Quang Dao, Ngu Hanh Son, Da Nang</div></div>
 <div><b>{t("信頼への取り組み", "Cam kết tin cậy")}</b><div class="lines"><a href="{up}index.html#team">{t("つくっている人", "Đội ngũ")}</a><br><a href="{up}legal/index.html">{t("ご利用について", "Điều khoản sử dụng")}</a></div></div>
 <div><b>{t("データの扱い", "Xử lý dữ liệu")}</b><div class="lines">{t("個人情報は集めていません", "Không thu thập thông tin cá nhân")}<br>{t("入力はブラウザの中だけで処理", "Dữ liệu nhập chỉ xử lý trong trình duyệt")}</div></div>
-<div><b>{t("無料の道具", "Công cụ miễn phí")}</b><div class="lines"><a href="{up}tools/calc/index.html">{t("計算ツール", "Công cụ tính toán")}</a><br><a href="{up}tools/reports/index.html">{t("年次報告の提出準備", "Chuẩn bị báo cáo định kỳ")}</a><br><a href="{up}tools/docs/index.html">{t("書類のかんたん作成", "Lập văn bản nhanh")}</a></div></div>
+<div><b>{t("無料の道具", "Công cụ miễn phí")}</b><div class="lines"><a href="{up}tools/minwage/index.html">{t("最低賃金チェック", "Kiểm tra lương tối thiểu")}</a><br><a href="{up}tools/calc/index.html">{t("計算ツール", "Công cụ tính toán")}</a><br><a href="{up}tools/reports/index.html">{t("年次報告の提出準備", "Chuẩn bị báo cáo định kỳ")}</a><br><a href="{up}tools/docs/index.html">{t("書類のかんたん作成", "Lập văn bản nhanh")}</a></div></div>
 </div>
 <div class="legal">{t("掲載内容は公開されている法令にもとづく一般的な情報と、書類作成の補助です。法的助言ではありません。最終的な判断と提出の責任はご利用の会社にあります。重要な判断は社内の担当者や専門家にご確認ください。", "Nội dung là thông tin chung dựa trên văn bản pháp luật đã công bố và công cụ hỗ trợ soạn hồ sơ, không phải tư vấn pháp lý. Quyết định cuối cùng và trách nhiệm nộp hồ sơ thuộc về doanh nghiệp sử dụng. Vui lòng xác nhận với người phụ trách nội bộ hoặc chuyên gia trước khi quyết định.")}<br>{t("写真：Unsplash（TRAN NHU TUAN、BaljkanN4、Mimi Thian）。写真はイメージです。", "Ảnh: Unsplash (TRAN NHU TUAN, BaljkanN4, Mimi Thian). Ảnh minh họa.")}</div>
 </div></footer>
@@ -212,7 +212,7 @@ def index_page(items):
         f'<a class="row" href="tools/reports/index.html"><span class="d"><b>{t(d, "Tỉnh" if d == "各省" else d)}</b>'
         f'{t(f"（{w}）", f"({wv})", "small") if w else ""}</span><span class="x">{t(a, b, "b")}{t(c, e, "small")}</span>{ic("arrow", 18, "#336666", 2.2)}</a>'
         for d, w, wv, a, b, c, e in deadlines)
-    tools = [("calc", "tools/calc/index.html", "最低賃金チェック", "Kiểm tra lương tối thiểu", "地域別・月給／時給", "Theo vùng · lương tháng/giờ", "無料", "Miễn phí", "ok"),
+    tools = [("calc", "tools/minwage/index.html", "最低賃金チェック", "Kiểm tra lương tối thiểu", "地域別・月給／時給", "Theo vùng · lương tháng/giờ", "無料", "Miễn phí", "ok"),
              ("calc", "tools/calc/index.html", "手取り・残業代・退職手当", "Thực nhận · làm thêm · trợ cấp thôi việc", "社会保険・深夜労働も", "Kèm BHXH, làm đêm", "無料", "Miễn phí", "ok"),
              ("cal", "tools/reports/index.html", "年次報告の提出準備", "Chuẩn bị báo cáo định kỳ", "期限・提出先・写す数字", "Hạn, nơi nộp, số liệu cần nhập", "無料", "Miễn phí", "ok"),
              ("doc", "tools/docs/index.html", "書類のかんたん作成", "Lập văn bản nhanh", "日越・ベトナム書式・Word/PDF", "Song ngữ · thể thức VN · Word/PDF", "試用中", "Đang dùng thử", "deep")]
@@ -238,7 +238,7 @@ def index_page(items):
 <div class="quick">
 <div class="q-title"><span class="ai">{ic("spark", 24, "#279F9F")}</span>{t("今日は、どれから始めますか？", "Hôm nay bạn muốn bắt đầu từ đâu?")}</div>
 <div class="chips">
-<a href="tools/calc/index.html">{t("最低賃金を下回っていない？", "Lương có thấp hơn mức tối thiểu?")}</a>
+<a href="tools/minwage/index.html">{t("最低賃金を下回っていない？", "Lương có thấp hơn mức tối thiểu?")}</a>
 <a href="tools/calc/index.html">{t("残業代・退職手当を計算", "Tính làm thêm giờ, trợ cấp thôi việc")}</a>
 <a href="tools/reports/index.html">{t("1月の行政報告の準備", "Chuẩn bị báo cáo tháng 1")}</a>
 <a href="tools/docs/index.html">{t("同意書・通知書を作る", "Soạn văn bản đồng ý, thông báo")}</a>
@@ -330,6 +330,98 @@ def legal_page():
     return page("ご利用について", body, depth=1)
 
 
+def minwage_page():
+    data = '{"2026":{"I":[5310000,25500],"II":[4730000,22700],"III":[4140000,20000],"IV":[3700000,17800]},"2027":{"I":[5700000,27400],"II":[5080000,24400],"III":[4450000,21400],"IV":[4040000,19400]}}'
+    body = rf"""<div class="page-head"><div class="wrap"><div class="kicker">MINIMUM WAGE CHECK</div>
+{t("最低賃金チェック", "Kiểm tra lương tối thiểu", "h1")}
+{t("社員の賃金の一覧を貼り付けると、地域の最低賃金を下回っている人がすぐに分かります。", "Dán danh sách lương của nhân viên để biết ngay ai đang thấp hơn mức lương tối thiểu vùng.", "p", ' class="sub"')}
+</div></div>
+<section class="pad"><div class="wrap mw">
+<div class="mw-form">
+<label class="mw-l">{t("いつの最低賃金で比べますか", "So sánh với mức lương tối thiểu nào")}</label>
+<div class="seg" id="mwYear"><button type="button" data-v="2027" aria-pressed="true">{t("2027年1月1日から", "Từ 01/01/2027")}</button><button type="button" data-v="2026" aria-pressed="false">{t("2026年（いま）", "Năm 2026 (hiện hành)")}</button></div>
+<label class="mw-l">{t("勤務地の地域", "Vùng nơi làm việc")}</label>
+<div class="seg" id="mwReg"><button type="button" data-v="I" aria-pressed="true">{t("第1地域", "Vùng I")}</button><button type="button" data-v="II" aria-pressed="false">{t("第2地域", "Vùng II")}</button><button type="button" data-v="III" aria-pressed="false">{t("第3地域", "Vùng III")}</button><button type="button" data-v="IV" aria-pressed="false">{t("第4地域", "Vùng IV")}</button></div>
+<label class="mw-l">{t("賃金の種類", "Hình thức trả lương")}</label>
+<div class="seg" id="mwType"><button type="button" data-v="m" aria-pressed="true">{t("月給", "Theo tháng")}</button><button type="button" data-v="h" aria-pressed="false">{t("時給", "Theo giờ")}</button></div>
+<div class="mw-min" id="mwMin"></div>
+<label class="mw-l" for="mwIn">{t("賃金の一覧（1行に1人）", "Danh sách lương (mỗi dòng 1 người)")}</label>
+<textarea id="mwIn" rows="9" placeholder="Nguyen Van A	5500000&#10;Tran Thi B	5200000"></textarea>
+<p class="mw-hint">{t("Excelから「名前」と「賃金」の2列をコピーして貼り付けられます。数字だけでも大丈夫です。", "Có thể sao chép 2 cột “Tên” và “Lương” từ Excel để dán. Chỉ có số cũng được.")}</p>
+<div class="mw-btns"><button type="button" class="btn btn-main" id="mwRun">{t("チェックする", "Kiểm tra")}</button><button type="button" class="btn btn-line" id="mwSample">{t("見本を入れる", "Điền dữ liệu mẫu")}</button></div>
+<p class="mw-hint">{ic("lock", 14, "#4A5656")} {t("入力した内容はこのブラウザの中だけで計算され、どこにも送られません。", "Dữ liệu chỉ được tính trong trình duyệt này, không gửi đi đâu.")}</p>
+</div>
+<div class="mw-out">
+<div id="mwSum" class="mw-sum"></div>
+<div style="overflow-x:auto"><table class="mw-table"><thead><tr><th>#</th><th>{t("名前", "Tên")}</th><th>{t("賃金", "Lương")}</th><th>{t("最低賃金", "Tối thiểu")}</th><th>{t("判定", "Kết quả")}</th></tr></thead><tbody id="mwRows"></tbody></table></div>
+<div class="mw-btns"><button type="button" class="btn btn-line" id="mwCsv" hidden>{t("結果をCSVで保存", "Lưu kết quả (CSV)")}</button></div>
+<div class="mw-note">
+{t("根拠と注意", "Căn cứ và lưu ý", "b")}
+<ul>
+<li>{t("2026年：政令293/2025/NĐ-CP（2026年1月1日から）。2027年：政令399/2026/NĐ-CP（2027年1月1日から）。確認日 2026-12-21。", "Năm 2026: Nghị định 293/2025/NĐ-CP (từ 01/01/2026). Năm 2027: Nghị định 399/2026/NĐ-CP (từ 01/01/2027). Ngày kiểm tra 21/12/2026.")}</li>
+<li>{t("地域は、事業所（勤務地）の所在地で決まります。どの地域に当たるかは政令の付録の一覧で確認してください。", "Vùng được xác định theo địa bàn nơi hoạt động (nơi làm việc). Vui lòng tra danh mục trong phụ lục của Nghị định.")}</li>
+<li>{t("通常の労働時間を働いた場合の、職務・役職に応じた賃金で比べます。どの手当を含めてよいかは扱いが分かれるため、迷う場合は専門家に確認してください。", "So sánh trên mức lương theo công việc hoặc chức danh khi làm đủ thời giờ làm việc bình thường. Việc tính phụ cấp nào vào có nhiều cách hiểu; vui lòng hỏi chuyên gia khi chưa chắc.")}</li>
+<li>{t("このツールは確認の補助です。最終的な判断はご利用の会社で行ってください。", "Công cụ chỉ hỗ trợ kiểm tra. Doanh nghiệp tự chịu trách nhiệm quyết định cuối cùng.")}</li>
+</ul></div>
+</div>
+</div></section>
+<style>
+.mw{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:start}}
+@media(max-width:900px){{.mw{{grid-template-columns:minmax(0,1fr)}}}}
+.mw-form{{background:var(--sand);border-radius:22px;padding:24px}}
+.mw-l{{display:block;font-weight:700;font-size:14.5px;margin:16px 0 8px}}.mw-l:first-child{{margin-top:0}}
+.seg{{display:flex;flex-wrap:wrap;gap:6px}}
+.seg button{{min-height:42px;border:1.5px solid #D5E0DE;background:#fff;border-radius:999px;padding:6px 16px;font:700 14px inherit;color:var(--ink);cursor:pointer}}
+.seg button[aria-pressed=true]{{background:var(--main);border-color:var(--main);color:#fff}}
+.mw-min{{margin-top:14px;background:#fff;border-radius:14px;padding:12px 16px;font-weight:700;color:var(--main)}}
+.mw-min b{{font:800 24px "Be Vietnam Pro",sans-serif}}
+textarea{{width:100%;border:1.5px solid #D5E0DE;border-radius:14px;padding:12px;font:15px/1.6 "Be Vietnam Pro","Noto Sans JP",monospace;background:#fff}}
+.mw-hint{{font-size:13px;color:var(--mute);margin:8px 0 0}}
+.mw-btns{{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}}
+.mw-btns .btn{{border:0;cursor:pointer;min-height:44px;font-family:inherit}}.mw-btns .btn-line{{border:1.5px solid var(--main)}}
+.mw-sum{{border-radius:18px;padding:18px 20px;margin-bottom:14px;background:var(--soft);font-weight:700}}
+.mw-sum.ng{{background:#FBE6E1;color:#8A2C18}}.mw-sum.ok{{background:#E3F2EC;color:#1E6B4E}}
+.mw-sum big{{font:800 28px "Be Vietnam Pro",sans-serif}}
+.mw-table{{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff}}
+.mw-table th{{background:var(--mint);text-align:left;padding:8px 10px}}
+.mw-table td{{border-top:1px solid var(--line);padding:8px 10px}}
+.mw-table td.n{{text-align:right;font-family:"Be Vietnam Pro",sans-serif}}
+.mw-table tr.bad td{{background:#FFF4F1}}
+.mw-note{{margin-top:18px;background:var(--soft);border-radius:16px;padding:16px 20px;font-size:13.5px;color:var(--mute)}}
+.mw-note b{{color:var(--ink);font-size:14.5px}}.mw-note ul{{margin:8px 0 0;padding-left:1.2em}}
+</style>
+<script>
+(function(){{
+var MW={data};
+var S={{y:'2027',r:'I',k:'m'}};var last=[];
+function L(){{return window.HRLang?HRLang.get():'ja'}}
+function tx(j,v){{return L()==='vi'?v:j}}
+function fmt(n){{return Math.round(n).toLocaleString(L()==='vi'?'vi-VN':'ja-JP')}}
+function min(){{return MW[S.y][S.r][S.k==='m'?0:1]}}
+function seg(id,key){{document.getElementById(id).addEventListener('click',function(e){{var b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;this.querySelectorAll('button').forEach(function(x){{x.setAttribute('aria-pressed',x===b)}});draw()}})}}
+seg('mwYear','y');seg('mwReg','r');seg('mwType','k');
+function parse(){{var out=[];document.getElementById('mwIn').value.split(/\n/).forEach(function(line){{line=line.trim();if(!line)return;var parts=line.split(/\t|,|;/);var m=line.match(/(\d[\d.,\s]*\d|\d)\s*$/);if(!m)return;var w=parseInt(m[1].replace(/[^\d]/g,''),10);if(!w)return;var name=parts.length>1?parts.slice(0,-1).join(' ').trim():line.slice(0,m.index).trim();out.push({{name:name||'—',w:w}})}});return out}}
+function draw(){{
+ var mm=min();
+ document.getElementById('mwMin').innerHTML=tx('比べる最低賃金：','Mức tối thiểu so sánh: ')+'<b>'+fmt(mm)+'</b> '+tx(S.k==='m'?'ドン／月':'ドン／時','đồng/'+(S.k==='m'?'tháng':'giờ'));
+ var rows=last.map(function(x,i){{var d=x.w-mm;return {{i:i+1,name:x.name,w:x.w,ok:d>=0,d:d}}}});
+ var bad=rows.filter(function(r){{return !r.ok}});
+ var sum=document.getElementById('mwSum');
+ if(!rows.length){{sum.className='mw-sum';sum.textContent=tx('左に賃金を入れて「チェックする」を押してください。','Nhập lương bên trái rồi bấm “Kiểm tra”.');}}
+ else if(bad.length){{sum.className='mw-sum ng';sum.innerHTML='<big>'+bad.length+'</big> / '+rows.length+tx(' 人が最低賃金を下回っています。不足の合計は'+(S.k==='m'?'月 ':'1時間あたり '),' người thấp hơn mức tối thiểu. Tổng phần thiếu '+(S.k==='m'?'mỗi tháng ':'mỗi giờ '))+fmt(bad.reduce(function(a,r){{return a-r.d}},0))+tx(' ドンです。',' đồng.');}}
+ else{{sum.className='mw-sum ok';sum.innerHTML='<big>'+rows.length+'</big>'+tx(' 人全員が最低賃金以上です。',' người đều đạt mức tối thiểu trở lên.');}}
+ document.getElementById('mwRows').innerHTML=rows.map(function(r){{var n=document.createElement('span');n.textContent=r.name;return '<tr class="'+(r.ok?'':'bad')+'"><td>'+r.i+'</td><td>'+n.innerHTML+'</td><td class="n">'+fmt(r.w)+'</td><td class="n">'+fmt(mm)+'</td><td>'+(r.ok?'<span class="badge b-ok">OK</span>':'<span class="badge b-warn">'+tx('不足 ','Thiếu ')+fmt(-r.d)+'</span>')+'</td></tr>'}}).join('');
+ document.getElementById('mwCsv').hidden=!rows.length;
+}}
+document.getElementById('mwRun').addEventListener('click',function(){{last=parse();draw()}});
+document.getElementById('mwSample').addEventListener('click',function(){{document.getElementById('mwIn').value='Nguyen Van A\t5800000\nTran Thi B\t5500000\nLe Van C\t6200000\nPham Thi D\t5650000';last=parse();draw()}});
+document.getElementById('mwCsv').addEventListener('click',function(){{var mm=min();var lines=[['#','name','wage','minimum','result','shortfall'].join(',')].concat(last.map(function(x,i){{var d=x.w-mm;return [i+1,'"'+x.name.replace(/"/g,'""')+'"',x.w,mm,d>=0?'OK':'NG',d>=0?0:-d].join(',')}}));var b=new Blob(['\ufeff'+lines.join('\n')],{{type:'text/csv'}});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='minimum-wage-check.csv';document.body.appendChild(a);a.click();a.remove()}});
+document.addEventListener('langchange',draw);document.addEventListener('DOMContentLoaded',draw);
+}})();
+</script>"""
+    return page("最低賃金チェック", body, depth=2, desc="社員の賃金の一覧を貼り付けると、ベトナムの地域別最低賃金（2026年・2027年）を下回る人が分かります。")
+
+
 def main():
     items = load_articles()
     for sub in ("articles", "legal", "data"):
@@ -339,6 +431,8 @@ def main():
     for d in items:
         (SITE / "articles" / f'{d["id"]}.html').write_text(article_page(d), encoding="utf-8")
     (SITE / "legal" / "index.html").write_text(legal_page(), encoding="utf-8")
+    (SITE / "tools" / "minwage").mkdir(parents=True, exist_ok=True)
+    (SITE / "tools" / "minwage" / "index.html").write_text(minwage_page(), encoding="utf-8")
     summary = [{k: d.get(k) for k in ("id", "title_ja", "title_vi", "lead_ja", "lead_vi", "deadline", "approved")} for d in items]
     (SITE / "data" / "articles.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(items)}本の記事でサイトを作りました（下書きを含む: {INCLUDE_DRAFTS}）")

@@ -357,7 +357,7 @@ const X=[
 {k:['acc','vic'],ok:r=>num(r.vic)>=num(r.acc),ja:()=>'被災者の人数が労災の件数より少なくなっています。',vi:()=>'Số người bị nạn ít hơn số vụ.'},
 {k:['dead','heavy','vic'],ok:r=>num(r.dead)+num(r.heavy)<=num(r.vic),ja:()=>'死亡と重傷の合計が被災者の人数を超えています。',vi:()=>'Tổng chết và bị thương nặng vượt số người bị nạn.'},
 {k:['minc','mdec'],c:'c50',ok:r=>num(r.minc)>=50||num(r.mdec)>=50,ja:()=>'月の増減がどちらも50人未満です。#2の届出が必要か確認してください。',vi:()=>'Biến động trong tháng dưới 50 người. Kiểm tra lại có cần thông báo #2.'},
-{k:['min'],ok:r=>num(r.min)>=4960000,ja:()=>'賃金の最低額が第1地域の最低賃金（4,960,000ドン）を下回っています。地域ごとに額が違うので確認してください。',vi:()=>'Lương thấp nhất dưới mức tối thiểu vùng I (4.960.000 đồng). Kiểm tra theo vùng.'},
+{k:['min'],ok:r=>num(r.min)>=5310000,ja:()=>'賃金の最低額が、2026年の第1地域の最低賃金（5,310,000ドン、政令293/2025）を下回っています。自社の地域の額（第2地域4,730,000・第3地域4,140,000・第4地域3,700,000ドン）以上か確認してください。',vi:()=>'Lương thấp nhất dưới mức tối thiểu vùng I năm 2026 (5.310.000 đồng, NĐ 293/2025). Kiểm tra có đạt mức của vùng mình không (vùng II 4.730.000, vùng III 4.140.000, vùng IV 3.700.000 đồng).'},
 {k:['tday'],ok:r=>!r.tday||r.tday<='2027-02-05',ja:()=>'テト賞与の支払予定がテト（2027年2月6日）より後です。',vi:()=>'Ngày chi thưởng sau Tết (06/02/2027).'},
 {k:['drill'],c:'cFire',ok:r=>num(r.drill)>=1,ja:()=>'消火・避難訓練が0回です。訓練の記録を確認してください。',vi:()=>'Chưa thực tập phương án chữa cháy.'}];
 const cond=c=>!c||$(c)?.checked;
