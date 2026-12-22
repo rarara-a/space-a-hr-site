@@ -142,7 +142,7 @@ def badges(d):
         out.append(badge("対応必須", "Bắt buộc thực hiện", "warn"))
     else:
         out.append(badge("要確認", "Cần kiểm tra", "mute"))
-    if d.get("approved") and d.get("needs_lawyer"):
+    if d.get("approved") and d.get("needs_lawyer") and d.get("lawyer_ok"):
         out.append(badge("弁護士確認済み", "Luật sư đã kiểm tra", "ok", ic("scale", 12, "#1E6B4E", 2.2)))
     return "".join(out)
 
@@ -169,6 +169,19 @@ def empty_card(up=""):
             f'</div></div>')
 
 
+def review_note(d):
+    """根拠・確認日の表示（CLAUDE.md：画面には根拠・更新日を入れる）。確認した人の名前は出さない"""
+    day = (d.get("reviewed_at") or "")[:10]
+    law = d.get("law_no", "")
+    ja = "AIが法令データベースの確定データから下書きし、編集担当が原文と照らして確認しました。"
+    vi = "AI soạn nháp từ dữ liệu đã xác nhận trong cơ sở dữ liệu pháp luật; biên tập viên đã đối chiếu với văn bản gốc."
+    if d.get("needs_lawyer") and d.get("lawyer_ok"):
+        ja += "弁護士も確認しています。"
+        vi += " Luật sư cũng đã kiểm tra."
+    meta = t(f"根拠：{law}　確認日：{day or '—'}", f"Căn cứ: {law}　Ngày kiểm tra: {day or '—'}")
+    return f'<p class="note">{t(ja, vi)}<br>{meta}</p>'
+
+
 def article_page(d):
     rows = (d.get("figure") or {}).get("rows") or []
     table = ""
@@ -192,6 +205,7 @@ def article_page(d):
 <h2>{t("出典", "Nguồn")}</h2>
 <ul>{srcs}</ul>
 <p class="note">{t(d.get("disclaimer_ja", ""), d.get("disclaimer_vi", ""))}</p>
+{review_note(d)}
 </article></div>"""
     return page(d["title_ja"], body, depth=1, desc=d["lead_ja"])
 

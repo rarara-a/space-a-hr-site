@@ -30,6 +30,18 @@ law_db.json ──(draft.py article)──▶ drafts/ID.json（記事の下書�
 4. 環境変数 `ANTHROPIC_API_KEY` を設定（GitHubならSecretsに登録）
 5. `pip install requests beautifulsoup4 feedparser anthropic`
 
+## 確認・承認の流れ（2026-12-22〜）
+GitHubを触らずに確認できるよう、**確認画面「記事の確認・承認」**（Claudeの共有ページ）を使う。
+
+1. Claudeが法令データベースの「確定」データから、記事の下書き（日越）を作り、確認画面に登録する
+2. 現地スタッフが確認画面で、原文と照らしてチェックリスト9項目に印を付け、必要なら本文を直す
+3. 罰則・税・外国人雇用の記事は、弁護士確認の欄にも印を付ける（弁護士名・確認日をメモ）
+4. 「承認する」を押す（迷ったら「差し戻す」で理由を書く）
+5. 承認済みの下書きを `python pipeline/publish_approved.py drafts.jsonl` で content/articles に書き出し、build.py → push で公開。確認画面の状態を「公開済み」にする（当面はClaudeが行う）
+
+publish_approved.py は書き出す前に、承認・チェック9項目・弁護士確認がそろっているかをもう一度確かめる。
+サイトには確認日と根拠（文書番号）を表示し、確認した人の名前は出さない。
+
 ## 決まりごと（法令データベースの運用ルールと同じ）
 - 自動収集は政府の公式サイトだけ
 - AIだけで公開しない。人の確認を通った記事だけがSNS・メルマガに進む
