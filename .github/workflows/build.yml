@@ -1,4 +1,6 @@
-# 記事（content/articles）が変わったら、サイトのページを作り直してコミットする。
+# 記事（content/articles）・build.py・手で作ったツール（site/tools）が変わったら、
+# サイトのページ（ベトナム語＝/、日本語＝/ja/）を作り直してコミットする。
+# ツールを GitHub の画面で直接直しても、日本語版の写し（site/ja/tools/）が自動で作り直される。
 # コミットされると、Cloudflare Pages が自動で公開する。
 name: build-site
 on:
@@ -7,6 +9,7 @@ on:
     paths:
       - "content/**"
       - "build.py"
+      - "site/tools/**"
   workflow_dispatch: {}
 jobs:
   build:
