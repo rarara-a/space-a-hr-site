@@ -16,8 +16,8 @@ img{max-width:100%}
 .trust .items{display:flex;flex-wrap:wrap;gap:4px 22px}
 .trust .items span{display:inline-flex;align-items:center;gap:6px}
 .lang{display:flex;gap:2px;font-weight:700}
-.lang button{border:0;background:transparent;color:#9FD3D3;font:700 13px inherit;padding:4px 10px;border-radius:999px;cursor:pointer;min-height:30px}
-.lang button[aria-pressed=true]{background:#264f4f;color:#fff}
+.lang a{color:#9FD3D3;font:700 13px inherit;padding:4px 10px;border-radius:999px;min-height:30px;display:inline-flex;align-items:center;text-decoration:none}
+.lang a[aria-current=true]{background:#264f4f;color:#fff}
 .site-head{background:#fff;border-bottom:1px solid var(--line)}
 .site-head .wrap{min-height:76px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding-top:8px;padding-bottom:8px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--main)}

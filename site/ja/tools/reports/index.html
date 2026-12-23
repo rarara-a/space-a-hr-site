@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026年 年次の労務・コンプライアンス報告スケジュール | SPACE A HR LAW BRIEF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Be+Vietnam+Pro:wght@400;600;700&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a1a);--ink:light-dark(#1f2a2a,#e4eded);--sub:light-dark(#5a6868,#9fb3b3);--main:#336666;--teal:#279F9F;--sand:light-dark(#F7F1E8,#1a2626);--apr:#E8A65D;--line:light-dark(#dde6e6,#2a3a3a);--card:light-dark(#fff,#152222);--red:light-dark(#b3402a,#f08a72);--redbg:light-dark(#f9dcd4,#3a1f19);--okbg:light-dark(#d9efe9,#17302b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;margin:0}
+.vi{font-family:"Be Vietnam Pro","Noto Sans JP",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--apr);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<!--hrlang--><link rel="canonical" href="https://space-a-hr.pages.dev/ja/tools/reports/"><link rel="alternate" hreflang="vi" href="https://space-a-hr.pages.dev/tools/reports/"><link rel="alternate" hreflang="ja" href="https://space-a-hr.pages.dev/ja/tools/reports/"><link rel="alternate" hreflang="x-default" href="https://space-a-hr.pages.dev/tools/reports/"><script>document.documentElement.lang="ja";try{localStorage.setItem("dg-lang","ja");localStorage.setItem("rep26-lang","ja")}catch(e){}</script><!--/hrlang--></head>
+<body><div style="background:#336666;padding:8px 16px;font:700 13px 'Noto Sans JP','Be Vietnam Pro',sans-serif"><a href="../../index.html" style="color:#fff;text-decoration:none">← SPACE A HR LAW BRIEF ｜ トップへ / Trang chủ</a></div>
+<style>
+header{background:var(--main);color:#fff;padding:28px 0 26px}
+header h1{font-size:clamp(26px,4vw,40px);font-weight:900}
+header p{margin:10px 0 0;color:#d5e8e8;max-width:820px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:rgba(255,255,255,.12);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font:700 30px/1.1 "Be Vietnam Pro",sans-serif}
+.kpi span{font-size:13.5px;color:#d5e8e8}
+.kpi.alert b{color:#ffd9b0}
+</style>
+<style>.htop{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.plang{display:flex;background:rgba(255,255,255,.14);border-radius:99px;padding:4px;flex:none}
+.plang button{min-height:40px;border:0;border-radius:99px;padding:6px 16px;background:transparent;color:#fff;font:700 15px "Noto Sans JP",sans-serif;cursor:pointer}
+.plang button[aria-pressed=true]{background:#fff;color:var(--main)}
+html[lang=vi] body{font-family:"Be Vietnam Pro","Noto Sans JP",sans-serif}</style>
+<header><div class="wrap">
+<div class="htop"><h1 id="ph1"></h1><div class="plang" role="group" aria-label="言語 / Ngôn ngữ"><button type="button" id="pJa" aria-pressed="true">日本語</button><button type="button" id="pVi" aria-pressed="false">Tiếng Việt</button></div></div>
+<p id="lead"></p>
+<div class="kpis" id="kpis"></div>
+</div></header>
+
+<style>
+.tl{padding-top:26px;padding-bottom:8px}
+.tl h2{font-size:22px;color:var(--main);margin-bottom:12px}
+:root[data-theme=dark] .tl h2{color:#8fd0d0}
+.axis{position:relative;height:150px;border-bottom:2px solid var(--line);margin:0 6px}
+.mk{position:absolute;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px}
+.mk .dot{width:16px;height:16px;border-radius:50%;background:var(--teal);border:3px solid var(--bg)}
+.mk.past .dot{background:var(--red)}.mk.done .dot{background:#4c9a7a}
+.mk .lab{font-size:12.5px;font-weight:700;white-space:nowrap;text-align:center;line-height:1.25}
+.mk .ids{font:700 12px "Be Vietnam Pro",sans-serif;color:var(--sub)}
+.today{position:absolute;top:0;bottom:-26px;border-left:2px dashed var(--apr)}
+.today span{position:absolute;bottom:0;left:4px;font-size:12px;font-weight:700;color:#b8752a;white-space:nowrap}
+.ticks{position:relative;height:26px;margin:0 6px;font-size:12px;color:var(--sub)}
+.ticks span{position:absolute;transform:translateX(-50%);top:4px}
+</style>
+<section class="wrap tl" aria-label="期限のタイムライン">
+<h2 data-ja="期限のタイムライン（2026年12月〜2027年1月）" data-vi="Dòng thời gian hạn nộp (12/2026 – 01/2027)"></h2>
+<div class="axis" id="axis"></div>
+<div class="ticks" id="ticks"></div>
+</section>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--sand);border-radius:16px;padding:14px 18px;margin:18px 0 22px}
+.ctl b{font-size:14px}
+.ctl label{display:flex;gap:8px;align-items:center;font-size:14.5px;min-height:44px;cursor:pointer}
+.ctl input{width:20px;height:20px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-bottom:30px}
+@media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
+.c{border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:16px 18px;background:var(--card)}
+.c.past{border-left-color:var(--red)}.c.done{border-left-color:#4c9a7a;opacity:.78}.c.na{opacity:.55;border-left-color:var(--line)}
+.c .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.no{font:700 13px "Be Vietnam Pro",sans-serif;color:var(--sub)}
+.c h3{font-size:18px;margin:2px 0 2px}
+.c .vn{font-size:13.5px;color:var(--sub);margin:0 0 8px}
+.due{text-align:right;flex:none}
+.due b{display:block;font:700 22px/1.1 "Be Vietnam Pro",sans-serif}
+.due small{font-size:12.5px;font-weight:700}
+.st-past{color:var(--red)}.st-soon{color:#b8752a}.st-ok{color:var(--teal)}
+.c dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 10px;margin:8px 0 0;font-size:14.5px}
+.c dt{color:var(--sub);font-weight:700}.c dd{margin:0}
+.fix{margin-top:10px;background:var(--redbg);border-radius:10px;padding:8px 12px;font-size:14px}
+.fix b{color:var(--red)}
+.who{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--okbg);color:light-dark(#1e5a4e,#9fdcc8);margin-right:6px}
+.who.cond{background:light-dark(#fbe7cc,#3a2d17);color:light-dark(#7a4a12,#f0c98e)}
+.dn{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14.5px;font-weight:700;min-height:44px;cursor:pointer}
+.dn input{width:22px;height:22px}
+.src{font-size:13px;margin-top:6px}
+.src a{color:var(--teal)}
+</style>
+<main class="wrap">
+<div class="ctl" role="group" aria-label="自社の条件 / Điều kiện của công ty">
+<b data-ja="自社に当てはまるもの：" data-vi="Áp dụng cho công ty:"></b>
+<label><input type="checkbox" id="cOut"><span data-ja="労働者派遣（cho thuê lại lao động）の許可がある" data-vi="Có giấy phép cho thuê lại lao động"></span></label>
+<label><input type="checkbox" id="cFire" checked><span data-ja="消防（PCCC）の定期報告の対象施設" data-vi="Cơ sở thuộc diện báo cáo định kỳ PCCC"></span></label>
+<label><input type="checkbox" id="c50"><span data-ja="今年、従業員が50人以上増減した" data-vi="Năm nay tăng/giảm từ 50 lao động trở lên"></span></label>
+<label><input type="checkbox" id="cHide"><span data-ja="対象外の報告を隠す" data-vi="Ẩn các báo cáo không áp dụng"></span></label>
+</div>
+<div class="cards" id="cards"></div>
+
+<style>
+.notes{background:var(--sand);border-radius:16px;padding:18px 20px;margin-bottom:40px}
+.notes h2{font-size:20px;color:var(--main);margin-bottom:8px}
+:root[data-theme=dark] .notes h2{color:#8fd0d0}
+.notes ol{margin:0;padding-left:1.3em}.notes li{margin:6px 0}
+.foot{font-size:13px;color:var(--sub);padding-bottom:40px}
+</style>
+<style>
+#gen{border-top:6px solid var(--main);margin-top:10px;padding-top:26px}
+.ghead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.ghead h2{font-size:clamp(22px,3vw,30px);color:var(--main);font-weight:900}
+:root[data-theme=dark] .ghead h2{color:#8fd0d0}
+.ghead p{margin:6px 0 0;color:var(--sub);max-width:760px}
+.glang{display:flex;background:var(--sand);border-radius:99px;padding:4px}
+.glang button{min-height:40px;border:0;border-radius:99px;padding:6px 16px;background:transparent;color:var(--ink);font:700 15px "Noto Sans JP",sans-serif;cursor:pointer}
+.glang button[aria-pressed=true]{background:var(--main);color:#fff}
+.gtabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 0;border-bottom:2px solid var(--main)}
+.gtabs button{min-height:44px;border:0;border-radius:12px 12px 0 0;padding:9px 13px;font:700 14px "Noto Sans JP",sans-serif;background:var(--sand);color:var(--ink);cursor:pointer}
+.gtabs button[aria-selected=true]{background:var(--main);color:#fff}
+.ggrid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:28px;padding:22px 0 40px}
+@media(max-width:900px){.ggrid{grid-template-columns:minmax(0,1fr)}}
+#gf{background:var(--sand);border-radius:18px;padding:20px;align-self:start}
+@media(min-width:901px){#gf{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
+#gf h3{font-size:19px;color:var(--main);margin:0 0 4px}
+:root[data-theme=dark] #gf h3{color:#8fd0d0}
+#gf h4{font-size:14px;margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--sub)}
+#gf label{display:block;font-size:14px;font-weight:700;margin:12px 0 5px}
+#gf input,#gf select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:16px "Noto Sans JP",sans-serif}
+.ghint{font-size:13px;color:var(--sub);margin-top:4px}
+.gchk{margin-top:14px;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:700}
+.gchk.ok{background:#d9efe9;color:#1e5a4e}.gchk.ng{background:#f9dcd4;color:#8a2c18}
+.gbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.btn{min-height:44px;padding:8px 18px;border-radius:99px;border:0;background:var(--main);color:#fff;font:700 15px "Noto Sans JP",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--main);border:1.5px solid var(--main)}
+:root[data-theme=dark] .btn.ghost{color:#8fd0d0;border-color:#8fd0d0}
+#gmsg,#a4state,#dlmsg{color:var(--sub);font-size:14px}
+.views{display:inline-flex;background:var(--sand);border-radius:99px;padding:4px;margin-bottom:12px;flex-wrap:wrap}
+.views button{min-height:40px;border:0;border-radius:99px;padding:6px 16px;background:transparent;color:var(--ink);font:700 15px "Noto Sans JP",sans-serif;cursor:pointer}
+.views button[aria-pressed=true]{background:var(--main);color:#fff}
+.paper{border:1px solid var(--line);border-radius:6px;background:light-dark(#fff,#111d1d);box-shadow:0 8px 30px rgba(0,0,0,.06);overflow:hidden}
+.paper table{width:100%;border-collapse:collapse;table-layout:fixed}
+.paper th{background:light-dark(#eef4f4,#1b2b2b);font-size:13px;color:var(--sub);text-align:left;padding:8px 14px}
+.paper td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top;font-size:15px}
+.paper td.vi{font-family:"Be Vietnam Pro","Noto Sans JP",sans-serif}
+.paper tr.t td{font-weight:700;font-size:16.5px;text-align:center;padding:16px 14px}
+.paper mark{background:light-dark(#fff3dc,#3a2f18);color:inherit;padding:0 2px;border-radius:3px}
+.paper mark.empty{color:var(--red)}
+@media(max-width:600px){.paper table,.paper tbody,.paper tr,.paper td{display:block}.paper thead{display:none}.paper td:first-child{border-top:1px solid var(--line)}.paper td:last-child{border-top:0;padding-top:0;color:var(--sub)}}
+.gnotes{margin-top:14px;font-size:14px;color:var(--sub)}.gnotes li{margin:3px 0}
+.a4set{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px 12px;background:var(--sand);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.a4set label{margin:0;font-size:13px;font-weight:700}.a4set input{width:100%;min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin-top:4px;font:15px "Noto Sans JP",sans-serif}
+.a4set .ck{display:flex;gap:8px;align-items:center;grid-column:1/-1}.a4set .ck input{width:20px;min-height:0;margin:0}
+#a4pages{background:light-dark(#e9eded,#0b1414);border-radius:10px;padding:18px;overflow-x:auto}
+.a4{width:794px;min-height:1123px;margin:0 auto 18px;background:#fff;color:#000;padding:76px 64px 76px 120px;font:17px/1.5 Tinos,"Times New Roman",serif;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+.a4[lang=ja]{font-family:Tinos,"Times New Roman","Noto Serif JP","Noto Sans JP",serif}
+.a4 .hd{display:grid;grid-template-columns:40% 60%;text-align:center;gap:6px}
+.a4 .hd .l,.a4 .hd .q{display:flex;flex-direction:column;align-items:center}
+.a4 .u{font-size:16px;text-transform:uppercase}.a4 .tn{font-size:17px;display:inline-block;border-bottom:1px solid #000;padding-bottom:2px}
+.a4 .rule{display:block;width:40%;border-top:1px solid #000;margin:4px 0 8px}
+.a4 .dt{font-style:italic;margin:12px 0 0}.a4 .cc{text-align:center}
+.a4 h3{text-align:center;font-size:18px;font-weight:700;text-transform:uppercase;margin:34px 0 22px;line-height:1.35}
+.a4 p{margin:0 0 8px;text-align:justify}
+.a4 .empty{color:#b3402a}
+.a4 .sgs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}
+.a4 .sg{display:flex;flex-direction:column;align-items:center;text-align:center}.a4 .sg i{font-size:15px}.a4 .sg .nm{margin-top:72px;font-weight:700}
+.a4 .nr{display:flex;flex-direction:column;font-size:14px}.a4 .nr b{font-size:15px}
+.a4bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.a4.editing{outline:3px dashed var(--apr);outline-offset:-6px;cursor:text}
+.refl{text-align:center;color:var(--sub);font-size:14px;margin:6px 0 10px}
+.mkbtn{margin-top:10px;min-height:44px;padding:6px 16px;border-radius:99px;border:1.5px solid var(--main);background:transparent;color:var(--main);font:700 14px "Noto Sans JP",sans-serif;cursor:pointer}
+:root[data-theme=dark] .mkbtn{color:#8fd0d0;border-color:#8fd0d0}
+</style>
+<style>
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.steps button{flex:1 1 220px;min-height:56px;border:2px solid var(--main);border-radius:14px;padding:8px 14px;background:transparent;color:var(--main);font:700 15px "Noto Sans JP",sans-serif;cursor:pointer;text-align:left}
+.steps button b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--main);color:#fff;margin-right:8px;font-size:14px}
+.steps button[aria-selected=true]{background:var(--main);color:#fff}.steps button[aria-selected=true] b{background:#fff;color:var(--main)}
+:root[data-theme=dark] .steps button{color:#8fd0d0;border-color:#8fd0d0}
+.pane{padding:22px 0 40px}
+.xbox{border-radius:14px;padding:14px 18px;margin-bottom:18px;background:var(--sand)}
+.xbox h3{font-size:17px;margin:0 0 6px}
+.xbox ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px}.xbox li{margin:3px 0}
+.xbox .ng{color:var(--red);font-weight:700}.xbox .okm{color:#1e5a4e;font-weight:700}
+:root[data-theme=dark] .xbox .okm{color:#9fdcc8}
+.xbox .shared{font-size:13.5px;color:var(--sub);margin-top:8px}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+@media(max-width:1000px){.groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.groups{grid-template-columns:minmax(0,1fr)}}
+.grp{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.grp.off{opacity:.5}
+.grp h3{font-size:16px;color:var(--main);margin:0 0 2px}
+:root[data-theme=dark] .grp h3{color:#8fd0d0}
+.grp .for{font-size:12.5px;color:var(--sub)}
+.grp label,#gf label{display:block;font-size:13.5px;font-weight:700;margin:10px 0 4px}
+.grp input,.grp select,.how input,.how select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:16px "Noto Sans JP",sans-serif}
+.calc{margin-top:10px;font-size:14px;background:var(--okbg);border-radius:8px;padding:6px 10px}
+.rhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
+.rhead h3{font-size:21px;margin:0}.rhead .sub{color:var(--sub);font-size:14px}
+.rhead .dl{text-align:right;font-weight:700}
+.p2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
+@media(max-width:900px){.p2{grid-template-columns:minmax(0,1fr)}}
+.vt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.vt th{background:light-dark(#eef4f4,#1b2b2b);font-size:13px;color:var(--sub);text-align:left;padding:8px 12px}
+.vt td{padding:8px 12px;border-top:1px solid var(--line);vertical-align:middle}
+.vt td.v{font:700 16px "Be Vietnam Pro",sans-serif;text-align:right;overflow-wrap:anywhere}
+.vt td.v.e{color:var(--red)}
+.vt td.b{width:84px;text-align:right}
+.vt .cpy{min-height:40px;min-width:64px;border:1.5px solid var(--main);border-radius:99px;background:transparent;color:var(--main);font:700 13px "Noto Sans JP",sans-serif;cursor:pointer}
+:root[data-theme=dark] .vt .cpy{color:#8fd0d0;border-color:#8fd0d0}
+.vt .sublab{display:block;font-size:12.5px;color:var(--sub)}
+.how{background:var(--sand);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.how h4{margin:0 0 6px;font-size:16px}
+.how p{margin:4px 0;font-size:14.5px}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;margin-left:6px;vertical-align:2px}
+.badge.ok{background:var(--okbg);color:light-dark(#1e5a4e,#9fdcc8)}.badge.tbc{background:light-dark(#fbe7cc,#3a2d17);color:light-dark(#7a4a12,#f0c98e)}
+.how a{color:var(--teal)}
+.how .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px}
+@media(max-width:500px){.how .row{grid-template-columns:minmax(0,1fr)}}
+.how label{font-size:13px;font-weight:700;display:block;margin-top:6px}
+.na-note{background:var(--redbg);border-radius:10px;padding:8px 12px;font-size:14px;margin-bottom:12px}
+</style>
+<section id="gen" aria-labelledby="gh2">
+<div class="ghead"><div><h2 id="gh2"></h2><p id="glead"></p></div>
+<div class="glang" role="group" aria-label="言語 / Ngôn ngữ"><button type="button" id="gJa" aria-pressed="true">日本語</button><button type="button" id="gVi" aria-pressed="false">Tiếng Việt</button></div></div>
+<div class="steps" role="tablist" id="steps">
+<button type="button" role="tab" id="s1" aria-selected="true"><b>1</b><span data-ja="会社のデータを1回入れる" data-vi="Nhập dữ liệu công ty 1 lần"></span></button>
+<button type="button" role="tab" id="s2" aria-selected="false"><b>2</b><span data-ja="報告ごとの数字と提出方法" data-vi="Số liệu và cách nộp từng báo cáo"></span></button>
+<button type="button" role="tab" id="s3" aria-selected="false"><b>3</b><span data-ja="書類が必要なときだけ作る" data-vi="Lập văn bản khi cần"></span></button>
+</div>
+
+<div class="pane" id="p1">
+<div class="xbox" id="xbox"></div>
+<div class="groups" id="groups"></div>
+</div>
+
+<div class="pane" id="p2" hidden>
+<div class="gtabs" role="tablist" id="gtabs2"></div>
+<div style="padding-top:18px" id="r2"></div>
+</div>
+
+<div class="pane" id="p3" hidden>
+<p class="ghint" style="font-size:14.5px;margin:0 0 4px" data-ja="オンライン窓口で出す報告は、ここで書類を作る必要はありません。省・市から公文書での回答を求められたとき、雇用サービスセンターへの届出（#2）、送付状が必要なときに使います。" data-vi="Báo cáo nộp trực tuyến thì không cần lập văn bản ở đây. Dùng khi cơ quan yêu cầu văn bản, thông báo cho Trung tâm Dịch vụ việc làm (#2) hoặc cần công văn gửi kèm."></p>
+<div class="gtabs" role="tablist" id="gtabs"></div>
+<div class="ggrid">
+<form id="gf" autocomplete="off" onsubmit="return false">
+<h3 id="gftitle"></h3><div class="ghint" id="gfdesc"></div>
+<div id="gfields"></div><div id="gcheck"></div>
+<p class="ghint" style="margin-top:14px" data-ja="ここで変えた数字は、①の共通データにも反映されます。" data-vi="Số liệu sửa ở đây cũng được cập nhật vào dữ liệu chung ở bước ①."></p>
+</form>
+<div>
+<div class="gbar"><button class="btn" type="button" id="cpVi" data-ja="ベトナム語をコピー" data-vi="Sao chép tiếng Việt"></button><button class="btn" type="button" id="cpJa" data-ja="日本語をコピー" data-vi="Sao chép tiếng Nhật"></button><button class="btn ghost" type="button" id="cpBoth" data-ja="日越の表をコピー" data-vi="Sao chép bảng song ngữ"></button><span id="gmsg" aria-live="polite"></span></div>
+<div class="views" role="group"><button type="button" id="vPair" aria-pressed="true" data-ja="日越の対訳で見る" data-vi="Xem song ngữ"></button><button type="button" id="vA4" aria-pressed="false" data-ja="ベトナムの書式（A4）で見る" data-vi="Xem theo thể thức Việt Nam (A4)"></button></div>
+<div id="pairbox"><div class="paper"><table><thead><tr><th id="th1">日本語</th><th id="th2">Tiếng Việt</th></tr></thead><tbody id="gdoc"></tbody></table></div><ul class="gnotes" id="gnotes"></ul></div>
+<div id="a4box" hidden>
+<div class="a4set">
+<label><span data-ja="所在地（ベトナム語）" data-vi="Địa danh (tiếng Việt)"></span><input id="fPlaceV" value="Đà Nẵng"></label>
+<label><span data-ja="所在地（日本語）" data-vi="Địa danh (tiếng Nhật)"></span><input id="fPlaceJ" value="ダナン"></label>
+<label><span data-ja="文書番号" data-vi="Số văn bản"></span><input id="fNo" value="01/2026"></label>
+<label><span data-ja="署名者の職位（ベトナム語）" data-vi="Chức vụ người ký (tiếng Việt)"></span><input id="fRole" value="GIÁM ĐỐC"></label>
+<label><span data-ja="署名者の職位（日本語）" data-vi="Chức vụ người ký (tiếng Nhật)"></span><input id="fRoleJ" value="社長"></label>
+<label class="ck"><input type="checkbox" id="fJa"><span data-ja="日本語の参考訳も同じ書式で並べる" data-vi="Thêm bản dịch tiếng Nhật cùng thể thức"></span></label>
+</div>
+<div class="a4bar"><button type="button" class="btn ghost" id="bEdit" data-ja="書類を直接編集する" data-vi="Chỉnh sửa trực tiếp"></button><button type="button" class="btn" id="bOk" hidden data-ja="確定する" data-vi="Chốt nội dung"></button><button type="button" class="btn ghost" id="bCancel" hidden data-ja="編集をやめる" data-vi="Hủy chỉnh sửa"></button><button type="button" class="btn ghost" id="bReset" hidden data-ja="入力欄の内容から作り直す" data-vi="Tạo lại từ ô nhập"></button><span id="a4state"></span></div>
+<div class="a4bar"><button type="button" class="btn" id="bDocx" hidden data-ja="Word（.docx）でダウンロード" data-vi="Tải về Word (.docx)"></button><button type="button" class="btn" id="bPdf" hidden data-ja="PDFでダウンロード" data-vi="Tải về PDF"></button><span id="dlmsg" aria-live="polite"></span></div>
+<div id="a4pages"></div>
+<p class="gnotes" data-ja="書式は政令30/2020の行政文書の形（A4・Times New Roman系・左に会社名と番号、右に国号・標語と日付、右下に署名）にならっています。" data-vi="Thể thức theo Nghị định 30/2020 (A4, phông Times New Roman, tên công ty và số bên trái, Quốc hiệu - Tiêu ngữ và ngày bên phải, chữ ký góc phải)."></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=s=>{const v=parseFloat(String(s).replace(/[^\d.-]/g,''));return isNaN(v)?0:v};
+let lang='ja';const L=(j,v)=>lang==='vi'?v:j;
+// ---- field registry: key:[ja, vi, default, type, options]
+const F={
+co:['会社名','Tên doanh nghiệp','ABC Vietnam Co., Ltd'],coV:['会社名（ベトナム語の正式名）','Tên doanh nghiệp (tiếng Việt)','CÔNG TY TNHH ABC VIỆT NAM'],mst:['税番号（企業コード）','Mã số doanh nghiệp','0401234567'],addr:['所在地','Địa chỉ trụ sở','Lô A1, KCN Hòa Khánh, Liên Chiểu, Đà Nẵng'],prov:['省・市','Tỉnh/Thành phố','Đà Nẵng'],rep:['代表者の氏名','Họ tên người đại diện','Yamada Taro'],tel:['担当者・電話','Người liên hệ, điện thoại','Nguyễn Thị Lan - 0905 123 456'],
+type:['企業の形態','Loại hình doanh nghiệp','Công ty TNHH','sel',['Công ty TNHH','Công ty cổ phần','Doanh nghiệp tư nhân','Chi nhánh']],ind:['主な業種','Ngành nghề chính','Sản xuất linh kiện điện tử'],
+begin:['年初の人数','Số lao động đầu kỳ','120','num'],inc:['年内に増えた人数','Số lao động tăng trong năm','18','num'],dec:['年内に減った人数','Số lao động giảm trong năm','10','num'],female:['女性（年末）','Lao động nữ (cuối kỳ)','71','num'],indef:['期間の定めのない契約（年末）','HĐLĐ không xác định thời hạn (cuối kỳ)','86','num'],fixed:['期間の定めのある契約（年末）','HĐLĐ xác định thời hạn (cuối kỳ)','42','num'],si:['社会保険の加入者','Số người tham gia BHXH bắt buộc','128','num'],wage:['平均賃金（月・ドン）','Tiền lương bình quân (đồng/tháng)','8500000','num'],
+ui:['失業保険の加入者','Số người tham gia BHTN','124','num'],uiwhy:['失業保険に加入していない理由','Lý do chưa tham gia BHTN','Người lao động đã hưởng lương hưu; HĐLĐ dưới 01 tháng'],uiamt:['年間の失業保険料（ドン）','Số tiền đóng BHTN trong năm (đồng)','254000000','num'],
+month:['変動のあった月','Tháng có biến động','11/2026'],minc:['その月に増えた人数','Số lao động tăng trong tháng','0','num'],mdec:['その月に減った人数','Số lao động giảm trong tháng','52','num'],mwhy:['変動の理由','Lý do biến động','Kết thúc hợp đồng theo đơn hàng thời vụ'],mplan:['会社の対応','Biện pháp của doanh nghiệp','Hỗ trợ giới thiệu việc làm, giải quyết đầy đủ chế độ'],
+hard:['重労働・有害業務の人数','Số người làm nghề nặng nhọc, độc hại','14','num'],acc:['労災の件数','Số vụ tai nạn lao động','1','num'],vic:['被災者の人数','Số người bị nạn','1','num'],dead:['うち死亡','Số người chết','0','num'],heavy:['うち重傷','Số người bị thương nặng','0','num'],days:['休業日数の合計','Tổng số ngày nghỉ do TNLĐ','12','num'],acost:['労災で会社が負担した費用（ドン）','Chi phí doanh nghiệp chi trả do TNLĐ (đồng)','15000000','num'],cause:['労災の主な原因','Nguyên nhân chủ yếu','Trượt ngã trong khu vực kho'],bnn:['職業病の人数','Số người mắc bệnh nghề nghiệp','0','num'],train:['安全衛生研修を受けた人数','Số người được huấn luyện ATVSLĐ','128','num'],scost:['安全衛生の費用（ドン）','Chi phí thực hiện ATVSLĐ (đồng)','185000000','num'],env:['作業環境の測定','Quan trắc môi trường lao động','Đã thực hiện tháng 8/2026'],
+hc:['健康診断を受けた人数','Số người được khám sức khỏe định kỳ','126','num'],g12:['健康区分 I・II','Sức khỏe loại I, II','98','num'],g3:['健康区分 III','Sức khỏe loại III','25','num'],g45:['健康区分 IV・V','Sức khỏe loại IV, V','3','num'],bnnx:['職業病の検診を受けた人数','Số người được khám bệnh nghề nghiệp','14','num'],fa:['応急手当の担当者','Số người làm công tác sơ cứu, cấp cứu','6','num'],
+lic:['派遣許可の番号','Số giấy phép cho thuê lại lao động','12/GP-LĐTBXH'],owk:['派遣した労働者の人数','Số lao động cho thuê lại','45','num'],ocl:['派遣先の数','Số bên thuê lại lao động','6','num'],owage:['派遣労働者の平均賃金（ドン）','Tiền lương bình quân LĐ thuê lại (đồng/tháng)','7800000','num'],odis:['派遣先との紛争・違反','Tranh chấp, vi phạm','Không có'],
+fac:['施設の名前','Tên cơ sở','Nhà máy ABC - KCN Hòa Khánh'],team:['自衛消防隊の人数','Số thành viên đội PCCC cơ sở','24','num'],ftr:['消防研修を受けた人数','Số người được huấn luyện PCCC','40','num'],drill:['消火・避難訓練の回数','Số lần thực tập phương án chữa cháy','1','num'],fchk:['自主点検の回数','Số lần tự kiểm tra PCCC','6','num'],fire:['火災・爆発の件数','Số vụ cháy, nổ','0','num'],eq:['消防設備の状態','Tình trạng phương tiện PCCC','Đã kiểm tra, bảo dưỡng tháng 10/2026; hoạt động tốt'],
+max:['賃金の最高（月・ドン）','Tiền lương cao nhất (đồng/tháng)','45000000','num'],min:['賃金の最低（月・ドン）','Tiền lương thấp nhất (đồng/tháng)','5200000','num'],owe:['未払い賃金','Tình hình nợ lương','Không nợ lương'],tavg:['テト賞与の平均（ドン）','Thưởng Tết bình quân (đồng)','9000000','num'],tmax:['テト賞与の最高（ドン）','Thưởng Tết cao nhất (đồng)','60000000','num'],tmin:['テト賞与の最低（ドン）','Thưởng Tết thấp nhất (đồng)','3000000','num'],tday:['テト賞与の支払予定日','Ngày dự kiến chi thưởng Tết','2027-01-29','date']};
+const COMK=['co','coV','mst','addr','prov','rep','tel'];
+const S=Object.fromEntries(Object.entries(F).map(([k,f])=>[k,f[2]]));
+try{Object.assign(S,JSON.parse(localStorage.getItem('rep26-data')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('rep26-data',JSON.stringify(S))}catch(e){}};
+const E=r=>num(r.begin)+num(r.inc)-num(r.dec);
+const CMP={end:['年末の人数（計算）','Số lao động cuối kỳ (tự tính)',r=>E(r)],noui:['失業保険に未加入の人数（計算）','Số người chưa tham gia BHTN (tự tính)',r=>E(r)-num(r.ui)]};
+const G=[['com','会社の情報','Thông tin công ty',null,COMK,'全報告','Mọi báo cáo'],
+['emp','人数・契約・社会保険','Lao động, hợp đồng, BHXH',null,['type','ind','begin','inc','dec','female','indef','fixed','si','wage'],'#1 #3 #5 #7 #9','#1 #3 #5 #7 #9'],
+['ui','失業保険','Bảo hiểm thất nghiệp',null,['ui','uiwhy','uiamt'],'#7','#7'],
+['safe','安全衛生・労災','An toàn vệ sinh lao động, TNLĐ',null,['hard','acc','vic','dead','heavy','days','acost','cause','bnn','train','scost','env'],'#3 #4 #5','#3 #4 #5'],
+['hl','健康診断・労働衛生','Khám sức khỏe, y tế lao động',null,['hc','g12','g3','g45','bnnx','fa'],'#3 #5','#3 #5'],
+['wage','賃金・テト賞与','Tiền lương, thưởng Tết',null,['max','min','owe','tavg','tmax','tmin','tday'],'#9','#9'],
+['mon','月の変動（50人以上）','Biến động trong tháng (từ 50 người)','c50',['month','minc','mdec','mwhy','mplan'],'#2','#2'],
+['out','労働者派遣','Cho thuê lại lao động','cOut',['lic','owk','ocl','owage','odis'],'#6','#6'],
+['fire','消防（PCCC）','Phòng cháy, chữa cháy','cFire',['fac','team','ftr','drill','fchk','fire','eq'],'#8','#8']];
+// ---- reports: keys = fields shown, out = items to copy into the official form, m = how to submit
+const D=[
+{id:'r1',n:'1',tab:'#1 労働者の使用状況',tabV:'#1 Sử dụng lao động',t:'2026年 労働者の変動状況の報告',tv:'Báo cáo tình hình thay đổi về lao động năm 2026',to:['省・市の内務局','Sở Nội vụ'],basis:['労働法典第12条、政令145/2020/NĐ-CP 第4条（様式01/PLI）','Điều 12 Bộ luật Lao động; Điều 4 Nghị định số 145/2020/NĐ-CP (Mẫu số 01/PLI)'],
+ keys:['type','ind','begin','inc','dec','female','indef','fixed','si','wage'],out:['mst','type','ind','begin','inc','dec','@end','female','indef','fixed','si','wage'],
+ m:{ok:1,url:'https://dichvucong.gov.vn',ja:'オンライン：国の公共サービスポータルにログインし、労働者の使用状況の報告（様式01/PLI）の欄に入力します。',vi:'Trực tuyến: đăng nhập Cổng Dịch vụ công quốc gia, nhập số liệu vào báo cáo tình hình sử dụng lao động (Mẫu số 01/PLI).'},
+ body:(V,N,C,r)=>[[`1. 会社の情報：${V('co')}（企業コード ${V('mst')}）、形態 ${V('type')}、主な業種 ${V('ind')}、所在地 ${V('addr')}`,`1. Thông tin doanh nghiệp: ${V('coV')} (mã số doanh nghiệp ${V('mst')}); loại hình: ${V('type')}; ngành nghề chính: ${V('ind')}; địa chỉ: ${V('addr')}.`],
+ [`2. 人数の変動：年初 ${N('begin')}人、増加 ${N('inc')}人、減少 ${N('dec')}人、年末 ${C(E(r))}人`,`2. Biến động lao động: đầu kỳ ${N('begin')} người; tăng ${N('inc')} người; giảm ${N('dec')} người; cuối kỳ ${C(E(r))} người.`],
+ [`3. 年末の内訳：女性 ${N('female')}人、期間の定めのない契約 ${N('indef')}人、期間の定めのある契約 ${N('fixed')}人`,`3. Cơ cấu lao động cuối kỳ: lao động nữ ${N('female')} người; HĐLĐ không xác định thời hạn ${N('indef')} người; HĐLĐ xác định thời hạn ${N('fixed')} người.`],
+ [`4. 社会保険の加入者：${N('si')}人`,`4. Số người tham gia bảo hiểm xã hội bắt buộc: ${N('si')} người.`],[`5. 平均賃金：月 ${N('wage',1)}`,`5. Tiền lương bình quân: ${N('wage',1)}/tháng.`]]},
+{id:'r2',n:'2',tab:'#2 変動の届出',tabV:'#2 Biến động lao động',t:'労働者の変動の届出',tv:'Thông báo về tình hình biến động lao động',to:['雇用サービスセンター','Trung tâm Dịch vụ việc làm'],basis:['雇用法・旧通達28/2015/TT-BLĐTBXH 第16条（後継の規定を要確認）','Luật Việc làm; Điều 16 Thông tư số 28/2015/TT-BLĐTBXH (cần đối chiếu quy định thay thế)'],
+ keys:['month','minc','mdec','mwhy','mplan'],out:['month','minc','mdec','mwhy'],
+ m:{ok:0,ja:'雇用サービスセンターへ届けます。オンラインか紙か、様式は地域で異なります。減った労働者の一覧を添付します。',vi:'Gửi Trung tâm Dịch vụ việc làm. Hình thức (trực tuyến/giấy) và mẫu khác nhau theo địa phương. Kèm danh sách người lao động giảm.'},
+ body:(V,N)=>[[`${V('month')}の労働者の変動を、次のとおりお届けします。`,`Doanh nghiệp thông báo tình hình biến động lao động tháng ${V('month')} như sau:`],[`1. 増えた人数：${N('minc')}人`,`1. Số lao động tăng: ${N('minc')} người.`],[`2. 減った人数：${N('mdec')}人`,`2. Số lao động giảm: ${N('mdec')} người.`],[`3. 理由：${V('mwhy')}`,`3. Lý do: ${V('mwhy')}.`],[`4. 会社の対応：${V('mplan')}`,`4. Biện pháp của doanh nghiệp: ${V('mplan')}.`],[`減った労働者の一覧（氏名・社会保険番号・離職日）を別紙で添付します。`,`Danh sách người lao động giảm (họ tên, số sổ BHXH, ngày nghỉ việc) gửi kèm theo.`]]},
+{id:'r3',n:'3',tab:'#3 労働安全衛生',tabV:'#3 An toàn vệ sinh LĐ',t:'2026年 労働安全衛生の取り組み報告',tv:'Báo cáo công tác an toàn, vệ sinh lao động năm 2026',to:['省・市の内務局、保健局','Sở Nội vụ; Sở Y tế'],basis:['通達07/2016/TT-BLĐTBXH（付録II）','Thông tư số 07/2016/TT-BLĐTBXH (Phụ lục II)'],
+ keys:['female','hard','acc','dead','bnn','train','hc','scost','env'],out:['@end','female','hard','acc','dead','bnn','train','hc','scost','env'],
+ m:{ok:0,ja:'内務局と保健局の2か所へ。オンライン窓口か紙か、受付の方法は省・市で異なります。',vi:'Gửi Sở Nội vụ và Sở Y tế. Hình thức tiếp nhận (trực tuyến/giấy) khác nhau theo tỉnh/thành phố.'},
+ body:(V,N,C,r)=>[[`1. 労働者：総数 ${C(E(r))}人（女性 ${N('female')}人）、重労働・有害業務 ${N('hard')}人`,`1. Lao động: tổng số ${C(E(r))} người (nữ ${N('female')} người); làm nghề nặng nhọc, độc hại ${N('hard')} người.`],[`2. 労災：${N('acc')}件、死亡 ${N('dead')}人`,`2. Tai nạn lao động: ${N('acc')} vụ; số người chết ${N('dead')} người.`],[`3. 職業病：${N('bnn')}人`,`3. Bệnh nghề nghiệp: ${N('bnn')} người.`],[`4. 安全衛生研修：${N('train')}人`,`4. Huấn luyện an toàn, vệ sinh lao động: ${N('train')} người.`],[`5. 健康診断：${N('hc')}人`,`5. Khám sức khỏe định kỳ: ${N('hc')} người.`],[`6. 安全衛生の費用：${N('scost',1)}`,`6. Chi phí thực hiện công tác ATVSLĐ: ${N('scost',1)}.`],[`7. 作業環境の測定：${V('env')}`,`7. Quan trắc môi trường lao động: ${V('env')}.`]]},
+{id:'r4',n:'4',tab:'#4 労災の年次集計',tabV:'#4 Tai nạn lao động',t:'2026年 労働災害の集計報告',tv:'Báo cáo tổng hợp tình hình tai nạn lao động năm 2026',to:['省・市の内務局','Sở Nội vụ'],basis:['政令39/2016/NĐ-CP 第24条','Điều 24 Nghị định số 39/2016/NĐ-CP'],
+ keys:['acc','vic','dead','heavy','days','acost','cause'],out:['acc','vic','dead','heavy','days','acost','cause'],
+ m:{ok:0,ja:'内務局へ。労災が0件でも提出します。オンラインか紙かは省・市で異なります。',vi:'Gửi Sở Nội vụ, kể cả khi không có tai nạn. Hình thức nộp khác nhau theo tỉnh/thành phố.'},
+ body:(V,N,C,r)=>num(r.acc)===0?[[`2026年1月1日から12月31日までの期間に、労働災害は発生しませんでした。`,`Trong kỳ báo cáo từ ngày 01/01/2026 đến ngày 31/12/2026, doanh nghiệp không xảy ra tai nạn lao động.`]]:[[`期間：2026年1月1日〜12月31日`,`Kỳ báo cáo: từ ngày 01/01/2026 đến ngày 31/12/2026.`],[`1. 労災の件数：${N('acc')}件、被災者 ${N('vic')}人`,`1. Số vụ tai nạn lao động: ${N('acc')} vụ; số người bị nạn: ${N('vic')} người.`],[`2. うち死亡 ${N('dead')}人、重傷 ${N('heavy')}人`,`2. Trong đó: số người chết ${N('dead')} người; số người bị thương nặng ${N('heavy')} người.`],[`3. 休業日数の合計：${N('days')}日`,`3. Tổng số ngày nghỉ vì tai nạn lao động: ${N('days')} ngày.`],[`4. 会社が負担した費用：${N('acost',1)}`,`4. Chi phí doanh nghiệp chi trả: ${N('acost',1)}.`],[`5. 主な原因：${V('cause')}`,`5. Nguyên nhân chủ yếu: ${V('cause')}.`]]},
+{id:'r5',n:'5',tab:'#5 労働衛生（医療）',tabV:'#5 Y tế lao động',t:'2026年 労働衛生の報告',tv:'Báo cáo công tác y tế lao động năm 2026',to:['保健局（指定の窓口）','Sở Y tế (đơn vị được giao)'],basis:['通達19/2016/TT-BYT','Thông tư số 19/2016/TT-BYT'],
+ keys:['hc','g12','g3','g45','bnnx','bnn','fa','env'],out:['@end','hc','g12','g3','g45','bnnx','bnn','fa','env'],
+ m:{ok:0,ja:'保健局が指定する窓口（地域の疾病管理センターなど）へ。受付の方法は地域で異なります。',vi:'Gửi đơn vị do Sở Y tế chỉ định (ví dụ Trung tâm Kiểm soát bệnh tật). Hình thức tiếp nhận khác nhau theo địa phương.'},
+ body:(V,N,C,r)=>[[`1. 労働者の総数：${C(E(r))}人`,`1. Tổng số lao động: ${C(E(r))} người.`],[`2. 定期健康診断：${N('hc')}人（区分 I・II ${N('g12')}人、III ${N('g3')}人、IV・V ${N('g45')}人）`,`2. Khám sức khỏe định kỳ: ${N('hc')} người (loại I, II: ${N('g12')}; loại III: ${N('g3')}; loại IV, V: ${N('g45')}).`],[`3. 職業病の検診：${N('bnnx')}人、職業病と診断された人 ${N('bnn')}人`,`3. Khám phát hiện bệnh nghề nghiệp: ${N('bnnx')} người; số người mắc bệnh nghề nghiệp: ${N('bnn')} người.`],[`4. 応急手当の担当者：${N('fa')}人`,`4. Lực lượng sơ cứu, cấp cứu tại nơi làm việc: ${N('fa')} người.`],[`5. 作業環境の測定：${V('env')}`,`5. Quan trắc môi trường lao động: ${V('env')}.`]]},
+{id:'r6',n:'6',tab:'#6 労働者派遣',tabV:'#6 Cho thuê lại LĐ',t:'2026年 労働者派遣の状況報告',tv:'Báo cáo tình hình hoạt động cho thuê lại lao động năm 2026',to:['省・市の内務局','Sở Nội vụ'],basis:['政令145/2020/NĐ-CP 第31条','Điều 31 Nghị định số 145/2020/NĐ-CP'],
+ keys:['lic','owk','ocl','owage','odis'],out:['lic','owk','ocl','owage','odis'],
+ m:{ok:0,ja:'内務局へ。労働者派遣の許可を持つ会社だけ。受付の方法は省・市で確認します。',vi:'Gửi Sở Nội vụ; chỉ doanh nghiệp có giấy phép. Kiểm tra hình thức tiếp nhận tại địa phương.'},
+ body:(V,N)=>[[`1. 派遣許可：${V('lic')}`,`1. Giấy phép hoạt động cho thuê lại lao động số: ${V('lic')}.`],[`2. 派遣した労働者：${N('owk')}人、派遣先 ${N('ocl')}社`,`2. Số lao động cho thuê lại: ${N('owk')} người; số bên thuê lại: ${N('ocl')}.`],[`3. 派遣労働者の平均賃金：月 ${N('owage',1)}`,`3. Tiền lương bình quân của người lao động thuê lại: ${N('owage',1)}/tháng.`],[`4. 紛争・違反：${V('odis')}`,`4. Tranh chấp, vi phạm: ${V('odis')}.`]]},
+{id:'r7',n:'7',tab:'#7 失業保険',tabV:'#7 Bảo hiểm thất nghiệp',t:'2026年 失業保険の加入状況の報告',tv:'Báo cáo tình hình tham gia bảo hiểm thất nghiệp năm 2026',to:['省・市の内務局','Sở Nội vụ'],basis:['政令374/2025/NĐ-CP 第32条第7項','Khoản 7 Điều 32 Nghị định số 374/2025/NĐ-CP'],
+ keys:['ui','uiwhy','uiamt'],out:['@end','ui','@noui','uiwhy','uiamt'],
+ m:{ok:0,ja:'内務局へ。オンラインか紙か、様式は省・市の案内で確認します。',vi:'Gửi Sở Nội vụ. Kiểm tra hình thức và mẫu theo hướng dẫn của địa phương.'},
+ body:(V,N,C,r)=>[[`1. 年末の労働者の総数：${C(E(r))}人`,`1. Tổng số lao động tại thời điểm cuối năm: ${C(E(r))} người.`],[`2. 失業保険の加入者：${N('ui')}人`,`2. Số người tham gia bảo hiểm thất nghiệp: ${N('ui')} người.`],[`3. 加入していない人：${C(E(r)-num(r.ui))}人（理由：${V('uiwhy')}）`,`3. Số người chưa tham gia: ${C(E(r)-num(r.ui))} người (lý do: ${V('uiwhy')}).`],[`4. 年間の保険料：${N('uiamt',1)}`,`4. Tổng số tiền đóng bảo hiểm thất nghiệp trong năm: ${N('uiamt',1)}.`]]},
+{id:'r8',n:'8',tab:'#8 消防（PCCC）',tabV:'#8 PCCC',t:'2026年下半期 消防の取り組み報告',tv:'Báo cáo công tác phòng cháy, chữa cháy 6 tháng cuối năm 2026',to:['消防のデータベース（公安）','Cơ quan Công an (Cơ sở dữ liệu về PCCC)'],basis:['政令105/2025/NĐ-CP 第14条第2項','Khoản 2 Điều 14 Nghị định số 105/2025/NĐ-CP'],
+ keys:['fac','team','ftr','drill','fchk','fire','eq'],out:['fac','team','ftr','drill','fchk','fire','eq'],
+ m:{ok:1,ja:'オンライン：公安の消防のデータベースに、施設のアカウントで入力します。',vi:'Trực tuyến: nhập vào Cơ sở dữ liệu về PCCC của Công an bằng tài khoản của cơ sở.'},
+ body:(V,N)=>[[`1. 施設：${V('fac')}`,`1. Tên cơ sở: ${V('fac')}.`],[`2. 自衛消防隊：${N('team')}人、研修を受けた人 ${N('ftr')}人`,`2. Đội PCCC cơ sở: ${N('team')} người; số người được huấn luyện: ${N('ftr')} người.`],[`3. 消火・避難訓練：${N('drill')}回、自主点検：${N('fchk')}回`,`3. Thực tập phương án chữa cháy: ${N('drill')} lần; tự kiểm tra an toàn PCCC: ${N('fchk')} lần.`],[`4. 火災・爆発：${N('fire')}件`,`4. Số vụ cháy, nổ: ${N('fire')} vụ.`],[`5. 消防設備：${V('eq')}`,`5. Phương tiện PCCC: ${V('eq')}.`]]},
+{id:'r9',n:'9',tab:'#9 賃金・テト賞与',tabV:'#9 Lương, thưởng Tết',t:'賃金・2027年テト賞与の状況の報告',tv:'Báo cáo tình hình tiền lương năm 2026 và thưởng Tết Nguyên đán 2027',to:['省・市の内務局','Sở Nội vụ'],basis:['内務省 公文12421/BNV-CTL&BHXH、各省・市の内務局の通知','Công văn số 12421/BNV-CTL&BHXH của Bộ Nội vụ; văn bản của Sở Nội vụ'],
+ keys:['wage','max','min','owe','tavg','tmax','tmin','tday'],out:['wage','max','min','owe','tavg','tmax','tmin','tday'],
+ m:{ok:0,ja:'省・市の内務局の通知に従います（オンラインのフォーム、メール、公文書など地域で異なる）。公文書を求められたら③で作れます。',vi:'Theo văn bản của Sở Nội vụ (biểu mẫu trực tuyến, email hoặc công văn tùy địa phương). Nếu cần công văn, lập ở bước ③.'},
+ body:(V,N,C,r,Dt)=>[[`1. 2026年の賃金：平均 月 ${N('wage',1)}、最高 ${N('max',1)}、最低 ${N('min',1)}`,`1. Tiền lương năm 2026: bình quân ${N('wage',1)}/tháng; cao nhất ${N('max',1)}/tháng; thấp nhất ${N('min',1)}/tháng.`],[`2. 未払い賃金：${V('owe')}`,`2. Tình hình nợ lương: ${V('owe')}.`],[`3. 2027年テト賞与の予定：平均 ${N('tavg',1)}、最高 ${N('tmax',1)}、最低 ${N('tmin',1)}`,`3. Dự kiến thưởng Tết Nguyên đán 2027: bình quân ${N('tavg',1)}; cao nhất ${N('tmax',1)}; thấp nhất ${N('tmin',1)}.`],[`4. 支払予定日：${Dt('tday',0)}`,`4. Thời gian dự kiến chi thưởng: ${Dt('tday',1)}.`]]}];
+// ---- cross-report checks
+const X=[
+{k:['indef','fixed','begin','inc','dec'],ok:r=>num(r.indef)+num(r.fixed)===E(r),ja:r=>`契約の内訳の合計（${num(r.indef)+num(r.fixed)}人）が年末の人数（${E(r)}人）と合いません。`,vi:r=>`Tổng theo loại HĐLĐ (${num(r.indef)+num(r.fixed)}) không khớp số cuối kỳ (${E(r)}).`},
+{k:['female'],ok:r=>num(r.female)<=E(r),ja:()=>'女性の人数が年末の人数を超えています。',vi:()=>'Số lao động nữ vượt tổng số cuối kỳ.'},
+{k:['si'],ok:r=>num(r.si)<=E(r),ja:()=>'社会保険の加入者が年末の人数を超えています。',vi:()=>'Số tham gia BHXH vượt tổng số cuối kỳ.'},
+{k:['ui','si'],ok:r=>num(r.ui)<=num(r.si),ja:()=>'失業保険の加入者が社会保険の加入者より多くなっています。',vi:()=>'Số tham gia BHTN nhiều hơn số tham gia BHXH.'},
+{k:['train'],ok:r=>num(r.train)>=E(r),ja:r=>`安全衛生研修を受けていない人がいます（${E(r)-num(r.train)}人）。研修の記録を確認してください。`,vi:r=>`Còn ${E(r)-num(r.train)} người chưa được huấn luyện ATVSLĐ.`},
+{k:['hc','g12','g3','g45'],ok:r=>num(r.g12)+num(r.g3)+num(r.g45)===num(r.hc),ja:r=>`健康区分の合計（${num(r.g12)+num(r.g3)+num(r.g45)}人）が受診者数（${num(r.hc)}人）と合いません。`,vi:r=>`Tổng phân loại sức khỏe (${num(r.g12)+num(r.g3)+num(r.g45)}) không khớp số người khám (${num(r.hc)}).`},
+{k:['hc'],ok:r=>num(r.hc)<=E(r),ja:()=>'健康診断の受診者が年末の人数を超えています。',vi:()=>'Số người khám sức khỏe vượt tổng số cuối kỳ.'},
+{k:['acc','vic'],ok:r=>num(r.vic)>=num(r.acc),ja:()=>'被災者の人数が労災の件数より少なくなっています。',vi:()=>'Số người bị nạn ít hơn số vụ.'},
+{k:['dead','heavy','vic'],ok:r=>num(r.dead)+num(r.heavy)<=num(r.vic),ja:()=>'死亡と重傷の合計が被災者の人数を超えています。',vi:()=>'Tổng chết và bị thương nặng vượt số người bị nạn.'},
+{k:['minc','mdec'],c:'c50',ok:r=>num(r.minc)>=50||num(r.mdec)>=50,ja:()=>'月の増減がどちらも50人未満です。#2の届出が必要か確認してください。',vi:()=>'Biến động trong tháng dưới 50 người. Kiểm tra lại có cần thông báo #2.'},
+{k:['min'],ok:r=>num(r.min)>=5310000,ja:()=>'賃金の最低額が、2026年の第1地域の最低賃金（5,310,000ドン、政令293/2025）を下回っています。自社の地域の額（第2地域4,730,000・第3地域4,140,000・第4地域3,700,000ドン）以上か確認してください。',vi:()=>'Lương thấp nhất dưới mức tối thiểu vùng I năm 2026 (5.310.000 đồng, NĐ 293/2025). Kiểm tra có đạt mức của vùng mình không (vùng II 4.730.000, vùng III 4.140.000, vùng IV 3.700.000 đồng).'},
+{k:['tday'],ok:r=>!r.tday||r.tday<='2027-02-05',ja:()=>'テト賞与の支払予定がテト（2027年2月6日）より後です。',vi:()=>'Ngày chi thưởng sau Tết (06/02/2027).'},
+{k:['drill'],c:'cFire',ok:r=>num(r.drill)>=1,ja:()=>'消火・避難訓練が0回です。訓練の記録を確認してください。',vi:()=>'Chưa thực tập phương án chữa cháy.'}];
+const cond=c=>!c||$(c)?.checked;
+const fails=keys=>X.filter(x=>cond(x.c)&&(!keys||x.k.some(k=>keys.includes(k)))&&!x.ok(S));
+const rep=d=>(window.REP26||[]).find(x=>x.n===d.n);
+const applies=d=>{const r=rep(d);return!r||r.who==='all'||$(r.who)?.checked};
+let step=1,cur=0,view='pair',editing=false,DL=null;
+const FMT={placeV:'Đà Nẵng',placeJ:'ダナン',no:'01/2026',role:'GIÁM ĐỐC',roleJ:'社長',jaRef:false};
+const EDITED={};
+let HOW={};try{HOW=JSON.parse(localStorage.getItem('rep26-how')||'{}')}catch(e){}
+const today=new Date();
+const fmtN=(x,vi)=>Number(x).toLocaleString(vi?'vi-VN':'ja-JP');
+const lab=k=>k[0]==='@'?L(CMP[k.slice(1)][0],CMP[k.slice(1)][1]):L(F[k][0],F[k][1]);
+const inp=(k,pre)=>{const f=F[k],id=`${pre}-${k}`,t=f[3];return`<label for="${id}">${esc(L(f[0],f[1]))}</label>`+(t==='sel'?`<select id="${id}" data-k="${k}">${f[4].map(o=>`<option ${S[k]===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`:`<input id="${id}" data-k="${k}" ${t==='date'?'type="date"':t==='num'?'inputmode="numeric"':''} value="${esc(S[k])}">`)};
+// ---- step 1
+function drawStep1(){
+ $('groups').innerHTML=G.map(g=>`<fieldset class="grp${cond(g[3])?'':' off'}" style="margin:0"><h3>${esc(L(g[1],g[2]))}</h3><div class="for">${L('使う報告：','Dùng cho: ')}${esc(L(g[5],g[6]))}${cond(g[3])?'':L('（自社は対象外）',' (không áp dụng)')}</div>${g[4].map(k=>inp(k,'s1')).join('')}${g[0]==='emp'?`<div class="calc" id="endcalc"></div>`:''}${g[0]==='ui'?`<div class="calc" id="noucalc"></div>`:''}</fieldset>`).join('');
+ drawX()}
+function drawX(){const f=fails();
+ if($('endcalc'))$('endcalc').textContent=L(`年末の人数（自動計算）：${E(S)}人`,`Số lao động cuối kỳ (tự tính): ${E(S)} người`);
+ if($('noucalc'))$('noucalc').textContent=L(`未加入の人数（自動計算）：${E(S)-num(S.ui)}人`,`Số người chưa tham gia (tự tính): ${E(S)-num(S.ui)} người`);
+ $('xbox').innerHTML=`<h3>${L('報告どうしの食い違いチェック','Kiểm tra số liệu giữa các báo cáo')}</h3>`+(f.length?`<ul>${f.map(x=>`<li class="ng">${esc(L(x.ja(S),x.vi(S)))}</li>`).join('')}</ul>`:`<p class="okm" style="margin:0">${L('食い違いはありません。','Không có số liệu mâu thuẫn.')}</p>`)+
+ `<p class="shared">${L('年末の人数（#1・#3・#5・#7）、労災の件数（#3・#4）、健康診断と職業病（#3・#5）、平均賃金（#1・#9）は同じ入力から作るので、報告ごとにずれることはありません。入力はこのブラウザに保存されます。','Số lao động cuối kỳ (#1, #3, #5, #7), số vụ TNLĐ (#3, #4), khám sức khỏe và BNN (#3, #5), lương bình quân (#1, #9) dùng chung một ô nhập nên luôn khớp. Dữ liệu được lưu trên trình duyệt này.')}</p>`}
+// ---- step 2
+const valOf=k=>{if(k[0]==='@')return String(CMP[k.slice(1)][2](S));return S[k]??''};
+const showV=k=>{const v=valOf(k),t=k[0]==='@'?'num':F[k][3];if(v==='')return'';if(t==='num')return fmtN(num(v),lang==='vi');if(t==='date'){const[y,m,d]=v.split('-');return`${d}/${m}/${y}`}return v};
+const copyV=k=>{const v=valOf(k),t=k[0]==='@'?'num':F[k][3];if(t==='num')return String(num(v));if(t==='date'){const[y,m,d]=v.split('-');return`${d}/${m}/${y}`}return v};
+function tabsHtml(){return D.map((d,i)=>`<button role="tab" type="button" data-i="${i}" aria-selected="${i===cur}">${esc(L(d.tab,d.tabV))}${applies(d)?'':L('（対象外）',' (không áp dụng)')}</button>`).join('')}
+function drawStep2(){const d=D[cur],r=rep(d),h=HOW[d.id]||{};$('gtabs2').innerHTML=tabsHtml();
+ const fl=fails(d.out.filter(k=>k[0]!=='@').concat(d.out.includes('@end')?['begin','inc','dec']:[]));
+ let dl='';if(r){if(r.d){const x=Math.round((new Date(r.d+'T00:00:00')-new Date(today.getFullYear(),today.getMonth(),today.getDate()))/864e5),[y,m,dd]=r.d.split('-');dl=L(`期限 ${y}年${+m}月${+dd}日・`,`Hạn ${dd}/${m}/${y} · `)+(x<0?L(`${-x}日過ぎています`,`đã quá ${-x} ngày`):L(`あと${x}日`,`còn ${x} ngày`))}else dl=L('期限は省・市の通知で確認','Hạn theo văn bản địa phương')}
+ const opts=[['','未記入','Chưa ghi'],['online','オンライン窓口','Cổng trực tuyến'],['paper','紙で持参・郵送','Nộp giấy, bưu điện'],['mail','メール','Email'],['other','その他','Khác']];
+ $('r2').innerHTML=`${applies(d)?'':`<div class="na-note">${L('上の「自社に当てはまるもの」の設定では、この報告は対象外です。','Theo điều kiện đã chọn ở trên, báo cáo này không áp dụng.')}</div>`}
+ <div class="rhead"><div><h3>${esc(L(d.t,d.tv))}</h3><div class="sub">${esc(L(d.tv,d.t))}</div></div><div class="dl">${esc(dl)}</div></div>
+ <div class="p2"><div>
+ <div class="gbar"><b style="font-size:16px">${L('国の様式に写す数字','Số liệu nhập vào biểu mẫu')}</b><button class="btn ghost" type="button" id="cpAll">${L('すべてコピー（表計算に貼れる形）','Sao chép tất cả (dán vào bảng tính)')}</button><span id="gmsg2" aria-live="polite" style="font-size:14px;color:var(--sub)"></span></div>
+ <table class="vt"><thead><tr><th>${L('項目','Mục')}</th><th style="text-align:right">${L('値','Giá trị')}</th><th class="b"></th></tr></thead><tbody>${d.out.map(k=>{const v=showV(k);return`<tr><td>${esc(lab(k))}<span class="sublab">${esc(lang==='vi'?(k[0]==='@'?CMP[k.slice(1)][0]:F[k][0]):(k[0]==='@'?CMP[k.slice(1)][1]:F[k][1]))}</span></td><td class="v${v?'':' e'}">${v?esc(v):L('未入力','Chưa nhập')}</td><td class="b"><button type="button" class="cpy" data-c="${esc(k)}">${L('コピー','Chép')}</button></td></tr>`}).join('')}</tbody></table>
+ ${fl.length?`<div class="xbox" style="margin-top:12px;background:var(--redbg)"><ul style="margin:0">${fl.map(x=>`<li class="ng">${esc(L(x.ja(S),x.vi(S)))}</li>`).join('')}</ul></div>`:''}
+ <p class="ghint">${L('数字を直すときは①に戻ります。項目は国の様式の主な欄です。スタッフの控えと照らして、欄の名前・順番を実物に合わせていきます。','Muốn sửa số liệu, quay lại bước ①. Các mục là những ô chính của biểu mẫu; sẽ đối chiếu với bản lưu của nhân viên để khớp tên và thứ tự ô.')}</p>
+ </div><div>
+ <div class="how"><h4>${L('提出の方法','Cách nộp')}<span class="badge ${d.m.ok?'ok':'tbc'}">${d.m.ok?L('調べて確認済み','Đã xác minh'):L('スタッフに確認中','Đang xác nhận với nhân viên')}</span></h4>
+ <p><b>${L('提出先：','Nơi nộp: ')}</b>${esc(L(d.to[0],d.to[1]))}</p><p>${esc(L(d.m.ja,d.m.vi))}</p>${d.m.url?`<p><a href="${esc(d.m.url)}">${esc(d.m.url)}</a></p>`:''}
+ <p><b>${L('根拠：','Căn cứ: ')}</b>${esc(L(d.basis[0],d.basis[1]))}</p></div>
+ <div class="how"><h4>${L('今年の提出の記録（スタッフ記入）','Ghi lại việc nộp năm nay (nhân viên điền)')}</h4>
+ <p class="ghint" style="margin:0 0 4px">${L('実際の出し方を残すと、次回からこの画面の「提出の方法」を確かな内容に直せます。','Ghi lại cách nộp thực tế để lần sau cập nhật phần "Cách nộp" cho chính xác.')}</p>
+ <div class="row"><label>${L('出し方','Hình thức nộp')}<select data-h="how">${opts.map(o=>`<option value="${o[0]}" ${h.how===o[0]?'selected':''}>${L(o[1],o[2])}</option>`).join('')}</select></label>
+ <label>${L('提出日','Ngày nộp')}<input type="date" data-h="date" value="${esc(h.date||'')}"></label></div>
+ <label>${L('窓口のURL・ログイン方法','Địa chỉ cổng, cách đăng nhập')}<input data-h="url" value="${esc(h.url||'')}" placeholder="${L('例：dichvucong.gov.vn／デジタル署名','VD: dichvucong.gov.vn / chữ ký số')}"></label>
+ <label>${L('受付番号・控えの保存先','Mã tiếp nhận, nơi lưu bản lưu')}<input data-h="memo" value="${esc(h.memo||'')}"></label>
+ </div>
+ <button type="button" class="btn ghost" id="to3">${L('この報告の書類を作る（③）','Lập văn bản cho báo cáo này (③)')}</button>
+ </div></div>`}
+// ---- step 3 (document maker)
+function rows(mode){const d=D[cur],raw=S;const mk=(s,e)=>mode==='pair'?`<mark${e?' class="empty"':''}>${s}</mark>`:(e?`<span class="empty">${s}</span>`:s);
+ const V=k=>raw[k]?mk(esc(raw[k])):mk(mode==='pair'?'【　】':'..........',1);let vi=false;
+ const N=(k,u)=>raw[k]===''?mk('...',1):mk(fmtN(num(raw[k]),vi)+(u?(vi?' đồng':'ドン'):''));const C=x=>mk(fmtN(x,vi));
+ const Dt=(k,isV)=>{const s=raw[k];if(!s)return mk('...',1);const[y,m,dd]=s.split('-');return mk(isV?`${dd}/${m}/${y}`:`${y}年${+m}月${+dd}日`)};
+ vi=false;const bj=d.body(V,N,C,raw,Dt);vi=true;const bv=d.body(V,N,C,raw,Dt);
+ const out=[[esc(d.t),esc(d.tv),1],[`宛先：${esc(S.prov)} ${esc(d.to[0])}`,`Kính gửi: ${esc(d.to[1])} ${esc(S.prov)}`],[`根拠：${esc(d.basis[0])}。${V('co')}は次のとおり報告します。`,`Căn cứ ${esc(d.basis[1])}, ${V('coV')} báo cáo như sau:`]];
+ bj.forEach((r,i)=>out.push([r[0],bv[i][1]]));out.push([`担当：${V('tel')}。上記の内容に相違ありません。`,`Người liên hệ: ${V('tel')}. Doanh nghiệp cam kết các thông tin trên là đúng sự thật.`]);return out}
+const strip=h=>{const t=document.createElement('div');t.innerHTML=h;return t.textContent};
+let plainJa='',plainVi='',plainBoth='';
+function form(){editing=false;const d=D[cur];$('gtabs').innerHTML=tabsHtml();$('gftitle').textContent=L(d.t,d.tv);$('gfdesc').textContent=L(`提出先：${d.to[0]}`,`Nơi nộp: ${d.to[1]}`);$('gfields').innerHTML=d.keys.map(k=>inp(k,'s3')).join('');render3()}
+function render3(){const d=D[cur],r=rows('pair');
+ $('gdoc').innerHTML=r.map(x=>{const a=`<td>${x[0]}</td>`,b=`<td class="vi">${x[1]}</td>`;return`<tr${x[2]?' class="t"':''}>${lang==='vi'?b+a:a+b}</tr>`}).join('');
+ plainJa=r.map(x=>strip(x[0])).join('\n');plainVi=r.map(x=>strip(x[1])).join('\n');plainBoth=r.map(x=>strip(x[0])+'\t'+strip(x[1])).join('\n');
+ const fl=fails(d.keys);$('gcheck').innerHTML=fl.length?fl.map(x=>`<div class="gchk ng">${esc(L(x.ja(S),x.vi(S)))}</div>`).join(''):`<div class="gchk ok">${L('食い違いはありません。','Không có số liệu mâu thuẫn.')}</div>`;
+ const rr=rep(d),notes=[L(`根拠：${d.basis[0]}`,`Căn cứ: ${d.basis[1]}`)];if(rr&&rr.note)notes.push(L(rr.note,rr.noteV));if(rr&&rr.fix)notes.push(L('注意：'+rr.fix,'Lưu ý: '+rr.fixV));
+ $('gnotes').innerHTML=notes.map(n=>`<li>${esc(n)}</li>`).join('');renderA4()}
+function signBlock(isVi){const d=D[cur];return`<div class="sgs"><div class="nr"><b><i>${isVi?'Nơi nhận:':'送付先：'}</i></b><span>- ${esc(isVi?`${d.to[1]} ${S.prov}`:`${S.prov} ${d.to[0]}`)};</span><span>- ${isVi?'Lưu: VT, HCNS.':'保管：総務・人事'}</span></div><div class="sg"><b>${isVi?'TM. CÔNG TY':'会社を代表して'}</b><b>${esc(isVi?FMT.role:FMT.roleJ)}</b><i>${isVi?'(Ký, ghi rõ họ tên, đóng dấu)':'（署名・氏名・社印）'}</i><span class="nm">${esc(S.rep)}</span></div></div>`}
+function a4(isVi){const r=rows('a4'),i=isVi?1:0,co=isVi?S.coV:S.co,ab=(String(S.co).split(' ')[0]||'CTY').toUpperCase();
+ const dl=isVi?`${FMT.placeV}, ngày ${String(today.getDate()).padStart(2,'0')} tháng ${String(today.getMonth()+1).padStart(2,'0')} năm ${today.getFullYear()}`:`${FMT.placeJ}、${today.getFullYear()}年${today.getMonth()+1}月${today.getDate()}日`;
+ const head=`<div class="hd"><div class="l"><b class="u">${esc(co)}</b><span class="rule"></span><span>${isVi?'Số':'番号'}: ${esc(FMT.no)}/BC-${esc(ab)}</span></div><div class="q"><b class="u">${isVi?'CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM':'ベトナム社会主義共和国'}</b><b class="tn">${isVi?'Độc lập - Tự do - Hạnh phúc':'独立・自由・幸福'}</b><p class="dt">${dl}</p></div></div>`;
+ return`<article class="a4" lang="${isVi?'vi':'ja'}">${head}<h3>${strip(r[0][i])}</h3>${r.slice(1).map((x,k)=>`<p${k===0?' class="cc"':''}>${x[i]}</p>`).join('')}${signBlock(isVi)}</article>`}
+function renderA4(){if(view!=='a4'){$('a4box').hidden=true;$('pairbox').hidden=false;return}$('a4box').hidden=false;$('pairbox').hidden=true;if(editing)return setEditUI();
+ $('a4pages').innerHTML=EDITED[D[cur].id]||(a4(true)+(FMT.jaRef?`<p class="refl">${L('参考：日本語訳（同じ書式）','Tham khảo: bản dịch tiếng Nhật (cùng thể thức)')}</p>`+a4(false):''));setEditUI()}
+function setEditUI(){const id=D[cur].id;$('bEdit').hidden=editing;$('bOk').hidden=!editing;$('bCancel').hidden=!editing;$('bReset').hidden=editing||!EDITED[id];
+ $('a4state').textContent=editing?L('編集中：書類の文字を直接書き換えられます','Đang chỉnh sửa: có thể sửa trực tiếp trên văn bản'):EDITED[id]?L('確定済み：入力欄を変えても、この書類は変わりません','Đã chốt: thay đổi ô nhập không làm thay đổi văn bản này'):L('入力欄の内容から自動で作っています','Văn bản được tạo tự động từ ô nhập');
+ document.querySelectorAll('#a4pages .a4').forEach(a=>{a.contentEditable=editing?'true':'false';a.classList.toggle('editing',editing)})}
+const xe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function wrun(t,o,j){return`<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="${j?'MS Mincho':'Times New Roman'}"/>${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}${o.u?'<w:u w:val="single"/>':''}<w:sz w:val="${o.sz||26}"/><w:szCs w:val="${o.sz||26}"/></w:rPr><w:t xml:space="preserve">${xe(t)}</w:t></w:r>`}
+function wpara(t,o,j){return`<w:p><w:pPr><w:spacing w:before="${o.before||0}" w:after="${o.after==null?60:o.after}" w:line="${o.line||276}" w:lineRule="auto"/><w:jc w:val="${o.al||'both'}"/></w:pPr>${t?wrun(t,o,j):''}</w:p>`}
+function wtable(cols,w){const nb='<w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(k=>`<w:${k} w:val="nil"/>`).join('')+'</w:tblBorders>';return`<w:tbl><w:tblPr><w:tblW w:w="${w.reduce((a,b)=>a+b,0)}" w:type="dxa"/>${nb}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${w.map(x=>`<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid><w:tr>${cols.map((c,i)=>`<w:tc><w:tcPr><w:tcW w:w="${w[i]}" w:type="dxa"/></w:tcPr>${c||'<w:p/>'}</w:tc>`).join('')}</w:tr></w:tbl>`}
+const TW=9355;
+function lines(el,j,al){return[...el.children].filter(c=>!c.classList.contains('rule')).map(c=>{const t=c.textContent.trim();if(!t)return'';const o={al:al||'center',after:20};if(c.tagName==='B')o.b=true;if(c.tagName==='I'||c.classList.contains('dt'))o.i=true;if(c.classList.contains('tn'))o.u=true;if(c.classList.contains('u'))o.sz=24;if(c.classList.contains('dt'))o.before=160;if(c.classList.contains('nm')){o.b=true;o.before=1300}if(el.classList.contains('nr')){o.al='left';o.sz=22}return wpara(t,o,j)}).join('')}
+function articleXml(a){const j=a.lang==='ja';let x='';for(const c of a.children){const t=c.textContent.trim();
+ if(c.classList.contains('hd'))x+=wtable([lines(c.querySelector('.l'),j),lines(c.querySelector('.q'),j)],[Math.round(TW*.4),TW-Math.round(TW*.4)]);
+ else if(c.classList.contains('sgs')){const k=[...c.children],cell=e=>e?lines(e,j,e.classList.contains('nr')?'left':'center'):'';x+=wpara('',{after:240},j)+wtable([cell(k[0]),cell(k[1])],[TW/2,TW/2])}
+ else if(c.tagName==='H3')x+=wpara(t.toUpperCase(),{al:'center',b:true,sz:28,before:360,after:280},j);
+ else if(c.tagName==='P')x+=wpara(t,{al:c.classList.contains('cc')?'center':'both',after:100},j)}return x}
+async function loadScript(src){await new Promise((ok,ng)=>{if([...document.scripts].some(s=>s.src===src))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ng(new Error('load'));document.head.appendChild(s)})}
+async function makeDocx(){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+ const body=[...document.querySelectorAll('#a4pages .a4')].map(articleXml).join('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
+ const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1247" w:right="850" w:bottom="1247" w:left="1701" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+ const z=new JSZip();
+ z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+ z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+ z.file('word/document.xml',doc);return z.generateAsync({type:'blob'})}
+async function makePdf(){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+ const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'});let first=true;
+ for(const a of document.querySelectorAll('#a4pages .a4')){const cv=await html2canvas(a,{scale:2,backgroundColor:'#ffffff'});const pH=Math.round(cv.width*297/210);
+  for(let y=0;y<cv.height-4;y+=pH){const h=Math.min(pH,cv.height-y),c=document.createElement('canvas');c.width=cv.width;c.height=pH;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
+   if(!first)pdf.addPage();first=false;pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,210,297)}}
+ return pdf.output('blob')}
+const fname=ext=>L(D[cur].t,D[cur].tv).replace(/[^\p{L}\p{N} ._-]/gu,' ').replace(/\s+/g,' ').trim()+'.'+ext;
+
+// ---- navigation
+function show(){[1,2,3].forEach(i=>{$('p'+i).hidden=step!==i;$('s'+i).setAttribute('aria-selected',step===i)});if(step===1)drawStep1();else if(step===2)drawStep2();else form()}
+function setLang(l){lang=l;$('gJa').setAttribute('aria-pressed',l==='ja');$('gVi').setAttribute('aria-pressed',l==='vi');$('th1').textContent=l==='vi'?'Tiếng Việt':'日本語';$('th2').textContent=l==='vi'?'Tiếng Nhật':'Tiếng Việt';
+ $('gh2').textContent=L('提出の準備','Chuẩn bị nộp báo cáo');$('glead').textContent=L('多くの報告は、国のオンライン窓口の決まった欄に数字を入れて出します。①で会社のデータを1回入れると、②で報告ごとに入力欄へ写す数字と提出方法がそろいます。文書が必要なときだけ③で作ります。','Phần lớn báo cáo được nộp bằng cách nhập số liệu vào biểu mẫu trên cổng trực tuyến. Nhập dữ liệu công ty 1 lần ở bước ①, bước ② hiển thị số liệu cần nhập và cách nộp từng báo cáo. Chỉ lập văn bản ở bước ③ khi cần.');
+ document.querySelectorAll('#gen [data-ja]').forEach(e=>e.textContent=L(e.dataset.ja,e.dataset.vi));show()}
+window.genSetLang=setLang;
+$('gJa').addEventListener('click',()=>window.setLang26('ja'));$('gVi').addEventListener('click',()=>window.setLang26('vi'));
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;step=+b.id.slice(1);show()});
+$('gen').addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t&&t.closest('.gtabs')){cur=+t.dataset.i;step===2?drawStep2():form();return}
+ const c=e.target.closest('.cpy');if(c){cp(copyV(c.dataset.c),'gmsg2');return}
+ if(e.target.id==='cpAll'){cp(D[cur].out.map(k=>lab(k)+'\t'+copyV(k)).join('\n'),'gmsg2');return}
+ if(e.target.id==='to3'){step=3;show();$('gen').scrollIntoView({behavior:'smooth'})}});
+$('gen').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){S[k]=e.target.value;save();if(step===1)drawX();else if(step===3)render3();return}
+ const h=e.target.dataset.h;if(h){const id=D[cur].id;HOW[id]=HOW[id]||{};HOW[id][h]=e.target.value;try{localStorage.setItem('rep26-how',JSON.stringify(HOW))}catch(x){}}});
+const cp=async(t,where)=>{const m=$(where||'gmsg');try{await navigator.clipboard.writeText(t);m.textContent=L('コピーしました','Đã sao chép')}catch(e){m.textContent=L('コピーできませんでした','Không sao chép được')}};
+$('cpJa').addEventListener('click',()=>cp(plainJa));$('cpVi').addEventListener('click',()=>cp(plainVi));$('cpBoth').addEventListener('click',()=>cp(plainBoth));
+const setView=v=>{view=v;$('vPair').setAttribute('aria-pressed',v==='pair');$('vA4').setAttribute('aria-pressed',v==='a4');editing=false;renderA4()};
+$('vPair').addEventListener('click',()=>setView('pair'));$('vA4').addEventListener('click',()=>setView('a4'));
+for(const[id,k]of[['fPlaceV','placeV'],['fPlaceJ','placeJ'],['fNo','no'],['fRole','role'],['fRoleJ','roleJ']])$(id).addEventListener('input',e=>{FMT[k]=e.target.value;if(!EDITED[D[cur].id])renderA4()});
+$('fJa').addEventListener('change',e=>{FMT.jaRef=e.target.checked;renderA4()});
+const pages=$('a4pages');
+const confirmEdit=()=>{if(!editing)return;pages.querySelectorAll('[contenteditable]').forEach(x=>{x.removeAttribute('contenteditable');x.classList.remove('editing')});EDITED[D[cur].id]=pages.innerHTML;editing=false;renderA4()};
+$('bEdit').addEventListener('click',()=>{editing=true;setEditUI();pages.querySelector('.a4')?.focus()});
+$('bOk').addEventListener('click',confirmEdit);$('bCancel').addEventListener('click',()=>{editing=false;renderA4()});
+$('bReset').addEventListener('click',()=>{delete EDITED[D[cur].id];renderA4()});
+pages.addEventListener('paste',e=>{if(!editing)return;e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'))});
+async function doDl(kind){confirmEdit();const m=$('dlmsg');if(!DL){m.textContent=L('この画面ではダウンロードできません。claude.aiでこのページを開いてください。','Không tải được trong màn hình này. Vui lòng mở trang trên claude.ai.');return}
+ m.textContent=L('ファイルを作っています…','Đang tạo tệp…');
+ try{const blob=kind==='docx'?await makeDocx():await makePdf();m.textContent='';await DL.save({filename:fname(kind),data:blob});m.textContent=L('保存しました','Đã lưu')}
+ catch(err){const c=err&&err.code;m.textContent=c==='declined'?L('保存を取りやめました','Đã hủy lưu'):c==='rate_limited'?L('少し待ってからもう一度押してください','Vui lòng đợi một chút rồi thử lại'):c==='host_unavailable'?L('このアプリでは保存できません。ブラウザかパソコンで開いてください。','Ứng dụng này không lưu được tệp. Vui lòng mở bằng trình duyệt hoặc máy tính.'):L('ファイルを作れませんでした。もう一度お試しください。','Không tạo được tệp. Vui lòng thử lại.')}}
+$('bDocx').addEventListener('click',()=>doDl('docx'));$('bPdf').addEventListener('click',()=>doDl('pdf'));
+document.addEventListener('click',e=>{const b=e.target.closest('.mkbtn');if(!b)return;const i=D.findIndex(d=>d.n===b.dataset.mk);if(i<0)return;cur=i;step=2;show();$('gen').scrollIntoView({behavior:'smooth'})});
+document.addEventListener('change',e=>{if(['cOut','cFire','c50'].includes(e.target.id))show()});
+(async()=>{try{DL=await self.claude?.use?.('downloads')}catch(e){DL=null}if(!DL)DL={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}};if(DL){$('bDocx').hidden=false;$('bPdf').hidden=false}else $('dlmsg').textContent=L('Word・PDFのダウンロードは、claude.aiでこのページを開くと使えます。','Tải Word/PDF khả dụng khi mở trang trên claude.ai.')})();
+}
+</script>
+
+
+<section class="notes">
+<h2 data-ja="スタッフのリストから直したところ" data-vi="Những điểm đã chỉnh so với danh sách của nhân viên"></h2>
+<ol>
+<li data-jah="&lt;b&gt;10番は4番と同じ報告で、期限の年が誤り&lt;/b&gt;です。「2026年の労働災害の報告」の期限は2027年1月10日より前で、4番の年次集計報告と1本にまとめました。" data-vih="&lt;b&gt;Mục 10 trùng với mục 4, và năm của thời hạn bị ghi sai.&lt;/b&gt; Báo cáo tai nạn lao động năm 2026 có hạn trước ngày 10/01/2027, nên đã gộp với báo cáo tổng hợp số 4."></li>
+<li data-jah="&lt;b&gt;1番と2番は、同じ様式（01/PLI）の報告&lt;/b&gt;として出す可能性が高いです。「50人以上の増減」は、毎月の労働者の変動を雇用サービスセンターに届ける別の手続きの条件です。どちらに当たるか、地元の内務局の案内で確認してください。" data-vih="&lt;b&gt;Mục 1 và mục 2 nhiều khả năng là cùng một mẫu (01/PLI).&lt;/b&gt; Điều kiện &quot;tăng/giảm từ 50 người&quot; thuộc một thủ tục khác: thông báo biến động lao động hằng tháng cho Trung tâm Dịch vụ việc làm. Hãy kiểm tra hướng dẫn của Sở Nội vụ địa phương."></li>
+<li data-jah="&lt;b&gt;5番は「下半期」ではなく年次の報告&lt;/b&gt;です。上半期分（7月5日まで）と年次分（1月10日まで）の2回で、今回出すのは2026年の年次分です。" data-vih="&lt;b&gt;Mục 5 là báo cáo năm, không phải &quot;6 tháng cuối năm&quot;.&lt;/b&gt; Có 2 kỳ: 6 tháng đầu năm (trước 05/7) và cả năm (trước 10/01). Lần này nộp báo cáo năm 2026."></li>
+<li data-jah="&lt;b&gt;6番は、労働者派遣の許可を持つ会社だけ&lt;/b&gt;の報告です。一般の会社は出す必要がありません。" data-vih="&lt;b&gt;Mục 6 chỉ dành cho doanh nghiệp có giấy phép cho thuê lại lao động.&lt;/b&gt; Doanh nghiệp thông thường không phải nộp."></li>
+<li data-jah="&lt;b&gt;8番の消防報告は、法令で決まった対象施設だけ&lt;/b&gt;です。上半期分は6月15日まで、下半期分は12月15日までの年2回です。" data-vih="&lt;b&gt;Báo cáo PCCC (mục 8) chỉ áp dụng cho cơ sở thuộc danh mục theo quy định.&lt;/b&gt; Nộp 2 lần/năm: 6 tháng đầu trước 15/6, 6 tháng cuối trước 15/12."></li>
+<li data-jah="&lt;b&gt;9番の賃金・テト賞与の報告は、省・市ごとに期限が違います&lt;/b&gt;。内務省は各省の内務局に、2026年11月25日までの集計を求めました。会社への期限はそれより前のことが多いので、地元の内務局の通知を確認してください。" data-vih="&lt;b&gt;Hạn báo cáo tiền lương, thưởng Tết (mục 9) khác nhau theo tỉnh/thành phố.&lt;/b&gt; Bộ Nội vụ yêu cầu Sở Nội vụ các tỉnh tổng hợp trước ngày 25/11/2026. Hạn đối với doanh nghiệp thường sớm hơn, hãy kiểm tra văn bản của Sở Nội vụ địa phương."></li>
+</ol>
+</section>
+<p class="foot" id="foot"></p>
+</main>
+
+<script>
+{
+const R=[
+{n:'1',t:'労働者の使用状況報告（2026年下半期・年次）',vn:'Báo cáo tình hình sử dụng lao động 6 tháng cuối năm 2026',d:'2026-12-05',to:'内務局（Sở Nội vụ）。国の公共サービスポータルでオンライン提出',toV:'Sở Nội vụ; nộp trực tuyến qua Cổng Dịch vụ công quốc gia',basis:'労働法典2019 第12条、政令145/2020 第4条（様式01/PLI）',basisV:'Điều 12 Bộ luật Lao động 2019; Điều 4 Nghị định 145/2020/NĐ-CP (Mẫu số 01/PLI)',who:'all',src:[['thue.man.net.vn','https://thue.man.net.vn/en/?p=8216'],['lsvn.vn','https://lsvn.vn/ha-noi-chot-han-bao-cao-tinh-hinh-su-dung-lao-dong-nam-2026-a182784.html']],note:'12月5日は土曜日。実質は12月4日（金）まで',noteV:'Ngày 05/12 là thứ Bảy, thực tế nên nộp trước thứ Sáu 04/12'},
+{n:'2',t:'労働者の変動の届出（50人以上の増減）',vn:'Thông báo tình hình biến động lao động',d:'2026-12-05',to:'雇用サービスセンター（Trung tâm Dịch vụ việc làm）',toV:'Trung tâm Dịch vụ việc làm',basis:'旧通達28/2015/TT-BLĐTBXH 第16条（後継規定を要確認）',basisV:'Điều 16 Thông tư 28/2015/TT-BLĐTBXH cũ (cần xác nhận quy định thay thế)',who:'c50',src:[['thuvienphapluat.vn','https://thuvienphapluat.vn/hoi-dap-phap-luat/lich-nop-thong-bao-tinh-hinh-bien-dong-lao-dong-thang-122025-khi-nao-138072896.html']],fix:'1番と同じ様式で出す運用の地域もある。期限・提出先は地元の案内で要確認',fixV:'Một số địa phương cho nộp chung mẫu với báo cáo số 1. Kiểm tra hạn và nơi nộp theo hướng dẫn địa phương'},
+{n:'3',t:'労働安全衛生（ATVSLĐ）の年次報告 2026',vn:'Báo cáo công tác an toàn, vệ sinh lao động năm 2026',d:'2027-01-10',to:'内務局・保健局（Sở Y tế）',toV:'Sở Nội vụ, Sở Y tế',basis:'通達07/2016/TT-BLĐTBXH（付録II）',basisV:'Thông tư 07/2016/TT-BLĐTBXH (Phụ lục II)',who:'all',src:[['jobsgo.vn','https://jobsgo.vn/blog/bao-cao-cong-tac-an-toan-ve-sinh-lao-dong/']]},
+{n:'4',t:'労働災害の年次集計報告 2026',vn:'Báo cáo tổng hợp tình hình tai nạn lao động năm 2026',d:'2027-01-10',to:'内務局',toV:'Sở Nội vụ',basis:'政令39/2016 第24条（付録XII）',basisV:'Điều 24 Nghị định 39/2016/NĐ-CP (Phụ lục XII)',who:'all',src:[['easyhrm.vn','https://easyhrm.vn/tin-tuc/bao-cao-tinh-hinh-tai-nan-lao-dong/']],note:'労働災害が0件でも提出が必要。スタッフのリストの10番もこの報告。1月10日は日曜日のため、実質は1月8日（金）まで',noteV:'Phải nộp kể cả khi không có tai nạn lao động. Mục 10 trong danh sách của nhân viên cũng là báo cáo này. Ngày 10/01 là Chủ nhật, thực tế nên nộp trước thứ Sáu 08/01',merged:'10'},
+{n:'5',t:'労働衛生（医療）の年次報告 2026',vn:'Báo cáo y tế lao động năm 2026',d:'2027-01-10',to:'保健局（Sở Y tế）の指定窓口',toV:'Đơn vị được Sở Y tế giao tiếp nhận',basis:'通達19/2016/TT-BYT',basisV:'Thông tư 19/2016/TT-BYT',who:'all',src:[['ebh.vn','https://ebh.vn/tin-tuc/bao-cao-y-te-lao-dong']],fix:'スタッフのリストでは「下半期」だが、今回出すのは年次の報告',fixV:'Danh sách ghi "6 tháng cuối năm", nhưng lần này nộp báo cáo năm'},
+{n:'6',t:'労働者派遣（cho thuê lại）の年次報告 2026',vn:'Báo cáo tình hình hoạt động cho thuê lại lao động năm 2026',d:'2026-12-20',to:'省・市の人民委員会／内務局',toV:'UBND tỉnh/thành phố / Sở Nội vụ',basis:'政令145/2020 第31条',basisV:'Điều 31 Nghị định 145/2020/NĐ-CP',who:'cOut',src:[['thuvienphapluat.vn','https://thuvienphapluat.vn/lao-dong-tien-luong/nop-bao-cao-tinh-hinh-cho-thue-lai-lao-dong-o-dau-60394.html']],fix:'労働者派遣の許可を持つ会社だけが対象',fixV:'Chỉ áp dụng cho doanh nghiệp có giấy phép cho thuê lại lao động'},
+{n:'7',t:'失業保険の加入状況報告 2026',vn:'Báo cáo tình hình tham gia bảo hiểm thất nghiệp năm 2026',d:'2027-01-15',to:'内務局',toV:'Sở Nội vụ',basis:'政令374/2025 第32条第7項',basisV:'Khoản 7 Điều 32 Nghị định 374/2025/NĐ-CP',who:'all',src:[['dhtaxlaw.com.vn','https://dhtaxlaw.com.vn/bao-cao-tinh-hinh-tham-gia-bhtn-2026-han-nop-va-mau-bao-cao?lang=us']]},
+{n:'8',t:'消防（PCCC）の定期報告（下半期）',vn:'Báo cáo định kỳ công tác phòng cháy, chữa cháy',d:'2026-12-15',to:'消防のデータベース（公安）',toV:'Cơ sở dữ liệu về PCCC (Công an)',basis:'政令105/2025 第14条第2項',basisV:'Khoản 2 Điều 14 Nghị định 105/2025/NĐ-CP',who:'cFire',src:[['thuvienphapluat.vn','https://thuvienphapluat.vn/lao-dong-tien-luong/mau-bao-cao-pccc-6-thang-cuoi-nam-2025-o-dau-52529.html']],fix:'対象施設の一覧に入っている会社だけ',fixV:'Chỉ áp dụng cho cơ sở thuộc danh mục quản lý về PCCC'},
+{n:'9',t:'賃金・未払い賃金・2027年テト賞与の報告',vn:'Báo cáo tình hình tiền lương, nợ lương, thưởng Tết 2027',d:null,to:'各省・市の内務局（通知に従う）',toV:'Sở Nội vụ tỉnh/thành phố (theo văn bản hướng dẫn)',basis:'内務省 公文12421/BNV-CTL&BHXH',basisV:'Công văn 12421/BNV-CTL&BHXH của Bộ Nội vụ',who:'all',src:[['baophapluat.vn','https://baophapluat.vn/yeu-cau-bao-cao-tinh-hinh-luong-thuong-tet-nam-2027-truoc-25-11.html']],fix:'期限は省・市ごと。内務局の集計期限は2026年11月25日',fixV:'Hạn khác nhau theo tỉnh/thành phố. Sở Nội vụ tổng hợp trước ngày 25/11/2026'}];
+window.REP26=R;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang='ja';const L=(j,v)=>lang==='vi'?v:j;
+const today=new Date();today.setHours(0,0,0,0);
+const td=s=>new Date(s+'T00:00:00');
+const md=s=>{const d=td(s);return lang==='vi'?`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`:`${d.getMonth()+1}/${d.getDate()}`};
+const W=()=>lang==='vi'?['CN','T2','T3','T4','T5','T6','T7']:[...'日月火水木金土'];
+let done={};try{done=JSON.parse(localStorage.getItem('rep26-done')||'{}')}catch(e){}
+const applies=r=>r.who==='all'||$(r.who).checked;
+function status(r){if(done[r.n])return['done',L('提出済み','Đã nộp')];if(!r.d)return['soon',L('地元の通知を確認','Xem văn bản địa phương')];const x=Math.round((td(r.d)-today)/864e5);return x<0?['past',L(`期限を${-x}日過ぎています`,`Đã quá hạn ${-x} ngày`)]:x<=7?['soon',L(`あと${x}日`,`Còn ${x} ngày`)]:['ok',L(`あと${x}日`,`Còn ${x} ngày`)]}
+function render(){
+ const act=R.filter(applies),open=act.filter(r=>!done[r.n]),past=open.filter(r=>r.d&&td(r.d)<today),next=open.filter(r=>r.d&&td(r.d)>=today).sort((a,b)=>a.d.localeCompare(b.d))[0];
+ $('ph1').textContent=L('年末〜1月の行政報告10件、いま何が残っているか。','10 báo cáo cuối năm – tháng 1: còn lại những gì?');
+ $('lead').textContent=L(`スタッフから届いた10件を、期限・対象・提出先・根拠で整理しました。重複していた1件（10番）をまとめたので9件です。今日は${today.getFullYear()}年${today.getMonth()+1}月${today.getDate()}日です。`,`Sắp xếp 10 báo cáo do nhân viên gửi theo thời hạn, đối tượng, nơi nộp và căn cứ pháp lý. Gộp 1 mục trùng (mục 10) nên còn 9 báo cáo. Hôm nay là ngày ${String(today.getDate()).padStart(2,'0')}/${String(today.getMonth()+1).padStart(2,'0')}/${today.getFullYear()}.`);
+ const nxt=next?open.filter(r=>r.d===next.d).map(r=>'#'+esc(r.n)).join(' '):'';
+ $('kpis').innerHTML=`<div class="kpi"><b>${act.length}</b><span>${L('自社が対象の報告','Báo cáo áp dụng cho công ty')}</span></div><div class="kpi"><b>${open.length}</b><span>${L('まだ提出済みにしていない','Chưa đánh dấu đã nộp')}</span></div><div class="kpi${past.length?' alert':''}"><b>${past.length}</b><span>${L('期限を過ぎて未チェック','Quá hạn, chưa đánh dấu')}</span></div><div class="kpi"><b>${next?md(next.d):'—'}</b><span>${L('次の期限','Hạn tiếp theo')}${next?L('（'+nxt+'）',' ('+nxt+')'):''}</span></div>`;
+ const a=td('2026-12-01'),b=td('2027-01-20'),span=b-a,pos=d=>((td(d)-a)/span*100).toFixed(2)+'%';
+ const groups={};R.filter(r=>r.d&&applies(r)).forEach(r=>(groups[r.d]=groups[r.d]||[]).push(r));
+ $('axis').innerHTML=Object.keys(groups).sort().map((d,i)=>{const g=groups[d],cls=g.every(r=>done[r.n])?'done':td(d)<today?'past':'';return`<div class="mk ${cls}" style="left:${pos(d)};bottom:${i%2?62:0}px"><span class="lab">${md(d)}${L('（'+W()[td(d).getDay()]+'）',' ('+W()[td(d).getDay()]+')')}</span><span class="ids">${g.map(r=>'#'+r.n).join(' ')}</span><span class="dot"></span></div>`}).join('')+(today>=a&&today<=b?`<div class="today" style="left:${((today-a)/span*100).toFixed(2)}%"><span>${L('今日','Hôm nay')}</span></div>`:'');
+ $('ticks').innerHTML=['2026-12-01','2026-12-15','2027-01-01','2027-01-15'].map(d=>`<span style="left:${pos(d)}">${md(d)}</span>`).join('');
+ const order=[...R].sort((x,y)=>(x.d||'9').localeCompare(y.d||'9'));
+ $('cards').innerHTML=order.filter(r=>!$('cHide').checked||applies(r)).map(r=>{const ap=applies(r),[k,txt]=status(r);const cls=!ap?'na':k==='done'?'done':k==='past'?'past':'';
+  const yr=r.d?L(`${td(r.d).getFullYear()}年・${W()[td(r.d).getDay()]}曜`,`${W()[td(r.d).getDay()]}, ${td(r.d).getFullYear()}`):'';
+  const main=L(r.t,r.vn),sub=L(r.vn,r.t),note=L(r.note,r.noteV),fix=L(r.fix,r.fixV);
+  return`<article class="c ${cls}"><div class="top"><div><span class="no">#${esc(r.n)}${r.merged?L('（＋'+esc(r.merged)+'番）',' (+ mục '+esc(r.merged)+')'):''}</span><h3>${esc(main)}</h3><p class="vn${lang==='ja'?' vi':''}">${esc(sub)}</p></div><div class="due"><b>${r.d?md(r.d):L('各省','Theo tỉnh')}</b>${r.d?`<small>${yr}</small><br>`:''}<small class="st-${k}">${ap?txt:L('対象外','Không áp dụng')}</small></div></div>
+  <div>${r.who==='all'?`<span class="who">${L('全社が対象','Mọi doanh nghiệp')}</span>`:`<span class="who cond">${L('条件つき','Có điều kiện')}</span>`}</div>
+  <dl><dt>${L('提出先','Nơi nộp')}</dt><dd>${esc(L(r.to,r.toV))}</dd><dt>${L('根拠','Căn cứ')}</dt><dd>${esc(L(r.basis,r.basisV))}</dd>${note?`<dt>${L('メモ','Ghi chú')}</dt><dd>${esc(note)}</dd>`:''}</dl>
+  ${fix?`<div class="fix"><b>${L('注意：','Lưu ý: ')}</b>${esc(fix)}</div>`:''}
+  <p class="src">${L('出典：','Nguồn: ')}${r.src.map(s=>`<a href="${esc(s[1])}">${esc(s[0])}</a>`).join('・')}</p>
+  ${ap?`<button type="button" class="mkbtn" data-mk="${esc(r.n)}">${L('提出の準備へ ↓','Chuẩn bị nộp ↓')}</button>`:''}
+  ${ap?`<label class="dn"><input type="checkbox" data-n="${esc(r.n)}" ${done[r.n]?'checked':''}>${L('提出済み','Đã nộp')}</label>`:''}</article>`}).join('');
+ $('foot').textContent=L('期限は法令上「〜日より前」。休日に当たる場合は前倒しで出すのが安全です。2027年3月以降は手続きを定めた政令129/2025の後継規定が出る予定のため、次回は様式と期限を確認し直します。提出済みのチェックは、このブラウザにだけ残ります。','Thời hạn theo quy định là "trước ngày …". Nếu trùng ngày nghỉ, nên nộp sớm hơn. Sau tháng 3/2027 dự kiến có quy định thay thế Nghị định 129/2025 về thủ tục, nên lần sau cần kiểm tra lại mẫu và thời hạn. Dấu "Đã nộp" chỉ được lưu trên trình duyệt này.');
+}
+function setLang26(l){lang=l==='vi'?'vi':'ja';document.documentElement.lang=lang;$('pJa').setAttribute('aria-pressed',lang==='ja');$('pVi').setAttribute('aria-pressed',lang==='vi');
+ document.querySelectorAll('[data-ja]:not(#gen [data-ja])').forEach(e=>e.textContent=L(e.dataset.ja,e.dataset.vi));
+ document.querySelectorAll('[data-jah]').forEach(e=>e.innerHTML=L(e.dataset.jah,e.dataset.vih));
+ try{localStorage.setItem('rep26-lang',lang)}catch(e){}render();window.genSetLang&&window.genSetLang(lang)}
+window.setLang26=setLang26;
+$('pJa').addEventListener('click',()=>setLang26('ja'));$('pVi').addEventListener('click',()=>setLang26('vi'));
+document.addEventListener('change',e=>{if(e.target.closest('#gen'))return;const n=e.target.dataset?.n;if(n){done[n]=e.target.checked;if(!e.target.checked)delete done[n];try{localStorage.setItem('rep26-done',JSON.stringify(done))}catch(x){}}render()});
+let l0;try{l0=localStorage.getItem('rep26-lang')}catch(e){}setLang26(l0);
+}
+</script>
+<!--hrlang--><script>addEventListener("load",function(){setTimeout(function(){try{if(typeof setLang26==="function")setLang26("ja");else if(typeof setLang==="function")setLang("ja")}catch(e){}},0)})</script><!--/hrlang--></body>
+</html>

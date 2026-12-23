@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HR計算ツール（手取り・残業代・退職手当） | SPACE A HR LAW BRIEF</title>
+<style>
+:root{--main:#336666;--sub:#3D8080;--acc:#279F9F;--bg:#FBFBFB;--line:#d9e3e3;--ink:#1f2b2b;--mute:#5d6f6f;--ng:#b3412e;--ok:#2f7d4f}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans JP","Hiragino Sans","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
+header{background:var(--main);color:#fff;padding:18px 20px 14px}
+header .row{max-width:880px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:20px;letter-spacing:.02em}
+header p{margin:2px 0 0;font-size:12px;opacity:.85}
+.lang button{background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff;padding:4px 10px;border-radius:4px;cursor:pointer;font-size:13px}
+.lang button.on{background:#fff;color:var(--main)}
+main{max-width:880px;margin:0 auto;padding:18px 16px 40px}
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
+.tabs button{background:none;border:none;padding:10px 14px;font-size:14px;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;font-weight:600}
+.tabs button.on{color:var(--main);border-bottom-color:var(--acc)}
+.panel{display:none}.panel.on{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px}
+.card h2{font-size:15px;margin:0 0 12px;color:var(--main)}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input,select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:5px;font-size:15px;font-family:inherit;background:#fff}
+input:focus,select:focus{outline:2px solid var(--acc);border-color:var(--acc)}
+.seg{display:flex;gap:6px}.seg label{flex:1;margin:0;border:1px solid var(--line);border-radius:5px;padding:7px;text-align:center;cursor:pointer;color:var(--ink);font-size:14px}
+.seg input{display:none}.seg input:checked+span{color:var(--main);font-weight:700}
+.seg label:has(input:checked){border-color:var(--acc);background:#eef7f7}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:6px 0;border-bottom:1px solid #eef2f2}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;border-top:2px solid var(--main);border-bottom:none;padding-top:8px}
+tr.sub td{color:var(--mute);font-size:13px}
+.big{font-size:26px;font-weight:700;color:var(--main);font-variant-numeric:tabular-nums}
+.verdict{border-radius:8px;padding:14px;margin-top:4px;font-weight:600}
+.verdict.ok{background:#e9f5ee;color:var(--ok)}.verdict.ng{background:#fbecea;color:var(--ng)}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+.warn{font-size:13px;color:var(--ng);margin-top:8px}
+.foot{margin-top:24px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+.foot a{color:var(--sub)}
+</style>
+<!--hrlang--><link rel="canonical" href="https://space-a-hr.pages.dev/ja/tools/calc/"><link rel="alternate" hreflang="vi" href="https://space-a-hr.pages.dev/tools/calc/"><link rel="alternate" hreflang="ja" href="https://space-a-hr.pages.dev/ja/tools/calc/"><link rel="alternate" hreflang="x-default" href="https://space-a-hr.pages.dev/tools/calc/"><script>document.documentElement.lang="ja";try{localStorage.setItem("dg-lang","ja");localStorage.setItem("rep26-lang","ja")}catch(e){}</script><!--/hrlang--></head>
+<body><div style="background:#336666;padding:8px 16px;font:700 13px 'Noto Sans JP','Be Vietnam Pro',sans-serif"><a href="../../index.html" style="color:#fff;text-decoration:none">← SPACE A HR LAW BRIEF ｜ トップへ / Trang chủ</a></div>
+<header><div class="row">
+  <div><h1 data-ja="HR計算ツール（試作）" data-vi="Công cụ tính lương HR (bản thử)">HR計算ツール（試作）</h1>
+  <p data-ja="ベトナムの日系企業のHR担当者向け｜2026年12月17日時点の法令データ" data-vi="Dành cho cán bộ nhân sự doanh nghiệp Nhật tại Việt Nam | Dữ liệu pháp luật ngày 17/12/2026">ベトナムの日系企業のHR担当者向け｜2026年12月17日時点の法令データ</p></div>
+  <div class="lang"><button id="bJa" class="on">日本語</button> <button id="bVi">Tiếng Việt</button></div>
+</div></header>
+<main>
+<div class="tabs">
+  <button class="on" data-t="p1" data-ja="最低賃金チェック" data-vi="Kiểm tra lương tối thiểu">最低賃金チェック</button>
+  <button data-t="p2" data-ja="手取りと会社負担" data-vi="Lương thực nhận & chi phí DN">手取りと会社負担</button>
+  <button data-t="p3" data-ja="残業代・深夜" data-vi="Làm thêm giờ, ban đêm">残業代・深夜</button>
+  <button data-t="p4" data-ja="退職手当" data-vi="Trợ cấp thôi việc">退職手当</button>
+</div>
+
+<!-- 1 最低賃金 -->
+<section id="p1" class="panel on"><div class="grid">
+ <div class="card">
+  <h2 data-ja="入力" data-vi="Nhập thông tin">入力</h2>
+  <label data-ja="対象の年" data-vi="Năm áp dụng">対象の年</label>
+  <div class="seg"><label><input type="radio" name="y1" value="2027" checked><span>2027</span></label><label><input type="radio" name="y1" value="2026"><span>2026</span></label></div>
+  <label data-ja="勤務地の地域" data-vi="Vùng nơi làm việc">勤務地の地域</label>
+  <select id="r1"><option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option></select>
+  <label data-ja="給与の形" data-vi="Hình thức trả lương">給与の形</label>
+  <div class="seg"><label><input type="radio" name="k1" value="m" checked><span data-ja="月給" data-vi="Theo tháng">月給</span></label><label><input type="radio" name="k1" value="h"><span data-ja="時給" data-vi="Theo giờ">時給</span></label></div>
+  <label data-ja="支払っている額（ドン）" data-vi="Mức lương đang trả (đồng)">支払っている額（ドン）</label>
+  <input id="w1" inputmode="numeric" value="5,500,000">
+ </div>
+ <div class="card">
+  <h2 data-ja="結果" data-vi="Kết quả">結果</h2>
+  <table><tr><td data-ja="最低賃金（月額）" data-vi="Lương tối thiểu tháng">最低賃金（月額）</td><td class="n" id="o1m"></td></tr>
+  <tr><td data-ja="最低賃金（時給）" data-vi="Lương tối thiểu giờ">最低賃金（時給）</td><td class="n" id="o1h"></td></tr>
+  <tr><td data-ja="支払っている額" data-vi="Mức đang trả">支払っている額</td><td class="n" id="o1w"></td></tr></table>
+  <div id="o1v" class="verdict"></div>
+  <p class="note" data-ja="最低賃金は、通常の労働時間を働いた場合の給与で比べます。地域は勤務地の区分で決まります。" data-vi="So sánh trên mức lương cho thời giờ làm việc bình thường. Vùng xác định theo địa bàn nơi làm việc.">最低賃金は、通常の労働時間を働いた場合の給与で比べます。地域は勤務地の区分で決まります。</p>
+ </div>
+</div></section>
+
+<!-- 2 手取り -->
+<section id="p2" class="panel"><div class="grid">
+ <div class="card">
+  <h2 data-ja="入力" data-vi="Nhập thông tin">入力</h2>
+  <label data-ja="月給（総支給・ドン）" data-vi="Lương gộp hằng tháng (đồng)">月給（総支給・ドン）</label>
+  <input id="g2" inputmode="numeric" value="20,000,000">
+  <label data-ja="社会保険の算定に使う給与（空欄なら月給と同じ）" data-vi="Tiền lương đóng BHXH (để trống = bằng lương gộp)">社会保険の算定に使う給与（空欄なら月給と同じ）</label>
+  <input id="s2" inputmode="numeric" placeholder="">
+  <label data-ja="扶養家族の人数" data-vi="Số người phụ thuộc">扶養家族の人数</label>
+  <input id="d2" type="number" min="0" value="0">
+  <label data-ja="国籍" data-vi="Quốc tịch">国籍</label>
+  <div class="seg"><label><input type="radio" name="n2" value="vn" checked><span data-ja="ベトナム人" data-vi="Người Việt Nam">ベトナム人</span></label><label><input type="radio" name="n2" value="fo"><span data-ja="外国人" data-vi="Người nước ngoài">外国人</span></label></div>
+  <label data-ja="年と勤務地の地域（失業保険の上限に使う）" data-vi="Năm và vùng (dùng cho mức trần BHTN)">年と勤務地の地域（失業保険の上限に使う）</label>
+  <div class="seg" style="margin-bottom:6px"><label><input type="radio" name="y2" value="2027" checked><span>2027</span></label><label><input type="radio" name="y2" value="2026"><span>2026</span></label></div>
+  <select id="r2"><option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option></select>
+ </div>
+ <div class="card">
+  <h2 data-ja="従業員の手取り" data-vi="Người lao động thực nhận">従業員の手取り</h2>
+  <div class="big" id="o2net"></div>
+  <table style="margin-top:8px">
+   <tr><td data-ja="月給（総支給）" data-vi="Lương gộp">月給（総支給）</td><td class="n" id="o2g"></td></tr>
+   <tr class="sub"><td data-ja="− 社会保険 8%" data-vi="− BHXH 8%">− 社会保険 8%</td><td class="n" id="o2si"></td></tr>
+   <tr class="sub"><td data-ja="− 健康保険 1.5%" data-vi="− BHYT 1,5%">− 健康保険 1.5%</td><td class="n" id="o2hi"></td></tr>
+   <tr class="sub"><td data-ja="− 失業保険 1%" data-vi="− BHTN 1%">− 失業保険 1%</td><td class="n" id="o2ui"></td></tr>
+   <tr class="sub"><td data-ja="課税所得" data-vi="Thu nhập tính thuế">課税所得</td><td class="n" id="o2ti"></td></tr>
+   <tr class="sub"><td data-ja="− 個人所得税" data-vi="− Thuế TNCN">− 個人所得税</td><td class="n" id="o2pit"></td></tr>
+   <tr class="total"><td data-ja="手取り" data-vi="Thực nhận">手取り</td><td class="n" id="o2net2"></td></tr>
+  </table>
+  <h2 style="margin-top:20px" data-ja="会社の負担" data-vi="Chi phí doanh nghiệp">会社の負担</h2>
+  <table>
+   <tr class="sub"><td data-ja="社会保険 17.5%" data-vi="BHXH 17,5%">社会保険 17.5%</td><td class="n" id="e2si"></td></tr>
+   <tr class="sub"><td data-ja="健康保険 3%" data-vi="BHYT 3%">健康保険 3%</td><td class="n" id="e2hi"></td></tr>
+   <tr class="sub"><td data-ja="失業保険 1%" data-vi="BHTN 1%">失業保険 1%</td><td class="n" id="e2ui"></td></tr>
+   <tr class="sub"><td data-ja="労働組合費 2%" data-vi="Kinh phí công đoàn 2%">労働組合費 2%</td><td class="n" id="e2un"></td></tr>
+   <tr class="total"><td data-ja="会社の総コスト（月給＋負担）" data-vi="Tổng chi phí (lương + đóng góp)">会社の総コスト（月給＋負担）</td><td class="n" id="e2tot"></td></tr>
+  </table>
+  <div id="o2w" class="warn"></div>
+ </div>
+</div>
+<p class="note" data-ja="前提：労働契約3か月以上の居住者、総支給がすべて課税対象。社会保険・健康保険の算定給与の上限は基準額2,530,000ドン（2026年7月1日から・政令161/2026）の20倍＝50,600,000ドン。失業保険の上限は地域最低賃金の20倍。外国人は失業保険の対象外。労災保険の料率0.5%は会社負担の17.5%に含まれ、業種で下がる場合があります。" data-vi="Giả định: cá nhân cư trú, HĐLĐ từ 3 tháng, toàn bộ lương gộp chịu thuế. Trần đóng BHXH, BHYT = 20 lần mức tham chiếu 2.530.000 đồng (từ 01/7/2026, NĐ 161/2026) = 50.600.000 đồng; trần BHTN = 20 lần lương tối thiểu vùng. Người nước ngoài không đóng BHTN. Tỷ lệ BHTNLĐ-BNN 0,5% nằm trong 17,5% và có thể thấp hơn tùy ngành.">前提：労働契約3か月以上の居住者、総支給がすべて課税対象。</p>
+</section>
+
+<!-- 3 残業 -->
+<section id="p3" class="panel"><div class="grid">
+ <div class="card">
+  <h2 data-ja="入力" data-vi="Nhập thông tin">入力</h2>
+  <label data-ja="月給（ドン）" data-vi="Lương tháng (đồng)">月給（ドン）</label>
+  <input id="m3" inputmode="numeric" value="12,000,000">
+  <label data-ja="月の所定労働時間" data-vi="Số giờ làm việc bình thường/tháng">月の所定労働時間</label>
+  <input id="h3" type="number" min="1" value="208">
+  <label data-ja="平日の残業（時間）" data-vi="Làm thêm ngày thường (giờ)">平日の残業（時間）</label>
+  <input id="a3" type="number" min="0" value="10">
+  <label data-ja="週休日の労働（時間）" data-vi="Làm thêm ngày nghỉ hằng tuần (giờ)">週休日の労働（時間）</label>
+  <input id="b3" type="number" min="0" value="0">
+  <label data-ja="祝日・有給休暇日の労働（時間）" data-vi="Làm thêm ngày lễ, Tết, ngày nghỉ có hưởng lương (giờ)">祝日・有給休暇日の労働（時間）</label>
+  <input id="c3" type="number" min="0" value="0">
+  <h2 style="margin-top:18px" data-ja="深夜（22時〜翌6時）" data-vi="Ban đêm (22h – 6h)">深夜（22時〜翌6時）</h2>
+  <label data-ja="所定時間内の深夜労働（時間）" data-vi="Làm việc ban đêm trong giờ bình thường (giờ)">所定時間内の深夜労働（時間）</label>
+  <input id="n0" type="number" min="0" value="0">
+  <label data-ja="平日の深夜残業・その日の昼に残業なし（時間）" data-vi="Làm thêm ban đêm ngày thường, không làm thêm ban ngày (giờ)">平日の深夜残業・その日の昼に残業なし（時間）</label>
+  <input id="n1" type="number" min="0" value="0">
+  <label data-ja="平日の深夜残業・その日の昼にも残業あり（時間）" data-vi="Làm thêm ban đêm ngày thường, có làm thêm ban ngày (giờ)">平日の深夜残業・その日の昼にも残業あり（時間）</label>
+  <input id="n2" type="number" min="0" value="0">
+  <label data-ja="週休日の深夜残業（時間）" data-vi="Làm thêm ban đêm ngày nghỉ hằng tuần (giờ)">週休日の深夜残業（時間）</label>
+  <input id="n3" type="number" min="0" value="0">
+  <label data-ja="祝日・有給休暇日の深夜残業（時間）" data-vi="Làm thêm ban đêm ngày lễ, Tết, nghỉ có hưởng lương (giờ)">祝日・有給休暇日の深夜残業（時間）</label>
+  <input id="n4" type="number" min="0" value="0">
+ </div>
+ <div class="card">
+  <h2 data-ja="残業代" data-vi="Tiền lương làm thêm">残業代</h2>
+  <div class="big" id="o3t"></div>
+  <table style="margin-top:8px">
+   <tr class="sub"><td data-ja="時間あたり賃金" data-vi="Đơn giá tiền lương giờ">時間あたり賃金</td><td class="n" id="o3r"></td></tr>
+   <tr><td data-ja="平日 150%" data-vi="Ngày thường 150%">平日 150%</td><td class="n" id="o3a"></td></tr>
+   <tr><td data-ja="週休日 200%" data-vi="Ngày nghỉ hằng tuần 200%">週休日 200%</td><td class="n" id="o3b"></td></tr>
+   <tr><td data-ja="祝日・有給休暇日 300%" data-vi="Ngày lễ, Tết 300%">祝日・有給休暇日 300%</td><td class="n" id="o3c"></td></tr>
+   <tr><td data-ja="深夜手当（所定内）+30%" data-vi="Phụ cấp ban đêm +30%">深夜手当（所定内）+30%</td><td class="n" id="o3n0"></td></tr>
+   <tr><td data-ja="平日の深夜残業 200%" data-vi="Làm thêm đêm ngày thường 200%">平日の深夜残業 200%</td><td class="n" id="o3n1"></td></tr>
+   <tr><td data-ja="平日の深夜残業（昼も残業）210%" data-vi="Làm thêm đêm (có làm thêm ngày) 210%">平日の深夜残業（昼も残業）210%</td><td class="n" id="o3n2"></td></tr>
+   <tr><td data-ja="週休日の深夜残業 270%" data-vi="Làm thêm đêm ngày nghỉ tuần 270%">週休日の深夜残業 270%</td><td class="n" id="o3n3"></td></tr>
+   <tr><td data-ja="祝日の深夜残業 390%" data-vi="Làm thêm đêm ngày lễ, Tết 390%">祝日の深夜残業 390%</td><td class="n" id="o3n4"></td></tr>
+  </table>
+  <p class="note" data-ja="割増率は法律の最低ラインです。祝日の300%・390%には、祝日に支払う通常の賃金は含みません。深夜残業の率は「残業の率＋深夜30%＋昼の賃金の20%」（労働法典第98条・政令145/2020第57条）。" data-vi="Tỷ lệ là mức tối thiểu theo luật. Mức 300%, 390% chưa bao gồm tiền lương ngày lễ, Tết. Làm thêm ban đêm = tỷ lệ làm thêm + 30% ban đêm + 20% tiền lương ban ngày (Điều 98 BLLĐ, Điều 57 NĐ 145/2020).">割増率は法律の最低ラインです。</p>
+ </div>
+</div></section>
+
+<!-- 4 退職手当 -->
+<section id="p4" class="panel"><div class="grid">
+ <div class="card">
+  <h2 data-ja="入力" data-vi="Nhập thông tin">入力</h2>
+  <label data-ja="入社日" data-vi="Ngày bắt đầu làm việc">入社日</label>
+  <input id="s4" type="date" value="2021-04-01">
+  <label data-ja="退職日" data-vi="Ngày nghỉ việc">退職日</label>
+  <input id="e4" type="date" value="2027-03-31">
+  <label data-ja="失業保険に入っていた期間（月）" data-vi="Thời gian đóng BHTN (tháng)">失業保険に入っていた期間（月）</label>
+  <input id="u4" type="number" min="0" value="0">
+  <p class="note" style="margin-top:4px" data-ja="外国人は失業保険の対象外なので通常0です。ベトナム人は加入期間を入れます。" data-vi="Người nước ngoài không đóng BHTN nên thường là 0.">外国人は失業保険の対象外なので通常0です。</p>
+  <label data-ja="退職前6か月の平均給与（ドン）" data-vi="Tiền lương bình quân 6 tháng trước khi nghỉ (đồng)">退職前6か月の平均給与（ドン）</label>
+  <input id="w4" inputmode="numeric" value="40,000,000">
+ </div>
+ <div class="card">
+  <h2 data-ja="退職手当" data-vi="Trợ cấp thôi việc">退職手当</h2>
+  <div class="big" id="o4t"></div>
+  <table style="margin-top:8px">
+   <tr class="sub"><td data-ja="勤続期間" data-vi="Thời gian làm việc">勤続期間</td><td class="n" id="o4a"></td></tr>
+   <tr class="sub"><td data-ja="− 失業保険の加入期間" data-vi="− Thời gian đóng BHTN">− 失業保険の加入期間</td><td class="n" id="o4b"></td></tr>
+   <tr><td data-ja="計算に使う年数" data-vi="Số năm tính trợ cấp">計算に使う年数</td><td class="n" id="o4y"></td></tr>
+   <tr class="sub"><td data-ja="× 平均給与の半月分" data-vi="× 1/2 tháng lương bình quân">× 平均給与の半月分</td><td class="n" id="o4h"></td></tr>
+  </table>
+  <div id="o4w" class="warn"></div>
+  <p class="note" data-ja="勤続12か月以上で、合意退職や契約満了などで辞める人が対象（懲戒解雇・無断欠勤5日以上・定年で年金を受ける人は対象外）。端数の月は6か月以下を0.5年、6か月超を1年として数えます。外国人の扱いは個別に確認してください。" data-vi="Áp dụng khi làm việc từ đủ 12 tháng trở lên (trừ trường hợp sa thải, tự ý bỏ việc 5 ngày, đủ điều kiện hưởng lương hưu). Tháng lẻ ≤ 6 tháng tính 1/2 năm, > 6 tháng tính 1 năm.">勤続12か月以上で、合意退職や契約満了などで辞める人が対象。</p>
+ </div>
+</div></section>
+
+<div class="foot">
+ <p data-ja="この計算は目安です。最終判断は社内の給与担当者または専門家に確認してください。" data-vi="Kết quả chỉ mang tính tham khảo. Vui lòng xác nhận với bộ phận tiền lương hoặc chuyên gia.">この計算は目安です。最終判断は社内の給与担当者または専門家に確認してください。</p>
+ <p><span data-ja="根拠" data-vi="Căn cứ">根拠</span>：Nghị định 399/2026/NĐ-CP, 293/2025/NĐ-CP（L-001, L-002）／Nghị định 161/2026/NĐ-CP（mức tham chiếu 2.530.000 đồng）／Bộ luật Lao động 2019 Điều 46・Nghị định 145/2020 Điều 8, 57／Luật Thuế TNCN 109/2025/QH15・Nghị quyết 110/2025/UBTVQH15（L-009, L-020）／Luật BHXH 41/2024/QH15, Luật Việc làm 74/2025/QH15（L-006, L-003）／Bộ luật Lao động 2019 Điều 98（L-017）／Nghị định 105/2026/NĐ-CP（L-011）。
+ <span data-ja="出典" data-vi="Nguồn">出典</span>：<a href="https://baophapluat.vn/tang-luong-toi-thieu-tu-1-1-2027-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong.html" target="_blank">baophapluat.vn</a>・<a href="https://www.ey.com/content/dam/ey-unified-site/ey-com/vi-vn/technical/tax/documents/ey-people-advisory-services-tax-alert-december-2025-new-personal-income-tax-law-1092025qh15-vi.pdf" target="_blank">EY（PIT）</a>・<a href="https://luatvietnam.vn/bao-hiem/muc-dong-bao-hiem-xa-hoi-563-21732-article.html" target="_blank">luatvietnam.vn（BHXH）</a>・<a href="https://www.ey.com/content/dam/ey-unified-site/ey-com/vi-vn/technical/tax/documents/people-advisory-services-tax-alert-june-2025-notable-points-regarding-the-mandatory-social-security-from-1-july-2025-vn.pdf" target="_blank">EY（上限）</a>・<a href="https://ebh.vn/tin-tuc/muc-luong-co-so" target="_blank">ebh.vn（基準額2,530,000）</a>・<a href="https://luatvietnam.vn/tin-phap-luat/tien-lam-them-gio-vao-ban-dem-ngay-le-tet-230-16871-article.html" target="_blank">luatvietnam.vn（深夜残業）</a></p>
+</div>
+</main>
+<script>
+const MW={2026:{I:[5310000,25500],II:[4730000,22700],III:[4140000,20000],IV:[3700000,17800]},2027:{I:[5700000,27400],II:[5080000,24400],III:[4450000,21400],IV:[4040000,19400]}};
+const REF=2530000, SICAP=20*REF;
+let lang='ja';
+const $=id=>document.getElementById(id);
+const num=s=>{const v=parseFloat(String(s).replace(/[^\d.]/g,''));return isNaN(v)?0:v};
+const fmt=v=>Math.round(v).toLocaleString('en-US').replace(/,/g,lang==='vi'?'.':',')+(lang==='vi'?' đ':' ドン');
+const rad=n=>document.querySelector('input[name="'+n+'"]:checked').value;
+const T=(ja,vi)=>lang==='vi'?vi:ja;
+function pit(ti){if(ti<=0)return 0;const b=[[10e6,.05,0],[30e6,.10,.5e6],[60e6,.20,3.5e6],[100e6,.30,9.5e6],[Infinity,.35,14.5e6]];for(const[c,r,d]of b){if(ti<=c)return ti*r-d}}
+function calc1(){const y=rad('y1'),r=$('r1').value,k=rad('k1'),w=num($('w1').value),[m,h]=MW[y][r];
+ $('o1m').textContent=fmt(m);$('o1h').textContent=fmt(h);$('o1w').textContent=fmt(w);
+ const min=k==='m'?m:h,v=$('o1v');
+ if(w>=min){v.className='verdict ok';v.textContent=T('最低賃金を満たしています（差額 +'+fmt(w-min)+'）','Đạt mức lương tối thiểu (chênh lệch +'+fmt(w-min)+')')}
+ else{v.className='verdict ng';v.textContent=T('最低賃金を下回っています。不足額 '+fmt(min-w),'Thấp hơn lương tối thiểu. Thiếu '+fmt(min-w))}}
+function calc2(){const g=num($('g2').value),sIn=$('s2').value.trim(),base=sIn?num(sIn):g,dep=Math.max(0,parseInt($('d2').value)||0),fo=rad('n2')==='fo',y=rad('y2'),r=$('r2').value;
+ const siB=Math.min(base,SICAP),uiB=fo?0:Math.min(base,20*MW[y][r][0]);
+ const si=siB*.08,hi=siB*.015,ui=uiB*.01,ins=si+hi+ui;
+ const ti=Math.max(0,g-ins-15.5e6-6.2e6*dep),tax=pit(ti),net=g-ins-tax;
+ $('o2g').textContent=fmt(g);$('o2si').textContent=fmt(si);$('o2hi').textContent=fmt(hi);$('o2ui').textContent=fo?T('対象外','Không áp dụng'):fmt(ui);
+ $('o2ti').textContent=fmt(ti);$('o2pit').textContent=fmt(tax);$('o2net').textContent=fmt(net);$('o2net2').textContent=fmt(net);
+ const esi=siB*.175,ehi=siB*.03,eui=uiB*.01,eun=siB*.02;
+ $('e2si').textContent=fmt(esi);$('e2hi').textContent=fmt(ehi);$('e2ui').textContent=fo?T('対象外','Không áp dụng'):fmt(eui);$('e2un').textContent=fmt(eun);$('e2tot').textContent=fmt(g+esi+ehi+eui+eun);
+ const w=[];if(base<MW[y][r][0])w.push(T('社会保険の算定給与が地域最低賃金を下回っています。','Tiền lương đóng BHXH thấp hơn lương tối thiểu vùng.'));
+ if(base>SICAP)w.push(T('算定給与が上限を超えるため、社会保険・健康保険は上限額で計算しています。','Vượt mức trần: BHXH, BHYT tính theo mức trần.'));
+ $('o2w').textContent=w.join(' ')}
+function calc3(){const m=num($('m3').value),h=Math.max(1,num($('h3').value)),rate=m/h;
+ const a=rate*1.5*num($('a3').value),b=rate*2*num($('b3').value),c=rate*3*num($('c3').value);
+ const N=[.3,2,2.1,2.7,3.9].map((r,i)=>rate*r*num($('n'+i).value));
+ N.forEach((v,i)=>$('o3n'+i).textContent=fmt(v));
+ $('o3r').textContent=fmt(rate);$('o3a').textContent=fmt(a);$('o3b').textContent=fmt(b);$('o3c').textContent=fmt(c);$('o3t').textContent=fmt(a+b+c+N.reduce((x,y)=>x+y,0))}
+function calc4(){const s=new Date($('s4').value),e=new Date($('e4').value),w=num($('w4').value),u=Math.max(0,num($('u4').value));
+ if(isNaN(s)||isNaN(e)||e<=s){$('o4t').textContent='—';return}
+ let m=(e.getFullYear()-s.getFullYear())*12+(e.getMonth()-s.getMonth());if(e.getDate()+1<s.getDate())m--;
+ const left=Math.max(0,m-u),y=Math.floor(left/12),r=left%12,yrs=y+(r===0?0:r<=6?.5:1);
+ const ym=x=>T(Math.floor(x/12)+'年'+(x%12)+'か月',Math.floor(x/12)+' năm '+(x%12)+' tháng');
+ $('o4a').textContent=ym(m);$('o4b').textContent=ym(u);$('o4y').textContent=yrs+T(' 年',' năm');$('o4h').textContent=fmt(w/2);
+ const ok=m>=12;$('o4t').textContent=ok?fmt(yrs*w/2):T('対象外','Không áp dụng');
+ $('o4w').textContent=ok?'':T('勤続12か月未満のため、退職手当の対象外です。','Chưa đủ 12 tháng nên không được hưởng trợ cấp thôi việc.')}
+function all(){calc1();calc2();calc3();calc4()}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',all));
+document.querySelectorAll('input[inputmode=numeric]').forEach(e=>e.addEventListener('blur',()=>{if(e.value.trim()){e.value=Math.round(num(e.value)).toLocaleString('en-US')}}));
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t))}));
+function setLang(l){lang=l;document.documentElement.lang=l;$('bJa').classList.toggle('on',l==='ja');$('bVi').classList.toggle('on',l==='vi');document.querySelectorAll('[data-ja]').forEach(e=>{e.textContent=e.dataset[l]});all()}
+$('bJa').onclick=()=>setLang('ja');$('bVi').onclick=()=>setLang('vi');
+setLang('ja');
+</script>
+<!--hrlang--><script>addEventListener("load",function(){setTimeout(function(){try{if(typeof setLang26==="function")setLang26("ja");else if(typeof setLang==="function")setLang("ja")}catch(e){}},0)})</script><!--/hrlang--></body>
+</html>

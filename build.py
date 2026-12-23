@@ -8,6 +8,13 @@ content/articles/*.json（承認済みの記事）から、次のファイルを
 - site/articles/<ID>.html  記事ページ（日越）
 - site/legal/index.html    ご利用について（免責）
 - site/data/articles.json  記事の一覧データ
+- site/sitemap.xml         検索エンジン向けの一覧（日越の対応つき）
+
+言語ごとにURLを分ける（SEOのため。2026-12-23決定）
+- ベトナム語（メイン）：/ 　例）/articles/L-001.html
+- 日本語　　　　　　　：/ja/ 例）/ja/articles/L-001.html
+各ページに hreflang（もう一方の言語版の場所）と canonical を入れる。x-default はベトナム語。
+画像・CSSなどの共通ファイルは /assets/ に1つだけ置く。
 
 使い方：python3 build.py
 - 承認済み（"approved": true）の記事だけを公開する。
@@ -16,15 +23,39 @@ content/articles/*.json（承認済みの記事）から、次のファイルを
 """
 import html
 import json
+import os
 import pathlib
+import re
+import shutil
 import sys
 
 ROOT = pathlib.Path(__file__).parent
 SITE = ROOT / "site"
 CONTENT = ROOT / "content" / "articles"
 INCLUDE_DRAFTS = "--include-drafts" in sys.argv
-UPDATED = "2026-12-21"  # トップの「最終更新」。記事を公開したら更新する
+UPDATED = "2026-12-23"  # トップの「最終更新」。記事を公開したら更新する
 E = html.escape
+# 公開するURLの先頭。独自ドメインが決まったらここ（または環境変数 SITE_URL）を変える
+SITE_URL = os.environ.get("SITE_URL", "https://space-a-hr.pages.dev").rstrip("/")
+LANGS = ("vi", "ja")  # 先頭がメイン（サイトのルートに置く）
+LANG = "vi"  # いま書き出している言語。main() が切り替える
+HAND_TOOLS = ("calc", "reports", "docs")  # 手で作ったツールページ（build.py は言語の設定だけ差し込む）
+TOOL_TITLES = {  # 手で作ったツールページの <title>（日, 越）
+    "calc": ("HR計算ツール（手取り・残業代・退職手当）", "Công cụ tính lương HR (thực nhận, làm thêm, trợ cấp thôi việc)"),
+    "reports": ("2026年 年次の労務・コンプライアンス報告スケジュール", "Lịch báo cáo lao động và tuân thủ năm 2026"),
+    "docs": ("書類のかんたん作成（日越・ベトナム書式）", "Lập văn bản nhanh (song ngữ Nhật–Việt, thể thức Việt Nam)"),
+}
+
+
+def A():
+    """言語のルートから、共通ファイル（/assets/）までの差。日本語版は1つ深い"""
+    return "../" if LANG == "ja" else ""
+
+
+def abs_url(lang, path):
+    """そのページの絶対URL。path は言語のルートからの場所（index.html は省く）"""
+    path = "" if path == "index.html" else path.replace("/index.html", "/")
+    return f"{SITE_URL}/{'ja/' if lang == 'ja' else ''}{path}"
 
 # ---------- 小さな部品 ----------
 ICON = {
@@ -50,8 +81,9 @@ def ic(name, size=22, color="#336666", sw=1.9):
 
 
 def t(ja, vi, tag="span", attrs=""):
-    """日越の両方を持つ要素。表示は assets/lang.js が切り替える。"""
-    return f'<{tag}{attrs} data-ja="{E(ja)}" data-vi="{E(vi)}">{E(ja)}</{tag}>'
+    """日越の両方を持つ要素。本文は書き出している言語（LANG）で入れる。
+    data-ja / data-vi は両方の文言の控え（翻訳の確認用）。表示の切り替えはURLで行う"""
+    return f'<{tag}{attrs} data-ja="{E(ja)}" data-vi="{E(vi)}">{E(ja if LANG == "ja" else vi)}</{tag}>'
 
 
 def badge(ja, vi, kind="ok", icon=""):
@@ -59,8 +91,18 @@ def badge(ja, vi, kind="ok", icon=""):
 
 
 # ---------- ページの外枠（ヘッダー・フッター） ----------
-def page(title_ja, body, depth=0, desc=""):
+def page(title_ja, title_vi, body, path, desc_ja="", desc_vi=""):
+    """path：言語のルートからの場所（例 articles/L-001.html）。深さもここから決める"""
+    depth = path.count("/")
     up = "../" * depth
+    title = title_ja if LANG == "ja" else title_vi
+    desc = desc_ja if LANG == "ja" else desc_vi
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{abs_url(l, path)}">' for l in LANGS)
+    alts += f'<link rel="alternate" hreflang="x-default" href="{abs_url(LANGS[0], path)}">'
+    to_vi = up + "../" + path if LANG == "ja" else path.split("/")[-1]
+    to_ja = up + "ja/" + path if LANG == "vi" else path.split("/")[-1]
+    langsw = (f'<a href="{to_vi}" hreflang="vi" lang="vi" aria-current="{"true" if LANG == "vi" else "false"}">Tiếng Việt</a>'
+              f'<a href="{to_ja}" hreflang="ja" lang="ja" aria-current="{"true" if LANG == "ja" else "false"}">日本語</a>')
     trust = [("政府の公式発表をもとに作成", "Dựa trên văn bản chính thức của Chính phủ"),
              (f"最終更新 {UPDATED}", f"Cập nhật {UPDATED}"),
              ("入力した内容はブラウザの中だけで処理", "Dữ liệu nhập chỉ xử lý trong trình duyệt")]
@@ -72,24 +114,26 @@ def page(title_ja, body, depth=0, desc=""):
            ("legal/index.html", "ご利用について", "Điều khoản")]
     navh = "".join(f'<a href="{up}{h}">{t(a, b)}</a>' for h, a, b in nav)
     return f"""<!DOCTYPE html>
-<html lang="ja">
+<html lang="{LANG}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>{E(title_ja)} | SPACE A HR LAW BRIEF</title>
+<title>{E(title)} | SPACE A HR LAW BRIEF</title>
 <meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{abs_url(LANG, path)}">
+{alts}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{up}assets/site.css">
-<script src="{up}assets/lang.js"></script>
+<link rel="stylesheet" href="{up}{A()}assets/site.css">
+<script src="{up}{A()}assets/lang.js"></script>
 </head>
 <body>
 <div class="trust"><div class="wrap"><div class="items">{titems}</div>
-<div class="lang" role="group" aria-label="言語 / Ngôn ngữ"><button type="button" data-l="vi" aria-pressed="false">Tiếng Việt</button><button type="button" data-l="ja" aria-pressed="true">日本語</button></div></div></div>
+<nav class="lang" aria-label="言語 / Ngôn ngữ">{langsw}</nav></div></div>
 <header class="site-head"><div class="wrap">
 <a class="logo" href="{up}index.html"><span class="mark">A</span><span class="words"><b>SPACE A</b><small>HR LAW BRIEF</small></span></a>
-<nav aria-label="メインメニュー">{navh}</nav>
+<nav aria-label="{"メインメニュー" if LANG == "ja" else "Menu chính"}">{navh}</nav>
 {t("試用版", "Bản dùng thử", "span", ' class="trial-pill"')}
 </div></header>
 <main>
@@ -149,7 +193,7 @@ def badges(d):
 
 def thumb(d, up=""):
     name = THUMBS.get(d.get("thumb", ""), "penalty")
-    return f'<img src="{up}assets/illust/{name}.svg" alt="">'
+    return f'<img src="{up}{A()}assets/illust/{name}.svg" alt="">'
 
 
 def article_card(d, up=""):
@@ -163,7 +207,7 @@ def article_card(d, up=""):
 
 
 def empty_card(up=""):
-    return (f'<div class="empty-card"><img src="{up}assets/illust/wage.svg" alt=""><div>'
+    return (f'<div class="empty-card"><img src="{up}{A()}assets/illust/wage.svg" alt=""><div>'
             f'{t("最初の解説を準備しています", "Bài giải thích đầu tiên đang được chuẩn bị", "b")}'
             f'{t("AIの下書きを担当者と専門家が確認し、承認したものから掲載します。", "Bản nháp của AI được người phụ trách và chuyên gia kiểm tra; chỉ đăng các bài đã được duyệt.", "p")}'
             f'</div></div>')
@@ -207,7 +251,7 @@ def article_page(d):
 <p class="note">{t(d.get("disclaimer_ja", ""), d.get("disclaimer_vi", ""))}</p>
 {review_note(d)}
 </article></div>"""
-    return page(d["title_ja"], body, depth=1, desc=d["lead_ja"])
+    return page(d["title_ja"], d["title_vi"], body, f'articles/{d["id"]}.html', d["lead_ja"], d["lead_vi"])
 
 
 # ---------- トップページ ----------
@@ -223,7 +267,7 @@ def index_page(items):
                  ("01/15", "金", "T6", "失業保険の加入状況報告", "Báo cáo tham gia bảo hiểm thất nghiệp", "内務局へ・2026年分", "Gửi Sở Nội vụ · năm 2026"),
                  ("各省", "", "", "賃金・テト賞与の報告", "Báo cáo tiền lương, thưởng Tết", "期限は省・市の通知を確認", "Hạn theo văn bản của tỉnh/thành phố")]
     dlh = "".join(
-        f'<a class="row" href="tools/reports/index.html"><span class="d"><b>{t(d, "Tỉnh" if d == "各省" else d)}</b>'
+        f'<a class="row" href="tools/reports/index.html"><span class="d"><b>{t(d, "Tỉnh" if d == "各省" else "/".join(d.split("/")[::-1]))}</b>'
         f'{t(f"（{w}）", f"({wv})", "small") if w else ""}</span><span class="x">{t(a, b, "b")}{t(c, e, "small")}</span>{ic("arrow", 18, "#336666", 2.2)}</a>'
         for d, w, wv, a, b, c, e in deadlines)
     tools = [("calc", "tools/minwage/index.html", "最低賃金チェック", "Kiểm tra lương tối thiểu", "地域別・月給／時給", "Theo vùng · lương tháng/giờ", "無料", "Miễn phí", "ok"),
@@ -241,7 +285,7 @@ def index_page(items):
     team = [("team-editor.jpg", "編集担当", "Biên tập", "法令の解説と図解の編集", "Biên tập bài giải thích và hình minh họa"),
             ("team-support.jpg", "利用者サポート", "Hỗ trợ người dùng", "ツールの使い方や質問に回答", "Trả lời câu hỏi và cách dùng công cụ"),
             ("team-supervisor.jpg", "監修", "Thẩm định", "罰則・税・外国人雇用の解説を確認", "Kiểm tra bài về xử phạt, thuế, lao động nước ngoài")]
-    teamh = "".join(f'<div class="member"><img src="assets/img/{f}" alt="" loading="lazy">{t(a, b, "div", " class=\"role\"")}{t(c, d, "p")}</div>'
+    teamh = "".join(f'<div class="member"><img src="{A()}assets/img/{f}" alt="" loading="lazy">{t(a, b, "div", " class=\"role\"")}{t(c, d, "p")}</div>'
                     for f, a, b, c, d in team)
     body = f"""
 <section class="hero"><div class="wrap">
@@ -264,13 +308,13 @@ def index_page(items):
 <h3>{t("年末〜1月の行政報告、", "Báo cáo hành chính cuối năm – tháng 1:")}<br>{t("期限が近づいています", "sắp đến hạn")}</h3>
 <div class="src">{t("2026年分 ・ 自社に当てはまるかも確認", "Năm 2026 · kiểm tra công ty có thuộc diện không")}</div>
 <ul>
-<li><span class="d num">01/10</span>{t("労働安全衛生・労災・労働衛生", "ATVSLĐ · TNLĐ · y tế lao động")}</li>
-<li><span class="d num">01/15</span>{t("失業保険の加入状況", "Tham gia bảo hiểm thất nghiệp")}</li>
+<li><span class="d num">{t("01/10", "10/01")}</span>{t("労働安全衛生・労災・労働衛生", "ATVSLĐ · TNLĐ · y tế lao động")}</li>
+<li><span class="d num">{t("01/15", "15/01")}</span>{t("失業保険の加入状況", "Tham gia bảo hiểm thất nghiệp")}</li>
 <li><span class="d">{t("各省", "Tỉnh")}</span>{t("賃金・テト賞与", "Tiền lương, thưởng Tết")}</li>
 </ul>
 <div class="foot">{badge("根拠の法令を表示", "Ghi rõ căn cứ pháp lý", "ok", ic("check", 13, "#1E6B4E", 2.6))}{badge("確認日 2026.12.17", "Kiểm tra 17/12/2026", "mute")}<a class="badge b-deep" href="tools/reports/index.html" style="text-decoration:none">{t("提出準備へ →", "Chuẩn bị nộp →")}</a></div>
 </div>
-<img class="person" src="assets/illust/hero.svg" alt="">
+<img class="person" src="{A()}assets/illust/hero.svg" alt="">
 </div>
 </div></section>
 
@@ -307,7 +351,7 @@ def index_page(items):
 </div></section>
 
 <section class="pad" id="comm"><div class="wrap comm">
-<div class="dark"><img src="assets/img/community.jpg" alt="" loading="lazy"><div><div class="kicker" style="color:#9FD3D3">HR COMMUNITY</div>
+<div class="dark"><img src="{A()}assets/img/community.jpg" alt="" loading="lazy"><div><div class="kicker" style="color:#9FD3D3">HR COMMUNITY</div>
 {t("同じ悩みを持つHR担当者と、気軽に聞き合える場所。", "Nơi người làm HR cùng chung trăn trở dễ dàng hỏi đáp lẫn nhau.", "b")}
 {t("2027年に開始予定です。始まったら、このサイトでお知らせします。", "Dự kiến bắt đầu năm 2027. Chúng tôi sẽ thông báo trên trang này.", "p")}</div></div>
 <div class="note">{t("SPACE Aのクライアントの皆さまへ", "Gửi khách hàng của SPACE A", "div", ' style="font-size:13px;font-weight:700;color:#B9722E"')}
@@ -316,8 +360,9 @@ def index_page(items):
 </div>
 </div></section>
 """
-    return page("ベトナムのHR担当者のための法令と実務のサイト", body, depth=0,
-                desc="ベトナムのHR担当者向けに、最新の法令を日越で解説し、計算ツール・報告スケジュール・書類作成を提供します。")
+    return page("ベトナムのHR担当者のための法令と実務のサイト", "Pháp luật và nghiệp vụ cho người làm HR tại Việt Nam", body, "index.html",
+                "ベトナムのHR担当者向けに、最新の法令を日越で解説し、計算ツール・報告スケジュール・書類作成を提供します。",
+                "Giải thích luật mới cho người làm HR tại Việt Nam, kèm công cụ tính toán, lịch báo cáo và lập văn bản miễn phí.")
 
 
 def list_page(items):
@@ -325,7 +370,9 @@ def list_page(items):
     body = (f'<div class="page-head"><div class="wrap"><div class="kicker">ARTICLES</div>{t("法令の解説", "Bài giải thích pháp luật", "h1")}'
             f'{t("承認済みの解説だけを掲載しています。", "Chỉ đăng các bài đã được duyệt.", "p", " class=\"sub\"")}</div></div>'
             f'<section class="pad"><div class="wrap"><div class="posts">{cards}</div></div></section>')
-    return page("法令の解説", body, depth=1)
+    return page("法令の解説", "Bài giải thích pháp luật", body, "articles/index.html",
+                "承認済みのベトナム労働法令の解説一覧。根拠・出典・確認日つき。",
+                "Danh sách bài giải thích pháp luật lao động Việt Nam đã được duyệt, có căn cứ, nguồn và ngày kiểm tra.")
 
 
 def legal_page():
@@ -341,7 +388,9 @@ def legal_page():
     body = (f'<div class="page-head"><div class="wrap">{badge("案：弁護士確認中", "Bản dự thảo: đang được luật sư kiểm tra", "warn")}'
             f'{t("ご利用について", "Điều khoản sử dụng", "h1")}</div></div>'
             f'<section class="pad"><div class="wrap"><ul style="line-height:1.9">{lis}</ul></div></section>')
-    return page("ご利用について", body, depth=1)
+    return page("ご利用について", "Điều khoản sử dụng", body, "legal/index.html",
+                "SPACE A HR LAW BRIEF のご利用にあたっての注意（法的助言ではありません）。",
+                "Lưu ý khi sử dụng SPACE A HR LAW BRIEF (không phải tư vấn pháp lý).")
 
 
 def minwage_page():
@@ -433,23 +482,80 @@ document.getElementById('mwCsv').addEventListener('click',function(){{var mm=min
 document.addEventListener('langchange',draw);document.addEventListener('DOMContentLoaded',draw);
 }})();
 </script>"""
-    return page("最低賃金チェック", body, depth=2, desc="社員の賃金の一覧を貼り付けると、ベトナムの地域別最低賃金（2026年・2027年）を下回る人が分かります。")
+    return page("最低賃金チェック", "Kiểm tra lương tối thiểu", body, "tools/minwage/index.html",
+                "社員の賃金の一覧を貼り付けると、ベトナムの地域別最低賃金（2026年・2027年）を下回る人が分かります。",
+                "Dán danh sách lương để biết ai thấp hơn mức lương tối thiểu vùng tại Việt Nam (2026, 2027).")
+
+
+HAND_MARK = re.compile(r"<!--hrlang-->.*?<!--/hrlang-->", re.S)
+
+
+def hand_tool(name):
+    """手で作ったツールページに、言語の設定・hreflang・canonical を差し込み、日本語版の写しを作る。
+    元は site/tools/<name>/index.html（ベトナム語版として上書きする）。ツールの中の切り替えボタンはそのまま使える"""
+    src = SITE / "tools" / name / "index.html"
+    raw = HAND_MARK.sub("", src.read_text(encoding="utf-8"))
+    path = f"tools/{name}/index.html"
+    for lang in LANGS:
+        alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{abs_url(l, path)}">' for l in LANGS)
+        alts += f'<link rel="alternate" hreflang="x-default" href="{abs_url(LANGS[0], path)}">'
+        head = (f'<!--hrlang--><link rel="canonical" href="{abs_url(lang, path)}">{alts}'
+                f'<script>document.documentElement.lang="{lang}";'
+                f'try{{localStorage.setItem("dg-lang","{lang}");localStorage.setItem("rep26-lang","{lang}")}}catch(e){{}}</script><!--/hrlang-->')
+        tail = ('<!--hrlang--><script>addEventListener("load",function(){setTimeout(function(){try{'
+                f'if(typeof setLang26==="function")setLang26("{lang}");else if(typeof setLang==="function")setLang("{lang}")'
+                '}catch(e){}},0)})</script><!--/hrlang-->')
+        out = raw.replace("</head>", head + "</head>", 1).replace("</body>", tail + "</body>", 1)
+        out = re.sub(r'<html lang="[a-z]+"', f'<html lang="{lang}"', out, count=1)
+        ttl = TOOL_TITLES[name][0 if lang == "ja" else 1]
+        out = re.sub(r"<title>.*?</title>", f"<title>{E(ttl)} | SPACE A HR LAW BRIEF</title>", out, count=1, flags=re.S)
+        dest = (SITE / "ja" / path) if lang == "ja" else src
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(out, encoding="utf-8")
+
+
+def sitemap(paths):
+    """検索エンジン向けの一覧。各ページに日越の対応（hreflang）を付ける"""
+    rows = []
+    for path in paths:
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{abs_url(l, path)}"/>' for l in LANGS)
+        for lang in LANGS:
+            rows.append(f"<url><loc>{abs_url(lang, path)}</loc>{alts}</url>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + "\n".join(rows) + "\n</urlset>\n")
 
 
 def main():
+    global LANG
     items = load_articles()
-    for sub in ("articles", "legal", "data"):
-        (SITE / sub).mkdir(parents=True, exist_ok=True)
-    (SITE / "index.html").write_text(index_page(items), encoding="utf-8")
-    (SITE / "articles" / "index.html").write_text(list_page(items), encoding="utf-8")
+    pages = {"index.html": lambda: index_page(items),
+             "articles/index.html": lambda: list_page(items),
+             "legal/index.html": legal_page,
+             "tools/minwage/index.html": minwage_page}
     for d in items:
-        (SITE / "articles" / f'{d["id"]}.html').write_text(article_page(d), encoding="utf-8")
-    (SITE / "legal" / "index.html").write_text(legal_page(), encoding="utf-8")
-    (SITE / "tools" / "minwage").mkdir(parents=True, exist_ok=True)
-    (SITE / "tools" / "minwage" / "index.html").write_text(minwage_page(), encoding="utf-8")
+        pages[f'articles/{d["id"]}.html'] = (lambda d=d: article_page(d))
+    # 前回の日本語版を消してから作り直す（消した記事が残らないように）
+    if (SITE / "ja").exists():
+        shutil.rmtree(SITE / "ja")
+    for f in (SITE / "articles").glob("*.html"):
+        f.unlink()
+    for LANG in LANGS:
+        root = SITE / "ja" if LANG == "ja" else SITE
+        for path, make in pages.items():
+            dest = root / path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(make(), encoding="utf-8")
+    LANG = LANGS[0]
+    for name in HAND_TOOLS:
+        hand_tool(name)
+    (SITE / "data").mkdir(exist_ok=True)
     summary = [{k: d.get(k) for k in ("id", "title_ja", "title_vi", "lead_ja", "lead_vi", "deadline", "approved")} for d in items]
     (SITE / "data" / "articles.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"{len(items)}本の記事でサイトを作りました（下書きを含む: {INCLUDE_DRAFTS}）")
+    all_paths = list(pages) + [f"tools/{n}/index.html" for n in HAND_TOOLS]
+    (SITE / "sitemap.xml").write_text(sitemap(all_paths), encoding="utf-8")
+    print(f"{len(items)}本の記事で、ベトナム語（/）と日本語（/ja/）のページを作りました"
+          f"（{len(all_paths)}ページ×2言語、下書きを含む: {INCLUDE_DRAFTS}）")
 
 
 if __name__ == "__main__":

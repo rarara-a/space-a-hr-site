@@ -12,6 +12,8 @@ STEP-1（3つの機能）の土台として、まず SPACE A の既存の日系�
 | フォルダ・ファイル | 役割 |
 |---|---|
 | `site/` | 公開されるページ一式。Cloudflare Pages はここを公開する |
+| `site/ja/` | 日本語版のページ（`build.py` が作る。手で直さない）。ベトナム語版はサイトのルート（`/`） |
+| `site/sitemap.xml` | 検索エンジン向けのページ一覧（日越の対応つき。`build.py` が作る） |
 | `site/tools/calc/` | 計算ツール（最低賃金・手取り・残業代・社会保険・深夜労働・退職手当） |
 | `site/tools/reports/` | 年次報告のスケジュールと提出準備 |
 | `site/tools/docs/` | 書類のかんたん作成（日越・ベトナム書式・Word/PDF） |
@@ -23,6 +25,17 @@ STEP-1（3つの機能）の土台として、まず SPACE A の既存の日系�
 | `.github/workflows/collect.yml` | 法令の自動収集。収集元の利用規約の確認（1A-02）が済むまでは手動実行だけ |
 | `docs/SETUP_Cloudflare.md` | Cloudflare Pages とつなぐ手順 |
 | `docs/PORTABILITY.md` | 後でベトナム国内のサーバーへ引っ越しやすくするための決めごと |
+
+## 言語とURL（SEOのため。2026-12-23決定）
+
+- サイトは1つ。言語ごとにURLを分ける：ベトナム語（メイン）＝ `/`、日本語＝ `/ja/`
+  - 例：`/articles/L-001.html` と `/ja/articles/L-001.html`
+- 各ページに hreflang（もう一方の言語版の場所）と canonical を入れる。x-default はベトナム語
+- 文言は今までどおり `build.py` の `t("日本語", "ベトナム語")` で両方書く。本文にはその言語の文が入る
+- 右上の「Tiếng Việt／日本語」は、同じページのもう一方の言語版へのリンク
+- 手で作ったツール（`site/tools/calc` `reports` `docs`）は、`build.py` が言語の設定と hreflang を差し込み、日本語版の写しを `site/ja/tools/` に作る。ツールを直すときは `site/tools/<名前>/index.html` を直してから `python3 build.py`
+- 公開するURLの先頭は `build.py` の `SITE_URL`（または環境変数 `SITE_URL`）。独自ドメインが決まったら変える
+- 一般公開のときは、`_headers` と `robots.txt` の noindex を外し、`robots.txt` に `Sitemap: <SITE_URL>/sitemap.xml` を足す
 
 ## 記事を公開する流れ
 
