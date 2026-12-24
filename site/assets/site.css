@@ -187,3 +187,46 @@ article.post h2{font-size:22px;color:var(--main);margin:28px 0 10px}
 .hub-card span{font-size:13px;color:var(--mute);line-height:1.6}
 .hub-card.on{border:2px solid var(--teal)}.hub-card.on:hover{background:var(--mint)}
 @media (max-width:760px){.hub-links{grid-template-columns:1fr}}
+
+/* ===== テーマのアイコンタイル（法令に詳しくない人でも絵で選べるように） ===== */
+.tgroup{margin:0 0 30px}
+.tgroup h3{display:flex;align-items:center;gap:10px;font-size:17px;margin:0 0 12px;color:#1E3F3A}
+.tgroup h3::before{content:"";width:10px;height:22px;border-radius:5px;background:var(--gc,#279F9F)}
+.g-money{--gc:#E08A2E;--gb:#FFF7EC}.g-insurance{--gc:#279F9F;--gb:#F0FAF8}.g-time{--gc:#3F72C4;--gb:#F2F6FD}
+.g-contract{--gc:#7A55C2;--gb:#F7F3FD}.g-people{--gc:#C64B78;--gb:#FDF3F6}.g-safety{--gc:#C2552E;--gb:#FEF4F0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{position:relative;display:flex;align-items:center;gap:14px;padding:14px 38px 14px 14px;border-radius:18px;background:#fff;
+  border:1.5px solid #E3ECEA;text-decoration:none;color:#1E3F3A;transition:transform .15s,box-shadow .15s,border-color .15s;min-height:92px}
+a.tile:hover,a.tile:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px rgba(30,63,58,.12);border-color:var(--gc)}
+.tile .ticon{flex:none;border-radius:18px}
+.tile .tx{display:flex;flex-direction:column;gap:4px;min-width:0}
+.tile .tx b{font-size:16px;line-height:1.35}
+.tile .tx small{font-size:13px;color:#5B6E6A;line-height:1.5}
+.tile .tx em{font-style:normal;font-size:11px;font-weight:700;color:#A8641B;background:#FFF1DE;border-radius:999px;padding:2px 8px;align-self:flex-start}
+.tile .go{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;
+  background:var(--gb);color:var(--gc);display:grid;place-items:center;font-size:18px;font-weight:700;line-height:1}
+.tile.off{opacity:.55}.tile.off>em{position:absolute;right:12px;top:10px;font-style:normal;font-size:11px;color:#5B6E6A}
+.tiles.compact{grid-template-columns:repeat(5,1fr);gap:12px}
+.tiles.compact .tile{flex-direction:column;text-align:center;padding:16px 10px;min-height:0;gap:8px;background:var(--gb)}
+.tiles.compact .tile .go{display:none}.tiles.compact .tile .tx b{font-size:14px}.tiles.compact .tile .tx{align-items:center}
+.topics-home .tgroup{margin-bottom:18px}.topics-home .tgroup h3{font-size:15px;margin-bottom:8px}
+.sec-sub{margin:4px 0 0;color:#5B6E6A;font-size:14px}
+.tiles.minis{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:8px}
+.tile.mini{min-height:0;padding:10px 12px}.tile.mini .tx b{font-size:14px}
+.hub-head{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.hub-head .ticon{flex:none;border-radius:28px;box-shadow:0 8px 20px rgba(30,63,58,.10)}
+.back{margin:6px 0 22px;font-size:14px;font-weight:700}
+.ph-row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.ph-ill{width:220px;max-height:170px;object-fit:contain;flex:none}
+.icon-list{list-style:none;padding:0;display:grid;gap:12px}
+.icon-list li{display:flex;gap:14px;align-items:flex-start;background:#F6FAF9;border-radius:14px;padding:14px 16px;line-height:1.8}
+.icon-list .li-ic{flex:none;width:40px;height:40px;border-radius:12px;background:#E4F4F1;display:grid;place-items:center}
+@media (max-width:640px){
+  .hub-head .ticon{width:72px;height:72px;border-radius:20px}
+  .ph-ill{width:110px}
+  .tiles{grid-template-columns:1fr}
+  .tiles.compact{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:641px) and (max-width:960px){
+  .tiles.compact{grid-template-columns:repeat(3,1fr)}
+}

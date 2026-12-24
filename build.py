@@ -256,7 +256,8 @@ def article_page(d):
 
 
 # ---------- トップページ ----------
-def index_page(items):
+def index_page(items, topics=None):
+    topics = topics or {}
     posts = "".join(article_card(d) for d in items[:4]) or empty_card()
     steps = [("doc", "政府の公式発表を集める", "Thu thập văn bản chính thức", "官報・政府ポータル・法令データベースの公式発表をもとにする", "Dựa trên Công báo, Cổng thông tin Chính phủ và cơ sở dữ liệu pháp luật"),
              ("spark", "AIが下書きする", "AI viết bản nháp", "要点と「会社がやること」をわかる言葉に", "Tóm tắt ý chính và “việc công ty cần làm” bằng lời dễ hiểu"),
@@ -320,6 +321,11 @@ def index_page(items):
 </div></section>
 
 
+<section class="pad topics-home" id="topics"><div class="wrap">
+<div class="sec-head"><div>{t("テーマから探す", "Tìm theo chủ đề", "h2")}{t("知りたいことの絵を押すと、いまのルールと会社がやることが分かります。", "Bấm vào hình điều bạn muốn biết để xem quy định hiện hành và việc cần làm.", "p", ' class="sec-sub"')}</div><a href="topics/index.html" style="font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;gap:6px;align-items:center">{t("テーマの一覧", "Danh sách chủ đề")}{ic("arrow", 16, "#336666", 2.2)}</a></div>
+{topic_tiles(topics, "", True)}
+</div></section>
+
 <section class="pad" id="new"><div class="wrap">
 <div class="sec-head"><div>{t("今週、確認しておきたいこと", "Những điều cần nắm tuần này", "h2")}</div><a href="articles/index.html" style="font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;gap:6px;align-items:center">{t("すべての解説", "Tất cả bài viết")}{ic("arrow", 16, "#336666", 2.2)}</a></div>
 <div class="posts">{posts}</div>
@@ -368,8 +374,9 @@ def index_page(items):
 
 def list_page(items):
     cards = "".join(article_card(d, "../") for d in items) or empty_card("../")
-    body = (f'<div class="page-head"><div class="wrap"><div class="kicker">ARTICLES</div>{t("法令の解説", "Bài giải thích pháp luật", "h1")}'
-            f'{t("承認済みの解説だけを掲載しています。", "Chỉ đăng các bài đã được duyệt.", "p", " class=\"sub\"")}</div></div>'
+    body = (f'<div class="page-head"><div class="wrap"><div class="ph-row"><div><div class="kicker">ARTICLES</div>{t("法令の解説", "Bài giải thích pháp luật", "h1")}'
+            f'{t("新しい法令を、図解でかみくだいて解説します。担当者が確認した解説だけを載せています。", "Giải thích luật mới bằng hình minh họa dễ hiểu. Chỉ đăng các bài đã được người phụ trách kiểm tra.", "p", " class=\"sub\"")}</div>'
+            f'<img class="ph-ill" src="../{A()}assets/illust/wage.svg" alt=""></div></div></div>'
             f'<section class="pad"><div class="wrap"><div class="posts">{cards}</div></div></section>')
     return page("法令の解説", "Bài giải thích pháp luật", body, "articles/index.html",
                 "承認済みのベトナム労働法令の解説一覧。根拠・出典・確認日つき。",
@@ -378,14 +385,53 @@ def list_page(items):
 
 # ---------- トピック・ハブ（基本の法令） ----------
 # 15テーマ（キャンバス「法令コンテンツの全体像」）。content/topics/<slug>.json があり承認済みのものだけページになる
-HUBS = [("minimum-wage", "最低賃金", "Lương tối thiểu vùng", 1), ("social-insurance", "社会保険・失業保険", "BHXH · bảo hiểm thất nghiệp", 1),
-        ("pit", "個人所得税（給与）", "Thuế TNCN (tiền lương)", 1), ("penalties", "罰則（労働・社会保険）", "Xử phạt (lao động · BHXH)", 2),
-        ("personal-data", "従業員の個人データ", "Dữ liệu cá nhân người lao động", 2), ("safety", "労働安全衛生", "An toàn, vệ sinh lao động", 3),
-        ("labor-contract", "労働契約", "Hợp đồng lao động", 3), ("working-hours", "労働時間・残業・深夜", "Thời giờ làm việc · làm thêm · ban đêm", 3),
-        ("wages", "賃金・手当・賞与", "Tiền lương · phụ cấp · thưởng", 4), ("leave", "休日・休暇", "Nghỉ lễ · nghỉ phép", 4),
-        ("work-rules", "就業規則・懲戒", "Nội quy · kỷ luật", 4), ("termination", "解雇・退職・退職手当", "Sa thải · nghỉ việc · trợ cấp thôi việc", 4),
-        ("foreign-workers", "外国人の雇用", "Lao động nước ngoài", 4), ("trade-union", "労働組合・組合費", "Công đoàn · kinh phí công đoàn", 4),
-        ("reports", "労働報告・行政への届出", "Báo cáo lao động · khai báo", 4)]
+# グループ（色・見出し）。法令に詳しくない人でも「何について知りたいか」から選べるように
+GROUPS = [("money", "お金のこと", "Tiền lương, thuế"), ("insurance", "保険のこと", "Bảo hiểm"),
+          ("time", "時間と休み", "Thời giờ làm việc, nghỉ ngơi"), ("contract", "契約とルール", "Hợp đồng, nội quy"),
+          ("people", "人とデータ", "Con người, dữ liệu"), ("safety", "安全と手続き", "An toàn, thủ tục")]
+# (テーマ, 日本語名, ベトナム語名, 優先度, グループ, こんなとき(日), こんなとき(越))
+HUBS = [
+    ("minimum-wage", "最低賃金", "Lương tối thiểu vùng", 1, "money", "給料が最低額を下回っていないか知りたい", "Muốn biết lương có thấp hơn mức tối thiểu không"),
+    ("wages", "賃金・手当・賞与", "Tiền lương · phụ cấp · thưởng", 4, "money", "残業代や深夜の割増を確かめたい", "Muốn kiểm tra tiền làm thêm, phụ cấp ban đêm"),
+    ("pit", "個人所得税（給与）", "Thuế TNCN (tiền lương)", 1, "money", "給与の税金と控除の額を知りたい", "Muốn biết thuế và mức giảm trừ"),
+    ("social-insurance", "社会保険・失業保険", "BHXH · bảo hiểm thất nghiệp", 1, "insurance", "保険料をいつまでに納めるか知りたい", "Muốn biết hạn đóng bảo hiểm"),
+    ("working-hours", "労働時間・残業・深夜", "Thời giờ làm việc · làm thêm · ban đêm", 3, "time", "残業は月に何時間までか知りたい", "Muốn biết làm thêm tối đa bao nhiêu giờ"),
+    ("leave", "休日・休暇", "Nghỉ lễ · nghỉ phép", 4, "time", "祝日と年休が何日か知りたい", "Muốn biết số ngày nghỉ lễ, nghỉ phép"),
+    ("labor-contract", "労働契約", "Hợp đồng lao động", 3, "contract", "契約の種類や試用期間を知りたい", "Muốn biết loại hợp đồng, thời gian thử việc"),
+    ("work-rules", "就業規則・懲戒", "Nội quy · kỷ luật", 4, "contract", "就業規則の登録が必要か知りたい", "Muốn biết có phải đăng ký nội quy không"),
+    ("termination", "解雇・退職・退職手当", "Sa thải · nghỉ việc · trợ cấp thôi việc", 4, "contract", "退職の予告や手当を知りたい", "Muốn biết báo trước và trợ cấp khi nghỉ việc"),
+    ("foreign-workers", "外国人の雇用", "Lao động nước ngoài", 4, "people", "駐在員の労働許可を確かめたい", "Muốn kiểm tra giấy phép lao động người nước ngoài"),
+    ("trade-union", "労働組合・組合費", "Công đoàn · kinh phí công đoàn", 4, "people", "組合費の納め方を知りたい", "Muốn biết cách đóng kinh phí công đoàn"),
+    ("personal-data", "従業員の個人データ", "Dữ liệu cá nhân người lao động", 2, "people", "社員の情報の扱い方を知りたい", "Muốn biết cách xử lý thông tin nhân viên"),
+    ("safety", "労働安全衛生", "An toàn, vệ sinh lao động", 3, "safety", "安全研修や労災の報告を知りたい", "Muốn biết huấn luyện an toàn, báo cáo tai nạn"),
+    ("reports", "労働報告・行政への届出", "Báo cáo lao động · khai báo", 4, "safety", "いつ何を報告するか知りたい", "Muốn biết khi nào báo cáo gì"),
+    ("penalties", "罰則（労働・社会保険）", "Xử phạt (lao động · BHXH)", 2, "safety", "違反するとどうなるか知りたい", "Muốn biết vi phạm sẽ bị xử lý thế nào"),
+]
+HUB = {h[0]: h for h in HUBS}
+
+
+def topic_icon(slug, up="", size=64):
+    return f'<img class="ticon" src="{up}{A()}assets/icons/topic-{slug}.svg" width="{size}" height="{size}" alt="">'
+
+
+def topic_tiles(topics, up="", compact=False):
+    """テーマのアイコンタイル。compact はトップページ用（名前だけ）"""
+    out = ""
+    for g, gja, gvi in GROUPS:
+        tiles = ""
+        for slug, ja, vi, pr, grp, qja, qvi in HUBS:
+            if grp != g:
+                continue
+            on = slug in topics
+            draft = "" if (not on or topics[slug].get("approved") is True) else t("下書き", "Bản nháp", "em")
+            inner = (f'{topic_icon(slug, up, 48 if compact else 64)}<span class="tx">{t(ja, vi, "b")}'
+                     + ("" if compact else t(qja, qvi, "small")) + f'{draft}</span>')
+            if on:
+                tiles += f'<a class="tile g-{g}" href="{up}topics/{slug}.html">{inner}<span class="go" aria-hidden="true">›</span></a>'
+            else:
+                tiles += f'<div class="tile g-{g} off">{inner}{t("準備中", "Đang chuẩn bị", "em")}</div>'
+        out += tiles if compact else f'<div class="tgroup g-{g}">{t(gja, gvi, "h3")}<div class="tiles">{tiles}</div></div>'
+    return f'<div class="tiles compact">{out}</div>' if compact else out
 
 
 def load_topics():
@@ -398,7 +444,7 @@ def load_topics():
     return out
 
 
-def topic_page(d, items):
+def topic_page(d, items, all_topics=()):
     """1テーマ1ページ。いまの結論・表・会社がやること・改正の履歴・関係する記事・ツール・根拠の文書"""
     tb = d.get("table") or {}
     def table(k):
@@ -420,11 +466,17 @@ def topic_page(d, items):
     srcs = "".join(f'<li><a href="{E(u)}" rel="noopener">{E(u)}</a></li>' for u in d.get("sources", []))
     day = (d.get("reviewed_at") or "")[:10]
     flag = "" if d.get("approved") is True else badge("下書き（確認中）", "Bản nháp (đang kiểm tra)", "warn")
+    grp = HUB.get(d["id"], (None,) * 5)[4]
+    gname = next(((a, b) for g, a, b in GROUPS if g == grp), ("トピック", "Chủ đề"))
+    sib = [h for h in HUBS if h[4] == grp and h[0] != d["id"] and h[0] in all_topics]
+    sib_html = "".join(f'<a class="tile mini g-{grp}" href="{h[0]}.html">{topic_icon(h[0], "../", 40)}<span class="tx">{t(h[1], h[2], "b")}</span></a>' for h in sib)
     body = f"""<div class="page-head"><div class="wrap">
 <div class="crumbs"><a href="../index.html">{t("トップ", "Trang chủ")}</a> › <a href="index.html">{t("法令を調べる", "Tra cứu pháp luật")}</a></div>
-<div style="display:flex;gap:6px;flex-wrap:wrap">{badge("トピック", "Chủ đề", "mute")}{flag}</div>
+<div class="hub-head"><div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">{badge(gname[0], gname[1], "mute")}{flag}</div>
 {t(d["title_ja"], d["title_vi"], "h1")}
 {t(d["lead_ja"], d["lead_vi"], "p", ' class="sub"')}
+</div>{topic_icon(d["id"], "../", 112)}</div>
 </div></div>
 <div class="wrap"><article class="post hub">
 <section class="now"><div class="k">{t("いまの結論", "Kết luận hiện tại")}</div>{t(d["conclusion_ja"], d["conclusion_vi"], "p")}</section>
@@ -438,6 +490,8 @@ def topic_page(d, items):
 <div><h3>{t("関係する解説", "Bài giải thích liên quan")}</h3><ul>{rel_html or t("承認済みの解説ができたら、ここに並びます。", "Bài giải thích đã duyệt sẽ hiện ở đây.", "li")}</ul></div>
 <div><h3>{t("根拠の文書", "Văn bản căn cứ")}</h3><ul>{laws}</ul></div>
 </div>
+{(f'<h2>{t("同じグループのテーマ", "Chủ đề cùng nhóm")}</h2><div class="tiles minis">{sib_html}</div>') if sib_html else ""}
+<p class="back"><a href="index.html">{t("← テーマの一覧に戻る", "← Quay lại danh sách chủ đề")}</a></p>
 <h2>{t("出典", "Nguồn")}</h2>
 <ul class="srcs">{srcs}</ul>
 <p class="note">{t("このページは公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は、利用する会社にあります。個別の判断は専門家にご確認ください。", "Trang này là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng hỏi chuyên gia cho từng trường hợp cụ thể.")}<br>
@@ -448,19 +502,10 @@ def topic_page(d, items):
 
 
 def topics_index_page(topics):
-    PRI = {1: ("最初に作る", "Làm trước"), 2: ("2か月目", "Tháng 2"), 3: ("3か月目", "Tháng 3"), 4: ("準備中", "Đang chuẩn bị")}
-    cards = ""
-    for slug, ja, vi, pr in HUBS:
-        if slug in topics:
-            d = topics[slug]
-            draft = "" if d.get("approved") is True else t("下書き（確認中）", "Bản nháp (đang kiểm tra)", "small")
-            cards += (f'<a class="hub-card on" href="{slug}.html">{t(ja, vi, "b")}{draft}'
-                      f'{t(d["conclusion_ja"][:60] + "…", d["conclusion_vi"][:80] + "…", "span")}</a>')
-        else:
-            cards += f'<div class="hub-card">{t(ja, vi, "b")}{t(PRI[pr][0], PRI[pr][1], "small")}</div>'
-    body = (f'<div class="page-head"><div class="wrap"><div class="kicker">TOPICS</div>{t("法令を調べる（テーマ別）", "Tra cứu pháp luật (theo chủ đề)", "h1")}'
-            f'{t("テーマごとに、いまの結論・改正の履歴・会社がやることをまとめています。改正があるたびに書き換えます。", "Mỗi chủ đề có kết luận hiện tại, lịch sử sửa đổi và việc doanh nghiệp cần làm. Được cập nhật mỗi lần có sửa đổi.", "p", " class=\"sub\"")}</div></div>'
-            f'<section class="pad"><div class="wrap"><div class="hub-grid">{cards}</div>'
+    body = (f'<div class="page-head"><div class="wrap"><div class="ph-row"><div><div class="kicker">TOPICS</div>{t("法令を調べる（テーマ別）", "Tra cứu pháp luật (theo chủ đề)", "h1")}'
+            f'{t("知りたいことに近い絵を選んでください。テーマごとに「いまの結論」と「会社がやること」をまとめています。", "Hãy chọn hình gần với điều bạn muốn biết. Mỗi chủ đề có “kết luận hiện tại” và “việc doanh nghiệp cần làm”.", "p", " class=\"sub\"")}</div>'
+            f'<img class="ph-ill" src="../{A()}assets/illust/hero.svg" alt=""></div></div></div>'
+            f'<section class="pad"><div class="wrap">{topic_tiles(topics, "../")}'
             f'<p class="note">{t("公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。", "Giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng.")}<br>{t("最終更新 " + UPDATED, "Cập nhật " + UPDATED)}</p></div></section>')
     return page("法令を調べる（テーマ別）", "Tra cứu pháp luật (theo chủ đề)", body, "topics/index.html",
                 "ベトナムのHR担当者向けに、最低賃金・社会保険・所得税などのテーマごとに、いまの結論と改正の履歴をまとめています。",
@@ -476,10 +521,12 @@ def legal_page():
         ("各記事には根拠となる法令と出典、確認日を表示します。法令の改正により内容が古くなる場合があります。", "Mỗi bài viết ghi rõ căn cứ pháp lý, nguồn và ngày kiểm tra. Nội dung có thể không còn phù hợp khi pháp luật thay đổi."),
         ("計算ツール・書類作成に入力した内容は、お使いのブラウザの中だけで処理され、SPACE Aのサーバーには送信・保存されません。", "Dữ liệu nhập vào công cụ chỉ được xử lý trong trình duyệt của bạn, không được gửi hay lưu trên máy chủ của SPACE A."),
     ]
-    lis = "".join(t(a, b, "li") for a, b in items)
-    body = (f'<div class="page-head"><div class="wrap">{badge("案：弁護士確認中", "Bản dự thảo: đang được luật sư kiểm tra", "warn")}'
-            f'{t("ご利用について", "Điều khoản sử dụng", "h1")}</div></div>'
-            f'<section class="pad"><div class="wrap"><ul style="line-height:1.9">{lis}</ul></div></section>')
+    icons = ["scale", "calc", "users", "spark", "doc", "lock"]
+    lis = "".join(f'<li><span class="li-ic">{ic(icons[i % len(icons)] if icons[i % len(icons)] in ICON else "check", 22, "#279F9F", 2)}</span>{t(a, b)}</li>' for i, (a, b) in enumerate(items))
+    body = (f'<div class="page-head"><div class="wrap"><div class="ph-row"><div>{badge("案：弁護士確認中", "Bản dự thảo: đang được luật sư kiểm tra", "warn")}'
+            f'{t("ご利用について", "Điều khoản sử dụng", "h1")}{t("このサイトを使う前に知っておいてほしい6つのこと", "6 điều nên biết trước khi sử dụng trang", "p", " class=\"sub\"")}</div>'
+            f'<img class="ph-ill" src="../{A()}assets/illust/data.svg" alt=""></div></div></div>'
+            f'<section class="pad"><div class="wrap"><ul class="icon-list">{lis}</ul></div></section>')
     return page("ご利用について", "Điều khoản sử dụng", body, "legal/index.html",
                 "SPACE A HR LAW BRIEF のご利用にあたっての注意（法的助言ではありません）。",
                 "Lưu ý khi sử dụng SPACE A HR LAW BRIEF (không phải tư vấn pháp lý).")
@@ -622,7 +669,7 @@ def main():
     global LANG
     items = load_articles()
     topics = load_topics()
-    pages = {"index.html": lambda: index_page(items),
+    pages = {"index.html": lambda: index_page(items, topics),
              "topics/index.html": lambda: topics_index_page(topics),
              "articles/index.html": lambda: list_page(items),
              "legal/index.html": legal_page,
@@ -630,7 +677,7 @@ def main():
     for d in items:
         pages[f'articles/{d["id"]}.html'] = (lambda d=d: article_page(d))
     for d in topics.values():
-        pages[f'topics/{d["id"]}.html'] = (lambda d=d: topic_page(d, items))
+        pages[f'topics/{d["id"]}.html'] = (lambda d=d: topic_page(d, items, topics))
     # 前回の日本語版を消してから作り直す（消した記事が残らないように）
     if (SITE / "ja").exists():
         shutil.rmtree(SITE / "ja")
