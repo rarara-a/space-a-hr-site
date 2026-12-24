@@ -17,5 +17,54 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "bar",
+    "title": [
+      "1日の24時間",
+      "24 giờ trong ngày"
+    ],
+    "items": [
+      {
+        "t": [
+          "夜",
+          "Đêm"
+        ],
+        "v": 6,
+        "s": [
+          "0〜6時",
+          "0–6 giờ"
+        ],
+        "c": "#1F4747"
+      },
+      {
+        "t": [
+          "昼の時間",
+          "Ban ngày"
+        ],
+        "v": 16,
+        "c": "#D9822B"
+      },
+      {
+        "t": [
+          "夜",
+          "Đêm"
+        ],
+        "v": 2,
+        "s": [
+          "22時〜",
+          "từ 22 giờ"
+        ],
+        "c": "#1F4747"
+      }
+    ],
+    "note": [
+      "夜の時間帯（22時〜翌6時）に働くと割増賃金が必要",
+      "Làm việc từ 22 giờ đến 6 giờ sáng hôm sau phải trả thêm tiền lương"
+    ],
+    "alt": [
+      "深夜労働の時間帯",
+      "Khung giờ làm việc ban đêm"
+    ]
+  }
 }

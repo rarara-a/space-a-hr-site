@@ -16,5 +16,30 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      [
+        "会社",
+        "Doanh nghiệp"
+      ],
+      [
+        "話し合う",
+        "Thương lượng"
+      ],
+      [
+        "従業員の代表",
+        "Đại diện NLĐ"
+      ],
+      [
+        "労働協約",
+        "Thỏa ước"
+      ]
+    ],
+    "alt": [
+      "労働協約ができるまで",
+      "Quá trình ký thỏa ước"
+    ]
+  }
 }

@@ -17,5 +17,32 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      [
+        "古いルール",
+        "Quy định cũ"
+      ],
+      {
+        "t": [
+          "経過措置",
+          "Quy định chuyển tiếp"
+        ],
+        "s": [
+          "移る途中の扱い",
+          "Cách áp dụng khi chuyển đổi"
+        ]
+      },
+      [
+        "新しいルール",
+        "Quy định mới"
+      ]
+    ],
+    "alt": [
+      "経過措置とは",
+      "Quy định chuyển tiếp"
+    ]
+  }
 }

@@ -16,5 +16,36 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      [
+        "採用する",
+        "Tuyển dụng"
+      ],
+      {
+        "t": [
+          "社会保険の加入申告",
+          "Tờ khai tham gia BHXH"
+        ],
+        "s": [
+          "職務・契約の種類・勤務地を書く",
+          "Ghi chức danh, loại HĐ, nơi làm việc"
+        ]
+      },
+      [
+        "労働登録も完了",
+        "Hoàn tất đăng ký lao động"
+      ]
+    ],
+    "note": [
+      "2026年7月1日から（政令318/2025）",
+      "Từ 01/7/2026 (Nghị định 318/2025)"
+    ],
+    "alt": [
+      "労働登録の流れ",
+      "Quy trình đăng ký lao động"
+    ]
+  }
 }

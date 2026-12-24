@@ -16,5 +16,26 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      [
+        "使う目的を説明",
+        "Giải thích mục đích"
+      ],
+      [
+        "本人がOK",
+        "Người đó đồng ý"
+      ],
+      [
+        "集める・使う",
+        "Thu thập, xử lý"
+      ]
+    ],
+    "alt": [
+      "本人の同意の流れ",
+      "Quy trình xin đồng ý"
+    ]
+  }
 }

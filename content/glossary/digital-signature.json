@@ -16,5 +16,42 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "compare",
+    "items": [
+      {
+        "h": [
+          "紙の書類",
+          "Văn bản giấy"
+        ],
+        "t": [
+          "サイン・はんこ",
+          "Chữ ký tay, con dấu"
+        ],
+        "s": [
+          "",
+          ""
+        ]
+      },
+      {
+        "h": [
+          "電子の書類",
+          "Văn bản điện tử"
+        ],
+        "t": [
+          "電子署名",
+          "Chữ ký số"
+        ],
+        "s": [
+          "",
+          ""
+        ]
+      }
+    ],
+    "alt": [
+      "電子署名とは",
+      "Chữ ký số là gì"
+    ]
+  }
 }

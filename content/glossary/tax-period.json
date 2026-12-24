@@ -16,5 +16,27 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      [
+        "1月",
+        "Tháng 1"
+      ],
+      [
+        "1年間の所得を合計",
+        "Cộng thu nhập cả năm"
+      ],
+      [
+        "12月",
+        "Tháng 12"
+      ]
+    ],
+    "highlight_last": false,
+    "alt": [
+      "課税期間",
+      "Kỳ tính thuế"
+    ]
+  }
 }

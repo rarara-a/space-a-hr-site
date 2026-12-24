@@ -17,5 +17,42 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "compare",
+    "items": [
+      {
+        "h": [
+          "ふつうの外国人",
+          "Trường hợp thông thường"
+        ],
+        "t": [
+          "労働許可が必要",
+          "Cần GPLĐ"
+        ],
+        "s": [
+          "",
+          ""
+        ]
+      },
+      {
+        "h": [
+          "条件に当てはまる人",
+          "Trường hợp đặc biệt"
+        ],
+        "t": [
+          "労働許可がいらない",
+          "Không cần GPLĐ"
+        ],
+        "s": [
+          "免除の確認の手続きをする",
+          "Làm thủ tục xác nhận"
+        ]
+      }
+    ],
+    "alt": [
+      "労働許可の免除",
+      "Miễn giấy phép lao động"
+    ]
+  }
 }

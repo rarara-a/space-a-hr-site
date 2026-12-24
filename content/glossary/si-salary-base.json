@@ -16,5 +16,40 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "equation",
+    "ops": [
+      "+",
+      "="
+    ],
+    "items": [
+      {
+        "t": [
+          "基本給",
+          "Lương cơ bản"
+        ]
+      },
+      {
+        "t": [
+          "一部の手当",
+          "Một số phụ cấp"
+        ]
+      },
+      {
+        "t": [
+          "算定基礎",
+          "Căn cứ đóng"
+        ],
+        "s": [
+          "これに料率をかけて保険料を出す",
+          "Nhân với tỷ lệ để ra số tiền đóng"
+        ]
+      }
+    ],
+    "alt": [
+      "算定基礎のしくみ",
+      "Tiền lương làm căn cứ đóng"
+    ]
+  }
 }

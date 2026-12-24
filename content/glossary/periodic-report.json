@@ -17,5 +17,26 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      [
+        "決められた時期",
+        "Đến kỳ báo cáo"
+      ],
+      [
+        "労働・安全の情報をまとめる",
+        "Tổng hợp thông tin"
+      ],
+      [
+        "役所に出す",
+        "Nộp cho cơ quan nhà nước"
+      ]
+    ],
+    "alt": [
+      "定期報告の流れ",
+      "Quy trình báo cáo định kỳ"
+    ]
+  }
 }

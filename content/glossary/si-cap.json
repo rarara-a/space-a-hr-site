@@ -16,5 +16,32 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      {
+        "t": [
+          "給与が上限より高い",
+          "Lương cao hơn mức trần"
+        ]
+      },
+      {
+        "t": [
+          "上限の額で計算する",
+          "Tính theo mức trần"
+        ]
+      },
+      {
+        "t": [
+          "保険料はそれ以上増えない",
+          "Số tiền đóng không tăng thêm"
+        ]
+      }
+    ],
+    "alt": [
+      "算定上限のしくみ",
+      "Cách áp dụng mức trần"
+    ]
+  }
 }

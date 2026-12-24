@@ -17,5 +17,30 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      [
+        "病気・けが",
+        "Ốm đau, tai nạn"
+      ],
+      [
+        "仕事を休む",
+        "Nghỉ việc"
+      ],
+      [
+        "書類を出す",
+        "Nộp hồ sơ"
+      ],
+      [
+        "社会保険から手当",
+        "Nhận tiền BHXH"
+      ]
+    ],
+    "alt": [
+      "病気休暇の手当の流れ",
+      "Các bước hưởng chế độ ốm đau"
+    ]
+  }
 }

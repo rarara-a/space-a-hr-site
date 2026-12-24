@@ -16,5 +16,38 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "chips",
+    "title": [
+      "就業規則に書くこと（例）",
+      "Nội dung nội quy (ví dụ)"
+    ],
+    "items": [
+      [
+        "勤務時間",
+        "Thời giờ làm việc"
+      ],
+      [
+        "休み",
+        "Nghỉ ngơi"
+      ],
+      [
+        "職場の規律",
+        "Trật tự nơi làm việc"
+      ],
+      [
+        "安全",
+        "An toàn"
+      ]
+    ],
+    "note": [
+      "従業員が10人以上の会社は書面で作り、届け出る",
+      "DN sử dụng từ 10 NLĐ trở lên phải có nội quy bằng văn bản và đăng ký"
+    ],
+    "alt": [
+      "就業規則の中身",
+      "Nội dung nội quy lao động"
+    ]
+  }
 }

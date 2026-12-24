@@ -16,5 +16,32 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      [
+        "研修を計画",
+        "Lập kế hoạch"
+      ],
+      {
+        "t": [
+          "研修を行う",
+          "Tổ chức huấn luyện"
+        ],
+        "s": [
+          "自社か研修機関",
+          "Tự làm hoặc thuê"
+        ]
+      },
+      [
+        "記録を残す",
+        "Lưu hồ sơ"
+      ]
+    ],
+    "alt": [
+      "安全衛生研修の流れ",
+      "Quy trình huấn luyện"
+    ]
+  }
 }

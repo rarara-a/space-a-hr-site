@@ -16,5 +16,55 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "equation",
+    "ops": [
+      "−",
+      "−",
+      "="
+    ],
+    "items": [
+      {
+        "t": [
+          "給与などの所得",
+          "Thu nhập (lương…)"
+        ]
+      },
+      {
+        "t": [
+          "基礎控除",
+          "Giảm trừ bản thân"
+        ],
+        "s": [
+          "月15.5百万ドン",
+          "15,5 triệu đ/tháng"
+        ]
+      },
+      {
+        "t": [
+          "扶養控除",
+          "Giảm trừ người phụ thuộc"
+        ],
+        "s": [
+          "1人 月6.2百万ドン",
+          "6,2 triệu đ/người/tháng"
+        ]
+      },
+      {
+        "t": [
+          "税金を計算する所得",
+          "Thu nhập tính thuế"
+        ]
+      }
+    ],
+    "note": [
+      "2026年の課税期間からの額（決議110/2025）",
+      "Mức áp dụng từ kỳ tính thuế 2026 (Nghị quyết 110/2025)"
+    ],
+    "alt": [
+      "控除の計算",
+      "Cách tính giảm trừ"
+    ]
+  }
 }

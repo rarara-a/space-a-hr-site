@@ -17,5 +17,44 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      {
+        "t": [
+          "ふだん",
+          "Hằng kỳ"
+        ],
+        "s": [
+          "給与から源泉徴収",
+          "Khấu trừ từ lương"
+        ]
+      },
+      {
+        "t": [
+          "年が終わったら",
+          "Cuối năm"
+        ],
+        "s": [
+          "1年分を計算し直す",
+          "Tính lại cả năm"
+        ]
+      },
+      {
+        "t": [
+          "精算",
+          "Quyết toán"
+        ],
+        "s": [
+          "払いすぎは戻り、不足は納める",
+          "Nộp thừa được hoàn, thiếu thì nộp thêm"
+        ]
+      }
+    ],
+    "alt": [
+      "確定申告の流れ",
+      "Quy trình quyết toán thuế"
+    ]
+  }
 }

@@ -16,5 +16,30 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      [
+        "会社が発行",
+        "DN phát hành"
+      ],
+      [
+        "従業員が受け取る",
+        "NLĐ nhận"
+      ],
+      [
+        "確定申告などで使う",
+        "Dùng khi quyết toán"
+      ]
+    ],
+    "note": [
+      "2026年7月1日から電子で発行（政令254/2026）",
+      "Từ 01/7/2026 phát hành điện tử (Nghị định 254/2026)"
+    ],
+    "alt": [
+      "源泉徴収証明書の流れ",
+      "Chứng từ khấu trừ thuế"
+    ]
+  }
 }

@@ -18,5 +18,45 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "levels",
+    "pyramid": false,
+    "items": [
+      {
+        "t": [
+          "対応必須",
+          "Bắt buộc xử lý"
+        ],
+        "s": [
+          "ほぼ全社がすぐ対応",
+          "Hầu hết DN cần làm ngay"
+        ]
+      },
+      {
+        "t": [
+          "要確認",
+          "Cần kiểm tra"
+        ],
+        "s": [
+          "自社に当てはまるか確認",
+          "Kiểm tra có áp dụng không"
+        ]
+      },
+      {
+        "t": [
+          "参考",
+          "Tham khảo"
+        ],
+        "s": [
+          "知っておけばよい",
+          "Biết để tham khảo"
+        ]
+      }
+    ],
+    "alt": [
+      "影響度の見方",
+      "Cách đọc mức độ ảnh hưởng"
+    ]
+  }
 }

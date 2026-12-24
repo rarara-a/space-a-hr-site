@@ -353,3 +353,7 @@ a.gl:hover::after,a.gl:focus::after{content:attr(data-tip);position:absolute;lef
 .gl-item:hover{border-color:#3d8a8a}
 .gl-item b{display:block;font-size:15px;margin-bottom:3px}
 .gl-item span{display:block;font-size:12.5px;color:#5b6b6b;line-height:1.55}
+.gl-figbox{margin:6px 0 24px;background:#fff;border:1px solid #e1ecec;border-radius:14px;padding:14px}
+.gl-fig{display:block;width:100%;height:auto}
+.gl-fig.mob{display:none}
+@media (max-width:600px){.gl-fig.desk{display:none}.gl-fig.mob{display:block}.gl-figbox{padding:8px}}

@@ -18,5 +18,38 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      {
+        "t": [
+          "管理者",
+          "Bên kiểm soát"
+        ],
+        "s": [
+          "使い方を決める",
+          "Quyết định mục đích"
+        ]
+      },
+      [
+        "頼む",
+        "Thuê"
+      ],
+      {
+        "t": [
+          "処理者",
+          "Bên xử lý"
+        ],
+        "s": [
+          "頼まれて扱う",
+          "Xử lý theo yêu cầu"
+        ]
+      }
+    ],
+    "alt": [
+      "管理者と処理者",
+      "Bên kiểm soát và bên xử lý"
+    ]
+  }
 }

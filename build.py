@@ -1007,6 +1007,8 @@ list.forEach(function(h){{ var tp=D.tp[h.id]; if(!tp) return;
 # 用語は content/glossary/*.json。代表が確認した（approved: true）用語だけ公開・リンクする。
 # リンクは各ページで「その用語が最初に出てくる1か所だけ」。見出し・リンク・ボタン・バッジの中には入れない。
 GLOSS = ROOT / "content" / "glossary"
+sys.path.insert(0, str(ROOT / "pipeline" / "visuals"))
+import glossary_fig  # noqa: E402  用語の図解（SVG）
 GLOSSARY = []
 GL_CAT_VI = {"賃金": "Tiền lương", "労働時間": "Thời giờ làm việc", "社会保険": "Bảo hiểm xã hội", "税": "Thuế",
              "IT・手続き": "CNTT · Thủ tục", "労働契約": "Hợp đồng lao động", "退職": "Nghỉ việc", "休日・休暇": "Ngày nghỉ",
@@ -1109,6 +1111,7 @@ def glossary_page(d, topics):
 <div class="wrap"><article class="post gl-post">
 {draft}
 <div class="gl-def"><div class="lb">{t("ひとことで言うと", "Nói ngắn gọn")}</div>{t(d["short_ja"], d["short_vi"], "p")}</div>
+{('<h2>' + t("図で見る", "Xem bằng hình") + '</h2><figure class="gl-figbox">' + glossary_fig.render(d["figure"], LANG) + glossary_fig.render(d["figure"], LANG, narrow=True) + '</figure>') if d.get("figure") else ""}
 {hub_html}
 {ups_html}
 {rest_html}

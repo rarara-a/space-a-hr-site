@@ -17,5 +17,42 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "compare",
+    "items": [
+      {
+        "h": [
+          "合意で終わる",
+          "Thỏa thuận chấm dứt"
+        ],
+        "t": [
+          "両方がOK",
+          "Hai bên đồng ý"
+        ],
+        "s": [
+          "",
+          ""
+        ]
+      },
+      {
+        "h": [
+          "一方的に終わる",
+          "Đơn phương chấm dứt"
+        ],
+        "t": [
+          "片方だけで決める",
+          "Một bên tự quyết"
+        ],
+        "s": [
+          "条件と予告が必要",
+          "Cần đủ điều kiện và báo trước"
+        ]
+      }
+    ],
+    "alt": [
+      "契約の終わり方",
+      "Các cách chấm dứt hợp đồng"
+    ]
+  }
 }

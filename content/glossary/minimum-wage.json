@@ -16,5 +16,42 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "compare",
+    "items": [
+      {
+        "h": [
+          "最低賃金以上",
+          "Từ mức tối thiểu trở lên"
+        ],
+        "t": [
+          "OK",
+          "Đúng luật"
+        ],
+        "s": [
+          "",
+          ""
+        ]
+      },
+      {
+        "h": [
+          "最低賃金より低い",
+          "Thấp hơn mức tối thiểu"
+        ],
+        "t": [
+          "違反",
+          "Vi phạm"
+        ],
+        "s": [
+          "罰金の対象になる",
+          "Có thể bị phạt"
+        ]
+      }
+    ],
+    "alt": [
+      "最低賃金との比べ方",
+      "So sánh với lương tối thiểu"
+    ]
+  }
 }

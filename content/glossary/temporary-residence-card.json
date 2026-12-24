@@ -17,5 +17,42 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "compare",
+    "items": [
+      {
+        "h": [
+          "ビザ",
+          "Thị thực"
+        ],
+        "t": [
+          "入国・短い滞在",
+          "Nhập cảnh, lưu trú ngắn"
+        ],
+        "s": [
+          "",
+          ""
+        ]
+      },
+      {
+        "h": [
+          "一時滞在許可（TRC）",
+          "Thẻ tạm trú"
+        ],
+        "t": [
+          "長く住む",
+          "Cư trú dài hạn"
+        ],
+        "s": [
+          "",
+          ""
+        ]
+      }
+    ],
+    "alt": [
+      "ビザと一時滞在許可",
+      "Thị thực và thẻ tạm trú"
+    ]
+  }
 }

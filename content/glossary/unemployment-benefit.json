@@ -16,5 +16,30 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      [
+        "失業保険に入る",
+        "Tham gia BHTN"
+      ],
+      [
+        "仕事を失う",
+        "Mất việc"
+      ],
+      [
+        "申請する",
+        "Nộp hồ sơ"
+      ],
+      [
+        "手当を受け取る",
+        "Nhận trợ cấp"
+      ]
+    ],
+    "alt": [
+      "失業手当を受けるまで",
+      "Các bước nhận trợ cấp thất nghiệp"
+    ]
+  }
 }

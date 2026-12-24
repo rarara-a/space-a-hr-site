@@ -16,5 +16,26 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "chips",
+    "title": [
+      "従業員を代表する組織",
+      "Tổ chức đại diện người lao động"
+    ],
+    "items": [
+      [
+        "会社の労働組合",
+        "Công đoàn cơ sở"
+      ],
+      [
+        "会社の中の労働者組織",
+        "Tổ chức của NLĐ tại DN"
+      ]
+    ],
+    "alt": [
+      "労働者代表組織とは",
+      "Tổ chức đại diện NLĐ"
+    ]
+  }
 }

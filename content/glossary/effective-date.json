@@ -17,5 +17,44 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      {
+        "t": [
+          "公布日",
+          "Ngày ban hành"
+        ],
+        "s": [
+          "法令が出される",
+          "Văn bản được ban hành"
+        ]
+      },
+      {
+        "t": [
+          "準備の期間",
+          "Thời gian chuẩn bị"
+        ],
+        "s": [
+          "会社は対応を準備",
+          "DN chuẩn bị"
+        ]
+      },
+      {
+        "t": [
+          "施行日",
+          "Ngày hiệu lực"
+        ],
+        "s": [
+          "この日からルールが効く",
+          "Quy định bắt đầu áp dụng"
+        ]
+      }
+    ],
+    "alt": [
+      "公布日と施行日の関係",
+      "Quan hệ giữa ngày ban hành và ngày hiệu lực"
+    ]
+  }
 }

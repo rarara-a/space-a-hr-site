@@ -17,5 +17,34 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      [
+        "雇用ニーズの承認",
+        "Chấp thuận nhu cầu"
+      ],
+      [
+        "労働許可を申請",
+        "Nộp hồ sơ GPLĐ"
+      ],
+      [
+        "許可が出る",
+        "Được cấp GPLĐ"
+      ],
+      [
+        "働ける",
+        "Được làm việc"
+      ]
+    ],
+    "note": [
+      "2025年7月から省の人民委員会委員長が出す",
+      "Từ 7/2025 do Chủ tịch UBND cấp tỉnh cấp"
+    ],
+    "alt": [
+      "労働許可の流れ",
+      "Quy trình cấp GPLĐ"
+    ]
+  }
 }

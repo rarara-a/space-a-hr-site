@@ -17,5 +17,30 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      [
+        "給与などの所得",
+        "Thu nhập"
+      ],
+      [
+        "控除を引く",
+        "Trừ các khoản giảm trừ"
+      ],
+      [
+        "税率をかける",
+        "Nhân thuế suất"
+      ],
+      [
+        "個人所得税",
+        "Thuế TNCN"
+      ]
+    ],
+    "alt": [
+      "個人所得税の計算の流れ",
+      "Cách tính thuế TNCN"
+    ]
+  }
 }

@@ -17,5 +17,34 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "chips",
+    "title": [
+      "労働契約で約束すること",
+      "Nội dung chính của HĐLĐ"
+    ],
+    "items": [
+      [
+        "仕事の内容",
+        "Công việc"
+      ],
+      [
+        "給料",
+        "Tiền lương"
+      ],
+      [
+        "働く時間・休み",
+        "Thời giờ làm việc, nghỉ"
+      ],
+      [
+        "契約の期間",
+        "Thời hạn hợp đồng"
+      ]
+    ],
+    "alt": [
+      "労働契約の中身",
+      "Nội dung hợp đồng lao động"
+    ]
+  }
 }

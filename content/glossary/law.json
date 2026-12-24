@@ -14,5 +14,36 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "levels",
+    "items": [
+      {
+        "t": [
+          "法律（国会が作る）",
+          "Luật (Quốc hội ban hành)"
+        ]
+      },
+      {
+        "t": [
+          "政令（政府が作る）",
+          "Nghị định (Chính phủ ban hành)"
+        ]
+      },
+      {
+        "t": [
+          "通達（省が作る）",
+          "Thông tư (Bộ ban hành)"
+        ]
+      }
+    ],
+    "note": [
+      "上ほど基本のルール。下にいくほど細かい手続きを決める",
+      "Càng lên trên càng là quy định cơ bản; càng xuống dưới càng chi tiết về thủ tục"
+    ],
+    "alt": [
+      "法令の上下関係",
+      "Thứ bậc văn bản pháp luật"
+    ]
+  }
 }

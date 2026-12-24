@@ -17,5 +17,49 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "levels",
+    "pyramid": false,
+    "items": [
+      {
+        "t": [
+          "所得が多い",
+          "Thu nhập cao"
+        ],
+        "s": [
+          "高い税率",
+          "Thuế suất cao"
+        ]
+      },
+      {
+        "t": [
+          "所得がふつう",
+          "Thu nhập trung bình"
+        ],
+        "s": [
+          "中くらいの税率",
+          "Thuế suất trung bình"
+        ]
+      },
+      {
+        "t": [
+          "所得が少ない",
+          "Thu nhập thấp"
+        ],
+        "s": [
+          "低い税率",
+          "Thuế suất thấp"
+        ]
+      }
+    ],
+    "note": [
+      "給与の税率は5段階（政令253/2026）",
+      "Biểu thuế từ tiền lương có 5 bậc (Nghị định 253/2026)"
+    ],
+    "alt": [
+      "累進税率のしくみ",
+      "Biểu thuế lũy tiến"
+    ]
+  }
 }

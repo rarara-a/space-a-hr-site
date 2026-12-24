@@ -16,5 +16,34 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "chips",
+    "title": [
+      "個人データの例",
+      "Ví dụ dữ liệu cá nhân"
+    ],
+    "items": [
+      [
+        "名前",
+        "Họ tên"
+      ],
+      [
+        "住所",
+        "Địa chỉ"
+      ],
+      [
+        "電話番号",
+        "Số điện thoại"
+      ],
+      [
+        "身分証の番号",
+        "Số giấy tờ tùy thân"
+      ]
+    ],
+    "alt": [
+      "個人データの例",
+      "Ví dụ dữ liệu cá nhân"
+    ]
+  }
 }

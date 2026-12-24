@@ -16,5 +16,38 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      {
+        "t": [
+          "12か月以上働く",
+          "Làm việc từ 12 tháng"
+        ]
+      },
+      [
+        "退職する",
+        "Nghỉ việc"
+      ],
+      {
+        "t": [
+          "退職手当",
+          "Trợ cấp thôi việc"
+        ],
+        "s": [
+          "1年につき給与の半月分",
+          "Mỗi năm nửa tháng lương"
+        ]
+      }
+    ],
+    "note": [
+      "失業保険に入っていた期間は計算に入れない",
+      "Không tính thời gian đã tham gia BHTN"
+    ],
+    "alt": [
+      "退職手当のしくみ",
+      "Trợ cấp thôi việc"
+    ]
+  }
 }

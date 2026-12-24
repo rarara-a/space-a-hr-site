@@ -16,5 +16,40 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "equation",
+    "ops": [
+      "+",
+      "="
+    ],
+    "items": [
+      {
+        "t": [
+          "ふだんの給料",
+          "Lương bình thường"
+        ]
+      },
+      {
+        "t": [
+          "上乗せ分",
+          "Phần trả thêm"
+        ],
+        "s": [
+          "残業・休日・夜の仕事",
+          "Làm thêm, ngày nghỉ, ban đêm"
+        ]
+      },
+      {
+        "t": [
+          "割増賃金",
+          "Tiền lương làm thêm"
+        ]
+      }
+    ],
+    "alt": [
+      "割増賃金のしくみ",
+      "Cách tính tiền lương làm thêm"
+    ]
+  }
 }

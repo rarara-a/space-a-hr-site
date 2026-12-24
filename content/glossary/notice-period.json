@@ -17,5 +17,32 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      [
+        "相手に知らせる",
+        "Báo cho bên kia"
+      ],
+      {
+        "t": [
+          "予告期間",
+          "Thời hạn báo trước"
+        ],
+        "s": [
+          "決められた日数",
+          "Số ngày theo luật"
+        ]
+      },
+      [
+        "契約が終わる",
+        "Chấm dứt hợp đồng"
+      ]
+    ],
+    "alt": [
+      "予告期間とは",
+      "Thời hạn báo trước"
+    ]
+  }
 }

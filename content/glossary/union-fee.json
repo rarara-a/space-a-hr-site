@@ -16,5 +16,36 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "equation",
+    "ops": [
+      "×",
+      "="
+    ],
+    "items": [
+      {
+        "t": [
+          "給与の総額",
+          "Quỹ tiền lương"
+        ],
+        "s": [
+          "社会保険の算定基礎",
+          "Làm căn cứ đóng BHXH"
+        ]
+      },
+      [
+        "2%",
+        "2%"
+      ],
+      [
+        "組合費",
+        "Kinh phí công đoàn"
+      ]
+    ],
+    "alt": [
+      "組合費の計算",
+      "Cách tính kinh phí công đoàn"
+    ]
+  }
 }

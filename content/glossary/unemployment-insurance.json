@@ -17,5 +17,36 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "bar",
+    "title": [
+      "失業保険料",
+      "Mức đóng BHTN"
+    ],
+    "items": [
+      {
+        "t": [
+          "会社 1%",
+          "DN 1%"
+        ],
+        "v": 1
+      },
+      {
+        "t": [
+          "従業員 1%",
+          "NLĐ 1%"
+        ],
+        "v": 1
+      }
+    ],
+    "note": [
+      "政令374/2025で据え置き",
+      "Giữ nguyên theo Nghị định 374/2025"
+    ],
+    "alt": [
+      "失業保険料の分け方",
+      "Phân chia mức đóng BHTN"
+    ]
+  }
 }

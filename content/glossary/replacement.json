@@ -16,5 +16,34 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      {
+        "t": [
+          "古い法令",
+          "Văn bản cũ"
+        ],
+        "s": [
+          "使われなくなる（失効）",
+          "Hết hiệu lực"
+        ]
+      },
+      {
+        "t": [
+          "新しい法令",
+          "Văn bản mới"
+        ],
+        "s": [
+          "この日から使う",
+          "Áp dụng từ ngày hiệu lực"
+        ]
+      }
+    ],
+    "alt": [
+      "置き換えとは",
+      "Thay thế là gì"
+    ]
+  }
 }

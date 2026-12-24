@@ -17,5 +17,30 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "levels",
+    "items": [
+      {
+        "t": [
+          "省の人民委員会",
+          "UBND cấp tỉnh"
+        ],
+        "s": [
+          "労働許可など",
+          "Ví dụ: cấp GPLĐ"
+        ]
+      },
+      {
+        "t": [
+          "社（市町村）の人民委員会",
+          "UBND cấp xã"
+        ]
+      }
+    ],
+    "alt": [
+      "人民委員会の種類",
+      "Các cấp UBND"
+    ]
+  }
 }

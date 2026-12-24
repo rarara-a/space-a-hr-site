@@ -16,5 +16,30 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "chips",
+    "title": [
+      "決議を出すところ",
+      "Cơ quan thông qua nghị quyết"
+    ],
+    "items": [
+      [
+        "国会",
+        "Quốc hội"
+      ],
+      [
+        "国会常務委員会",
+        "Ủy ban Thường vụ Quốc hội"
+      ]
+    ],
+    "note": [
+      "例：家族控除の額（決議110/2025）",
+      "Ví dụ: mức giảm trừ gia cảnh (NQ 110/2025)"
+    ],
+    "alt": [
+      "決議とは",
+      "Nghị quyết là gì"
+    ]
+  }
 }

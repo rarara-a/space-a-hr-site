@@ -17,5 +17,42 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "compare",
+    "items": [
+      {
+        "h": [
+          "期間の定めのない契約",
+          "HĐLĐ không xác định thời hạn"
+        ],
+        "t": [
+          "終わりの日を決めない",
+          "Không ghi ngày kết thúc"
+        ],
+        "s": [
+          "",
+          ""
+        ]
+      },
+      {
+        "h": [
+          "期間の定めのある契約",
+          "HĐLĐ xác định thời hạn"
+        ],
+        "t": [
+          "終わりの日を決める",
+          "Có ngày kết thúc"
+        ],
+        "s": [
+          "期間は最長36か月",
+          "Thời hạn tối đa 36 tháng"
+        ]
+      }
+    ],
+    "alt": [
+      "労働契約の2つの種類",
+      "Hai loại hợp đồng lao động"
+    ]
+  }
 }

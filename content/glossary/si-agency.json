@@ -16,5 +16,30 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "chips",
+    "title": [
+      "社会保険機関の仕事",
+      "Việc của cơ quan BHXH"
+    ],
+    "items": [
+      [
+        "加入の受付",
+        "Tiếp nhận tham gia"
+      ],
+      [
+        "保険料の受け取り",
+        "Thu tiền đóng"
+      ],
+      [
+        "手当の支払い",
+        "Chi trả chế độ"
+      ]
+    ],
+    "alt": [
+      "社会保険機関の仕事",
+      "Nhiệm vụ của cơ quan BHXH"
+    ]
+  }
 }

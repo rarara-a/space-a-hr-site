@@ -18,5 +18,38 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      {
+        "t": [
+          "電子で署名",
+          "Ký số"
+        ],
+        "s": [
+          "最後の人が署名した時点で効力",
+          "Có hiệu lực khi bên cuối cùng ký"
+        ]
+      },
+      [
+        "国のプラットフォームへ送る",
+        "Gửi lên Nền tảng"
+      ],
+      {
+        "t": [
+          "IDが付く",
+          "Được cấp ID"
+        ],
+        "s": [
+          "24時間以内",
+          "Trong 24 giờ"
+        ]
+      }
+    ],
+    "alt": [
+      "電子労働契約の流れ",
+      "Quy trình HĐLĐ điện tử"
+    ]
+  }
 }

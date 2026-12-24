@@ -18,5 +18,42 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "compare",
+    "items": [
+      {
+        "h": [
+          "行政罰",
+          "Xử phạt hành chính"
+        ],
+        "t": [
+          "役所が科す",
+          "Cơ quan nhà nước áp dụng"
+        ],
+        "s": [
+          "主に罰金",
+          "Chủ yếu là phạt tiền"
+        ]
+      },
+      {
+        "h": [
+          "刑事罰",
+          "Hình phạt hình sự"
+        ],
+        "t": [
+          "裁判で決まる",
+          "Do tòa án quyết định"
+        ],
+        "s": [
+          "重い違反",
+          "Vi phạm nghiêm trọng"
+        ]
+      }
+    ],
+    "alt": [
+      "行政罰と刑事罰",
+      "Xử phạt hành chính và hình sự"
+    ]
+  }
 }

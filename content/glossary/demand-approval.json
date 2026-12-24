@@ -16,5 +16,30 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      [
+        "外国人を雇いたい",
+        "Muốn tuyển người nước ngoài"
+      ],
+      [
+        "理由を役所に説明",
+        "Giải trình nhu cầu"
+      ],
+      [
+        "承認される",
+        "Được chấp thuận"
+      ],
+      [
+        "労働許可の申請へ",
+        "Nộp hồ sơ GPLĐ"
+      ]
+    ],
+    "alt": [
+      "雇用ニーズの承認の流れ",
+      "Quy trình chấp thuận nhu cầu"
+    ]
+  }
 }

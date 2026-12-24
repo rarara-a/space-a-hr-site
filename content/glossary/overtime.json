@@ -16,5 +16,36 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "bar",
+    "title": [
+      "1日の働く時間",
+      "Thời giờ làm việc trong ngày"
+    ],
+    "items": [
+      {
+        "t": [
+          "決められた勤務時間",
+          "Thời giờ làm việc bình thường"
+        ],
+        "v": 8
+      },
+      {
+        "t": [
+          "残業",
+          "Làm thêm"
+        ],
+        "v": 2.5,
+        "s": [
+          "月・年の上限あり",
+          "Có giới hạn tháng, năm"
+        ]
+      }
+    ],
+    "alt": [
+      "残業とは",
+      "Làm thêm giờ là gì"
+    ]
+  }
 }

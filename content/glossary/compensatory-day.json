@@ -16,5 +16,22 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      [
+        "祝日が週の休みと重なる",
+        "Ngày lễ trùng ngày nghỉ hằng tuần"
+      ],
+      [
+        "次の働く日に休む",
+        "Nghỉ bù vào ngày làm việc kế tiếp"
+      ]
+    ],
+    "alt": [
+      "振替休日とは",
+      "Nghỉ bù là gì"
+    ]
+  }
 }

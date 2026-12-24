@@ -16,5 +16,32 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      [
+        "給与の総額",
+        "Tổng tiền lương"
+      ],
+      {
+        "t": [
+          "会社が税金を差し引く",
+          "DN khấu trừ thuế"
+        ],
+        "s": [
+          "国に納める",
+          "Nộp cho nhà nước"
+        ]
+      },
+      [
+        "残りを従業員に払う",
+        "Trả phần còn lại cho NLĐ"
+      ]
+    ],
+    "alt": [
+      "源泉徴収のしくみ",
+      "Cách khấu trừ thuế"
+    ]
+  }
 }

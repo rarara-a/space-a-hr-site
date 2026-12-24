@@ -16,5 +16,32 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      [
+        "納付の期限",
+        "Hạn đóng"
+      ],
+      [
+        "期限を過ぎる",
+        "Quá hạn"
+      ],
+      {
+        "t": [
+          "遅納",
+          "Chậm đóng"
+        ],
+        "s": [
+          "罰金・利息の対象",
+          "Có thể bị phạt, tính lãi"
+        ]
+      }
+    ],
+    "alt": [
+      "遅納とは",
+      "Chậm đóng là gì"
+    ]
+  }
 }

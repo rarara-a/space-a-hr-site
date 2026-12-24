@@ -17,5 +17,42 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "compare",
+    "items": [
+      {
+        "h": [
+          "基本の個人データ",
+          "Dữ liệu cơ bản"
+        ],
+        "t": [
+          "名前・住所など",
+          "Họ tên, địa chỉ…"
+        ],
+        "s": [
+          "",
+          ""
+        ]
+      },
+      {
+        "h": [
+          "センシティブな個人データ",
+          "Dữ liệu nhạy cảm"
+        ],
+        "t": [
+          "健康・宗教・銀行口座など",
+          "Sức khỏe, tôn giáo, tài khoản…"
+        ],
+        "s": [
+          "特に注意して扱う",
+          "Phải bảo vệ đặc biệt"
+        ]
+      }
+    ],
+    "alt": [
+      "個人データの種類",
+      "Các loại dữ liệu cá nhân"
+    ]
+  }
 }

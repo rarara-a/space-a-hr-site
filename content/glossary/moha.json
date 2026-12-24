@@ -18,5 +18,38 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "levels",
+    "items": [
+      {
+        "t": [
+          "内務省",
+          "Bộ Nội vụ"
+        ],
+        "s": [
+          "国",
+          "Trung ương"
+        ]
+      },
+      {
+        "t": [
+          "内務局",
+          "Sở Nội vụ"
+        ],
+        "s": [
+          "省ごとの窓口",
+          "Cấp tỉnh"
+        ]
+      }
+    ],
+    "note": [
+      "労働・雇用・社会保険などを担当",
+      "Phụ trách lao động, việc làm, BHXH…"
+    ],
+    "alt": [
+      "内務省と内務局",
+      "Bộ Nội vụ và Sở Nội vụ"
+    ]
+  }
 }

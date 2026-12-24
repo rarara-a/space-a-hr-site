@@ -16,5 +16,36 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      [
+        "事故が起きる",
+        "Xảy ra tai nạn"
+      ],
+      [
+        "手当て・救助",
+        "Sơ cứu, cấp cứu"
+      ],
+      {
+        "t": [
+          "報告",
+          "Báo cáo"
+        ],
+        "s": [
+          "重大な事故はすぐ通報",
+          "Tai nạn nặng phải báo ngay"
+        ]
+      },
+      [
+        "調査",
+        "Điều tra"
+      ]
+    ],
+    "alt": [
+      "労働災害のときの流れ",
+      "Các bước khi có tai nạn lao động"
+    ]
+  }
 }

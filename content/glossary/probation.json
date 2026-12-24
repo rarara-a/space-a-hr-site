@@ -16,5 +16,36 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      {
+        "t": [
+          "試用期間",
+          "Thử việc"
+        ],
+        "s": [
+          "長さに上限あり",
+          "Có giới hạn thời gian"
+        ]
+      },
+      [
+        "仕事が合うか確かめる",
+        "Đánh giá mức độ phù hợp"
+      ],
+      [
+        "本採用",
+        "Ký hợp đồng chính thức"
+      ]
+    ],
+    "note": [
+      "試用期間の給与は本採用の85%以上",
+      "Lương thử việc ít nhất bằng 85% lương chính thức"
+    ],
+    "alt": [
+      "試用期間の流れ",
+      "Thời gian thử việc"
+    ]
+  }
 }

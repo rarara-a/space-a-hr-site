@@ -16,5 +16,26 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      [
+        "スマホのVNeID",
+        "VNeID trên điện thoại"
+      ],
+      [
+        "本人確認",
+        "Xác thực danh tính"
+      ],
+      [
+        "オンラインで手続き",
+        "Làm thủ tục trực tuyến"
+      ]
+    ],
+    "alt": [
+      "VNeIDの使い方",
+      "Cách dùng VNeID"
+    ]
+  }
 }

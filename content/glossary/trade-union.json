@@ -16,5 +16,26 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      [
+        "従業員",
+        "Người lao động"
+      ],
+      [
+        "労働組合",
+        "Công đoàn"
+      ],
+      [
+        "会社と話し合う",
+        "Thương lượng với DN"
+      ]
+    ],
+    "alt": [
+      "労働組合の役割",
+      "Vai trò của công đoàn"
+    ]
+  }
 }

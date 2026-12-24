@@ -16,5 +16,38 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "chips",
+    "title": [
+      "扶養家族になれる人（条件あり）",
+      "Người phụ thuộc (có điều kiện)"
+    ],
+    "items": [
+      [
+        "子ども",
+        "Con"
+      ],
+      [
+        "親",
+        "Cha mẹ"
+      ],
+      [
+        "配偶者",
+        "Vợ/chồng"
+      ],
+      [
+        "ほかの家族",
+        "Người thân khác"
+      ]
+    ],
+    "note": [
+      "所得が月3百万ドン以下などの条件がある（通達87/2026）",
+      "Điều kiện: thu nhập không quá 3 triệu đ/tháng… (Thông tư 87/2026)"
+    ],
+    "alt": [
+      "扶養家族とは",
+      "Người phụ thuộc là ai"
+    ]
+  }
 }

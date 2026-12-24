@@ -19,5 +19,38 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "chips",
+    "title": [
+      "強制社会保険で受けられるもの",
+      "Các chế độ của BHXH bắt buộc"
+    ],
+    "items": [
+      [
+        "病気",
+        "Ốm đau"
+      ],
+      [
+        "出産",
+        "Thai sản"
+      ],
+      [
+        "労災・職業病",
+        "TNLĐ-BNN"
+      ],
+      [
+        "年金",
+        "Hưu trí"
+      ],
+      [
+        "遺族への給付",
+        "Tử tuất"
+      ]
+    ],
+    "alt": [
+      "強制社会保険の中身",
+      "Nội dung BHXH bắt buộc"
+    ]
+  }
 }

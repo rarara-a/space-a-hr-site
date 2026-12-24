@@ -17,5 +17,34 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "chips",
+    "title": [
+      "労働安全衛生でやること（例）",
+      "Việc cần làm về ATVSLĐ (ví dụ)"
+    ],
+    "items": [
+      [
+        "安全の研修",
+        "Huấn luyện"
+      ],
+      [
+        "保護具",
+        "Phương tiện bảo hộ"
+      ],
+      [
+        "健康診断",
+        "Khám sức khỏe"
+      ],
+      [
+        "事故の報告",
+        "Báo cáo tai nạn"
+      ]
+    ],
+    "alt": [
+      "労働安全衛生の中身",
+      "Nội dung ATVSLĐ"
+    ]
+  }
 }

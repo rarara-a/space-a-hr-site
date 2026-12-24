@@ -16,5 +16,38 @@
   "approved": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "written_at": "2026-12-25"
+  "written_at": "2026-12-25",
+  "figure": {
+    "type": "flow",
+    "items": [
+      {
+        "t": [
+          "ふつうの仕事",
+          "Công việc bình thường"
+        ],
+        "s": [
+          "年12日",
+          "12 ngày/năm"
+        ]
+      },
+      {
+        "t": [
+          "5年働くごとに",
+          "Mỗi 5 năm làm việc"
+        ],
+        "s": [
+          "1日増える",
+          "Thêm 1 ngày"
+        ]
+      },
+      [
+        "給料をもらって休める",
+        "Nghỉ vẫn hưởng lương"
+      ]
+    ],
+    "alt": [
+      "年次有給休暇の日数",
+      "Số ngày nghỉ hằng năm"
+    ]
+  }
 }
