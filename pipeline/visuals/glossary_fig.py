@@ -12,8 +12,8 @@ from action_icons import ICONS  # noqa: E402  サイト共通のアイコン（9
 E = html.escape
 W = 680
 # 配色は「文字・背景・メイン」の3色＋どうしても区別が必要なときの1色（アクセント）だけ
-INK, BG, TEAL, ACCENT = "#22302F", "#F4F7F7", "#2E6B6B", "#D9822B"
-MUTE, LINE, TINT = "#61706F", "#D3DEDD", "#E4EEED"  # 文字の補助・枠線・メインの薄い色
+INK, BG, TEAL, ACCENT = "#2B3433", "#FFFFFF", "#2E6B6B", "#E07B3F"
+MUTE, LINE, TINT, GRAY = "#66706F", "#D3DEDD", "#E9EEEE", "#C9D0D0"  # 文字の補助・枠線・メインの薄い色
 ORANGE = ACCENT
 TEAL_L, ORANGE_L, CREAM = "card", "hl", "card"  # カードの種類（box() が色に直す）
 FONT = "'Noto Sans JP','Be Vietnam Pro',sans-serif"
@@ -160,131 +160,238 @@ def card_text(item, lang, x, y, w, h, fill, head_color=INK, fs=16, sfs=12.5, ic=
     return out
 
 
+def icon_in(name, cx, cy, size, circle):
+    """塗った円の中に置く白いアイコン（明るい部分は円の色で抜く）"""
+    _bg, inner = ICONS.get(name, ICONS["list"])
+
+    def tone(m):
+        h = m.group(0).lstrip("#")
+        if len(h) == 3:
+            h = "".join(c * 2 for c in h)
+        r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+        lum = 0.299 * r + 0.587 * g + 0.114 * b
+        if lum > 0.95:
+            return circle
+        if lum > 0.78:
+            return "rgba(255,255,255,0.45)"
+        return "#FFFFFF"
+    inner = re.sub(r"#[0-9A-Fa-f]{6}\b|#[0-9A-Fa-f]{3}\b", tone, inner)
+    sc = size / 96
+    return f'<g transform="translate({cx - size / 2:.1f},{cy - size / 2:.1f}) scale({sc:.4f})">{inner}</g>'
+
+
+def disc(cx, cy, r, color, name):
+    return f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{color}"/>' + icon_in(name, cx, cy, r * 1.25, color)
+
+
+def chevron(cx, cy, s=9, color=GRAY):
+    return f'<path d="M{cx - s * 0.55:.1f},{cy - s:.1f} L{cx + s * 0.6:.1f},{cy:.1f} L{cx - s * 0.55:.1f},{cy + s:.1f} Z" fill="{color}"/>'
+
+
+def label_under(item, lang, cx, y, w, num=None, head_color=INK, fs=15, sfs=12.5):
+    """図形の下に置く言葉：番号（アクセント色）→見出し→補足"""
+    t = tx(item["t"], lang) if isinstance(item, dict) else tx(item, lang)
+    sub = tx(item.get("s", ""), lang) if isinstance(item, dict) else ""
+    out, yy = "", y
+    if num:
+        out += f'<text x="{cx:.0f}" y="{yy + 16:.0f}" text-anchor="middle" font-size="18" font-weight="800" fill="{ACCENT}" letter-spacing="1">{num}</text>'
+        yy += 24
+    tl = wrap(t, fs, w, lang)[:3]
+    for i, l in enumerate(tl):
+        out += f'<text x="{cx:.0f}" y="{yy + fs + i * fs * 1.3:.0f}" text-anchor="middle" font-size="{fs}" font-weight="700" fill="{head_color}">{E(l)}</text>'
+    yy += fs * 1.3 * len(tl) + 4
+    if sub:
+        sl = wrap(sub, sfs, w, lang)[:3]
+        for i, l in enumerate(sl):
+            out += f'<text x="{cx:.0f}" y="{yy + sfs + i * sfs * 1.35:.0f}" text-anchor="middle" font-size="{sfs}" fill="{MUTE}">{E(l)}</text>'
+        yy += sfs * 1.35 * len(sl) + 2
+    return out, yy
+
+
+def label_right(item, lang, x, cy, w, num=None, head_color=INK, fs=15.5, sfs=12.5):
+    t = tx(item["t"], lang) if isinstance(item, dict) else tx(item, lang)
+    sub = tx(item.get("s", ""), lang) if isinstance(item, dict) else ""
+    tl = wrap(t, fs, w, lang)[:3]
+    sl = wrap(sub, sfs, w, lang)[:3] if sub else []
+    nh = 20 if num else 0
+    total = nh + len(tl) * fs * 1.3 + (len(sl) * sfs * 1.35 + 3 if sl else 0)
+    y = cy - total / 2
+    out = ""
+    if num:
+        out += f'<text x="{x:.0f}" y="{y + 15:.0f}" font-size="15" font-weight="800" fill="{ACCENT}">{num}</text>'
+    y += nh
+    for i, l in enumerate(tl):
+        out += f'<text x="{x:.0f}" y="{y + fs * 0.95 + i * fs * 1.3:.0f}" font-size="{fs}" font-weight="700" fill="{head_color}">{E(l)}</text>'
+    y += len(tl) * fs * 1.3 + 3
+    for i, l in enumerate(sl):
+        out += f'<text x="{x:.0f}" y="{y + sfs + i * sfs * 1.35:.0f}" font-size="{sfs}" fill="{MUTE}">{E(l)}</text>'
+    return out
+
+
+def heading(text, x, y):
+    """左に縦棒のついた小見出し（参考の図解と同じ形）"""
+    return (f'<rect x="{x}" y="{y - 15}" width="5" height="20" fill="{TEAL}"/>'
+            f'<text x="{x + 13}" y="{y}" font-size="15.5" font-weight="800" fill="{INK}">{E(text)}</text>')
+
+
 def render(fig, lang, narrow=False):
     W = 360 if narrow else 680
     typ, items = fig["type"], fig.get("items", [])
-    parts, H = [], 220
-    pad = 20
-    if narrow and typ in ("flow", "equation", "compare"):
-        seq = items if typ != "compare" else items[:2]
-        y = 14
-        for i, it in enumerate(seq):
-            last = i == len(seq) - 1
-            if typ == "compare":
-                fill, col = (TEAL_L, TEAL) if i == 0 else (ORANGE_L, ORANGE)
-                parts.append(box(pad, y, W - 2 * pad, 112, fill))
-                parts.append(box(pad, y, W - 2 * pad, 36, col))
-                parts.append(text_block([tx(it["h"], lang)], W / 2, y + 18, 15, "#fff", 700))
-                parts.append(card_text({"t": it["t"], "s": it.get("s", ""), "h": it["h"], "i": it.get("i")}, lang, pad, y + 36, W - 2 * pad, 76, fill, col, 16, 13.5, ("left", 44)))
-                y += 112 + 14
-                continue
-            fill = ORANGE_L if (last and fig.get("highlight_last", True)) else TEAL_L
-            parts.append(box(pad, y, W - 2 * pad, 64, fill))
-            parts.append(card_text(it, lang, pad, y, W - 2 * pad, 64, fill, ORANGE if fill == ORANGE_L else TEAL, 16, 13, ("left", 40)))
-            y += 64
-            if not last:
-                if typ == "equation":
-                    ops = fig.get("ops", ["+"] * (len(seq) - 1))
-                    parts.append(f'<text x="{W / 2:.0f}" y="{y + 23:.0f}" text-anchor="middle" font-size="22" font-weight="800" fill="{TEAL}">{E(ops[i])}</text>')
-                else:
-                    parts.append(f'<path d="M{W / 2 - 8:.0f},{y + 9:.0f} L{W / 2:.0f},{y + 21:.0f} L{W / 2 + 8:.0f},{y + 9:.0f}" fill="none" stroke="{TEAL}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>')
-                y += 30
-        H = y + 6
-    elif typ in ("flow", "equation"):
+    parts, pad, H = [], 22, 200
+    hl_last = fig.get("highlight_last", True)
+    if typ in ("flow", "equation"):
         n = len(items)
-        gap = 34
-        bw = (W - 2 * pad - gap * (n - 1)) / n
-        H = 200
-        for i, it in enumerate(items):
-            x = pad + i * (bw + gap)
-            last = i == n - 1
-            fill = ORANGE_L if (last and fig.get("highlight_last", True)) else TEAL_L
-            parts.append(box(x, 24, bw, 150, fill))
-            parts.append(card_text(it, lang, x, 24, bw, 150, fill, ORANGE if fill == ORANGE_L else TEAL, 15.5 if n <= 3 else 14.5, 12.5, ("top", 44)))
-            if not last:
-                if typ == "equation":
-                    ops = fig.get("ops", ["+"] * (n - 1))
-                    parts.append(f'<text x="{x + bw + gap / 2:.0f}" y="{107}" text-anchor="middle" font-size="24" font-weight="800" fill="{TEAL}">{E(ops[i])}</text>')
-                else:
-                    parts.append(arrow(x + bw + 6, 99, x + bw + gap - 4))
+        ops = fig.get("ops", ["+"] * (n - 1))
+        if narrow:
+            r, y = 28, 16
+            for i, it in enumerate(items):
+                last = i == n - 1
+                col = ACCENT if (last and hl_last and typ == "equation") else TEAL
+                cy = y + r
+                parts.append(disc(pad + r, cy, r, col, icon_for(it)))
+                num = f"{i + 1:02d}" if typ == "flow" else None
+                parts.append(label_right(it, lang, pad + 2 * r + 14, cy, W - pad * 2 - 2 * r - 14, num, ACCENT if col == ACCENT else INK))
+                y = cy + r
+                if not last:
+                    if typ == "equation":
+                        parts.append(f'<text x="{pad + r:.0f}" y="{y + 24:.0f}" text-anchor="middle" font-size="22" font-weight="800" fill="{GRAY}">{E(ops[i])}</text>')
+                    else:
+                        parts.append(f'<path d="M{pad + r - 8},{y + 10} L{pad + r},{y + 20} L{pad + r + 8},{y + 10} Z" fill="{GRAY}"/>')
+                    y += 30
+            H = y + 10
+        else:
+            gap = 30
+            cw = (W - 2 * pad - gap * (n - 1)) / n
+            r = min(46, cw / 2 - 6)
+            cy = 20 + r
+            bottom = 0
+            for i, it in enumerate(items):
+                cx = pad + cw / 2 + i * (cw + gap)
+                last = i == n - 1
+                col = ACCENT if (last and hl_last and typ == "equation") else TEAL
+                parts.append(disc(cx, cy, r, col, icon_for(it)))
+                num = f"{i + 1:02d}" if typ == "flow" else None
+                lab, yy = label_under(it, lang, cx, cy + r + 10, cw + 10, num, ACCENT if col == ACCENT else INK, 14.5 if n > 3 else 15.5)
+                parts.append(lab)
+                bottom = max(bottom, yy)
+                if not last:
+                    mx = cx + cw / 2 + gap / 2
+                    if typ == "equation":
+                        parts.append(f'<text x="{mx:.0f}" y="{cy + 9:.0f}" text-anchor="middle" font-size="26" font-weight="800" fill="{GRAY}">{E(ops[i])}</text>')
+                    else:
+                        parts.append(chevron(mx, cy))
+                    if typ == "flow" and i < n - 1:
+                        parts.append(f'<line x1="{mx:.0f}" y1="{cy + r + 14:.0f}" x2="{mx:.0f}" y2="{bottom - 6:.0f}" stroke="{LINE}" stroke-width="1.5"/>')
+            H = bottom + 8
     elif typ == "compare":
-        bw = (W - 2 * pad - 24) / 2
-        H = 236
-        for i, it in enumerate(items[:2]):
-            x = pad + i * (bw + 24)
-            fill = TEAL_L if i == 0 else ORANGE_L
-            col = TEAL if i == 0 else ORANGE
-            parts.append(box(x, 24, bw, 186, fill))
-            head = tx(it["h"], lang)
-            parts.append(box(x, 24, bw, 40, col))
-            parts.append(text_block(wrap(head, 15, bw - 20, lang)[:1], x + bw / 2, 44, 15, "#fff", 700))
-            parts.append(card_text({"t": it["t"], "s": it.get("s", ""), "h": it["h"], "i": it.get("i")}, lang, x, 64, bw, 146, fill, col, 15, 12.5, ("top", 48)))
-        parts.append(f'<text x="{W / 2:.0f}" y="104" text-anchor="middle" font-size="15" font-weight="800" fill="{MUTE}">{E(tx(fig.get("vs", ["と", "và"]), lang))}</text>' if fig.get("vs") else "")
+        a, b = items[0], items[1]
+        if narrow:
+            r, y = 30, 14
+            for i, it in enumerate((a, b)):
+                col = TEAL if i == 0 else ACCENT
+                cy = y + r
+                parts.append(disc(pad + r, cy, r, col, icon_for({"t": it["t"], "h": it["h"], "s": it.get("s"), "i": it.get("i")})))
+                lx = pad + 2 * r + 14
+                lw = W - lx - pad
+                parts.append(f'<text x="{lx}" y="{cy - 14}" font-size="13" font-weight="800" fill="{col}">{E(tx(it["h"], lang))}</text>')
+                parts.append(label_right({"t": it["t"], "s": it.get("s", "")}, lang, lx, cy + 10, lw, None, INK, 15.5))
+                y = cy + r + 8
+                if i == 0:
+                    parts.append(f'<line x1="{pad}" y1="{y + 10}" x2="{W - pad}" y2="{y + 10}" stroke="{GRAY}" stroke-width="2" stroke-dasharray="5 5"/>')
+                    y += 22
+            H = y + 6
+        else:
+            r, cy = 50, 70
+            xs = (W * 0.27, W * 0.73)
+            bottom = 0
+            for i, it in enumerate((a, b)):
+                col = TEAL if i == 0 else ACCENT
+                parts.append(disc(xs[i], cy, r, col, icon_for({"t": it["t"], "h": it["h"], "s": it.get("s"), "i": it.get("i")})))
+                head = f'<text x="{xs[i]:.0f}" y="{cy + r + 26:.0f}" text-anchor="middle" font-size="14" font-weight="800" fill="{col}">{E(tx(it["h"], lang))}</text>'
+                lab, yy = label_under({"t": it["t"], "s": it.get("s", "")}, lang, xs[i], cy + r + 32, W * 0.42, None, INK, 16)
+                parts.append(head + lab)
+                bottom = max(bottom, yy)
+            parts.append(f'<line x1="{W / 2}" y1="16" x2="{W / 2}" y2="{bottom:.0f}" stroke="{GRAY}" stroke-width="2" stroke-dasharray="6 6"/>')
+            ax1, ax2 = xs[0] + r + 14, xs[1] - r - 14
+            parts.append(f'<line x1="{ax1 + 8:.0f}" y1="{cy}" x2="{ax2 - 8:.0f}" y2="{cy}" stroke="{TEAL}" stroke-width="2.5"/>'
+                         f'<path d="M{ax1 + 12:.0f},{cy - 7} L{ax1:.0f},{cy} L{ax1 + 12:.0f},{cy + 7}" fill="none" stroke="{TEAL}" stroke-width="2.5" stroke-linejoin="round"/>'
+                         f'<path d="M{ax2 - 12:.0f},{cy - 7} L{ax2:.0f},{cy} L{ax2 - 12:.0f},{cy + 7}" fill="none" stroke="{TEAL}" stroke-width="2.5" stroke-linejoin="round"/>')
+            H = bottom + 8
     elif typ == "levels":
         n = len(items)
-        rh = 46 if narrow else 40
-        H = 30 + n * (rh + 8) + 10
+        rh, gapv = (50 if narrow else 44), 8
+        y0 = 14
+        tints = ["#2E6B6B", "#5F8E8D", "#93B5B4", "#C4D7D6"]
         for i, it in enumerate(items):
-            frac = 1 - i * ((0.28 if narrow else 0.5) / max(n - 1, 1)) if fig.get("pyramid", True) else 1
-            w = (W - 2 * pad - (0 if narrow else 200)) * frac + (0 if narrow else 200)
+            frac = 1 - i * ((0.18 if narrow else 0.36) / max(n - 1, 1)) if fig.get("pyramid", True) else 1
+            w = (W - 2 * pad) * frac
             x = (W - w) / 2
-            fill = TEAL if i == 0 else "card"
-            col = "#fff" if i == 0 else INK
-            y = 24 + i * (rh + 8)
-            parts.append(box(x, y, w, rh, fill, None, 10))
-            parts.append(icon(icon_for(it), x + 6, y + 5, rh - 10, TEAL))
+            y = y0 + i * (rh + gapv)
+            col = tints[min(i, 3)] if n <= 4 else tints[min(i * 3 // (n - 1), 3)]
+            tc = "#FFFFFF" if i < 2 else INK
+            parts.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{rh}" rx="6" fill="{col}"/>')
+            if tc == "#FFFFFF":
+                parts.append(icon_in(icon_for(it), x + 22, y + rh / 2, rh * 0.62, col))
+            else:
+                parts.append(icon(icon_for(it), x + 8, y + 7, rh - 14, TEAL))
             label = tx(it["t"] if isinstance(it, dict) else it, lang)
             sub = tx(it.get("s", ""), lang) if isinstance(it, dict) else ""
+            cx = x + 44 + (w - 52) / 2
             line = label + ("　" + sub if sub and lang == "ja" else ("  ·  " + sub if sub else ""))
-            cx = x + rh - 4 + (w - rh + 4) / 2  # アイコンの右の残りの真ん中
-            if width(line, 14.5, lang) > w - rh - 10 and sub:
-                parts.append(text_block([label, sub], cx, y + rh / 2, 13, col, 700, 1.25))
+            if width(line, 14.5, lang) > w - 60 and sub:
+                parts.append(text_block([label, sub], cx, y + rh / 2, 13, tc, 700, 1.25))
             else:
-                parts.append(text_block([line], cx, y + rh / 2, 14.5 if width(line, 14.5, lang) <= w - rh - 10 else 12.5, col, 700))
+                parts.append(text_block([line], cx, y + rh / 2, 14.5 if width(line, 14.5, lang) <= w - 60 else 12.5, tc, 700))
+        H = y0 + n * (rh + gapv) + 4
     elif typ == "bar":
-        H = 170
+        y = 14
+        if fig.get("title"):
+            parts.append(heading(tx(fig["title"], lang), pad, y + 16))
+            y += 32
         tot = sum(it["v"] for it in items)
-        x = pad
-        bw = W - 2 * pad
-        cols = [TEAL, "#7FA9A8", "#A9C6C5", ACCENT]
+        x, bw = pad, W - 2 * pad
+        cols = [TEAL, "#93B5B4", "#C4D7D6", ACCENT]
         for i, it in enumerate(items):
             w = bw * it["v"] / tot
-            parts.append(f'<rect x="{x:.0f}" y="50" width="{w:.0f}" height="54" fill="{it.get("c", cols[i % 4])}"/>')
+            segc = it.get("c", cols[i % 4])
+            parts.append(f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="56" fill="{segc}"/>')
             lab = tx(it["t"], lang)
+            light = segc in ("#93B5B4", "#C4D7D6", "#A9C6C5", "#7FA9A8")
             if min(width(wd, 14, lang) for wd in (lab.split(" ") if lang == "vi" else [lab[:2]])) <= w - 8:
-                segc = it.get("c", cols[i % 4])
-                parts.append(text_block(wrap(lab, 14, w - 12, lang)[:2], x + w / 2, 77, 14, INK if segc in ("#A9C6C5", "#7FA9A8") else "#fff", 700))
+                parts.append(text_block(wrap(lab, 14, w - 12, lang)[:2], x + w / 2, y + 28, 14, INK if light else "#fff", 700))
             if it.get("s"):
-                parts.append(text_block(wrap(tx(it["s"], lang), 12.5, max(w, 120) - 8, lang)[:2], x + w / 2, 128, 12.5, MUTE, 500))
+                parts.append(text_block(wrap(tx(it["s"], lang), 12.5, max(w, 110) - 8, lang)[:2], x + w / 2, y + 78, 12.5, MUTE, 500))
             x += w
-        parts.insert(0, f'<rect x="{pad}" y="50" width="{bw}" height="54" rx="10" fill="{TINT}"/>')
-        if fig.get("title"):
-            ttl = tx(fig["title"], lang)
-            tw = width(ttl, 14, lang)
-            parts.append(icon(icon_for({"t": fig["title"], "i": fig.get("i")}), max(pad, W / 2 - tw / 2 - 34), 14, 28))
-            parts.append(text_block([ttl], max(W / 2, pad + 34 + tw / 2 + 4), 30, 14, TEAL, 700))
+        H = y + 100
     elif typ == "chips":
         n = len(items)
         per = min(n, 2 if narrow else 4)
         rows = (n + per - 1) // per
-        bw = (W - 2 * pad - 14 * (per - 1)) / per
-        H = 70 + rows * 76
+        y = 12
         if fig.get("title"):
-            parts.append(box(pad, 18, W - 2 * pad, 40, TEAL, None, 10))
-            parts.append(text_block([tx(fig["title"], lang)], W / 2, 38, 15.5, "#fff", 700))
+            parts.append(heading(tx(fig["title"], lang), pad, y + 16))
+            y += 34
+        cw = (W - 2 * pad) / per
+        r = 28 if narrow else 30
+        rowh = 2 * r + (48 if narrow else 58)
         for i, it in enumerate(items):
-            r, c = divmod(i, per)
-            x = pad + c * (bw + 14)
-            y = 72 + r * 76
-            parts.append(box(x, y, bw, 62, TEAL_L, None, 12))
-            parts.append(card_text(it, lang, x, y, bw, 62, TEAL_L, TEAL, 14.5, 12, ("left", 38)))
+            rr, c = divmod(i, per)
+            cx = pad + cw / 2 + c * cw
+            cy = y + r + rr * rowh
+            parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{r}" fill="{TINT}"/>')
+            parts.append(icon(icon_for(it), cx - r * 0.7, cy - r * 0.7, r * 1.4, TEAL).replace('rx="48" fill="#E9EEEE"', 'rx="48" fill="none"'))
+            lab, _ = label_under(it, lang, cx, cy + r + 4, cw - 10, None, INK, 14)
+            parts.append(lab)
+        H = y + rows * rowh - 6
     note = fig.get("note")
     if note:
-        nl = wrap(tx(note, lang), 13, W - 30, lang)
-        parts.append(text_block(nl, W / 2, H + 4 + len(nl) * 9, 13, MUTE, 500))
-        H += 14 + len(nl) * 18
+        nl = wrap(tx(note, lang), 12.5, W - 2 * pad, lang)
+        parts.append(f'<line x1="{pad}" y1="{H + 4:.0f}" x2="{W - pad}" y2="{H + 4:.0f}" stroke="{LINE}" stroke-width="1"/>')
+        for i, l in enumerate(nl):
+            parts.append(f'<text x="{W / 2:.0f}" y="{H + 24 + i * 17:.0f}" text-anchor="middle" font-size="12.5" fill="{MUTE}">{E(l)}</text>')
+        H += 18 + len(nl) * 17
     alt = tx(fig.get("alt", ""), lang)
-    FH = max(H + 16, W * 9 / 16) if not narrow else H + 16  # PCは16:9の枠にそろえ、中身を上下の真ん中に置く
+    FH = max(H + 16, W * 0.42) if not narrow else H + 16  # PCは高さの下限をそろえ、中身を上下の真ん中に置く
     dy = (FH - H) / 2
     return (f'<svg class="gl-fig {"mob" if narrow else "desk"}" viewBox="0 0 {W} {FH:.0f}" role="img" aria-label="{E(alt)}" xmlns="http://www.w3.org/2000/svg" '
-            f'style="font-family:{FONT}"><rect width="{W}" height="{FH:.0f}" rx="16" fill="{BG}"/><g transform="translate(0,{dy:.1f})">' + "".join(parts) + "</g></svg>")
+            f'style="font-family:{FONT}"><g transform="translate(0,{dy:.1f})">' + "".join(parts) + "</g></svg>")
