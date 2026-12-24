@@ -303,3 +303,20 @@ button.btn{border:0;cursor:pointer;font-family:inherit}button.btn.btn-ghost{bord
 .rs-src{font-size:12.5px;color:#5B6E6A;margin-top:8px}
 @media (max-width:640px){.rs-hd{flex-wrap:wrap}.rs-hd .more{margin-left:70px}.rs-tl li{flex-wrap:wrap;gap:2px 12px}.rs-tl li .d{min-width:0}.rs-tl li b{order:3;flex-basis:100%}.rs-tl li .left{margin-left:auto}}
 @media print{header,footer,.rs-act,.lang{display:none!important}.rs-card{break-inside:avoid}}
+
+/* 出典は折りたたみ（本文の邪魔をしないように小さく） */
+.src-box{margin:26px 0 8px;border:1px solid var(--line,#E3ECEA);border-radius:12px;background:#FAFCFB}
+.src-box summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:9px 14px;font-size:13px;font-weight:700;color:#336666}
+.src-box summary::-webkit-details-marker{display:none}
+.src-box summary::before{content:"▸";transition:transform .15s}
+.src-box[open] summary::before{content:"▾"}
+.src-box .cnt{font-size:11px;background:#E4F4F1;border-radius:999px;padding:1px 8px;color:#1E6B5E}
+.src-box .srcs{margin:0;padding:2px 16px 12px 30px;font-size:12px;line-height:1.7;word-break:break-all}
+.src-box .srcs a{color:#5B6E6A}
+@media print{.src-box .srcs{display:block}}
+
+/* ロゴ（HR insight） */
+.logo .mark-img{border-radius:12px;flex:none}
+.logo .words b{letter-spacing:-.01em;font-family:"Be Vietnam Pro",sans-serif;font-size:21px;color:#1E3F3A}
+.logo .words b i{font-style:normal;font-weight:600;color:#279F9F}
+.logo .words small{letter-spacing:.2em;color:#6B7F7B;font-size:10px}

@@ -159,7 +159,7 @@ def page(art, soc, lang, size):
     return (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><style>{css}</style></head><body>'
             f'<div class="f" id="f"><div class="hd"><div class="t"><small>{E(t["series"])} ｜ {E(imp)}</small><b>{E(summ)}</b></div>{head_icon(art)}</div>'
             f'<div class="bd" id="bd">{body}</div>'
-            f'<div class="ft"><b>HR LAW BRIEF</b><span>{E(t["basis"])}: {E(art.get("law_no", "—"))}</span>'
+            f'<div class="ft"><b>HR insight</b><span>{E(t["basis"])}: {E(art.get("law_no", "—"))}</span>'
             f'<span>{E(t["checked"])} {E(checked)}</span><span>{E(t["legal"])}</span></div></div></body></html>')
 
 

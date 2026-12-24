@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""HRサイト（SPACE A HR LAW BRIEF）の静的ページを作るスクリプト。
+"""HRサイト（HR insight。運営 SPACE A）の静的ページを作るスクリプト。
 
 デザインは、全体図のサイトデザインVer0.3（日本語・ベトナム語）と同じトーン。
 content/articles/*.json（承認済みの記事）から、次のファイルを site/ に書き出す。
@@ -120,7 +120,8 @@ def page(title_ja, title_vi, body, path, desc_ja="", desc_vi=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>{E(title)} | SPACE A HR LAW BRIEF</title>
+<title>{E(title)} | HR insight</title>
+<link rel="icon" href="{up}{A()}assets/logo-mark.svg" type="image/svg+xml">
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{abs_url(LANG, path)}">
 {alts}
@@ -133,7 +134,7 @@ def page(title_ja, title_vi, body, path, desc_ja="", desc_vi=""):
 <div class="trust"><div class="wrap"><div class="items">{titems}</div>
 <nav class="lang" aria-label="言語 / Ngôn ngữ">{langsw}</nav></div></div>
 <header class="site-head"><div class="wrap">
-<a class="logo" href="{up}index.html"><span class="mark">A</span><span class="words"><b>SPACE A</b><small>HR LAW BRIEF</small></span></a>
+<a class="logo" href="{up}index.html" aria-label="HR insight"><img class="mark-img" src="{up}{A()}assets/logo-mark.svg" width="40" height="40" alt=""><span class="words"><b>HR <i>insight</i></b><small>BY SPACE A</small></span></a>
 <nav aria-label="{"メインメニュー" if LANG == "ja" else "Menu chính"}">{navh}</nav>
 {t("試用版", "Bản dùng thử", "span", ' class="trial-pill"')}
 </div></header>
@@ -142,7 +143,7 @@ def page(title_ja, title_vi, body, path, desc_ja="", desc_vi=""):
 </main>
 <footer class="site-foot"><div class="wrap">
 <div class="cols">
-<div><div class="brand">SPACE A</div><div class="lines" style="margin-top:10px">SPACE A Co.,Ltd<br>132 Le Quang Dao, Ngu Hanh Son, Da Nang</div></div>
+<div><div class="brand">HR insight</div><div class="lines" style="margin-top:10px">{t("運営：", "Vận hành: ")}SPACE A Co.,Ltd<br>132 Le Quang Dao, Ngu Hanh Son, Da Nang</div></div>
 <div><b>{t("信頼への取り組み", "Cam kết tin cậy")}</b><div class="lines"><a href="{up}index.html#team">{t("つくっている人", "Đội ngũ")}</a><br><a href="{up}legal/index.html">{t("ご利用について", "Điều khoản sử dụng")}</a></div></div>
 <div><b>{t("データの扱い", "Xử lý dữ liệu")}</b><div class="lines">{t("個人情報は集めていません", "Không thu thập thông tin cá nhân")}<br>{t("入力はブラウザの中だけで処理", "Dữ liệu nhập chỉ xử lý trong trình duyệt")}</div></div>
 <div><b>{t("無料の道具", "Công cụ miễn phí")}</b><div class="lines"><a href="{up}tools/minwage/index.html">{t("最低賃金チェック", "Kiểm tra lương tối thiểu")}</a><br><a href="{up}tools/calc/index.html">{t("計算ツール", "Công cụ tính toán")}</a><br><a href="{up}tools/reports/index.html">{t("年次報告の提出準備", "Chuẩn bị báo cáo định kỳ")}</a><br><a href="{up}tools/docs/index.html">{t("書類のかんたん作成", "Lập văn bản nhanh")}</a></div></div>
@@ -247,8 +248,7 @@ def article_page(d):
 {table}
 <h2>{t("会社がやること", "Doanh nghiệp cần làm")}</h2>
 <ul class="todo">{todos}</ul>
-<h2>{t("出典", "Nguồn")}</h2>
-<ul>{srcs}</ul>
+<details class="src-box"><summary>{t("出典を見る", "Xem nguồn")}<span class="cnt">{len(as_list(d.get("sources")))}</span></summary><ul class="srcs">{srcs}</ul></details>
 <p class="note">{t(d.get("disclaimer_ja", ""), d.get("disclaimer_vi", ""))}</p>
 {review_note(d)}
 </article></div>"""
@@ -513,8 +513,7 @@ def topic_page(d, items, all_topics=()):
 </div>
 {(f'<h2>{t("同じグループのテーマ", "Chủ đề cùng nhóm")}</h2><div class="tiles minis">{sib_html}</div>') if sib_html else ""}
 <p class="back"><a href="index.html">{t("← テーマの一覧に戻る", "← Quay lại danh sách chủ đề")}</a></p>
-<h2>{t("出典", "Nguồn")}</h2>
-<ul class="srcs">{srcs}</ul>
+<details class="src-box"><summary>{t("出典を見る", "Xem nguồn")}<span class="cnt">{len(d.get("sources", []))}</span></summary><ul class="srcs">{srcs}</ul></details>
 <p class="note">{t("このページは公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は、利用する会社にあります。個別の判断は専門家にご確認ください。", "Trang này là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng hỏi chuyên gia cho từng trường hợp cụ thể.")}<br>
 {t("AIが法令データベースの確定データから下書きし、編集担当が原文と照らして確認しました。改正があるたびに書き換えます。", "AI soạn nháp từ dữ liệu đã xác nhận trong cơ sở dữ liệu pháp luật; biên tập viên đã đối chiếu với văn bản gốc. Trang được cập nhật mỗi lần có sửa đổi.")}<br>
 {t(f"データの確認日：{d.get('data_checked', '—')}　ページの確認日：{day or '—'}", f"Ngày kiểm tra dữ liệu: {d.get('data_checked', '—')}　Ngày kiểm tra trang: {day or '—'}")}</p>
@@ -549,8 +548,8 @@ def legal_page():
             f'<img class="ph-ill" src="../{A()}assets/illust/data.svg" alt=""></div></div></div>'
             f'<section class="pad"><div class="wrap"><ul class="icon-list">{lis}</ul></div></section>')
     return page("ご利用について", "Điều khoản sử dụng", body, "legal/index.html",
-                "SPACE A HR LAW BRIEF のご利用にあたっての注意（法的助言ではありません）。",
-                "Lưu ý khi sử dụng SPACE A HR LAW BRIEF (không phải tư vấn pháp lý).")
+                "HR insight（運営：SPACE A）のご利用にあたっての注意（法的助言ではありません）。",
+                "Lưu ý khi sử dụng HR insight (vận hành: SPACE A) (không phải tư vấn pháp lý).")
 
 
 def minwage_page():
@@ -668,7 +667,7 @@ def hand_tool(name):
         out = raw.replace("</head>", head + "</head>", 1).replace("</body>", tail + "</body>", 1)
         out = re.sub(r'<html lang="[a-z]+"', f'<html lang="{lang}"', out, count=1)
         ttl = TOOL_TITLES[name][0 if lang == "ja" else 1]
-        out = re.sub(r"<title>.*?</title>", f"<title>{E(ttl)} | SPACE A HR LAW BRIEF</title>", out, count=1, flags=re.S)
+        out = re.sub(r"<title>.*?</title>", f"<title>{E(ttl)} | HR insight</title>", out, count=1, flags=re.S)
         dest = (SITE / "ja" / path) if lang == "ja" else src
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(out, encoding="utf-8")

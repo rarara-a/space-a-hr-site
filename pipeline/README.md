@@ -60,5 +60,5 @@ python3 pipeline/visuals/figures.py          # 承認済みの記事すべて �
 - テンプレートは記事の figure.type で選ぶ（金額表・比較・その他はチェックリスト）。期限カード・手順・ひとことは次の版で足す。
 - 絵は `pipeline/visuals/illust.py` の素材セットだけを使う（記事ごとにAIで絵を作らない）。タッチ・色はTODO 1A-10で決める。
 - 枠に収まらない画像は作らずに止まる。文字を小さくしてごまかさず、確認画面で文を短くしてもらう（図解用の短い「やること」は figure_todo_ja / figure_todo_vi）。
-- 画像には必ず「HR LAW BRIEF・根拠の文書番号・確認日・法的助言ではありません」が入る。
+- 画像には必ず「HR insight・根拠の文書番号・確認日・法的助言ではありません」が入る。
 - 当面は、承認済みの記事を公開するときにClaudeが手元で動かして画像もコミットする（GitHub Actionsで動かすのは、フォント〈Noto Sans CJK JP・Inter〉の入れ方を決めてから）。
