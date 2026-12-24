@@ -95,3 +95,11 @@ cd site && python3 -m http.server 8000   # http://localhost:8000 で確認
 - 新しい法令は `content/updates/U-<法令ID>.json` の1ページだけにする。影響の大きい法令は、同じページに図解を足す（`figure`・`figure_vi`・`visual: true`、SNS素材は `content/social/U-<ID>.json`、画像は `site/assets/figures/U-<ID>-<言語>-wide.png`）。
 - `content/articles/` の「実務の解説」は、いくつもの法令にまたがる人事の仕事（1月の行政報告の準備、テト賞与、駐在員の受け入れなど）だけに使う。1つの法令の解説はここに書かない（同じ話題のページが検索で順位を取り合うのを防ぐ）。
 - 統合で移した旧URL（articles/L-001・L-031・L-021）は `build.py` の `MOVED` で速報のページへ転送する（`site/_redirects` と転送用の小さなページ）。
+
+## 用語集と自動リンク（2026-12-25）
+
+- 用語は `content/glossary/<slug>.json`（日越の一言説明、リンクする語 `keys_ja` / `keys_vi`、関係するテーマ）。
+- `"approved": true` の用語だけ、用語ページ（`glossary/`）と一覧を作り、ほかのページにリンクを入れる。
+- リンクは build.py の `gl_link()` が自動で入れる。各ページで、その用語が**最初に出てくる1か所だけ**。見出し・リンク・ボタン・バッジの中には入れない。マウスを乗せると一言説明が出る。
+- 用語ページの「この言葉が出てくるページ」は、リンクを入れたときに自動で集める。
+- 下書きの確認は `python3 build.py --include-drafts`（公開しない）。
