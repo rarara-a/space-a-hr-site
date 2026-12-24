@@ -138,6 +138,35 @@
     "note_ja": "退職手当＝退職前6か月の平均賃金 × 0.5 × 働いた年数（労働法典2019 第46条）。",
     "note_vi": "Trợ cấp thôi việc = lương bình quân 6 tháng × 0,5 × số năm làm việc (BLLĐ 2019, Điều 46)."
   },
-  "reviewed_by": "代表",
-  "reviewed_at": "2026-12-24"
+  "reviewed_by": "代表（下書きプレビューで絵つきの内容を確認）",
+  "reviewed_at": "2026-12-24",
+  "points": [
+    {
+      "icon": "calendar",
+      "value_ja": "45・30・3日",
+      "label_ja": "予告期間（無期・12〜36か月・12か月未満）",
+      "value_vi": "45 · 30 · 3 ngày",
+      "label_vi": "Báo trước (không thời hạn · 12–36 tháng · dưới 12 tháng)"
+    },
+    {
+      "icon": "money",
+      "value_ja": "1年に半月分",
+      "label_ja": "退職手当（12か月以上続けて働いた人）",
+      "value_vi": "Nửa tháng lương/năm",
+      "label_vi": "Trợ cấp thôi việc (làm liên tục từ 12 tháng)"
+    },
+    {
+      "icon": "calc",
+      "value_ja": "6か月平均",
+      "label_ja": "計算に使う賃金（退職前）",
+      "value_vi": "Bình quân 6 tháng",
+      "label_vi": "Tiền lương làm căn cứ tính (trước khi nghỉ)"
+    }
+  ],
+  "todo_icons": [
+    "doc-edit",
+    "calc",
+    "sign"
+  ],
+  "visual_for": "6bcfaf664d3ad5a9"
 }

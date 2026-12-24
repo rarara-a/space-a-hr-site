@@ -1,163 +1,193 @@
 {
- "id": "personal-data",
- "approved": true,
- "status": "approved",
- "category": "data",
- "order": 5,
- "data_ready": true,
- "title_ja": "従業員の個人データ",
- "title_vi": "Dữ liệu cá nhân người lao động",
- "lead_ja": "従業員・応募者の個人データの扱いについて、いまのルールと改正の履歴、会社がやることをまとめたページです。",
- "lead_vi": "Trang tổng hợp quy định hiện hành về xử lý dữ liệu cá nhân của người lao động và ứng viên, lịch sử sửa đổi và việc doanh nghiệp cần làm.",
- "conclusion_ja": "2026年1月1日から、個人データ保護法（法91/2025）と細則の政令356/2025が施行されています（政令13/2023を置き換え）。個人データの売買は禁止され、本人には閲覧・訂正・削除・同意の撤回などの権利があります。同意は録音・メール・サイト上などの形でも取れます。中小企業・スタートアップ以外は、データ保護の担当（DPO）を決める必要があります（中小企業は2031年1月まで猶予）。違反の罰則は政令330/2026です。",
- "conclusion_vi": "Từ ngày 01/01/2026, Luật Bảo vệ dữ liệu cá nhân (Luật 91/2025) và Nghị định 356/2025 hướng dẫn có hiệu lực (thay thế Nghị định 13/2023). Cấm mua bán dữ liệu cá nhân; chủ thể dữ liệu có quyền xem, chỉnh sửa, xóa, rút lại sự đồng ý… Sự đồng ý có thể bằng ghi âm, email, trên trang web… Doanh nghiệp không phải DN nhỏ, khởi nghiệp phải chỉ định người phụ trách bảo vệ dữ liệu (DPO) (DN nhỏ được gia hạn đến 01/2031). Xử phạt vi phạm theo Nghị định 330/2026.",
- "table": {
-  "head_ja": [
-   "義務",
-   "内容",
-   "根拠"
+  "id": "personal-data",
+  "approved": true,
+  "status": "approved",
+  "category": "data",
+  "order": 5,
+  "data_ready": true,
+  "title_ja": "従業員の個人データ",
+  "title_vi": "Dữ liệu cá nhân người lao động",
+  "lead_ja": "従業員・応募者の個人データの扱いについて、いまのルールと改正の履歴、会社がやることをまとめたページです。",
+  "lead_vi": "Trang tổng hợp quy định hiện hành về xử lý dữ liệu cá nhân của người lao động và ứng viên, lịch sử sửa đổi và việc doanh nghiệp cần làm.",
+  "conclusion_ja": "2026年1月1日から、個人データ保護法（法91/2025）と細則の政令356/2025が施行されています（政令13/2023を置き換え）。個人データの売買は禁止され、本人には閲覧・訂正・削除・同意の撤回などの権利があります。同意は録音・メール・サイト上などの形でも取れます。中小企業・スタートアップ以外は、データ保護の担当（DPO）を決める必要があります（中小企業は2031年1月まで猶予）。違反の罰則は政令330/2026です。",
+  "conclusion_vi": "Từ ngày 01/01/2026, Luật Bảo vệ dữ liệu cá nhân (Luật 91/2025) và Nghị định 356/2025 hướng dẫn có hiệu lực (thay thế Nghị định 13/2023). Cấm mua bán dữ liệu cá nhân; chủ thể dữ liệu có quyền xem, chỉnh sửa, xóa, rút lại sự đồng ý… Sự đồng ý có thể bằng ghi âm, email, trên trang web… Doanh nghiệp không phải DN nhỏ, khởi nghiệp phải chỉ định người phụ trách bảo vệ dữ liệu (DPO) (DN nhỏ được gia hạn đến 01/2031). Xử phạt vi phạm theo Nghị định 330/2026.",
+  "table": {
+    "head_ja": [
+      "義務",
+      "内容",
+      "根拠"
+    ],
+    "head_vi": [
+      "Nghĩa vụ",
+      "Nội dung",
+      "Căn cứ"
+    ],
+    "rows_ja": [
+      [
+        "同意を取って記録する",
+        "収集・利用を始める前に（従業員・応募者）",
+        "法91/2025・政令356/2025"
+      ],
+      [
+        "データ保護の担当（DPO）",
+        "中小企業以外は必要（中小企業は2031年1月まで猶予）",
+        "政令356/2025 第41条"
+      ],
+      [
+        "本人の権利への対応",
+        "閲覧・訂正・削除・同意の撤回など",
+        "法91/2025"
+      ],
+      [
+        "違反したとき",
+        "無断の収集・処理は最大7,000万ドン",
+        "政令330/2026"
+      ]
+    ],
+    "rows_vi": [
+      [
+        "Lấy và lưu sự đồng ý",
+        "Trước khi thu thập, sử dụng (người lao động, ứng viên)",
+        "Luật 91/2025 · NĐ 356/2025"
+      ],
+      [
+        "Người phụ trách bảo vệ dữ liệu (DPO)",
+        "Bắt buộc với DN không phải DN nhỏ (DN nhỏ gia hạn đến 01/2031)",
+        "NĐ 356/2025, Điều 41"
+      ],
+      [
+        "Đáp ứng quyền của chủ thể",
+        "Xem, chỉnh sửa, xóa, rút lại sự đồng ý…",
+        "Luật 91/2025"
+      ],
+      [
+        "Khi vi phạm",
+        "Tự ý thu thập, xử lý: đến 70 triệu đồng",
+        "NĐ 330/2026"
+      ]
+    ],
+    "note_ja": "",
+    "note_vi": ""
+  },
+  "todo_ja": [
+    "入社書類・応募フォームの同意文を新しい法律に合わせて差し替える",
+    "従業員・応募者のデータの一覧（何を・どこに・誰が見るか）を作る",
+    "DPOを社内で任命するか外部に委託するかを決める（猶予に当たるか確認）",
+    "漏えいが起きたときの通知の手順を決める"
   ],
-  "head_vi": [
-   "Nghĩa vụ",
-   "Nội dung",
-   "Căn cứ"
+  "todo_vi": [
+    "Thay mẫu đồng ý trong hồ sơ nhận việc, mẫu ứng tuyển theo luật mới",
+    "Lập danh mục dữ liệu người lao động, ứng viên (dữ liệu gì, lưu ở đâu, ai xem)",
+    "Quyết định bổ nhiệm DPO nội bộ hay thuê ngoài (kiểm tra có thuộc diện gia hạn không)",
+    "Xây dựng quy trình thông báo khi lộ lọt dữ liệu"
   ],
-  "rows_ja": [
-   [
-    "同意を取って記録する",
-    "収集・利用を始める前に（従業員・応募者）",
-    "法91/2025・政令356/2025"
-   ],
-   [
-    "データ保護の担当（DPO）",
-    "中小企業以外は必要（中小企業は2031年1月まで猶予）",
-    "政令356/2025 第41条"
-   ],
-   [
-    "本人の権利への対応",
-    "閲覧・訂正・削除・同意の撤回など",
-    "法91/2025"
-   ],
-   [
-    "違反したとき",
-    "無断の収集・処理は最大7,000万ドン",
-    "政令330/2026"
-   ]
+  "history": [
+    {
+      "from": "2026-01-01",
+      "law_no": "91/2025/QH15",
+      "ja": "個人データ保護法と細則の政令356/2025が施行（政令13/2023を置き換え）",
+      "vi": "Luật Bảo vệ dữ liệu cá nhân và NĐ 356/2025 có hiệu lực (thay thế NĐ 13/2023)",
+      "law_id": "L-012"
+    },
+    {
+      "from": "2026-08-19",
+      "law_no": "330/2026/NĐ-CP",
+      "ja": "違反の罰則が施行",
+      "vi": "Quy định xử phạt vi phạm có hiệu lực",
+      "law_id": "L-014",
+      "current": true
+    }
   ],
-  "rows_vi": [
-   [
-    "Lấy và lưu sự đồng ý",
-    "Trước khi thu thập, sử dụng (người lao động, ứng viên)",
-    "Luật 91/2025 · NĐ 356/2025"
-   ],
-   [
-    "Người phụ trách bảo vệ dữ liệu (DPO)",
-    "Bắt buộc với DN không phải DN nhỏ (DN nhỏ gia hạn đến 01/2031)",
-    "NĐ 356/2025, Điều 41"
-   ],
-   [
-    "Đáp ứng quyền của chủ thể",
-    "Xem, chỉnh sửa, xóa, rút lại sự đồng ý…",
-    "Luật 91/2025"
-   ],
-   [
-    "Khi vi phạm",
-    "Tự ý thu thập, xử lý: đến 70 triệu đồng",
-    "NĐ 330/2026"
-   ]
+  "laws": [
+    {
+      "law_no": "91/2025/QH15",
+      "status_ja": "個人データ保護法（2026年1月1日から）",
+      "status_vi": "Luật Bảo vệ dữ liệu cá nhân (từ 01/01/2026)"
+    },
+    {
+      "law_no": "356/2025/NĐ-CP",
+      "status_ja": "細則（2026年1月1日から）",
+      "status_vi": "Nghị định hướng dẫn (từ 01/01/2026)"
+    },
+    {
+      "law_no": "330/2026/NĐ-CP",
+      "status_ja": "罰則（2026年8月19日から）",
+      "status_vi": "Xử phạt (từ 19/08/2026)"
+    },
+    {
+      "law_no": "13/2023/NĐ-CP",
+      "status_ja": "旧規定（2026年1月1日に失効）",
+      "status_vi": "Quy định cũ (hết hiệu lực từ 01/01/2026)"
+    }
   ],
-  "note_ja": "",
-  "note_vi": ""
- },
- "todo_ja": [
-  "入社書類・応募フォームの同意文を新しい法律に合わせて差し替える",
-  "従業員・応募者のデータの一覧（何を・どこに・誰が見るか）を作る",
-  "DPOを社内で任命するか外部に委託するかを決める（猶予に当たるか確認）",
-  "漏えいが起きたときの通知の手順を決める"
- ],
- "todo_vi": [
-  "Thay mẫu đồng ý trong hồ sơ nhận việc, mẫu ứng tuyển theo luật mới",
-  "Lập danh mục dữ liệu người lao động, ứng viên (dữ liệu gì, lưu ở đâu, ai xem)",
-  "Quyết định bổ nhiệm DPO nội bộ hay thuê ngoài (kiểm tra có thuộc diện gia hạn không)",
-  "Xây dựng quy trình thông báo khi lộ lọt dữ liệu"
- ],
- "history": [
-  {
-   "from": "2026-01-01",
-   "law_no": "91/2025/QH15",
-   "ja": "個人データ保護法と細則の政令356/2025が施行（政令13/2023を置き換え）",
-   "vi": "Luật Bảo vệ dữ liệu cá nhân và NĐ 356/2025 có hiệu lực (thay thế NĐ 13/2023)",
-   "law_id": "L-012"
-  },
-  {
-   "from": "2026-08-19",
-   "law_no": "330/2026/NĐ-CP",
-   "ja": "違反の罰則が施行",
-   "vi": "Quy định xử phạt vi phạm có hiệu lực",
-   "law_id": "L-014",
-   "current": true
-  }
- ],
- "laws": [
-  {
-   "law_no": "91/2025/QH15",
-   "status_ja": "個人データ保護法（2026年1月1日から）",
-   "status_vi": "Luật Bảo vệ dữ liệu cá nhân (từ 01/01/2026)"
-  },
-  {
-   "law_no": "356/2025/NĐ-CP",
-   "status_ja": "細則（2026年1月1日から）",
-   "status_vi": "Nghị định hướng dẫn (từ 01/01/2026)"
-  },
-  {
-   "law_no": "330/2026/NĐ-CP",
-   "status_ja": "罰則（2026年8月19日から）",
-   "status_vi": "Xử phạt (từ 19/08/2026)"
-  },
-  {
-   "law_no": "13/2023/NĐ-CP",
-   "status_ja": "旧規定（2026年1月1日に失効）",
-   "status_vi": "Quy định cũ (hết hiệu lực từ 01/01/2026)"
-  }
- ],
- "law_ids": [
-  "L-012",
-  "L-013",
-  "L-014"
- ],
- "tools": [
-  {
-   "href": "tools/docs/index.html",
-   "ja": "書類のかんたん作成（日越の書式）",
-   "vi": "Lập văn bản nhanh (biểu mẫu Nhật–Việt)"
-  }
- ],
- "sources": [
-  "https://luatvietnam.vn/tin-van-ban-moi/da-co-luat-bao-ve-du-lieu-ca-nhan-2025-so-91-2025-qh15-186-102925-article.html",
-  "https://vcci.com.vn/tin-tuc/luat-bao-ve-du-lieu-ca-nhan-luu-y-ve-hanh-lang-phap-ly-moi-cho-doanh-nghiep",
-  "https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/nghi-dinh-so-356-2025-nd-cp-quy-dinh-chi-tiet-mot-so-dieu-va-bien-phap-thi-hanh-luat-bao-ve-du-lieu-ca-nhan",
-  "https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Nghi-dinh-356-2025-ND-CP-huong-dan-Luat-Bao-ve-du-lieu-ca-nhan-687428.aspx",
-  "https://www.ey.com/content/dam/ey-unified-site/ey-com/vi-vn/technical/tax/documents/ey-vn-decree-330-providing-sanctions-for-personal-data-protection.pdf",
-  "https://vov.vn/chinh-tri/tu-1982026-tu-y-thu-thap-xu-ly-du-lieu-ca-nhan-bi-phat-toi-70-trieu-dong-post1326424.vov"
- ],
- "data_checked": "2026-12-15",
- "pending_ja": [
-  "国外（本社など）への移転の手続きの詳細"
- ],
- "history_log": [
-  {
-   "at": "2026-12-24",
-   "who": "Claude",
-   "action": "created",
-   "note": "法令データベース「法令サンプル」「義務・期限一覧」の確定分（2026-12-15確認）から作成。"
-  },
-  {
-   "at": "2026-12-24",
-   "who": "代表",
-   "action": "approve",
-   "note": "下書きプレビューで全テーマを確認しOK"
-  }
- ],
- "reviewed_at": "2026-12-24",
- "reviewed_by": "代表（下書きプレビューで内容を確認）"
+  "law_ids": [
+    "L-012",
+    "L-013",
+    "L-014"
+  ],
+  "tools": [
+    {
+      "href": "tools/docs/index.html",
+      "ja": "書類のかんたん作成（日越の書式）",
+      "vi": "Lập văn bản nhanh (biểu mẫu Nhật–Việt)"
+    }
+  ],
+  "sources": [
+    "https://luatvietnam.vn/tin-van-ban-moi/da-co-luat-bao-ve-du-lieu-ca-nhan-2025-so-91-2025-qh15-186-102925-article.html",
+    "https://vcci.com.vn/tin-tuc/luat-bao-ve-du-lieu-ca-nhan-luu-y-ve-hanh-lang-phap-ly-moi-cho-doanh-nghiep",
+    "https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/nghi-dinh-so-356-2025-nd-cp-quy-dinh-chi-tiet-mot-so-dieu-va-bien-phap-thi-hanh-luat-bao-ve-du-lieu-ca-nhan",
+    "https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Nghi-dinh-356-2025-ND-CP-huong-dan-Luat-Bao-ve-du-lieu-ca-nhan-687428.aspx",
+    "https://www.ey.com/content/dam/ey-unified-site/ey-com/vi-vn/technical/tax/documents/ey-vn-decree-330-providing-sanctions-for-personal-data-protection.pdf",
+    "https://vov.vn/chinh-tri/tu-1982026-tu-y-thu-thap-xu-ly-du-lieu-ca-nhan-bi-phat-toi-70-trieu-dong-post1326424.vov"
+  ],
+  "data_checked": "2026-12-15",
+  "pending_ja": [
+    "国外（本社など）への移転の手続きの詳細"
+  ],
+  "history_log": [
+    {
+      "at": "2026-12-24",
+      "who": "Claude",
+      "action": "created",
+      "note": "法令データベース「法令サンプル」「義務・期限一覧」の確定分（2026-12-15確認）から作成。"
+    },
+    {
+      "at": "2026-12-24",
+      "who": "代表",
+      "action": "approve",
+      "note": "下書きプレビューで全テーマを確認しOK"
+    }
+  ],
+  "reviewed_at": "2026-12-24",
+  "reviewed_by": "代表（下書きプレビューで絵つきの内容を確認）",
+  "points": [
+    {
+      "icon": "calendar",
+      "value_ja": "2026.1.1",
+      "label_ja": "個人データ保護法の施行",
+      "value_vi": "01/01/2026",
+      "label_vi": "Luật Bảo vệ dữ liệu cá nhân có hiệu lực"
+    },
+    {
+      "icon": "lock",
+      "value_ja": "売買は禁止",
+      "label_ja": "本人には閲覧・訂正・削除などの権利",
+      "value_vi": "Cấm mua bán",
+      "label_vi": "Chủ thể có quyền xem, sửa, xóa…"
+    },
+    {
+      "icon": "person-check",
+      "value_ja": "DPO",
+      "label_ja": "担当を決める（中小企業は2031年1月まで猶予）",
+      "value_vi": "DPO",
+      "label_vi": "Chỉ định người phụ trách (DNNVV được lùi đến 01/2031)"
+    }
+  ],
+  "todo_icons": [
+    "doc-edit",
+    "list",
+    "person-check",
+    "alert"
+  ],
+  "visual_for": "95ddf3daa7ec7393"
 }

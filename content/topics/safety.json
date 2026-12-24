@@ -151,6 +151,36 @@
       "note": "法令DBに追加した確定データ（L-021）で書き足し。確認待ち"
     }
   ],
-  "reviewed_by": "代表",
-  "reviewed_at": "2026-12-24"
+  "reviewed_by": "代表（下書きプレビューで絵つきの内容を確認）",
+  "reviewed_at": "2026-12-24",
+  "points": [
+    {
+      "icon": "calendar",
+      "value_ja": "7/5・1/10",
+      "label_ja": "半期の報告の期限（この日より前に。労災ゼロでも）",
+      "value_vi": "5/7 · 10/1",
+      "label_vi": "Hạn báo cáo 6 tháng (trước ngày này, kể cả không có tai nạn)"
+    },
+    {
+      "icon": "training",
+      "value_ja": "自社でもできる",
+      "label_ja": "安全衛生研修（2027年3月1日から）",
+      "value_vi": "Có thể tự tổ chức",
+      "label_vi": "Huấn luyện ATVSLĐ (từ 01/3/2027)"
+    },
+    {
+      "icon": "alert",
+      "value_ja": "すぐに通報",
+      "label_ja": "2人以上が死亡・重傷になった事故",
+      "value_vi": "Báo ngay",
+      "label_vi": "Tai nạn làm chết hoặc bị thương nặng từ 2 người"
+    }
+  ],
+  "todo_icons": [
+    "hospital",
+    "send",
+    "training",
+    "alert"
+  ],
+  "visual_for": "bba537ea070ecfb0"
 }

@@ -1,126 +1,155 @@
 {
- "id": "reports",
- "approved": true,
- "status": "approved",
- "category": "report",
- "order": 15,
- "data_ready": true,
- "title_ja": "労働報告・行政への届出",
- "title_vi": "Báo cáo lao động · khai báo",
- "lead_ja": "会社が定期的に出す労働関係の報告と期限をまとめたページです。",
- "lead_vi": "Trang tổng hợp các báo cáo lao động định kỳ doanh nghiệp phải nộp và thời hạn.",
- "conclusion_ja": "労働者の使用状況の報告は、半期ごとに6月5日より前と12月5日より前に出します（政令145/2020 第4条）。労働衛生（医療）報告と労働災害の統計報告は、7月5日より前と1月10日より前です。報告しない場合は罰則の対象です。報告の手続きを定めた規定は2027年3月以降に変わる見込みのため、確認が済んだら書き換えます。",
- "conclusion_vi": "Báo cáo tình hình sử dụng lao động nộp 6 tháng một lần, trước ngày 05/6 và trước ngày 05/12 (Nghị định 145/2020, Điều 4). Báo cáo y tế lao động và báo cáo thống kê tai nạn lao động nộp trước ngày 05/7 và trước ngày 10/01. Không báo cáo có thể bị xử phạt. Quy định về thủ tục báo cáo dự kiến thay đổi từ 03/2027, trang sẽ được cập nhật sau khi xác nhận.",
- "table": {
-  "head_ja": [
-   "報告",
-   "期限",
-   "根拠"
-  ],
-  "head_vi": [
-   "Báo cáo",
-   "Hạn",
-   "Căn cứ"
-  ],
-  "rows_ja": [
-   [
-    "労働者の使用状況",
-    "6月5日より前・12月5日より前",
-    "政令145/2020 第4条"
-   ],
-   [
-    "労働衛生（医療）報告",
-    "7月5日より前・1月10日より前",
-    "保健省 通達19/2016"
-   ],
-   [
-    "労働災害の統計報告",
-    "7月5日より前・1月10日より前",
-    "政令39/2016 第24条"
-   ]
-  ],
-  "rows_vi": [
-   [
-    "Tình hình sử dụng lao động",
-    "Trước 05/6 và trước 05/12",
-    "NĐ 145/2020, Điều 4"
-   ],
-   [
-    "Báo cáo y tế lao động",
-    "Trước 05/7 và trước 10/01",
-    "Thông tư 19/2016 của Bộ Y tế"
-   ],
-   [
-    "Thống kê tai nạn lao động",
-    "Trước 05/7 và trước 10/01",
-    "NĐ 39/2016, Điều 24"
-   ]
-  ],
-  "note_ja": "",
-  "note_vi": ""
- },
- "todo_ja": [
-  "労働者名簿を毎月更新しておく",
-  "各報告を期限の前週に出す",
-  "人数の増減を月次報告に載せる"
- ],
- "todo_vi": [
-  "Cập nhật sổ quản lý lao động hằng tháng",
-  "Nộp từng báo cáo trước hạn một tuần",
-  "Đưa biến động số lao động vào báo cáo tháng"
- ],
- "history": [],
- "laws": [
-  {
-   "law_no": "145/2020/NĐ-CP",
-   "status_ja": "第4条（労働者の使用状況の報告）",
-   "status_vi": "Điều 4 (báo cáo tình hình sử dụng lao động)"
+  "id": "reports",
+  "approved": true,
+  "status": "approved",
+  "category": "report",
+  "order": 15,
+  "data_ready": true,
+  "title_ja": "労働報告・行政への届出",
+  "title_vi": "Báo cáo lao động · khai báo",
+  "lead_ja": "会社が定期的に出す労働関係の報告と期限をまとめたページです。",
+  "lead_vi": "Trang tổng hợp các báo cáo lao động định kỳ doanh nghiệp phải nộp và thời hạn.",
+  "conclusion_ja": "労働者の使用状況の報告は、半期ごとに6月5日より前と12月5日より前に出します（政令145/2020 第4条）。労働衛生（医療）報告と労働災害の統計報告は、7月5日より前と1月10日より前です。報告しない場合は罰則の対象です。報告の手続きを定めた規定は2027年3月以降に変わる見込みのため、確認が済んだら書き換えます。",
+  "conclusion_vi": "Báo cáo tình hình sử dụng lao động nộp 6 tháng một lần, trước ngày 05/6 và trước ngày 05/12 (Nghị định 145/2020, Điều 4). Báo cáo y tế lao động và báo cáo thống kê tai nạn lao động nộp trước ngày 05/7 và trước ngày 10/01. Không báo cáo có thể bị xử phạt. Quy định về thủ tục báo cáo dự kiến thay đổi từ 03/2027, trang sẽ được cập nhật sau khi xác nhận.",
+  "table": {
+    "head_ja": [
+      "報告",
+      "期限",
+      "根拠"
+    ],
+    "head_vi": [
+      "Báo cáo",
+      "Hạn",
+      "Căn cứ"
+    ],
+    "rows_ja": [
+      [
+        "労働者の使用状況",
+        "6月5日より前・12月5日より前",
+        "政令145/2020 第4条"
+      ],
+      [
+        "労働衛生（医療）報告",
+        "7月5日より前・1月10日より前",
+        "保健省 通達19/2016"
+      ],
+      [
+        "労働災害の統計報告",
+        "7月5日より前・1月10日より前",
+        "政令39/2016 第24条"
+      ]
+    ],
+    "rows_vi": [
+      [
+        "Tình hình sử dụng lao động",
+        "Trước 05/6 và trước 05/12",
+        "NĐ 145/2020, Điều 4"
+      ],
+      [
+        "Báo cáo y tế lao động",
+        "Trước 05/7 và trước 10/01",
+        "Thông tư 19/2016 của Bộ Y tế"
+      ],
+      [
+        "Thống kê tai nạn lao động",
+        "Trước 05/7 và trước 10/01",
+        "NĐ 39/2016, Điều 24"
+      ]
+    ],
+    "note_ja": "",
+    "note_vi": ""
   },
-  {
-   "law_no": "39/2016/NĐ-CP",
-   "status_ja": "第24条（労働災害の統計報告）",
-   "status_vi": "Điều 24 (thống kê tai nạn lao động)"
-  }
- ],
- "law_ids": [
-  "L-018",
-  "O-07",
-  "O-08",
-  "O-09"
- ],
- "tools": [
-  {
-   "href": "tools/reports/index.html",
-   "ja": "年次報告の提出準備（期限と準備）",
-   "vi": "Chuẩn bị báo cáo định kỳ (hạn và chuẩn bị)"
-  }
- ],
- "sources": [
-  "https://luatminhkhue.vn/van-ban/nghi-dinh-145-2020-nd-cp.aspx",
-  "https://lsvn.vn/04-truong-hop-nghi-viec-phai-bao-truoc-120-ngay-theo-quy-dinh-moi-a93924.html",
-  "https://luatvietnam.vn/lao-dong-tien-luong/bao-cao-tinh-hinh-su-dung-lao-dong-562-30588-article.html",
-  "https://ebh.vn/tin-tuc/bao-cao-y-te-lao-dong",
-  "https://thuvienphapluat.vn/lao-dong-tien-luong/thoi-diem-bao-cao-tai-nan-lao-dong-la-khi-nao-6234.html"
- ],
- "data_checked": "2026-12-15",
- "pending_ja": [
-  "手続きの後継規定（2027年3月以降）",
-  "政令129/2025は法令データベースに未登録"
- ],
- "history_log": [
-  {
-   "at": "2026-12-24",
-   "who": "Claude",
-   "action": "created",
-   "note": "法令データベース「法令サンプル」「義務・期限一覧」の確定分（2026-12-15確認）から作成。"
-  },
-  {
-   "at": "2026-12-24",
-   "who": "代表",
-   "action": "approve",
-   "note": "下書きプレビューで全テーマを確認しOK"
-  }
- ],
- "reviewed_at": "2026-12-24",
- "reviewed_by": "代表（下書きプレビューで内容を確認）"
+  "todo_ja": [
+    "労働者名簿を毎月更新しておく",
+    "各報告を期限の前週に出す",
+    "人数の増減を月次報告に載せる"
+  ],
+  "todo_vi": [
+    "Cập nhật sổ quản lý lao động hằng tháng",
+    "Nộp từng báo cáo trước hạn một tuần",
+    "Đưa biến động số lao động vào báo cáo tháng"
+  ],
+  "history": [],
+  "laws": [
+    {
+      "law_no": "145/2020/NĐ-CP",
+      "status_ja": "第4条（労働者の使用状況の報告）",
+      "status_vi": "Điều 4 (báo cáo tình hình sử dụng lao động)"
+    },
+    {
+      "law_no": "39/2016/NĐ-CP",
+      "status_ja": "第24条（労働災害の統計報告）",
+      "status_vi": "Điều 24 (thống kê tai nạn lao động)"
+    }
+  ],
+  "law_ids": [
+    "L-018",
+    "O-07",
+    "O-08",
+    "O-09"
+  ],
+  "tools": [
+    {
+      "href": "tools/reports/index.html",
+      "ja": "年次報告の提出準備（期限と準備）",
+      "vi": "Chuẩn bị báo cáo định kỳ (hạn và chuẩn bị)"
+    }
+  ],
+  "sources": [
+    "https://luatminhkhue.vn/van-ban/nghi-dinh-145-2020-nd-cp.aspx",
+    "https://lsvn.vn/04-truong-hop-nghi-viec-phai-bao-truoc-120-ngay-theo-quy-dinh-moi-a93924.html",
+    "https://luatvietnam.vn/lao-dong-tien-luong/bao-cao-tinh-hinh-su-dung-lao-dong-562-30588-article.html",
+    "https://ebh.vn/tin-tuc/bao-cao-y-te-lao-dong",
+    "https://thuvienphapluat.vn/lao-dong-tien-luong/thoi-diem-bao-cao-tai-nan-lao-dong-la-khi-nao-6234.html"
+  ],
+  "data_checked": "2026-12-15",
+  "pending_ja": [
+    "手続きの後継規定（2027年3月以降）",
+    "政令129/2025は法令データベースに未登録"
+  ],
+  "history_log": [
+    {
+      "at": "2026-12-24",
+      "who": "Claude",
+      "action": "created",
+      "note": "法令データベース「法令サンプル」「義務・期限一覧」の確定分（2026-12-15確認）から作成。"
+    },
+    {
+      "at": "2026-12-24",
+      "who": "代表",
+      "action": "approve",
+      "note": "下書きプレビューで全テーマを確認しOK"
+    }
+  ],
+  "reviewed_at": "2026-12-24",
+  "reviewed_by": "代表（下書きプレビューで絵つきの内容を確認）",
+  "points": [
+    {
+      "icon": "calendar",
+      "value_ja": "6/5・12/5",
+      "label_ja": "労働者の使用状況の報告（この日より前に）",
+      "value_vi": "5/6 · 5/12",
+      "label_vi": "Báo cáo tình hình sử dụng lao động (trước ngày này)"
+    },
+    {
+      "icon": "hospital",
+      "value_ja": "7/5・1/10",
+      "label_ja": "労働衛生・労働災害の報告（この日より前に）",
+      "value_vi": "5/7 · 10/1",
+      "label_vi": "Báo cáo y tế lao động, tai nạn lao động (trước ngày này)"
+    },
+    {
+      "icon": "alert",
+      "value_ja": "罰則",
+      "label_ja": "報告しない場合",
+      "value_vi": "Bị xử phạt",
+      "label_vi": "Nếu không báo cáo"
+    }
+  ],
+  "todo_icons": [
+    "list",
+    "send",
+    "people"
+  ],
+  "visual_for": "5fed3515bb34299f"
 }

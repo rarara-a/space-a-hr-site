@@ -1,163 +1,192 @@
 {
- "id": "minimum-wage",
- "approved": true,
- "status": "approved",
- "category": "wage",
- "order": 1,
- "title_ja": "最低賃金",
- "title_vi": "Lương tối thiểu vùng",
- "lead_ja": "ベトナムの地域別最低賃金（月額）の、いまの額と改正の履歴、会社がやることをまとめたページです。改正があるたびに書き換えます。",
- "lead_vi": "Trang tổng hợp mức lương tối thiểu tháng theo vùng tại Việt Nam: mức hiện hành, lịch sử sửa đổi và việc doanh nghiệp cần làm. Trang được cập nhật mỗi lần có sửa đổi.",
- "conclusion_ja": "2027年1月1日から、地域別の最低賃金（月額）が上がります（政令399/2026）。地域Iは5,700,000ドンで、前回より31万〜39万ドンの増額です。労働契約で働く全従業員が対象です。2026年12月分までの給与は、2026年の額（政令293/2025）で計算します。",
- "conclusion_vi": "Từ ngày 01/01/2027, lương tối thiểu tháng theo vùng tăng (Nghị định 399/2026). Vùng I là 5.700.000 đồng, tăng 310.000–390.000 đồng so với trước. Áp dụng cho toàn bộ người lao động làm việc theo hợp đồng lao động. Lương đến hết tháng 12/2026 vẫn tính theo mức năm 2026 (Nghị định 293/2025).",
- "table": {
-  "head_ja": [
-   "地域",
-   "2026年（政令293/2025）",
-   "2027年1月〜（政令399/2026）",
-   "上がる額"
-  ],
-  "head_vi": [
-   "Vùng",
-   "2026 (NĐ 293/2025)",
-   "Từ 01/2027 (NĐ 399/2026)",
-   "Mức tăng"
-  ],
-  "rows_ja": [
-   [
-    "地域I",
-    "5,310,000ドン",
-    "5,700,000ドン",
-    "+390,000ドン"
-   ],
-   [
-    "地域II",
-    "4,730,000ドン",
-    "5,080,000ドン",
-    "+350,000ドン"
-   ],
-   [
-    "地域III",
-    "4,140,000ドン",
-    "4,450,000ドン",
-    "+310,000ドン"
-   ],
-   [
-    "地域IV",
-    "3,700,000ドン",
-    "4,040,000ドン",
-    "+340,000ドン"
-   ]
-  ],
-  "rows_vi": [
-   [
-    "Vùng I",
-    "5.310.000 đ",
-    "5.700.000 đ",
-    "+390.000 đ"
-   ],
-   [
-    "Vùng II",
-    "4.730.000 đ",
-    "5.080.000 đ",
-    "+350.000 đ"
-   ],
-   [
-    "Vùng III",
-    "4.140.000 đ",
-    "4.450.000 đ",
-    "+310.000 đ"
-   ],
-   [
-    "Vùng IV",
-    "3.700.000 đ",
-    "4.040.000 đ",
-    "+340.000 đ"
-   ]
-  ],
-  "note_ja": "月額。単位はドン。",
-  "note_vi": "Mức theo tháng, đơn vị đồng."
- },
- "todo_ja": [
-  "全従業員の月給が、勤務地の地域の最低額を下回らないか確認する",
-  "下回る人がいれば賃金を見直し、労働契約を変更する",
-  "賃金表・社内規程に書いてある額を、新しい額に合わせる"
- ],
- "todo_vi": [
-  "Kiểm tra lương tháng của toàn bộ người lao động không thấp hơn mức tối thiểu của vùng nơi làm việc",
-  "Nếu có người thấp hơn, điều chỉnh lương và sửa đổi hợp đồng lao động",
-  "Cập nhật mức tiền trong thang lương và quy chế nội bộ theo mức mới"
- ],
- "history": [
-  {
-   "from": "2026-01-01",
-   "law_no": "293/2025/NĐ-CP",
-   "ja": "地域I 5,310,000／II 4,730,000／III 4,140,000／IV 3,700,000ドン（政令74/2024を置き換え）",
-   "vi": "Vùng I 5.310.000 / II 4.730.000 / III 4.140.000 / IV 3.700.000 đ (thay thế NĐ 74/2024)",
-   "law_id": "L-002"
+  "id": "minimum-wage",
+  "approved": true,
+  "status": "approved",
+  "category": "wage",
+  "order": 1,
+  "title_ja": "最低賃金",
+  "title_vi": "Lương tối thiểu vùng",
+  "lead_ja": "ベトナムの地域別最低賃金（月額）の、いまの額と改正の履歴、会社がやることをまとめたページです。改正があるたびに書き換えます。",
+  "lead_vi": "Trang tổng hợp mức lương tối thiểu tháng theo vùng tại Việt Nam: mức hiện hành, lịch sử sửa đổi và việc doanh nghiệp cần làm. Trang được cập nhật mỗi lần có sửa đổi.",
+  "conclusion_ja": "2027年1月1日から、地域別の最低賃金（月額）が上がります（政令399/2026）。地域Iは5,700,000ドンで、前回より31万〜39万ドンの増額です。労働契約で働く全従業員が対象です。2026年12月分までの給与は、2026年の額（政令293/2025）で計算します。",
+  "conclusion_vi": "Từ ngày 01/01/2027, lương tối thiểu tháng theo vùng tăng (Nghị định 399/2026). Vùng I là 5.700.000 đồng, tăng 310.000–390.000 đồng so với trước. Áp dụng cho toàn bộ người lao động làm việc theo hợp đồng lao động. Lương đến hết tháng 12/2026 vẫn tính theo mức năm 2026 (Nghị định 293/2025).",
+  "table": {
+    "head_ja": [
+      "地域",
+      "2026年（政令293/2025）",
+      "2027年1月〜（政令399/2026）",
+      "上がる額"
+    ],
+    "head_vi": [
+      "Vùng",
+      "2026 (NĐ 293/2025)",
+      "Từ 01/2027 (NĐ 399/2026)",
+      "Mức tăng"
+    ],
+    "rows_ja": [
+      [
+        "地域I",
+        "5,310,000ドン",
+        "5,700,000ドン",
+        "+390,000ドン"
+      ],
+      [
+        "地域II",
+        "4,730,000ドン",
+        "5,080,000ドン",
+        "+350,000ドン"
+      ],
+      [
+        "地域III",
+        "4,140,000ドン",
+        "4,450,000ドン",
+        "+310,000ドン"
+      ],
+      [
+        "地域IV",
+        "3,700,000ドン",
+        "4,040,000ドン",
+        "+340,000ドン"
+      ]
+    ],
+    "rows_vi": [
+      [
+        "Vùng I",
+        "5.310.000 đ",
+        "5.700.000 đ",
+        "+390.000 đ"
+      ],
+      [
+        "Vùng II",
+        "4.730.000 đ",
+        "5.080.000 đ",
+        "+350.000 đ"
+      ],
+      [
+        "Vùng III",
+        "4.140.000 đ",
+        "4.450.000 đ",
+        "+310.000 đ"
+      ],
+      [
+        "Vùng IV",
+        "3.700.000 đ",
+        "4.040.000 đ",
+        "+340.000 đ"
+      ]
+    ],
+    "note_ja": "月額。単位はドン。",
+    "note_vi": "Mức theo tháng, đơn vị đồng."
   },
-  {
-   "from": "2027-01-01",
-   "law_no": "399/2026/NĐ-CP",
-   "ja": "地域I 5,700,000／II 5,080,000／III 4,450,000／IV 4,040,000ドン（政令293/2025を置き換え）",
-   "vi": "Vùng I 5.700.000 / II 5.080.000 / III 4.450.000 / IV 4.040.000 đ (thay thế NĐ 293/2025)",
-   "law_id": "L-001",
-   "current": true
-  }
- ],
- "laws": [
-  {
-   "law_no": "399/2026/NĐ-CP",
-   "status_ja": "2027年1月1日から適用（公布 2026-11-02）",
-   "status_vi": "Áp dụng từ 01/01/2027 (ban hành 02/11/2026)"
-  },
-  {
-   "law_no": "293/2025/NĐ-CP",
-   "status_ja": "2026年12月まで適用（2027年1月1日に置き換え）",
-   "status_vi": "Áp dụng đến hết 12/2026 (bị thay thế từ 01/01/2027)"
-  }
- ],
- "law_ids": [
-  "L-001",
-  "L-002"
- ],
- "tools": [
-  {
-   "href": "tools/minwage/index.html",
-   "ja": "最低賃金チェック（賃金一覧を貼り付けると、下回る人が分かる）",
-   "vi": "Kiểm tra lương tối thiểu (dán danh sách lương để biết ai thấp hơn mức tối thiểu)"
-  },
-  {
-   "href": "tools/docs/index.html",
-   "ja": "書類のかんたん作成（労働契約の付録など）",
-   "vi": "Lập văn bản nhanh (phụ lục hợp đồng lao động, v.v.)"
-  }
- ],
- "sources": [
-  "https://baophapluat.vn/tang-luong-toi-thieu-tu-1-1-2027-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong.html",
-  "https://www.vietnamplus.vn/luong-toi-thieu-chinh-thuc-tang-tu-dau-nam-2027-muc-thap-nhat-la-404-trieu-dong-post1145853.vnp",
-  "https://www.ey.com/content/dam/ey-unified-site/ey-com/vi-vn/technical/tax/documents/people-advisory-service-tax-alert-november-2025-decree-293-regulating-the-minimum-wage-for-employees-working-under-labor-contracts-vn.pdf",
-  "https://helpact.misa.vn/kb/cap-nhat-muc-luong-toi-thieu-vung-tu-1-1-2026/"
- ],
- "data_checked": "2026-12-15",
- "pending_ja": [
-  "時間額の最低賃金（法令データベースに未登録。原文で確認してから追加）",
-  "どの市・区・県がどの地域に当たるか（地域区分の付録を原文で確認してから追加）"
- ],
- "history_log": [
-  {
-   "at": "2026-12-24",
-   "who": "Claude",
-   "action": "created",
-   "note": "法令データベース L-001・L-002（確定・2026-12-15確認）から作成"
-  },
-  {
-   "at": "2026-12-24",
-   "who": "代表",
-   "action": "approve",
-   "note": "画面の見本で内容を確認しOK"
-  }
- ],
- "reviewed_at": "2026-12-24",
- "reviewed_by": "代表（チャットで内容を確認）"
+  "todo_ja": [
+    "全従業員の月給が、勤務地の地域の最低額を下回らないか確認する",
+    "下回る人がいれば賃金を見直し、労働契約を変更する",
+    "賃金表・社内規程に書いてある額を、新しい額に合わせる"
+  ],
+  "todo_vi": [
+    "Kiểm tra lương tháng của toàn bộ người lao động không thấp hơn mức tối thiểu của vùng nơi làm việc",
+    "Nếu có người thấp hơn, điều chỉnh lương và sửa đổi hợp đồng lao động",
+    "Cập nhật mức tiền trong thang lương và quy chế nội bộ theo mức mới"
+  ],
+  "history": [
+    {
+      "from": "2026-01-01",
+      "law_no": "293/2025/NĐ-CP",
+      "ja": "地域I 5,310,000／II 4,730,000／III 4,140,000／IV 3,700,000ドン（政令74/2024を置き換え）",
+      "vi": "Vùng I 5.310.000 / II 4.730.000 / III 4.140.000 / IV 3.700.000 đ (thay thế NĐ 74/2024)",
+      "law_id": "L-002"
+    },
+    {
+      "from": "2027-01-01",
+      "law_no": "399/2026/NĐ-CP",
+      "ja": "地域I 5,700,000／II 5,080,000／III 4,450,000／IV 4,040,000ドン（政令293/2025を置き換え）",
+      "vi": "Vùng I 5.700.000 / II 5.080.000 / III 4.450.000 / IV 4.040.000 đ (thay thế NĐ 293/2025)",
+      "law_id": "L-001",
+      "current": true
+    }
+  ],
+  "laws": [
+    {
+      "law_no": "399/2026/NĐ-CP",
+      "status_ja": "2027年1月1日から適用（公布 2026-11-02）",
+      "status_vi": "Áp dụng từ 01/01/2027 (ban hành 02/11/2026)"
+    },
+    {
+      "law_no": "293/2025/NĐ-CP",
+      "status_ja": "2026年12月まで適用（2027年1月1日に置き換え）",
+      "status_vi": "Áp dụng đến hết 12/2026 (bị thay thế từ 01/01/2027)"
+    }
+  ],
+  "law_ids": [
+    "L-001",
+    "L-002"
+  ],
+  "tools": [
+    {
+      "href": "tools/minwage/index.html",
+      "ja": "最低賃金チェック（賃金一覧を貼り付けると、下回る人が分かる）",
+      "vi": "Kiểm tra lương tối thiểu (dán danh sách lương để biết ai thấp hơn mức tối thiểu)"
+    },
+    {
+      "href": "tools/docs/index.html",
+      "ja": "書類のかんたん作成（労働契約の付録など）",
+      "vi": "Lập văn bản nhanh (phụ lục hợp đồng lao động, v.v.)"
+    }
+  ],
+  "sources": [
+    "https://baophapluat.vn/tang-luong-toi-thieu-tu-1-1-2027-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong.html",
+    "https://www.vietnamplus.vn/luong-toi-thieu-chinh-thuc-tang-tu-dau-nam-2027-muc-thap-nhat-la-404-trieu-dong-post1145853.vnp",
+    "https://www.ey.com/content/dam/ey-unified-site/ey-com/vi-vn/technical/tax/documents/people-advisory-service-tax-alert-november-2025-decree-293-regulating-the-minimum-wage-for-employees-working-under-labor-contracts-vn.pdf",
+    "https://helpact.misa.vn/kb/cap-nhat-muc-luong-toi-thieu-vung-tu-1-1-2026/"
+  ],
+  "data_checked": "2026-12-15",
+  "pending_ja": [
+    "時間額の最低賃金（法令データベースに未登録。原文で確認してから追加）",
+    "どの市・区・県がどの地域に当たるか（地域区分の付録を原文で確認してから追加）"
+  ],
+  "history_log": [
+    {
+      "at": "2026-12-24",
+      "who": "Claude",
+      "action": "created",
+      "note": "法令データベース L-001・L-002（確定・2026-12-15確認）から作成"
+    },
+    {
+      "at": "2026-12-24",
+      "who": "代表",
+      "action": "approve",
+      "note": "画面の見本で内容を確認しOK"
+    }
+  ],
+  "reviewed_at": "2026-12-24",
+  "reviewed_by": "代表（下書きプレビューで絵つきの内容を確認）",
+  "points": [
+    {
+      "icon": "coin-up",
+      "value_ja": "570万ドン",
+      "label_ja": "地域Iの月額（2027年1月1日から）",
+      "value_vi": "5,7 triệu đồng",
+      "label_vi": "Mức tháng vùng I (từ 01/01/2027)"
+    },
+    {
+      "icon": "calendar",
+      "value_ja": "2027.1.1",
+      "label_ja": "新しい額の開始日",
+      "value_vi": "01/01/2027",
+      "label_vi": "Ngày áp dụng mức mới"
+    },
+    {
+      "icon": "people",
+      "value_ja": "全従業員",
+      "label_ja": "労働契約で働く人が対象",
+      "value_vi": "Mọi người lao động",
+      "label_vi": "Người làm việc theo hợp đồng lao động"
+    }
+  ],
+  "todo_icons": [
+    "search",
+    "doc-edit",
+    "refresh"
+  ],
+  "visual_for": "9eb337850de2f9c8"
 }

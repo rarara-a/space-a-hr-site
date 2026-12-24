@@ -1,154 +1,183 @@
 {
- "id": "penalties",
- "approved": true,
- "status": "approved",
- "category": "penalty",
- "order": 4,
- "data_ready": true,
- "title_ja": "罰則（労働・社会保険）",
- "title_vi": "Xử phạt (lao động · BHXH)",
- "lead_ja": "労働・社会保険・個人データの分野で、会社が受ける行政罰の決まりと改正の履歴をまとめたページです。",
- "lead_vi": "Trang tổng hợp quy định xử phạt hành chính đối với doanh nghiệp trong lĩnh vực lao động, BHXH và dữ liệu cá nhân, cùng lịch sử sửa đổi.",
- "conclusion_ja": "労働・社会保険分野の罰則は、2026年9月10日から政令283/2026で決まっています（政令12/2022を置き換え）。政令に書いてある罰金は個人の額で、会社（組織）はその2倍です。社会保険の遅納は遅納額の12〜15%です。個人データの分野は2026年8月19日から政令330/2026で、無断の収集・処理は最大7,000万ドンです。",
- "conclusion_vi": "Từ ngày 10/09/2026, xử phạt trong lĩnh vực lao động, BHXH theo Nghị định 283/2026 (thay thế Nghị định 12/2022). Mức phạt ghi trong Nghị định là mức cho cá nhân, tổ chức bị phạt gấp 2 lần. Chậm đóng BHXH bị phạt 12–15% số tiền chậm đóng. Trong lĩnh vực dữ liệu cá nhân, từ ngày 19/08/2026 áp dụng Nghị định 330/2026; tự ý thu thập, xử lý dữ liệu có thể bị phạt đến 70 triệu đồng.",
- "table": {
-  "head_ja": [
-   "違反",
-   "罰則",
-   "根拠"
-  ],
-  "head_vi": [
-   "Vi phạm",
-   "Mức xử phạt",
-   "Căn cứ"
-  ],
-  "rows_ja": [
-   [
-    "社会保険の遅納",
-    "遅納額の12〜15%",
-    "政令283/2026"
-   ],
-   [
-    "罰金額の書き方",
-    "記載は個人の額。会社（組織）は2倍",
-    "政令283/2026"
-   ],
-   [
-    "個人データの無断の収集・処理",
-    "最大7,000万ドン",
-    "政令330/2026"
-   ],
-   [
-    "個人データの国外移転などの違反",
-    "前年売上の最大5%",
-    "政令330/2026"
-   ]
-  ],
-  "rows_vi": [
-   [
-    "Chậm đóng BHXH",
-    "12–15% số tiền chậm đóng",
-    "NĐ 283/2026"
-   ],
-   [
-    "Cách ghi mức phạt",
-    "Mức ghi là cho cá nhân. Tổ chức gấp 2 lần",
-    "NĐ 283/2026"
-   ],
-   [
-    "Tự ý thu thập, xử lý dữ liệu cá nhân",
-    "Đến 70 triệu đồng",
-    "NĐ 330/2026"
-   ],
-   [
-    "Vi phạm chuyển dữ liệu ra nước ngoài, v.v.",
-    "Đến 5% doanh thu năm trước",
-    "NĐ 330/2026"
-   ]
-  ],
-  "note_ja": "ほかの違反（就業規則・残業・労働許可など）の罰金額は、弁護士の確認後に載せます。",
-  "note_vi": "Mức phạt các vi phạm khác (nội quy, làm thêm giờ, giấy phép lao động…) sẽ đăng sau khi luật sư kiểm tra."
- },
- "todo_ja": [
-  "給与の遅配、社会保険の遅納、労働者名簿の不備がないか社内で点検する",
-  "社会保険料の期日を経理の支払予定に入れる",
-  "個人データの同意の記録・漏えい時の手順を点検する"
- ],
- "todo_vi": [
-  "Tự rà soát việc trả lương chậm, chậm đóng BHXH và sổ quản lý lao động",
-  "Đưa hạn đóng BHXH vào lịch thanh toán của kế toán",
-  "Rà soát lưu trữ sự đồng ý và quy trình khi lộ lọt dữ liệu cá nhân"
- ],
- "history": [
-  {
-   "from": "2026-08-19",
-   "law_no": "330/2026/NĐ-CP",
-   "ja": "個人データ保護の違反の罰則を新設。公布日に施行（移行期間なし）",
-   "vi": "Quy định xử phạt vi phạm bảo vệ dữ liệu cá nhân. Hiệu lực từ ngày ban hành (không có thời gian chuyển tiếp)",
-   "law_id": "L-014"
+  "id": "penalties",
+  "approved": true,
+  "status": "approved",
+  "category": "penalty",
+  "order": 4,
+  "data_ready": true,
+  "title_ja": "罰則（労働・社会保険）",
+  "title_vi": "Xử phạt (lao động · BHXH)",
+  "lead_ja": "労働・社会保険・個人データの分野で、会社が受ける行政罰の決まりと改正の履歴をまとめたページです。",
+  "lead_vi": "Trang tổng hợp quy định xử phạt hành chính đối với doanh nghiệp trong lĩnh vực lao động, BHXH và dữ liệu cá nhân, cùng lịch sử sửa đổi.",
+  "conclusion_ja": "労働・社会保険分野の罰則は、2026年9月10日から政令283/2026で決まっています（政令12/2022を置き換え）。政令に書いてある罰金は個人の額で、会社（組織）はその2倍です。社会保険の遅納は遅納額の12〜15%です。個人データの分野は2026年8月19日から政令330/2026で、無断の収集・処理は最大7,000万ドンです。",
+  "conclusion_vi": "Từ ngày 10/09/2026, xử phạt trong lĩnh vực lao động, BHXH theo Nghị định 283/2026 (thay thế Nghị định 12/2022). Mức phạt ghi trong Nghị định là mức cho cá nhân, tổ chức bị phạt gấp 2 lần. Chậm đóng BHXH bị phạt 12–15% số tiền chậm đóng. Trong lĩnh vực dữ liệu cá nhân, từ ngày 19/08/2026 áp dụng Nghị định 330/2026; tự ý thu thập, xử lý dữ liệu có thể bị phạt đến 70 triệu đồng.",
+  "table": {
+    "head_ja": [
+      "違反",
+      "罰則",
+      "根拠"
+    ],
+    "head_vi": [
+      "Vi phạm",
+      "Mức xử phạt",
+      "Căn cứ"
+    ],
+    "rows_ja": [
+      [
+        "社会保険の遅納",
+        "遅納額の12〜15%",
+        "政令283/2026"
+      ],
+      [
+        "罰金額の書き方",
+        "記載は個人の額。会社（組織）は2倍",
+        "政令283/2026"
+      ],
+      [
+        "個人データの無断の収集・処理",
+        "最大7,000万ドン",
+        "政令330/2026"
+      ],
+      [
+        "個人データの国外移転などの違反",
+        "前年売上の最大5%",
+        "政令330/2026"
+      ]
+    ],
+    "rows_vi": [
+      [
+        "Chậm đóng BHXH",
+        "12–15% số tiền chậm đóng",
+        "NĐ 283/2026"
+      ],
+      [
+        "Cách ghi mức phạt",
+        "Mức ghi là cho cá nhân. Tổ chức gấp 2 lần",
+        "NĐ 283/2026"
+      ],
+      [
+        "Tự ý thu thập, xử lý dữ liệu cá nhân",
+        "Đến 70 triệu đồng",
+        "NĐ 330/2026"
+      ],
+      [
+        "Vi phạm chuyển dữ liệu ra nước ngoài, v.v.",
+        "Đến 5% doanh thu năm trước",
+        "NĐ 330/2026"
+      ]
+    ],
+    "note_ja": "ほかの違反（就業規則・残業・労働許可など）の罰金額は、弁護士の確認後に載せます。",
+    "note_vi": "Mức phạt các vi phạm khác (nội quy, làm thêm giờ, giấy phép lao động…) sẽ đăng sau khi luật sư kiểm tra."
   },
-  {
-   "from": "2026-09-10",
-   "law_no": "283/2026/NĐ-CP",
-   "ja": "労働・社会保険分野の新しい罰則（政令12/2022を置き換え）",
-   "vi": "Quy định xử phạt mới trong lĩnh vực lao động, BHXH (thay thế NĐ 12/2022)",
-   "law_id": "L-008",
-   "current": true
-  }
- ],
- "laws": [
-  {
-   "law_no": "283/2026/NĐ-CP",
-   "status_ja": "労働・社会保険分野の罰則（2026年9月10日から）",
-   "status_vi": "Xử phạt lĩnh vực lao động, BHXH (từ 10/09/2026)"
-  },
-  {
-   "law_no": "330/2026/NĐ-CP",
-   "status_ja": "サイバーセキュリティ・個人データ保護の罰則（2026年8月19日から）",
-   "status_vi": "Xử phạt an ninh mạng, bảo vệ dữ liệu cá nhân (từ 19/08/2026)"
-  },
-  {
-   "law_no": "12/2022/NĐ-CP",
-   "status_ja": "旧罰則（2026年9月10日に失効）",
-   "status_vi": "Quy định xử phạt cũ (hết hiệu lực từ 10/09/2026)"
-  }
- ],
- "law_ids": [
-  "L-008",
-  "L-014",
-  "L-024"
- ],
- "tools": [
-  {
-   "href": "tools/calc/index.html",
-   "ja": "計算ツール（手取り・残業代・社会保険・退職手当）",
-   "vi": "Công cụ tính (thực nhận, làm thêm, BHXH, trợ cấp thôi việc)"
-  }
- ],
- "sources": [
-  "https://www.crowe.com/vn/news/decree-283-2026-on-administrative-penalties-in-the-fields-of-labour-and-si",
-  "https://moj.gov.vn/portal/tin-tuc/infographic/khong-thuc-hien-nghia-vu-qua-san-giao-dich-viec-lam-quoc-gia-bi-phat-en-3-trieu-ong-tlc07xb963.html",
-  "https://www.ey.com/content/dam/ey-unified-site/ey-com/vi-vn/technical/tax/documents/ey-vn-decree-330-providing-sanctions-for-personal-data-protection.pdf",
-  "https://vov.vn/chinh-tri/tu-1982026-tu-y-thu-thap-xu-ly-du-lieu-ca-nhan-bi-phat-toi-70-trieu-dong-post1326424.vov"
- ],
- "data_checked": "2026-12-15",
- "pending_ja": [
-  "違反ごとの罰金額（弁護士確認待ち）"
- ],
- "history_log": [
-  {
-   "at": "2026-12-24",
-   "who": "Claude",
-   "action": "created",
-   "note": "法令データベース「法令サンプル」「義務・期限一覧」の確定分（2026-12-15確認）から作成。"
-  },
-  {
-   "at": "2026-12-24",
-   "who": "代表",
-   "action": "approve",
-   "note": "下書きプレビューで全テーマを確認しOK"
-  }
- ],
- "reviewed_at": "2026-12-24",
- "reviewed_by": "代表（下書きプレビューで内容を確認）"
+  "todo_ja": [
+    "給与の遅配、社会保険の遅納、労働者名簿の不備がないか社内で点検する",
+    "社会保険料の期日を経理の支払予定に入れる",
+    "個人データの同意の記録・漏えい時の手順を点検する"
+  ],
+  "todo_vi": [
+    "Tự rà soát việc trả lương chậm, chậm đóng BHXH và sổ quản lý lao động",
+    "Đưa hạn đóng BHXH vào lịch thanh toán của kế toán",
+    "Rà soát lưu trữ sự đồng ý và quy trình khi lộ lọt dữ liệu cá nhân"
+  ],
+  "history": [
+    {
+      "from": "2026-08-19",
+      "law_no": "330/2026/NĐ-CP",
+      "ja": "個人データ保護の違反の罰則を新設。公布日に施行（移行期間なし）",
+      "vi": "Quy định xử phạt vi phạm bảo vệ dữ liệu cá nhân. Hiệu lực từ ngày ban hành (không có thời gian chuyển tiếp)",
+      "law_id": "L-014"
+    },
+    {
+      "from": "2026-09-10",
+      "law_no": "283/2026/NĐ-CP",
+      "ja": "労働・社会保険分野の新しい罰則（政令12/2022を置き換え）",
+      "vi": "Quy định xử phạt mới trong lĩnh vực lao động, BHXH (thay thế NĐ 12/2022)",
+      "law_id": "L-008",
+      "current": true
+    }
+  ],
+  "laws": [
+    {
+      "law_no": "283/2026/NĐ-CP",
+      "status_ja": "労働・社会保険分野の罰則（2026年9月10日から）",
+      "status_vi": "Xử phạt lĩnh vực lao động, BHXH (từ 10/09/2026)"
+    },
+    {
+      "law_no": "330/2026/NĐ-CP",
+      "status_ja": "サイバーセキュリティ・個人データ保護の罰則（2026年8月19日から）",
+      "status_vi": "Xử phạt an ninh mạng, bảo vệ dữ liệu cá nhân (từ 19/08/2026)"
+    },
+    {
+      "law_no": "12/2022/NĐ-CP",
+      "status_ja": "旧罰則（2026年9月10日に失効）",
+      "status_vi": "Quy định xử phạt cũ (hết hiệu lực từ 10/09/2026)"
+    }
+  ],
+  "law_ids": [
+    "L-008",
+    "L-014",
+    "L-024"
+  ],
+  "tools": [
+    {
+      "href": "tools/calc/index.html",
+      "ja": "計算ツール（手取り・残業代・社会保険・退職手当）",
+      "vi": "Công cụ tính (thực nhận, làm thêm, BHXH, trợ cấp thôi việc)"
+    }
+  ],
+  "sources": [
+    "https://www.crowe.com/vn/news/decree-283-2026-on-administrative-penalties-in-the-fields-of-labour-and-si",
+    "https://moj.gov.vn/portal/tin-tuc/infographic/khong-thuc-hien-nghia-vu-qua-san-giao-dich-viec-lam-quoc-gia-bi-phat-en-3-trieu-ong-tlc07xb963.html",
+    "https://www.ey.com/content/dam/ey-unified-site/ey-com/vi-vn/technical/tax/documents/ey-vn-decree-330-providing-sanctions-for-personal-data-protection.pdf",
+    "https://vov.vn/chinh-tri/tu-1982026-tu-y-thu-thap-xu-ly-du-lieu-ca-nhan-bi-phat-toi-70-trieu-dong-post1326424.vov"
+  ],
+  "data_checked": "2026-12-15",
+  "pending_ja": [
+    "違反ごとの罰金額（弁護士確認待ち）"
+  ],
+  "history_log": [
+    {
+      "at": "2026-12-24",
+      "who": "Claude",
+      "action": "created",
+      "note": "法令データベース「法令サンプル」「義務・期限一覧」の確定分（2026-12-15確認）から作成。"
+    },
+    {
+      "at": "2026-12-24",
+      "who": "代表",
+      "action": "approve",
+      "note": "下書きプレビューで全テーマを確認しOK"
+    }
+  ],
+  "reviewed_at": "2026-12-24",
+  "reviewed_by": "代表（下書きプレビューで絵つきの内容を確認）",
+  "points": [
+    {
+      "icon": "people",
+      "value_ja": "会社は2倍",
+      "label_ja": "罰金（政令の額は個人の額）",
+      "value_vi": "Tổ chức gấp đôi",
+      "label_vi": "Tiền phạt (mức trong nghị định là của cá nhân)"
+    },
+    {
+      "icon": "percent",
+      "value_ja": "12〜15%",
+      "label_ja": "社会保険の遅納（遅納額に対して）",
+      "value_vi": "12–15%",
+      "label_vi": "Chậm đóng BHXH (trên số tiền chậm)"
+    },
+    {
+      "icon": "lock",
+      "value_ja": "最大7,000万ドン",
+      "label_ja": "個人データの無断の収集・処理",
+      "value_vi": "Tối đa 70 triệu đồng",
+      "label_vi": "Thu thập, xử lý dữ liệu cá nhân trái phép"
+    }
+  ],
+  "todo_icons": [
+    "search",
+    "calendar",
+    "lock"
+  ],
+  "visual_for": "028b558d888a1896"
 }

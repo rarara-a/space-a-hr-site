@@ -1,180 +1,210 @@
 {
- "id": "social-insurance",
- "approved": true,
- "status": "approved",
- "category": "insurance",
- "order": 2,
- "data_ready": true,
- "title_ja": "社会保険・失業保険",
- "title_vi": "BHXH · bảo hiểm thất nghiệp",
- "lead_ja": "強制社会保険・健康保険・失業保険の加入と納付について、いまのルールと改正の履歴、会社がやることをまとめたページです。",
- "lead_vi": "Trang tổng hợp quy định hiện hành về tham gia và đóng BHXH bắt buộc, BHYT và bảo hiểm thất nghiệp, lịch sử sửa đổi và việc doanh nghiệp cần làm.",
- "conclusion_ja": "社会保険は2025年7月1日から社会保険法2024（法41/2024）と細則の政令158/2025で運用されています。試用期間は加入対象外であることなどが明確になりました。失業保険は2026年1月1日から雇用法2025（法74/2025）で、労働者の保険料は月給の最大1%です。保険料は、月ごとに納める場合は翌月の末日までに納めます。遅れると遅納額の12〜15%の罰金と、1日0.03%の延滞金があります。",
- "conclusion_vi": "Từ ngày 01/07/2025, BHXH thực hiện theo Luật BHXH 2024 (Luật 41/2024) và Nghị định 158/2025 hướng dẫn chi tiết. Một số điểm được làm rõ, ví dụ thời gian thử việc không thuộc diện tham gia. Từ ngày 01/01/2026, bảo hiểm thất nghiệp thực hiện theo Luật Việc làm 2025 (Luật 74/2025), người lao động đóng tối đa 1% tiền lương tháng. Nếu đóng hằng tháng, hạn đóng là ngày cuối cùng của tháng tiếp theo. Chậm đóng có thể bị phạt 12–15% số tiền chậm đóng và tính lãi 0,03%/ngày.",
- "table": {
-  "head_ja": [
-   "項目",
-   "いまのルール",
-   "根拠"
+  "id": "social-insurance",
+  "approved": true,
+  "status": "approved",
+  "category": "insurance",
+  "order": 2,
+  "data_ready": true,
+  "title_ja": "社会保険・失業保険",
+  "title_vi": "BHXH · bảo hiểm thất nghiệp",
+  "lead_ja": "強制社会保険・健康保険・失業保険の加入と納付について、いまのルールと改正の履歴、会社がやることをまとめたページです。",
+  "lead_vi": "Trang tổng hợp quy định hiện hành về tham gia và đóng BHXH bắt buộc, BHYT và bảo hiểm thất nghiệp, lịch sử sửa đổi và việc doanh nghiệp cần làm.",
+  "conclusion_ja": "社会保険は2025年7月1日から社会保険法2024（法41/2024）と細則の政令158/2025で運用されています。試用期間は加入対象外であることなどが明確になりました。失業保険は2026年1月1日から雇用法2025（法74/2025）で、労働者の保険料は月給の最大1%です。保険料は、月ごとに納める場合は翌月の末日までに納めます。遅れると遅納額の12〜15%の罰金と、1日0.03%の延滞金があります。",
+  "conclusion_vi": "Từ ngày 01/07/2025, BHXH thực hiện theo Luật BHXH 2024 (Luật 41/2024) và Nghị định 158/2025 hướng dẫn chi tiết. Một số điểm được làm rõ, ví dụ thời gian thử việc không thuộc diện tham gia. Từ ngày 01/01/2026, bảo hiểm thất nghiệp thực hiện theo Luật Việc làm 2025 (Luật 74/2025), người lao động đóng tối đa 1% tiền lương tháng. Nếu đóng hằng tháng, hạn đóng là ngày cuối cùng của tháng tiếp theo. Chậm đóng có thể bị phạt 12–15% số tiền chậm đóng và tính lãi 0,03%/ngày.",
+  "table": {
+    "head_ja": [
+      "項目",
+      "いまのルール",
+      "根拠"
+    ],
+    "head_vi": [
+      "Nội dung",
+      "Quy định hiện hành",
+      "Căn cứ"
+    ],
+    "rows_ja": [
+      [
+        "納付の期限",
+        "月ごとに納める場合、翌月の末日まで",
+        "社会保険法2024 第34条4項"
+      ],
+      [
+        "遅れたとき",
+        "遅納額の12〜15%の罰金＋1日0.03%の延滞金",
+        "政令283/2026"
+      ],
+      [
+        "試用期間",
+        "加入対象外",
+        "政令158/2025"
+      ],
+      [
+        "失業保険の労働者負担",
+        "月給の最大1%",
+        "雇用法2025（法74/2025）"
+      ],
+      [
+        "保険料の一時停止",
+        "条件を満たせば最長12か月",
+        "政令158/2025"
+      ]
+    ],
+    "rows_vi": [
+      [
+        "Hạn đóng",
+        "Nếu đóng hằng tháng: ngày cuối của tháng tiếp theo",
+        "Luật BHXH 2024, Điều 34 khoản 4"
+      ],
+      [
+        "Khi chậm đóng",
+        "Phạt 12–15% số tiền chậm đóng + lãi 0,03%/ngày",
+        "NĐ 283/2026"
+      ],
+      [
+        "Thời gian thử việc",
+        "Không thuộc diện tham gia",
+        "NĐ 158/2025"
+      ],
+      [
+        "BHTN người lao động đóng",
+        "Tối đa 1% tiền lương tháng",
+        "Luật Việc làm 2025 (Luật 74/2025)"
+      ],
+      [
+        "Tạm dừng đóng",
+        "Tối đa 12 tháng nếu đủ điều kiện",
+        "NĐ 158/2025"
+      ]
+    ],
+    "note_ja": "",
+    "note_vi": ""
+  },
+  "todo_ja": [
+    "保険料を毎月、翌月末までに納める（休日に当たる月は前倒しで）",
+    "保険料の算定基礎（給与・手当・その他の支給）と、加入対象外のケースを確認する",
+    "新しい法律に合わせて、加入対象・給付の社内規程を見直す",
+    "失業保険の加入対象と保険料率を給与システムで確認する"
   ],
-  "head_vi": [
-   "Nội dung",
-   "Quy định hiện hành",
-   "Căn cứ"
+  "todo_vi": [
+    "Đóng bảo hiểm hằng tháng trước cuối tháng tiếp theo (tháng có ngày nghỉ thì đóng sớm hơn)",
+    "Kiểm tra căn cứ đóng (lương, phụ cấp, khoản bổ sung khác) và các trường hợp không thuộc diện tham gia",
+    "Rà soát quy chế nội bộ về đối tượng tham gia và chế độ hưởng theo luật mới",
+    "Kiểm tra đối tượng và tỷ lệ đóng bảo hiểm thất nghiệp trong hệ thống tính lương"
   ],
-  "rows_ja": [
-   [
-    "納付の期限",
-    "月ごとに納める場合、翌月の末日まで",
-    "社会保険法2024 第34条4項"
-   ],
-   [
-    "遅れたとき",
-    "遅納額の12〜15%の罰金＋1日0.03%の延滞金",
-    "政令283/2026"
-   ],
-   [
-    "試用期間",
-    "加入対象外",
-    "政令158/2025"
-   ],
-   [
-    "失業保険の労働者負担",
-    "月給の最大1%",
-    "雇用法2025（法74/2025）"
-   ],
-   [
-    "保険料の一時停止",
-    "条件を満たせば最長12か月",
-    "政令158/2025"
-   ]
+  "history": [
+    {
+      "from": "2025-07-01",
+      "law_no": "41/2024/QH15",
+      "ja": "社会保険法2024が施行（社会保険法2014を置き換え）。細則の政令158/2025、健康保険法の改正（法51/2024）も同日施行",
+      "vi": "Luật BHXH 2024 có hiệu lực (thay thế Luật BHXH 2014). Cùng ngày có hiệu lực NĐ 158/2025 hướng dẫn và Luật BHYT sửa đổi (Luật 51/2024)",
+      "law_id": "L-006"
+    },
+    {
+      "from": "2026-01-01",
+      "law_no": "74/2025/QH15",
+      "ja": "雇用法2025が施行（雇用法2013を置き換え）。失業保険の制度を見直し",
+      "vi": "Luật Việc làm 2025 có hiệu lực (thay thế Luật Việc làm 2013). Điều chỉnh chế độ bảo hiểm thất nghiệp",
+      "law_id": "L-003",
+      "current": true
+    }
   ],
-  "rows_vi": [
-   [
-    "Hạn đóng",
-    "Nếu đóng hằng tháng: ngày cuối của tháng tiếp theo",
-    "Luật BHXH 2024, Điều 34 khoản 4"
-   ],
-   [
-    "Khi chậm đóng",
-    "Phạt 12–15% số tiền chậm đóng + lãi 0,03%/ngày",
-    "NĐ 283/2026"
-   ],
-   [
-    "Thời gian thử việc",
-    "Không thuộc diện tham gia",
-    "NĐ 158/2025"
-   ],
-   [
-    "BHTN người lao động đóng",
-    "Tối đa 1% tiền lương tháng",
-    "Luật Việc làm 2025 (Luật 74/2025)"
-   ],
-   [
-    "Tạm dừng đóng",
-    "Tối đa 12 tháng nếu đủ điều kiện",
-    "NĐ 158/2025"
-   ]
+  "laws": [
+    {
+      "law_no": "41/2024/QH15",
+      "status_ja": "社会保険法2024（2025年7月1日から）",
+      "status_vi": "Luật BHXH 2024 (từ 01/07/2025)"
+    },
+    {
+      "law_no": "158/2025/NĐ-CP",
+      "status_ja": "強制社会保険の細則（2025年7月1日から）",
+      "status_vi": "Hướng dẫn BHXH bắt buộc (từ 01/07/2025)"
+    },
+    {
+      "law_no": "74/2025/QH15",
+      "status_ja": "雇用法2025（2026年1月1日から）",
+      "status_vi": "Luật Việc làm 2025 (từ 01/01/2026)"
+    },
+    {
+      "law_no": "51/2024/QH15",
+      "status_ja": "健康保険法の改正（2025年7月1日から）",
+      "status_vi": "Luật BHYT sửa đổi (từ 01/07/2025)"
+    }
   ],
-  "note_ja": "",
-  "note_vi": ""
- },
- "todo_ja": [
-  "保険料を毎月、翌月末までに納める（休日に当たる月は前倒しで）",
-  "保険料の算定基礎（給与・手当・その他の支給）と、加入対象外のケースを確認する",
-  "新しい法律に合わせて、加入対象・給付の社内規程を見直す",
-  "失業保険の加入対象と保険料率を給与システムで確認する"
- ],
- "todo_vi": [
-  "Đóng bảo hiểm hằng tháng trước cuối tháng tiếp theo (tháng có ngày nghỉ thì đóng sớm hơn)",
-  "Kiểm tra căn cứ đóng (lương, phụ cấp, khoản bổ sung khác) và các trường hợp không thuộc diện tham gia",
-  "Rà soát quy chế nội bộ về đối tượng tham gia và chế độ hưởng theo luật mới",
-  "Kiểm tra đối tượng và tỷ lệ đóng bảo hiểm thất nghiệp trong hệ thống tính lương"
- ],
- "history": [
-  {
-   "from": "2025-07-01",
-   "law_no": "41/2024/QH15",
-   "ja": "社会保険法2024が施行（社会保険法2014を置き換え）。細則の政令158/2025、健康保険法の改正（法51/2024）も同日施行",
-   "vi": "Luật BHXH 2024 có hiệu lực (thay thế Luật BHXH 2014). Cùng ngày có hiệu lực NĐ 158/2025 hướng dẫn và Luật BHYT sửa đổi (Luật 51/2024)",
-   "law_id": "L-006"
-  },
-  {
-   "from": "2026-01-01",
-   "law_no": "74/2025/QH15",
-   "ja": "雇用法2025が施行（雇用法2013を置き換え）。失業保険の制度を見直し",
-   "vi": "Luật Việc làm 2025 có hiệu lực (thay thế Luật Việc làm 2013). Điều chỉnh chế độ bảo hiểm thất nghiệp",
-   "law_id": "L-003",
-   "current": true
-  }
- ],
- "laws": [
-  {
-   "law_no": "41/2024/QH15",
-   "status_ja": "社会保険法2024（2025年7月1日から）",
-   "status_vi": "Luật BHXH 2024 (từ 01/07/2025)"
-  },
-  {
-   "law_no": "158/2025/NĐ-CP",
-   "status_ja": "強制社会保険の細則（2025年7月1日から）",
-   "status_vi": "Hướng dẫn BHXH bắt buộc (từ 01/07/2025)"
-  },
-  {
-   "law_no": "74/2025/QH15",
-   "status_ja": "雇用法2025（2026年1月1日から）",
-   "status_vi": "Luật Việc làm 2025 (từ 01/01/2026)"
-  },
-  {
-   "law_no": "51/2024/QH15",
-   "status_ja": "健康保険法の改正（2025年7月1日から）",
-   "status_vi": "Luật BHYT sửa đổi (từ 01/07/2025)"
-  }
- ],
- "law_ids": [
-  "L-006",
-  "L-007",
-  "L-003",
-  "L-019",
-  "L-008",
-  "O-02"
- ],
- "tools": [
-  {
-   "href": "tools/calc/index.html",
-   "ja": "計算ツール（手取り・残業代・社会保険・退職手当）",
-   "vi": "Công cụ tính (thực nhận, làm thêm, BHXH, trợ cấp thôi việc)"
-  }
- ],
- "sources": [
-  "https://www.crowe.com/vn/vi-vn/news/some-key-highlights-of-decree-1582025nd-cp-on-social-insurance-policies",
-  "https://vbpl.vn/TW/Lists/vbpq/Attachments/179780/157.2025.ND-CP.doc",
-  "https://www.vcci.com.vn/tin-tuc/nghi-dinh-158-2025-nd-cp-quy-dinh-moi-ve-bao-hiem-xa-hoi-bat-buoc",
-  "https://thuvienphapluat.vn/van-ban/lao-dong-tien-luong/luat-viec-lam-2025-so-74-2025-qh15-530912.aspx",
-  "https://luatvietnam.vn/tin-van-ban-moi/da-co-luat-viec-lam-2025-so-74-2025-qh15-186-102931-article.html",
-  "https://thuvienphapluat.vn/van-ban/Bao-hiem/Luat-Bao-hiem-y-te-sua-doi-2024-505750.aspx",
-  "https://www.crowe.com/vn/news/decree-283-2026-on-administrative-penalties-in-the-fields-of-labour-and-si",
-  "https://moj.gov.vn/portal/tin-tuc/infographic/khong-thuc-hien-nghia-vu-qua-san-giao-dich-viec-lam-quoc-gia-bi-phat-en-3-trieu-ong-tlc07xb963.html",
-  "https://luatvietnam.vn/bao-hiem/cham-dong-bhxh-bao-lau-thi-bi-tinh-lai-va-xu-phat-563-103169-article.html"
- ],
- "data_checked": "2026-12-15",
- "pending_ja": [
-  "保険料率（会社・労働者の負担割合）の一覧は法令データベースに未登録",
-  "失業手当の上限（L-004）は「候補」のため載せていない"
- ],
- "history_log": [
-  {
-   "at": "2026-12-24",
-   "who": "Claude",
-   "action": "created",
-   "note": "法令データベース「法令サンプル」「義務・期限一覧」の確定分（2026-12-15確認）から作成。"
-  },
-  {
-   "at": "2026-12-24",
-   "who": "代表",
-   "action": "approve",
-   "note": "下書きプレビューで全テーマを確認しOK"
-  }
- ],
- "reviewed_at": "2026-12-24",
- "reviewed_by": "代表（下書きプレビューで内容を確認）"
+  "law_ids": [
+    "L-006",
+    "L-007",
+    "L-003",
+    "L-019",
+    "L-008",
+    "O-02"
+  ],
+  "tools": [
+    {
+      "href": "tools/calc/index.html",
+      "ja": "計算ツール（手取り・残業代・社会保険・退職手当）",
+      "vi": "Công cụ tính (thực nhận, làm thêm, BHXH, trợ cấp thôi việc)"
+    }
+  ],
+  "sources": [
+    "https://www.crowe.com/vn/vi-vn/news/some-key-highlights-of-decree-1582025nd-cp-on-social-insurance-policies",
+    "https://vbpl.vn/TW/Lists/vbpq/Attachments/179780/157.2025.ND-CP.doc",
+    "https://www.vcci.com.vn/tin-tuc/nghi-dinh-158-2025-nd-cp-quy-dinh-moi-ve-bao-hiem-xa-hoi-bat-buoc",
+    "https://thuvienphapluat.vn/van-ban/lao-dong-tien-luong/luat-viec-lam-2025-so-74-2025-qh15-530912.aspx",
+    "https://luatvietnam.vn/tin-van-ban-moi/da-co-luat-viec-lam-2025-so-74-2025-qh15-186-102931-article.html",
+    "https://thuvienphapluat.vn/van-ban/Bao-hiem/Luat-Bao-hiem-y-te-sua-doi-2024-505750.aspx",
+    "https://www.crowe.com/vn/news/decree-283-2026-on-administrative-penalties-in-the-fields-of-labour-and-si",
+    "https://moj.gov.vn/portal/tin-tuc/infographic/khong-thuc-hien-nghia-vu-qua-san-giao-dich-viec-lam-quoc-gia-bi-phat-en-3-trieu-ong-tlc07xb963.html",
+    "https://luatvietnam.vn/bao-hiem/cham-dong-bhxh-bao-lau-thi-bi-tinh-lai-va-xu-phat-563-103169-article.html"
+  ],
+  "data_checked": "2026-12-15",
+  "pending_ja": [
+    "保険料率（会社・労働者の負担割合）の一覧は法令データベースに未登録",
+    "失業手当の上限（L-004）は「候補」のため載せていない"
+  ],
+  "history_log": [
+    {
+      "at": "2026-12-24",
+      "who": "Claude",
+      "action": "created",
+      "note": "法令データベース「法令サンプル」「義務・期限一覧」の確定分（2026-12-15確認）から作成。"
+    },
+    {
+      "at": "2026-12-24",
+      "who": "代表",
+      "action": "approve",
+      "note": "下書きプレビューで全テーマを確認しOK"
+    }
+  ],
+  "reviewed_at": "2026-12-24",
+  "reviewed_by": "代表（下書きプレビューで絵つきの内容を確認）",
+  "points": [
+    {
+      "icon": "calendar",
+      "value_ja": "翌月末",
+      "label_ja": "保険料の納付期限（月ごとに納める場合）",
+      "value_vi": "Cuối tháng sau",
+      "label_vi": "Hạn đóng bảo hiểm (đóng hằng tháng)"
+    },
+    {
+      "icon": "percent",
+      "value_ja": "最大1%",
+      "label_ja": "失業保険の労働者の保険料（月給に対して）",
+      "value_vi": "Tối đa 1%",
+      "label_vi": "BHTN phần người lao động (trên tiền lương tháng)"
+    },
+    {
+      "icon": "alert",
+      "value_ja": "12〜15%",
+      "label_ja": "遅納の罰金（遅納額に対して）＋延滞金",
+      "value_vi": "12–15%",
+      "label_vi": "Phạt chậm đóng (trên số tiền chậm) + tiền lãi"
+    }
+  ],
+  "todo_icons": [
+    "money",
+    "search",
+    "doc-edit",
+    "calc"
+  ],
+  "visual_for": "3bc17d45a89d7918"
 }

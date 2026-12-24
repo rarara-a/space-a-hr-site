@@ -65,3 +65,19 @@ cd site && python3 -m http.server 8000   # http://localhost:8000 で確認
 - デザインは全体図の「HRポータル サイトデザイン Ver0.3」（日本語・ベトナム語）と同じトーン。色・部品は `site/assets/site.css`
 - イラスト：`site/assets/illust/`（モックアップと同じもの）
 - 写真：`site/assets/img/`（Unsplash：TRAN NHU TUAN、BaljkanN4、Mimi Thian）。イメージ写真のため、公開時は実際のスタッフの写真に差し替える。クレジットはフッターに表示している
+
+## テーマのページの絵（2026-12-24）
+- 各テーマ（`content/topics/*.json`）には、文章のほかに絵のデータがあります。
+  - `points`：「ひと目でわかるポイント」3つ（絵・数字・言葉。日越）。数字と言葉は「いまの結論」にある事実だけを使う
+  - `todo_icons`：「会社がやること」1つずつに付ける絵の名前（素材は `pipeline/visuals/action_icons.py`）
+- **結論かやることを変えたら、絵も必ず見直します。** 見直さないと `build.py` が止まり、公開されません（`visual_for` の印で判定）。
+  1. `python3 pipeline/hub_visuals.py --suggest <テーマ>` で、やることの絵の候補を出す
+  2. `points` と `todo_icons` を直し、下書きプレビューで人が確認する
+  3. `python3 pipeline/hub_visuals.py --stamp <テーマ>` で印を付けてから承認・公開
+- 新しい絵が必要なときは `action_icons.py` に足して実行します（記事ごとにAIで絵を作らない）。
+
+## 自社チェック（ヒアリングシート）
+- `tools/check/index.html`（10問）→ `tools/check/result.html`（結果）。`result.html?sample=1` でサンプルの結果。
+- 会社名・個人名は聞かない。答えはブラウザの sessionStorage だけで使い、送信・保存しない。
+- 結果のやること・ポイント・絵は各テーマのデータから作るので、テーマを更新すると結果も自動で変わる。
+  当てはまる条件と期限の一覧は `build.py` の `check_result_page()` にある（期限を足すときはテーマのページの事実だけを使う）。

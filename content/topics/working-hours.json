@@ -157,6 +157,36 @@
       "note": "深夜の時間帯（L-034）を表に追加。確認待ち"
     }
   ],
-  "reviewed_by": "代表",
-  "reviewed_at": "2026-12-24"
+  "reviewed_by": "代表（下書きプレビューで絵つきの内容を確認）",
+  "reviewed_at": "2026-12-24",
+  "points": [
+    {
+      "icon": "clock",
+      "value_ja": "月40時間",
+      "label_ja": "残業の上限（1日12時間まで）",
+      "value_vi": "40 giờ/tháng",
+      "label_vi": "Giới hạn làm thêm (tối đa 12 giờ/ngày)"
+    },
+    {
+      "icon": "calendar",
+      "value_ja": "年200時間",
+      "label_ja": "年の上限（特例業種は300時間）",
+      "value_vi": "200 giờ/năm",
+      "label_vi": "Giới hạn năm (ngành đặc thù 300 giờ)"
+    },
+    {
+      "icon": "doc-edit",
+      "value_ja": "毎回",
+      "label_ja": "本人の同意を取る（様式01/PLIV）",
+      "value_vi": "Mỗi lần",
+      "label_vi": "Lấy sự đồng ý của người lao động (mẫu 01/PLIV)"
+    }
+  ],
+  "todo_icons": [
+    "clock",
+    "doc-edit",
+    "send",
+    "calc"
+  ],
+  "visual_for": "16dd5127b23882c8"
 }

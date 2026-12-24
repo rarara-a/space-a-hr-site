@@ -152,6 +152,36 @@
     "note_ja": "深夜の残業はさらに上乗せがあります。細かい計算は政令145/2020 第55〜57条によります。",
     "note_vi": "Làm thêm vào ban đêm được trả thêm nữa; cách tính chi tiết theo NĐ 145/2020, Điều 55–57."
   },
-  "reviewed_by": "代表",
-  "reviewed_at": "2026-12-24"
+  "reviewed_by": "代表（下書きプレビューで絵つきの内容を確認）",
+  "reviewed_at": "2026-12-24",
+  "points": [
+    {
+      "icon": "percent",
+      "value_ja": "150・200・300%",
+      "label_ja": "残業代（平日・週休日・祝日テト）",
+      "value_vi": "150 · 200 · 300%",
+      "label_vi": "Tiền làm thêm (ngày thường · nghỉ tuần · lễ Tết)"
+    },
+    {
+      "icon": "clock",
+      "value_ja": "＋30%",
+      "label_ja": "深夜（22時〜翌6時）の上乗せ",
+      "value_vi": "+30%",
+      "label_vi": "Cộng thêm khi làm ban đêm (22h–6h)"
+    },
+    {
+      "icon": "money",
+      "value_ja": "最低賃金以上",
+      "label_ja": "基本給の下限",
+      "value_vi": "≥ lương tối thiểu vùng",
+      "label_vi": "Mức sàn của lương cơ bản"
+    }
+  ],
+  "todo_icons": [
+    "percent",
+    "clock",
+    "money",
+    "search"
+  ],
+  "visual_for": "f3e3de9bb4ecde4c"
 }

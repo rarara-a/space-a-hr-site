@@ -238,6 +238,36 @@
     "note_ja": "祝日が週休と重なったときは振り替えて休みます。外国人の従業員は、自国の正月1日と建国記念日1日も休めます。",
     "note_vi": "Ngày lễ trùng ngày nghỉ hằng tuần thì được nghỉ bù. Người lao động nước ngoài được nghỉ thêm 1 ngày Tết cổ truyền và 1 ngày Quốc khánh của nước họ."
   },
-  "reviewed_by": "代表",
-  "reviewed_at": "2026-12-24"
+  "reviewed_by": "代表（下書きプレビューで絵つきの内容を確認）",
+  "reviewed_at": "2026-12-24",
+  "points": [
+    {
+      "icon": "calendar",
+      "value_ja": "11→12→13日",
+      "label_ja": "祝日・テト（〜2025年・2026年・2027年3月1日〜）",
+      "value_vi": "11 → 12 → 13 ngày",
+      "label_vi": "Nghỉ lễ, Tết (đến 2025 · năm 2026 · từ 01/3/2027)"
+    },
+    {
+      "icon": "sun",
+      "value_ja": "12日",
+      "label_ja": "年次有給休暇（12か月働くと）",
+      "value_vi": "12 ngày",
+      "label_vi": "Nghỉ phép năm (làm đủ 12 tháng)"
+    },
+    {
+      "icon": "doc",
+      "value_ja": "＋2日",
+      "label_ja": "7月27日と11月24日が加わる",
+      "value_vi": "+2 ngày",
+      "label_vi": "Thêm ngày 27/7 và 24/11"
+    }
+  ],
+  "todo_icons": [
+    "calendar",
+    "megaphone",
+    "sun",
+    "calc"
+  ],
+  "visual_for": "ab8ad3ee482f64f5"
 }

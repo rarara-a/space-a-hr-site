@@ -298,6 +298,7 @@ def index_page(items, topics=None):
 <div class="quick">
 <div class="q-title"><span class="ai">{ic("spark", 24, "#279F9F")}</span>{t("今日は、どれから始めますか？", "Hôm nay bạn muốn bắt đầu từ đâu?")}</div>
 <div class="chips">
+<a href="tools/check/index.html">{t("うちの会社が見るべき法令は？", "Công ty tôi cần xem luật nào?")}</a>
 <a href="tools/minwage/index.html">{t("最低賃金を下回っていない？", "Lương có thấp hơn mức tối thiểu?")}</a>
 <a href="tools/calc/index.html">{t("残業代・退職手当を計算", "Tính làm thêm giờ, trợ cấp thôi việc")}</a>
 <a href="tools/reports/index.html">{t("1月の行政報告の準備", "Chuẩn bị báo cáo tháng 1")}</a>
@@ -441,6 +442,14 @@ def load_topics():
             d = json.loads(p.read_text(encoding="utf-8"))
             if d.get("approved") is True or INCLUDE_DRAFTS:
                 out[d["id"]] = d
+    # 文章が変わったのに絵（ポイント・やることの絵）を見直していない承認済みテーマがあれば、公開しない
+    sys.path.insert(0, str(ROOT / "pipeline"))
+    from hub_visuals import problems
+    bad = {k: problems(d) for k, d in out.items() if d.get("approved") is True and d.get("points") is not None and problems(d)}
+    if bad:
+        for k, v in bad.items():
+            print(f"[止めました] {k}: {'／'.join(v)}（pipeline/hub_visuals.py で絵を見直して --stamp）")
+        raise SystemExit(1)
     return out
 
 
@@ -517,7 +526,7 @@ def topics_index_page(topics):
     body = (f'<div class="page-head"><div class="wrap"><div class="ph-row"><div><div class="kicker">TOPICS</div>{t("法令を調べる（テーマ別）", "Tra cứu pháp luật (theo chủ đề)", "h1")}'
             f'{t("知りたいことに近い絵を選んでください。テーマごとに「いまの結論」と「会社がやること」をまとめています。", "Hãy chọn hình gần với điều bạn muốn biết. Mỗi chủ đề có “kết luận hiện tại” và “việc doanh nghiệp cần làm”.", "p", " class=\"sub\"")}</div>'
             f'<img class="ph-ill" src="../{A()}assets/illust/hero.svg" alt=""></div></div></div>'
-            f'<section class="pad"><div class="wrap">{topic_tiles(topics, "../")}'
+            f'<section class="pad"><div class="wrap"><a class="ck-banner" href="../tools/check/index.html"><img src="../{A()}assets/icons/act-list.svg" width="56" height="56" alt=""><span>{t("どれを見ればいいかわからないときは", "Không biết nên xem chủ đề nào?", "small")}{t("自社チェック（10問・3分）で、見るべきテーマを調べる", "Tự kiểm tra (10 câu · 3 phút) để biết chủ đề cần xem", "b")}</span><span class="go">›</span></a>{topic_tiles(topics, "../")}'
             f'<p class="note">{t("公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。", "Giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng.")}<br>{t("最終更新 " + UPDATED, "Cập nhật " + UPDATED)}</p></div></section>')
     return page("法令を調べる（テーマ別）", "Tra cứu pháp luật (theo chủ đề)", body, "topics/index.html",
                 "ベトナムのHR担当者向けに、最低賃金・社会保険・所得税などのテーマごとに、いまの結論と改正の履歴をまとめています。",
@@ -677,6 +686,184 @@ def sitemap(paths):
             + "\n".join(rows) + "\n</urlset>\n")
 
 
+# ---------- 自社チェック（ヒアリングシート）と結果 ----------
+# 回答はブラウザの中（sessionStorage）だけで使い、サーバーには送らない。個人の情報は聞かない。
+# 結果の中身（やること・ポイント・絵）は各テーマのデータから作るので、テーマを更新すると結果も変わる。
+CHECK_Q = [
+    ("region", "勤務地の地域（最低賃金の地域）", "Vùng nơi làm việc (vùng lương tối thiểu)", "coin-up",
+     [("I", "第1地域", "Vùng I"), ("II", "第2地域", "Vùng II"), ("III", "第3地域", "Vùng III"), ("IV", "第4地域", "Vùng IV"), ("x", "わからない", "Không rõ")]),
+    ("size", "従業員の人数", "Số lượng người lao động", "people",
+     [("s1", "1〜9人", "1–9 người"), ("s10", "10〜49人", "10–49 người"), ("s50", "50〜199人", "50–199 người"), ("s200", "200人以上", "Từ 200 người")]),
+    ("sme", "中小企業に当たりますか", "Doanh nghiệp có thuộc DN nhỏ và vừa không", "person-check",
+     [("y", "当たる", "Có"), ("n", "当たらない", "Không"), ("x", "わからない", "Không rõ")]),
+    ("foreign", "外国人の従業員（駐在員など）がいますか", "Có người lao động nước ngoài (chuyên gia…) không", "globe",
+     [("y", "いる", "Có"), ("n", "いない", "Không")]),
+    ("ot", "残業はありますか", "Có làm thêm giờ không", "clock",
+     [("n", "ほとんどない", "Hầu như không"), ("y", "ある", "Có"), ("over", "年200時間を超えそうな人がいる", "Có người có thể vượt 200 giờ/năm")]),
+    ("night", "22時〜翌6時に働く人がいますか", "Có người làm việc từ 22h đến 6h không", "sun",
+     [("y", "いる", "Có"), ("n", "いない", "Không")]),
+    ("holiday", "祝日・テトにも働く人がいますか", "Có người làm việc vào ngày lễ, Tết không", "calendar",
+     [("y", "いる", "Có"), ("n", "いない", "Không")]),
+    ("hire", "採用で試用期間や有期の契約を使いますか", "Có dùng thử việc hoặc hợp đồng xác định thời hạn không", "doc-edit",
+     [("y", "使う", "Có"), ("n", "使わない", "Không")]),
+    ("leave", "1年以内に退職する人が出そうですか", "Trong 1 năm tới có thể có người nghỉ việc không", "send",
+     [("y", "出そう", "Có thể có"), ("n", "予定はない", "Không có dự kiến")]),
+    ("site", "工場・建設・倉庫など、現場の作業がありますか", "Có công việc tại hiện trường (nhà máy, xây dựng, kho…) không", "training",
+     [("y", "ある", "Có"), ("n", "ない（事務所だけ）", "Không (chỉ văn phòng)")]),
+]
+CHECK_SAMPLE = {"region": "I", "size": "s50", "sme": "x", "foreign": "y", "ot": "over", "night": "y",
+                "holiday": "y", "hire": "y", "leave": "y", "site": "y"}
+
+
+def check_page():
+    qs = ""
+    for i, (k, qja, qvi, icon, opts) in enumerate(CHECK_Q):
+        os_ = "".join(f'<label class="opt"><input type="radio" name="{k}" value="{v}" required><span>{t(a, b)}</span></label>' for v, a, b in opts)
+        qs += (f'<fieldset class="q"><legend><span class="qn">{i + 1}</span><img src="../../{A()}assets/icons/act-{icon}.svg" width="44" height="44" alt="">'
+               f'{t(qja, qvi)}</legend><div class="opts">{os_}</div></fieldset>')
+    body = f"""<div class="page-head"><div class="wrap"><div class="ph-row"><div><div class="kicker">SELF CHECK</div>
+{t("自社チェック：うちの会社が見るべき法令は？", "Tự kiểm tra: công ty tôi cần xem luật nào?", "h1")}
+{t("10個の質問に答えると、自社に関係するテーマと、会社がやることの一覧が出ます。3分ほどで終わります。", "Trả lời 10 câu hỏi để xem các chủ đề liên quan và danh sách việc doanh nghiệp cần làm. Khoảng 3 phút.", "p", ' class="sub"')}
+</div><img class="ph-ill" src="../../{A()}assets/illust/hub-todo.svg" alt=""></div></div></div>
+<section class="pad"><div class="wrap">
+<div class="safe">{t("会社名や個人の名前は聞きません。答えはこのブラウザの中だけで使い、SPACE Aには送られません。", "Chúng tôi không hỏi tên công ty hay tên cá nhân. Câu trả lời chỉ dùng trong trình duyệt này, không gửi cho SPACE A.")}</div>
+<form id="ck" class="ck">{qs}
+<div class="ck-go"><button type="submit" class="btn btn-main">{t("結果を見る", "Xem kết quả")}</button>
+<a href="result.html?sample=1">{t("先にサンプルの結果を見る →", "Xem kết quả mẫu trước →")}</a></div>
+<p class="ck-err" id="ckErr" hidden>{t("まだ答えていない質問があります。", "Còn câu hỏi chưa trả lời.")}</p>
+</form>
+<p class="note">{t("公開されている法令をもとにした一般的な案内で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。", "Hướng dẫn chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng.")}<br>{t("最終更新 " + UPDATED, "Cập nhật " + UPDATED)}</p>
+</div></section>
+<script>
+(function(){{
+  var f=document.getElementById('ck'), keys={json.dumps([q[0] for q in CHECK_Q])};
+  try{{var old=JSON.parse(sessionStorage.getItem('spacea_check')||'null');
+    if(old) keys.forEach(function(k){{var r=f.querySelector('input[name="'+k+'"][value="'+old[k]+'"]'); if(r) r.checked=true;}});}}catch(e){{}}
+  f.addEventListener('submit',function(e){{
+    e.preventDefault(); var a={{}}, miss=false;
+    keys.forEach(function(k){{var r=f.querySelector('input[name="'+k+'"]:checked'); if(r) a[k]=r.value; else miss=true;}});
+    if(miss){{document.getElementById('ckErr').hidden=false; return;}}
+    try{{sessionStorage.setItem('spacea_check',JSON.stringify(a));}}catch(e){{}}
+    location.href='result.html';
+  }});
+}})();
+</script>"""
+    return page("自社チェック（見るべき法令がわかる）", "Tự kiểm tra (biết cần xem luật nào)", body, "tools/check/index.html",
+                "10個の質問に答えると、ベトナムの労働法令のうち自社に関係するテーマと、会社がやることがわかります。",
+                "Trả lời 10 câu hỏi để biết chủ đề luật lao động Việt Nam liên quan và việc doanh nghiệp cần làm.")
+
+
+def check_result_page(topics):
+    L = lambda ja, vi: ja if LANG == "ja" else vi
+    tp = {}
+    for k, d in topics.items():
+        if d.get("approved") is not True:
+            continue
+        tp[k] = {"name": L(d["title_ja"], d["title_vi"]), "group": HUB.get(k, (0,) * 5)[4],
+                 "points": [{"icon": p["icon"], "v": L(p["value_ja"], p["value_vi"]), "l": L(p["label_ja"], p["label_vi"])} for p in d.get("points") or []],
+                 "todo": [L(a, (d.get("todo_vi") or [])[i] if i < len(d.get("todo_vi") or []) else a) for i, a in enumerate(d.get("todo_ja") or [])],
+                 "icons": d.get("todo_icons") or [], "checked": d.get("data_checked", "")}
+    # 当てはまる条件（JSの式で書く）→ テーマ・優先度・理由。理由の文はテーマのページにある事実だけを使う
+    rules = [
+        ("minimum-wage", "true", "now", L("2027年1月1日から最低賃金が上がります。労働契約で働く全従業員が対象です。", "Từ 01/01/2027 lương tối thiểu tăng. Áp dụng cho mọi người làm việc theo hợp đồng lao động.")),
+        ("reports", "true", "now", L("労働衛生・労働災害の報告は1月10日より前です（労災がゼロでも必要）。", "Báo cáo y tế lao động, tai nạn lao động trước ngày 10/01 (kể cả không có tai nạn).")),
+        ("social-insurance", "true", "now", L("保険料は毎月、翌月の末日までに納めます。遅れると罰金と延滞金があります。", "Đóng bảo hiểm hằng tháng, chậm nhất cuối tháng sau. Chậm sẽ bị phạt và tính lãi.")),
+        ("working-hours", "a.ot==='over'", "now", L("年200時間を超える残業は、始めてから15日以内に届け出ます。", "Làm thêm vượt 200 giờ/năm phải thông báo trong 15 ngày kể từ khi bắt đầu.")),
+        ("working-hours", "a.ot==='y'", "soon", L("残業は月40時間・年200時間が上限で、毎回本人の同意が必要です。", "Làm thêm tối đa 40 giờ/tháng, 200 giờ/năm và phải có sự đồng ý mỗi lần.")),
+        ("leave", "true", "soon", L("2027年3月1日から祝日・テトが年13日になります。休日カレンダーの見直しが必要です。", "Từ 01/3/2027 nghỉ lễ, Tết là 13 ngày/năm. Cần xem lại lịch nghỉ.")),
+        ("wages", "a.night==='y'||a.holiday==='y'||a.ot!=='n'", "soon", L("残業・深夜・祝日に働く分の割増（150〜300%、深夜＋30%）の計算を確かめます。", "Kiểm tra cách tính tiền làm thêm, ban đêm, ngày lễ (150–300%, ban đêm +30%).")),
+        ("safety", "a.site==='y'", "soon", L("現場の作業があります。2027年3月1日から労働安全衛生法の改正が施行されます。", "Có công việc hiện trường. Luật ATVSLĐ sửa đổi có hiệu lực từ 01/3/2027.")),
+        ("pit", "true", "soon", L("年末調整（会社が代行）は翌年3月31日までです。控除と税率表も新しくなっています。", "Quyết toán thuế (DN làm thay) trước 31/3 năm sau. Mức giảm trừ và biểu thuế đã thay đổi.")),
+        ("foreign-workers", "a.foreign==='y'", "soon", L("外国人の従業員がいます。就労を始める前に労働許可を取り、期限前に延長します。", "Có người lao động nước ngoài. Phải có giấy phép trước khi làm việc và gia hạn trước khi hết hạn.")),
+        ("work-rules", "a.size!=='s1'", "check", L("従業員10人以上の会社は、書面の就業規則を作って登録します。", "DN từ 10 người phải có nội quy bằng văn bản và đăng ký.")),
+        ("labor-contract", "a.hire==='y'", "check", L("試用期間の上限と、試用中の賃金（85%以上）を確かめます。", "Kiểm tra thời gian thử việc tối đa và lương thử việc (≥ 85%).")),
+        ("termination", "a.leave==='y'||a.hire==='y'", "check", L("退職の予告期間と退職手当（12か月以上働いた人）を確かめます。", "Kiểm tra thời hạn báo trước và trợ cấp thôi việc (làm từ 12 tháng).")),
+        ("personal-data", "a.sme!=='y'", "check", L("中小企業に当たらない（またはわからない）場合、データ保護の担当（DPO）を決める必要があります。", "Nếu không phải (hoặc không rõ) DNNVV, cần chỉ định người phụ trách bảo vệ dữ liệu (DPO).")),
+        ("personal-data", "a.sme==='y'", "check", L("従業員・応募者の個人データを扱います。DPOは中小企業なら2031年1月まで猶予があります。", "DN xử lý dữ liệu cá nhân của NLĐ, ứng viên. DNNVV được lùi chỉ định DPO đến 01/2031.")),
+        ("trade-union", "true", "check", L("組合がなくても、組合費（社会保険の算定給与総額の2%）を納めます。", "Dù chưa có công đoàn vẫn phải đóng kinh phí (2% quỹ lương đóng BHXH).")),
+        ("safety", "a.site!=='y'", "check", L("事務所だけでも、半期の労働衛生・労災の報告は必要です。", "Dù chỉ có văn phòng vẫn phải báo cáo y tế lao động, tai nạn 6 tháng.")),
+        ("penalties", "true", "check", L("違反したときの罰金は、会社は個人の額の2倍です。", "Mức phạt đối với tổ chức gấp đôi cá nhân.")),
+    ]
+    rules = [r for r in rules if r[0] in tp]
+    deadlines = [("2027-01-01", L("新しい最低賃金の開始", "Áp dụng lương tối thiểu mới"), "minimum-wage", "true"),
+                 ("2027-01-10", L("労働衛生・労災の報告（この日より前に）", "Báo cáo y tế lao động, tai nạn (trước ngày này)"), "reports", "true"),
+                 ("2027-03-01", L("祝日・テトが年13日に／労働安全衛生法の改正", "Nghỉ lễ 13 ngày/năm · Luật ATVSLĐ sửa đổi"), "leave", "true"),
+                 ("2027-03-31", L("個人所得税の年末調整（会社が代行）", "Quyết toán thuế TNCN (DN làm thay)"), "pit", "true"),
+                 ("2027-06-05", L("労働者の使用状況の報告（この日より前に）", "Báo cáo tình hình sử dụng lao động (trước ngày này)"), "reports", "true")]
+    labels = {k: {v: L(a, b) for v, a, b in opts} for k, _, _, _, opts in CHECK_Q}
+    qnames = {k: L(qja, qvi) for k, qja, qvi, _, _ in CHECK_Q}
+    pri = {"now": L("今すぐ", "Làm ngay"), "soon": L("期限までに", "Trước hạn"), "check": L("確認しておく", "Nên kiểm tra")}
+    T = {"sample": L("これはサンプルの結果です（第1地域・50〜199人・外国人あり・現場作業ありの会社の例）。", "Đây là kết quả mẫu (ví dụ DN vùng I, 50–199 người, có người nước ngoài, có công việc hiện trường)."),
+         "count": L("見るべきテーマ", "Chủ đề cần xem"), "more": L("詳しく見る", "Xem chi tiết"), "why": L("なぜ当てはまる？", "Vì sao áp dụng?"),
+         "todo": L("会社がやること", "Doanh nghiệp cần làm"), "pts": L("ポイント", "Điểm chính"), "checked": L("データの確認日", "Ngày kiểm tra dữ liệu"),
+         "past": L("期限を過ぎた予定は表示していません。", "Không hiển thị mốc đã qua."), "ok": L("済", "Xong")}
+    data = json.dumps({"tp": tp, "rules": [[r[0], r[2], r[3]] for r in rules], "dl": [[d[0], d[1], d[2]] for d in deadlines],
+                       "labels": labels, "q": qnames, "pri": pri, "T": T, "sample": CHECK_SAMPLE, "up": "../../" + A(), "lang": LANG}, ensure_ascii=False)
+    conds = ",".join(f"function(a){{return {r[1]};}}" for r in rules)
+    body = f"""<div class="page-head"><div class="wrap"><div class="ph-row"><div><div class="kicker">RESULT</div>
+{t("自社チェックの結果", "Kết quả tự kiểm tra", "h1")}
+{t("答えに合わせて、見るべきテーマを優先度の順に並べました。チェックを付けながら進めてください。", "Các chủ đề cần xem được xếp theo mức ưu tiên dựa trên câu trả lời. Hãy đánh dấu khi hoàn thành.", "p", ' class="sub"')}
+</div><img class="ph-ill" src="../../{A()}assets/illust/hub-now.svg" alt=""></div></div></div>
+<section class="pad"><div class="wrap">
+<div class="sample-bar" id="rsSample" hidden></div>
+<div class="rs-sum"><div class="rs-count"><b id="rsN">0</b><span>{t("見るべきテーマ", "Chủ đề cần xem")}</span></div><div class="rs-tags" id="rsTags"></div>
+<div class="rs-act"><a class="btn btn-ghost" href="index.html">{t("答えを直す", "Sửa câu trả lời")}</a><button class="btn btn-ghost" type="button" onclick="window.print()">{t("印刷・PDFにする", "In / lưu PDF")}</button></div></div>
+<h2>{t("これからの期限", "Các mốc sắp tới")}</h2>
+<ol class="rs-tl" id="rsTl"></ol>
+<p class="tnote" id="rsPast"></p>
+<h2>{t("見るべきテーマと、会社がやること", "Chủ đề cần xem và việc doanh nghiệp cần làm")}</h2>
+<div id="rsList"></div>
+<p class="note">{t("この結果は、答えと公開されている法令をもとにした一般的な案内で、法的助言ではありません。当てはまるかどうかの最終的な判断と責任は利用する会社にあります。重要な判断の前には専門家にご確認ください。", "Kết quả là hướng dẫn chung dựa trên câu trả lời và văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định cuối cùng và trách nhiệm thuộc về doanh nghiệp sử dụng. Vui lòng hỏi chuyên gia trước khi quyết định quan trọng.")}<br>
+{t("根拠：各テーマのページに載せている法令と出典（データの確認日つき）。答えはこのブラウザの中だけで使い、送信・保存しません。", "Căn cứ: văn bản và nguồn trên trang từng chủ đề (có ngày kiểm tra). Câu trả lời chỉ dùng trong trình duyệt này, không gửi hay lưu.")}<br>{t("最終更新 " + UPDATED, "Cập nhật " + UPDATED)}</p>
+</div></section>
+<script>
+(function(){{
+var D={data}, C=[{conds}];
+function el(tag,cls,txt){{var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e;}}
+function img(src,s){{var i=document.createElement('img'); i.src=src; i.width=s; i.height=s; i.alt=''; return i;}}
+var a=null, sample=/[?&]sample=1/.test(location.search);
+if(!sample){{try{{a=JSON.parse(sessionStorage.getItem('spacea_check')||'null');}}catch(e){{}}}}
+if(!a){{a=D.sample; var sb=document.getElementById('rsSample'); sb.hidden=false; sb.textContent=D.T.sample;}}
+// 条件のタグ
+var tg=document.getElementById('rsTags');
+Object.keys(D.q).forEach(function(k){{ if(a[k]&&D.labels[k][a[k]]) tg.appendChild(el('span','tag',D.q[k]+'：'+D.labels[k][a[k]])); }});
+// 当てはまるテーマ（同じテーマは優先度の高いものを残し、理由はまとめる）
+var order={{now:0,soon:1,check:2}}, hit={{}};
+D.rules.forEach(function(r,i){{ var ok=false; try{{ok=C[i](a);}}catch(e){{}}
+  if(!ok) return; var h=hit[r[0]];
+  if(!h) hit[r[0]]={{id:r[0],p:r[1],why:[r[2]]}}; else {{ if(order[r[1]]<order[h.p]) h.p=r[1]; h.why.push(r[2]); }} }});
+var list=Object.keys(hit).map(function(k){{return hit[k];}}).sort(function(x,y){{return order[x.p]-order[y.p];}});
+document.getElementById('rsN').textContent=list.length;
+// 期限
+var today=new Date(); today.setHours(0,0,0,0); var tl=document.getElementById('rsTl'), past=0;
+D.dl.forEach(function(d){{ if(!hit[d[2]]) return; var dt=new Date(d[0]+'T00:00:00'); if(dt<today){{past++;return;}}
+  var li=el('li'); var days=Math.round((dt-today)/86400000);
+  var ds=D.lang==='ja'?(dt.getFullYear()+'/'+(dt.getMonth()+1)+'/'+dt.getDate()):(dt.getDate()+'/'+(dt.getMonth()+1)+'/'+dt.getFullYear());
+  li.appendChild(el('span','d',ds)); li.appendChild(el('b',null,d[1]));
+  li.appendChild(el('span','left',(D.lang==='ja'?'あと':'còn ')+days+(D.lang==='ja'?'日':' ngày'))); if(days<=31) li.className='near'; tl.appendChild(li); }});
+if(past) document.getElementById('rsPast').textContent=D.T.past;
+// テーマのカード
+var box=document.getElementById('rsList');
+list.forEach(function(h){{ var tp=D.tp[h.id]; if(!tp) return;
+  var c=el('article','rs-card g-'+tp.group); var hd=el('div','rs-hd');
+  hd.appendChild(img(D.up+'assets/icons/topic-'+h.id+'.svg',56));
+  var tt=el('div'); tt.appendChild(el('span','pri p-'+h.p,D.pri[h.p])); tt.appendChild(el('h3',null,tp.name)); hd.appendChild(tt);
+  var more=el('a','more',D.T.more+' →'); more.href='../../topics/'+h.id+'.html'; hd.appendChild(more); c.appendChild(hd);
+  var w=el('div','why'); w.appendChild(el('b',null,D.T.why)); h.why.forEach(function(x){{w.appendChild(el('p',null,x));}}); c.appendChild(w);
+  if(tp.points.length){{ var pr=el('div','pts-row'); tp.points.forEach(function(p){{ var pt=el('div','pt'); pt.appendChild(img(D.up+'assets/icons/act-'+p.icon+'.svg',44));
+    var dv=el('div'); dv.appendChild(el('b',null,p.v)); dv.appendChild(el('small',null,p.l)); pt.appendChild(dv); pr.appendChild(pt); }}); c.appendChild(pr); }}
+  c.appendChild(el('div','rs-k',D.T.todo)); var ul=el('ul','rs-todo');
+  tp.todo.forEach(function(x,i){{ var li=el('li'); var lb=el('label'); var cb=document.createElement('input'); cb.type='checkbox';
+    cb.addEventListener('change',function(){{li.classList.toggle('done',cb.checked);}}); lb.appendChild(cb);
+    if(tp.icons[i]) lb.appendChild(img(D.up+'assets/icons/act-'+tp.icons[i]+'.svg',40)); lb.appendChild(el('span',null,x)); li.appendChild(lb); ul.appendChild(li); }});
+  c.appendChild(ul); if(tp.checked) c.appendChild(el('div','rs-src',D.T.checked+'：'+tp.checked)); box.appendChild(c); }});
+}})();
+</script>"""
+    return page("自社チェックの結果", "Kết quả tự kiểm tra", body, "tools/check/result.html",
+                "答えに合わせて、自社が見るべきベトナムの労働法令のテーマと、会社がやることを優先度の順に表示します。",
+                "Hiển thị chủ đề luật lao động Việt Nam cần xem và việc cần làm theo mức ưu tiên.")
+
+
 def main():
     global LANG
     items = load_articles()
@@ -685,7 +872,9 @@ def main():
              "topics/index.html": lambda: topics_index_page(topics),
              "articles/index.html": lambda: list_page(items),
              "legal/index.html": legal_page,
-             "tools/minwage/index.html": minwage_page}
+             "tools/minwage/index.html": minwage_page,
+             "tools/check/index.html": check_page,
+             "tools/check/result.html": lambda: check_result_page(topics)}
     for d in items:
         pages[f'articles/{d["id"]}.html'] = (lambda d=d: article_page(d))
     for d in topics.values():
