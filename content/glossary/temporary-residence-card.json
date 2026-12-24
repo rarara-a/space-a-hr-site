@@ -14,9 +14,9 @@
   "hub_slug": "foreign-workers",
   "short_ja": "外国人がベトナムに長く住むためのカード。",
   "short_vi": "Thẻ cho phép người nước ngoài cư trú dài hạn.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "compare",

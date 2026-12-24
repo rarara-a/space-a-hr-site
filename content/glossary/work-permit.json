@@ -14,9 +14,9 @@
   "hub_slug": "foreign-workers",
   "short_ja": "外国人がベトナムで働くために必要な許可。",
   "short_vi": "Giấy phép người nước ngoài cần để làm việc tại Việt Nam.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "flow",

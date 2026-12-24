@@ -13,9 +13,9 @@
   "hub_slug": "leave",
   "short_ja": "法律で決められた、給料をもらって休める日。テトは旧正月の休み。",
   "short_vi": "Ngày nghỉ hưởng lương theo luật; Tết là Tết Nguyên đán.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "compare",

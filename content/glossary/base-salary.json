@@ -13,9 +13,9 @@
   "hub_slug": "social-insurance",
   "short_ja": "主に公務員の給与の計算に使う基準の額。民間企業でも、社会保険料の上限などの計算に使われる。",
   "short_vi": "Mức lương dùng làm căn cứ tính lương khu vực nhà nước; cũng dùng để tính mức trần đóng BHXH.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "flow",

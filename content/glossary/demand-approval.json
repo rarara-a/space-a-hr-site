@@ -13,9 +13,9 @@
   "hub_slug": "foreign-workers",
   "short_ja": "外国人を雇う前に、なぜ必要かを役所に説明して認めてもらう手続き。",
   "short_vi": "Thủ tục giải trình và được chấp thuận nhu cầu trước khi tuyển người nước ngoài.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "flow",

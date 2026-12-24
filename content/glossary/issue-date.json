@@ -13,9 +13,9 @@
   "hub_slug": "",
   "short_ja": "法令が出された日。この日から効力があるとは限らない。",
   "short_vi": "Ngày văn bản được ban hành; chưa chắc có hiệu lực ngay.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "flow",

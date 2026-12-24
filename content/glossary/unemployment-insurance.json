@@ -14,9 +14,9 @@
   "hub_slug": "social-insurance",
   "short_ja": "仕事を失ったときに手当を受けるための保険。会社と従業員が保険料を払う。",
   "short_vi": "Bảo hiểm để nhận trợ cấp khi mất việc; DN và NLĐ cùng đóng.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "bar",

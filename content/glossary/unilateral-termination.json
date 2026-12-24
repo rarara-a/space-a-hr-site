@@ -14,9 +14,9 @@
   "hub_slug": "termination",
   "short_ja": "相手の同意なしに、片方だけで労働契約を終わらせること。条件と手続きがある。",
   "short_vi": "Một bên tự chấm dứt hợp đồng không cần bên kia đồng ý; có điều kiện, thủ tục.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "compare",

@@ -13,9 +13,9 @@
   "hub_slug": "pit",
   "short_ja": "税金を計算する前に、本人の分として所得から差し引ける額。",
   "short_vi": "Khoản trừ cho bản thân người nộp thuế trước khi tính thuế.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "equation",

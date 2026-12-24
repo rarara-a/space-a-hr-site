@@ -13,9 +13,9 @@
   "hub_slug": "wages",
   "short_ja": "残業・休日・夜の仕事をしたときに、ふだんの給料に上乗せして払うお金。",
   "short_vi": "Tiền trả thêm khi làm thêm giờ, làm vào ngày nghỉ hoặc ban đêm.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "equation",

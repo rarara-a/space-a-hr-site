@@ -14,9 +14,9 @@
   "hub_slug": "foreign-workers",
   "short_ja": "条件に当てはまる外国人は労働許可がいらない。その確認の手続き。",
   "short_vi": "Trường hợp người nước ngoài không phải cấp GPLĐ và thủ tục xác nhận.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "compare",

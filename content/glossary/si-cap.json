@@ -13,9 +13,9 @@
   "hub_slug": "social-insurance",
   "short_ja": "保険料を計算するときの給与の上限。これより高い給与でも、上限の額で計算する。",
   "short_vi": "Mức lương tối đa dùng để tính đóng bảo hiểm.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "flow",

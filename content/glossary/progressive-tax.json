@@ -14,9 +14,9 @@
   "hub_slug": "pit",
   "short_ja": "所得が多いほど高い税率がかかる仕組み。段階ごとに率が決まっている。",
   "short_vi": "Thu nhập càng cao thì thuế suất càng cao, chia theo bậc.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "levels",

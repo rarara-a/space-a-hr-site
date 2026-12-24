@@ -13,9 +13,9 @@
   "hub_slug": "pit",
   "short_ja": "会社が、従業員の給与から差し引いた税金の額を証明する書類。",
   "short_vi": "Chứng từ DN cấp để xác nhận số thuế đã khấu trừ.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "flow",

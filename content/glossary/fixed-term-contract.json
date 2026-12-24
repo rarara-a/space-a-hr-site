@@ -14,9 +14,9 @@
   "hub_slug": "labor-contract",
   "short_ja": "終わりの日を決める労働契約。期間は最長36か月。",
   "short_vi": "Hợp đồng có thời hạn, tối đa 36 tháng.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "compare",

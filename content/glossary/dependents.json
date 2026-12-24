@@ -13,9 +13,9 @@
   "hub_slug": "pit",
   "short_ja": "子ども・親など、本人が生活を支えている家族。所得の上限などの条件がある。",
   "short_vi": "Người được NNT nuôi dưỡng (con, cha mẹ…), có điều kiện về thu nhập.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "chips",

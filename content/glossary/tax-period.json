@@ -13,9 +13,9 @@
   "hub_slug": "pit",
   "short_ja": "税金を計算する期間。給与の個人所得税は基本的に1年（1月〜12月）。",
   "short_vi": "Khoảng thời gian tính thuế; thuế TNCN từ lương thường theo năm.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "flow",

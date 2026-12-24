@@ -16,9 +16,9 @@
   "hub_slug": "social-insurance",
   "short_ja": "条件に当てはまる従業員を、会社が必ず加入させる国の保険。年金・病気・出産などに使う。",
   "short_vi": "Bảo hiểm nhà nước mà doanh nghiệp bắt buộc tham gia cho người lao động đủ điều kiện (hưu trí, ốm đau, thai sản…).",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "chips",

@@ -13,9 +13,9 @@
   "hub_slug": "safety",
   "short_ja": "危険を防ぐために、従業員に行う安全の研修。",
   "short_vi": "Huấn luyện an toàn cho người lao động.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "flow",

@@ -17,9 +17,9 @@
   "hub_slug": "minimum-wage",
   "short_ja": "最低賃金は、会社がある市・省・区などによって4つの地域に分けて決まる。地域Iが一番高く、IVが一番低い。",
   "short_vi": "Lương tối thiểu chia theo 4 vùng tùy nơi doanh nghiệp hoạt động. Vùng I cao nhất, vùng IV thấp nhất.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "levels",

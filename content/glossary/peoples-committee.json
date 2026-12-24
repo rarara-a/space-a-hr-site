@@ -14,9 +14,9 @@
   "hub_slug": "foreign-workers",
   "short_ja": "省や社（市町村）の行政を行う役所。",
   "short_vi": "Cơ quan hành chính ở cấp tỉnh, cấp xã.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "levels",

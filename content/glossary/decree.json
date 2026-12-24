@@ -13,9 +13,9 @@
   "hub_slug": "",
   "short_ja": "政府が作る、法律の細かいルール。",
   "short_vi": "Văn bản do Chính phủ ban hành, hướng dẫn chi tiết luật.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "levels",

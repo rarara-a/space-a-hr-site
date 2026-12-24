@@ -13,9 +13,9 @@
   "hub_slug": "work-rules",
   "short_ja": "会社の働き方のルールを書いた文書。一定の人数以上の会社は作って届け出る。",
   "short_vi": "Văn bản quy định kỷ luật, cách làm việc trong DN; DN đủ quy mô phải ban hành, đăng ký.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "chips",

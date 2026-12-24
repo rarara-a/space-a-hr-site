@@ -14,9 +14,9 @@
   "hub_slug": "pit",
   "short_ja": "1年分の所得と税金を計算し直して、払いすぎ・不足を精算すること。",
   "short_vi": "Tính lại thuế cả năm để quyết toán số nộp thừa hoặc thiếu.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "flow",

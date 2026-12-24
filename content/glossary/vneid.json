@@ -13,9 +13,9 @@
   "hub_slug": "labor-contract",
   "short_ja": "ベトナム政府の電子身分証明のアプリ。オンラインの手続きで本人確認に使う。",
   "short_vi": "Ứng dụng định danh điện tử của nhà nước, dùng để xác thực khi làm thủ tục.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "flow",

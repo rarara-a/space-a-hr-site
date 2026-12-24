@@ -13,9 +13,9 @@
   "hub_slug": "pit",
   "short_ja": "会社が給与を払うときに、税金を先に差し引いて国に納める仕組み。",
   "short_vi": "DN trừ thuế trước khi trả lương và nộp cho nhà nước.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "flow",

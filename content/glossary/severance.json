@@ -13,9 +13,9 @@
   "hub_slug": "termination",
   "short_ja": "条件を満たして退職する従業員に、会社が払うお金。",
   "short_vi": "Khoản DN trả cho NLĐ nghỉ việc khi đủ điều kiện.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "flow",

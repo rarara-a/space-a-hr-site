@@ -13,9 +13,9 @@
   "hub_slug": "working-hours",
   "short_ja": "決められた勤務時間を超えて働くこと。年間・月間の上限がある。",
   "short_vi": "Làm việc ngoài thời giờ làm việc bình thường; có giới hạn theo tháng, năm.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "bar",

@@ -14,9 +14,9 @@
   "hub_slug": "labor-contract",
   "short_ja": "会社と従業員が、仕事・給料・時間などを約束する契約。",
   "short_vi": "Thỏa thuận giữa DN và NLĐ về việc làm, lương, thời giờ làm việc…",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "chips",

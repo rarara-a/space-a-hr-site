@@ -13,9 +13,9 @@
   "hub_slug": "social-insurance",
   "short_ja": "失業保険に入っていた人が、仕事を失ったあとに受け取るお金。",
   "short_vi": "Khoản tiền người tham gia BHTN nhận sau khi mất việc.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "flow",

@@ -13,9 +13,9 @@
   "hub_slug": "personal-data",
   "short_ja": "個人データを集めたり使ったりする前に、本人から得るOKの意思表示。",
   "short_vi": "Sự cho phép của chính người có dữ liệu trước khi thu thập, xử lý.",
-  "approved": false,
-  "reviewed_by": "",
-  "reviewed_at": "",
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
   "written_at": "2026-12-25",
   "figure": {
     "type": "flow",
