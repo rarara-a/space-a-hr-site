@@ -19,7 +19,7 @@ OUT = ROOT / "content" / "articles"
 SOC = ROOT / "content" / "social"
 CHECKS = ["f1", "f2", "f3", "f4", "f5", "f6", "e1", "e2", "e3", "s1", "s2", "s3"]
 # SNS・メルマガ・ショート・図解（ベトナム語）の項目。content/social/ID.json に書き出し、投稿と画像・動画づくりに使う
-SOCIAL = ["id", "summary_ja", "summary_vi", "figure_vi", "facebook_vi", "zalo_vi", "newsletter", "short"]
+SOCIAL = ["id", "summary_ja", "summary_vi", "figure_vi", "figure_todo_ja", "figure_todo_vi", "facebook_vi", "zalo_vi", "newsletter", "short"]
 # サイトに出す項目だけ。確認した人の名前・コメント・記録は出さない
 KEEP = ["id", "law_no", "title_ja", "title_vi", "lead_ja", "lead_vi", "figure", "todo_ja", "todo_vi", "deadline",
         "impact", "sources", "disclaimer_ja", "disclaimer_vi", "needs_lawyer", "lawyer_ok", "reviewed_at", "thumb"]
