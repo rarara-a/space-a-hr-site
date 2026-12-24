@@ -1,0 +1,21 @@
+{
+  "id": "labor-contract",
+  "no": 28,
+  "term_ja": "労働契約",
+  "term_vi": "Hợp đồng lao động",
+  "category_ja": "労働契約",
+  "keys_ja": [
+    "労働契約"
+  ],
+  "keys_vi": [
+    "hợp đồng lao động",
+    "HĐLĐ"
+  ],
+  "hub_slug": "labor-contract",
+  "short_ja": "会社と従業員が、仕事・給料・時間などを約束する契約。",
+  "short_vi": "Thỏa thuận giữa DN và NLĐ về việc làm, lương, thời giờ làm việc…",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

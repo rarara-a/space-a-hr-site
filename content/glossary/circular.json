@@ -1,0 +1,20 @@
+{
+  "id": "circular",
+  "no": 59,
+  "term_ja": "通達（Thông tư）",
+  "term_vi": "Thông tư",
+  "category_ja": "法令の種類",
+  "keys_ja": [
+    "通達"
+  ],
+  "keys_vi": [
+    "thông tư"
+  ],
+  "hub_slug": "",
+  "short_ja": "省（大臣）が作る、さらに細かい手続きのルール。",
+  "short_vi": "Văn bản do Bộ trưởng ban hành, hướng dẫn chi tiết thủ tục.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

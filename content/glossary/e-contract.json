@@ -1,0 +1,22 @@
+{
+  "id": "e-contract",
+  "no": 32,
+  "term_ja": "電子労働契約",
+  "term_vi": "HĐLĐ điện tử",
+  "category_ja": "労働契約",
+  "keys_ja": [
+    "電子労働契約",
+    "電子の労働契約"
+  ],
+  "keys_vi": [
+    "hợp đồng lao động điện tử",
+    "HĐLĐ điện tử"
+  ],
+  "hub_slug": "labor-contract",
+  "short_ja": "紙ではなく、電子の書類で結ぶ労働契約。",
+  "short_vi": "Hợp đồng lao động giao kết bằng phương tiện điện tử.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "controller-processor",
+  "no": 51,
+  "term_ja": "データ管理者・処理者",
+  "term_vi": "Bên kiểm soát / xử lý dữ liệu",
+  "category_ja": "個人データ",
+  "keys_ja": [
+    "データ管理者",
+    "処理者"
+  ],
+  "keys_vi": [
+    "bên kiểm soát dữ liệu",
+    "bên xử lý dữ liệu"
+  ],
+  "hub_slug": "personal-data",
+  "short_ja": "個人データをどう使うか決める人・会社（管理者）と、頼まれて扱う人・会社（処理者）。",
+  "short_vi": "Bên quyết định mục đích xử lý dữ liệu và bên được thuê xử lý.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "dependent-deduction",
+  "no": 21,
+  "term_ja": "扶養控除",
+  "term_vi": "Giảm trừ người phụ thuộc",
+  "category_ja": "税",
+  "keys_ja": [
+    "扶養控除"
+  ],
+  "keys_vi": [
+    "giảm trừ người phụ thuộc"
+  ],
+  "hub_slug": "pit",
+  "short_ja": "扶養家族1人ごとに、所得から差し引ける額。",
+  "short_vi": "Khoản trừ cho mỗi người phụ thuộc.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

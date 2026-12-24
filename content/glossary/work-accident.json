@@ -1,0 +1,20 @@
+{
+  "id": "work-accident",
+  "no": 55,
+  "term_ja": "労働災害",
+  "term_vi": "Tai nạn lao động",
+  "category_ja": "労働安全",
+  "keys_ja": [
+    "労働災害"
+  ],
+  "keys_vi": [
+    "tai nạn lao động"
+  ],
+  "hub_slug": "safety",
+  "short_ja": "仕事中に起きたけがや死亡の事故。",
+  "short_vi": "Tai nạn xảy ra trong quá trình làm việc.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

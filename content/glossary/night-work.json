@@ -1,0 +1,21 @@
+{
+  "id": "night-work",
+  "no": 6,
+  "term_ja": "深夜労働",
+  "term_vi": "Làm việc ban đêm",
+  "category_ja": "労働時間",
+  "keys_ja": [
+    "深夜労働",
+    "深夜"
+  ],
+  "keys_vi": [
+    "làm việc ban đêm"
+  ],
+  "hub_slug": "working-hours",
+  "short_ja": "夜の決められた時間帯に働くこと。割増賃金が必要。",
+  "short_vi": "Làm việc trong khung giờ ban đêm theo luật; phải trả thêm tiền lương.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

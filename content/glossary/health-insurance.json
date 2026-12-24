@@ -1,0 +1,21 @@
+{
+  "id": "health-insurance",
+  "no": 8,
+  "term_ja": "健康保険",
+  "term_vi": "Bảo hiểm y tế",
+  "category_ja": "社会保険",
+  "keys_ja": [
+    "健康保険"
+  ],
+  "keys_vi": [
+    "bảo hiểm y tế",
+    "BHYT"
+  ],
+  "hub_slug": "social-insurance",
+  "short_ja": "病院にかかったときの費用を助ける国の保険。会社と従業員で保険料を分けて払う。",
+  "short_vi": "Bảo hiểm hỗ trợ chi phí khám chữa bệnh; DN và NLĐ cùng đóng.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

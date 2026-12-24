@@ -1,0 +1,20 @@
+{
+  "id": "probation",
+  "no": 31,
+  "term_ja": "試用期間",
+  "term_vi": "Thời gian thử việc",
+  "category_ja": "労働契約",
+  "keys_ja": [
+    "試用期間"
+  ],
+  "keys_vi": [
+    "thử việc"
+  ],
+  "hub_slug": "labor-contract",
+  "short_ja": "本採用の前に、仕事が合うかを試す期間。長さと給与の下限が決まっている。",
+  "short_vi": "Thời gian thử trước khi ký chính thức; có giới hạn về thời gian và mức lương.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

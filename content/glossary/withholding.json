@@ -1,0 +1,20 @@
+{
+  "id": "withholding",
+  "no": 18,
+  "term_ja": "源泉徴収",
+  "term_vi": "Khấu trừ thuế",
+  "category_ja": "税",
+  "keys_ja": [
+    "源泉徴収"
+  ],
+  "keys_vi": [
+    "khấu trừ thuế"
+  ],
+  "hub_slug": "pit",
+  "short_ja": "会社が給与を払うときに、税金を先に差し引いて国に納める仕組み。",
+  "short_vi": "DN trừ thuế trước khi trả lương và nộp cho nhà nước.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

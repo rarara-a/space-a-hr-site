@@ -1,0 +1,20 @@
+{
+  "id": "union-fee",
+  "no": 42,
+  "term_ja": "組合費（2%）",
+  "term_vi": "Kinh phí công đoàn (2%)",
+  "category_ja": "労働組合",
+  "keys_ja": [
+    "組合費"
+  ],
+  "keys_vi": [
+    "kinh phí công đoàn"
+  ],
+  "hub_slug": "trade-union",
+  "short_ja": "会社が、保険料の算定基礎となる給与総額の2%を労働組合のために納めるお金。",
+  "short_vi": "Khoản DN đóng bằng 2% quỹ tiền lương làm căn cứ đóng BHXH.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "tax-period",
+  "no": 24,
+  "term_ja": "課税期間",
+  "term_vi": "Kỳ tính thuế",
+  "category_ja": "税",
+  "keys_ja": [
+    "課税期間"
+  ],
+  "keys_vi": [
+    "kỳ tính thuế"
+  ],
+  "hub_slug": "pit",
+  "short_ja": "税金を計算する期間。給与の個人所得税は基本的に1年（1月〜12月）。",
+  "short_vi": "Khoảng thời gian tính thuế; thuế TNCN từ lương thường theo năm.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

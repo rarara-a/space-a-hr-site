@@ -1,0 +1,20 @@
+{
+  "id": "withholding-certificate",
+  "no": 25,
+  "term_ja": "源泉徴収証明書",
+  "term_vi": "Chứng từ khấu trừ thuế",
+  "category_ja": "税",
+  "keys_ja": [
+    "源泉徴収証明書"
+  ],
+  "keys_vi": [
+    "chứng từ khấu trừ"
+  ],
+  "hub_slug": "pit",
+  "short_ja": "会社が、従業員の給与から差し引いた税金の額を証明する書類。",
+  "short_vi": "Chứng từ DN cấp để xác nhận số thuế đã khấu trừ.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "issue-date",
+  "no": 61,
+  "term_ja": "公布日",
+  "term_vi": "Ngày ban hành",
+  "category_ja": "法令の種類",
+  "keys_ja": [
+    "公布日"
+  ],
+  "keys_vi": [
+    "ngày ban hành"
+  ],
+  "hub_slug": "",
+  "short_ja": "法令が出された日。この日から効力があるとは限らない。",
+  "short_vi": "Ngày văn bản được ban hành; chưa chắc có hiệu lực ngay.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

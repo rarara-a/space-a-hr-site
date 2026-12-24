@@ -1,0 +1,20 @@
+{
+  "id": "collective-agreement",
+  "no": 34,
+  "term_ja": "労働協約",
+  "term_vi": "Thỏa ước lao động tập thể",
+  "category_ja": "労働契約",
+  "keys_ja": [
+    "労働協約"
+  ],
+  "keys_vi": [
+    "thỏa ước lao động tập thể"
+  ],
+  "hub_slug": "work-rules",
+  "short_ja": "会社と従業員の代表が話し合って結ぶ、職場全体の約束。",
+  "short_vi": "Thỏa thuận giữa DN và tổ chức đại diện NLĐ áp dụng cho tập thể.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

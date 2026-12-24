@@ -1,0 +1,21 @@
+{
+  "id": "sickness-benefit",
+  "no": 14,
+  "term_ja": "病気休暇の手当（ốm đau）",
+  "term_vi": "Chế độ ốm đau",
+  "category_ja": "社会保険",
+  "keys_ja": [
+    "病気休暇"
+  ],
+  "keys_vi": [
+    "chế độ ốm đau",
+    "ốm đau"
+  ],
+  "hub_slug": "social-insurance",
+  "short_ja": "病気やけがで休んだときに、社会保険から受け取るお金。",
+  "short_vi": "Tiền BHXH trả khi NLĐ nghỉ do ốm đau, tai nạn.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

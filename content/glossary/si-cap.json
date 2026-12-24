@@ -1,0 +1,20 @@
+{
+  "id": "si-cap",
+  "no": 12,
+  "term_ja": "算定上限",
+  "term_vi": "Mức trần đóng bảo hiểm",
+  "category_ja": "社会保険",
+  "keys_ja": [
+    "算定上限"
+  ],
+  "keys_vi": [
+    "mức trần"
+  ],
+  "hub_slug": "social-insurance",
+  "short_ja": "保険料を計算するときの給与の上限。これより高い給与でも、上限の額で計算する。",
+  "short_vi": "Mức lương tối đa dùng để tính đóng bảo hiểm.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ohs-training",
+  "no": 54,
+  "term_ja": "安全衛生研修",
+  "term_vi": "Huấn luyện ATVSLĐ",
+  "category_ja": "労働安全",
+  "keys_ja": [
+    "安全衛生研修"
+  ],
+  "keys_vi": [
+    "huấn luyện"
+  ],
+  "hub_slug": "safety",
+  "short_ja": "危険を防ぐために、従業員に行う安全の研修。",
+  "short_vi": "Huấn luyện an toàn cho người lao động.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

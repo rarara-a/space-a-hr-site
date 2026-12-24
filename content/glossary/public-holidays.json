@@ -1,0 +1,20 @@
+{
+  "id": "public-holidays",
+  "no": 39,
+  "term_ja": "祝日・テト",
+  "term_vi": "Nghỉ lễ, Tết",
+  "category_ja": "休日・休暇",
+  "keys_ja": [
+    "祝日"
+  ],
+  "keys_vi": [
+    "nghỉ lễ"
+  ],
+  "hub_slug": "leave",
+  "short_ja": "法律で決められた、給料をもらって休める日。テトは旧正月の休み。",
+  "short_vi": "Ngày nghỉ hưởng lương theo luật; Tết là Tết Nguyên đán.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

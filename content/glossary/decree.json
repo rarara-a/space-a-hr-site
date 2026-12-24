@@ -1,0 +1,20 @@
+{
+  "id": "decree",
+  "no": 58,
+  "term_ja": "政令（Nghị định）",
+  "term_vi": "Nghị định",
+  "category_ja": "法令の種類",
+  "keys_ja": [
+    "政令"
+  ],
+  "keys_vi": [
+    "nghị định"
+  ],
+  "hub_slug": "",
+  "short_ja": "政府が作る、法律の細かいルール。",
+  "short_vi": "Văn bản do Chính phủ ban hành, hướng dẫn chi tiết luật.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

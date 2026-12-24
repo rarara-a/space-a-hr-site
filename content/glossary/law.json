@@ -1,0 +1,18 @@
+{
+  "id": "law",
+  "no": 57,
+  "term_ja": "法律（Luật）",
+  "term_vi": "Luật",
+  "category_ja": "法令の種類",
+  "keys_ja": [
+    "法律"
+  ],
+  "keys_vi": [],
+  "hub_slug": "",
+  "short_ja": "国会が作る、いちばん基本になるルール。",
+  "short_vi": "Văn bản do Quốc hội ban hành, có giá trị cao.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

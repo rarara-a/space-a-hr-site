@@ -1,0 +1,20 @@
+{
+  "id": "digital-signature",
+  "no": 26,
+  "term_ja": "電子署名",
+  "term_vi": "Chữ ký số",
+  "category_ja": "IT・手続き",
+  "keys_ja": [
+    "電子署名"
+  ],
+  "keys_vi": [
+    "chữ ký số"
+  ],
+  "hub_slug": "labor-contract",
+  "short_ja": "紙のはんこやサインの代わりに、電子の書類に付ける署名。",
+  "short_vi": "Chữ ký điện tử thay cho chữ ký tay, con dấu trên văn bản điện tử.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

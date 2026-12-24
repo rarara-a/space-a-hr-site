@@ -1,0 +1,21 @@
+{
+  "id": "work-permit",
+  "no": 44,
+  "term_ja": "労働許可",
+  "term_vi": "Giấy phép lao động",
+  "category_ja": "外国人雇用",
+  "keys_ja": [
+    "労働許可"
+  ],
+  "keys_vi": [
+    "giấy phép lao động",
+    "GPLĐ"
+  ],
+  "hub_slug": "foreign-workers",
+  "short_ja": "外国人がベトナムで働くために必要な許可。",
+  "short_vi": "Giấy phép người nước ngoài cần để làm việc tại Việt Nam.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

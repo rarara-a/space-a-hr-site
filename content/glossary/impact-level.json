@@ -1,0 +1,22 @@
+{
+  "id": "impact-level",
+  "no": 68,
+  "term_ja": "影響度（対応必須・要確認・参考）",
+  "term_vi": "Mức độ ảnh hưởng",
+  "category_ja": "このサイトの言葉",
+  "keys_ja": [
+    "対応必須",
+    "要確認"
+  ],
+  "keys_vi": [
+    "bắt buộc xử lý",
+    "cần kiểm tra"
+  ],
+  "hub_slug": "",
+  "short_ja": "このサイトでの目安。対応必須＝ほぼ全社がすぐ対応、要確認＝自社に当てはまるか確認、参考＝知っておけばよい。",
+  "short_vi": "Thang đo của trang: bắt buộc xử lý / cần kiểm tra / tham khảo.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

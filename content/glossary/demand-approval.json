@@ -1,0 +1,20 @@
+{
+  "id": "demand-approval",
+  "no": 46,
+  "term_ja": "外国人の雇用ニーズの承認",
+  "term_vi": "Chấp thuận nhu cầu sử dụng lao động nước ngoài",
+  "category_ja": "外国人雇用",
+  "keys_ja": [
+    "雇用ニーズ"
+  ],
+  "keys_vi": [
+    "nhu cầu sử dụng"
+  ],
+  "hub_slug": "foreign-workers",
+  "short_ja": "外国人を雇う前に、なぜ必要かを役所に説明して認めてもらう手続き。",
+  "short_vi": "Thủ tục giải trình và được chấp thuận nhu cầu trước khi tuyển người nước ngoài.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

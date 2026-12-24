@@ -1,0 +1,21 @@
+{
+  "id": "ohs",
+  "no": 53,
+  "term_ja": "労働安全衛生",
+  "term_vi": "An toàn, vệ sinh lao động",
+  "category_ja": "労働安全",
+  "keys_ja": [
+    "労働安全衛生"
+  ],
+  "keys_vi": [
+    "an toàn, vệ sinh lao động",
+    "ATVSLĐ"
+  ],
+  "hub_slug": "safety",
+  "short_ja": "働く人のけがや病気を防ぐためのルール。",
+  "short_vi": "Quy định nhằm phòng tránh tai nạn, bệnh nghề nghiệp.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

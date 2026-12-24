@@ -1,0 +1,21 @@
+{
+  "id": "periodic-report",
+  "no": 56,
+  "term_ja": "定期報告（労働の報告）",
+  "term_vi": "Báo cáo định kỳ",
+  "category_ja": "手続き",
+  "keys_ja": [
+    "定期報告",
+    "行政報告"
+  ],
+  "keys_vi": [
+    "báo cáo định kỳ"
+  ],
+  "hub_slug": "reports",
+  "short_ja": "会社が年に1〜2回、労働や安全について役所に出す報告。",
+  "short_vi": "Báo cáo DN gửi cơ quan nhà nước định kỳ về lao động, an toàn.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

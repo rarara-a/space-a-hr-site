@@ -1,0 +1,21 @@
+{
+  "id": "notice-period",
+  "no": 36,
+  "term_ja": "予告期間",
+  "term_vi": "Thời hạn báo trước",
+  "category_ja": "退職",
+  "keys_ja": [
+    "予告期間"
+  ],
+  "keys_vi": [
+    "thời hạn báo trước",
+    "báo trước"
+  ],
+  "hub_slug": "termination",
+  "short_ja": "契約を終わらせる前に、相手に知らせておく必要がある日数。",
+  "short_vi": "Số ngày phải báo trước khi chấm dứt hợp đồng.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

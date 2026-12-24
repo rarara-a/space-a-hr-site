@@ -1,0 +1,20 @@
+{
+  "id": "late-payment",
+  "no": 13,
+  "term_ja": "遅納",
+  "term_vi": "Chậm đóng",
+  "category_ja": "社会保険",
+  "keys_ja": [
+    "遅納"
+  ],
+  "keys_vi": [
+    "chậm đóng"
+  ],
+  "hub_slug": "penalties",
+  "short_ja": "保険料や組合費を期限までに納めないこと。罰金や利息の対象になる。",
+  "short_vi": "Không đóng đủ, đúng hạn; có thể bị phạt và tính lãi.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

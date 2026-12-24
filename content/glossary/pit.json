@@ -1,0 +1,21 @@
+{
+  "id": "pit",
+  "no": 17,
+  "term_ja": "個人所得税",
+  "term_vi": "Thuế thu nhập cá nhân (TNCN)",
+  "category_ja": "税",
+  "keys_ja": [
+    "個人所得税"
+  ],
+  "keys_vi": [
+    "thuế thu nhập cá nhân",
+    "thuế TNCN"
+  ],
+  "hub_slug": "pit",
+  "short_ja": "給与など個人の所得にかかる税金。会社が給与から差し引いて納める。",
+  "short_vi": "Thuế đánh vào thu nhập cá nhân; DN khấu trừ từ lương và nộp thay.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

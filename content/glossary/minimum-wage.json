@@ -1,0 +1,20 @@
+{
+  "id": "minimum-wage",
+  "no": 2,
+  "term_ja": "最低賃金",
+  "term_vi": "Lương tối thiểu",
+  "category_ja": "賃金",
+  "keys_ja": [
+    "最低賃金"
+  ],
+  "keys_vi": [
+    "lương tối thiểu"
+  ],
+  "hub_slug": "minimum-wage",
+  "short_ja": "会社が払わなければならない給料の一番低い額。これより低い給料は違法になる。",
+  "short_vi": "Mức lương thấp nhất doanh nghiệp phải trả. Trả thấp hơn là vi phạm pháp luật.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

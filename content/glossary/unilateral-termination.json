@@ -1,0 +1,21 @@
+{
+  "id": "unilateral-termination",
+  "no": 37,
+  "term_ja": "一方的な契約解除",
+  "term_vi": "Đơn phương chấm dứt HĐLĐ",
+  "category_ja": "退職",
+  "keys_ja": [
+    "一方的な契約解除",
+    "一方的に"
+  ],
+  "keys_vi": [
+    "đơn phương chấm dứt"
+  ],
+  "hub_slug": "termination",
+  "short_ja": "相手の同意なしに、片方だけで労働契約を終わらせること。条件と手続きがある。",
+  "short_vi": "Một bên tự chấm dứt hợp đồng không cần bên kia đồng ý; có điều kiện, thủ tục.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

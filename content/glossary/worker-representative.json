@@ -1,0 +1,20 @@
+{
+  "id": "worker-representative",
+  "no": 43,
+  "term_ja": "労働者代表組織",
+  "term_vi": "Tổ chức đại diện người lao động",
+  "category_ja": "労働組合",
+  "keys_ja": [
+    "労働者代表組織"
+  ],
+  "keys_vi": [
+    "tổ chức đại diện người lao động"
+  ],
+  "hub_slug": "trade-union",
+  "short_ja": "会社の中で従業員を代表して話し合う組織。労働組合など。",
+  "short_vi": "Tổ chức đại diện cho NLĐ tại DN, như công đoàn cơ sở.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

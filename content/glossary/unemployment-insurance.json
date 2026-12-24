@@ -1,0 +1,21 @@
+{
+  "id": "unemployment-insurance",
+  "no": 9,
+  "term_ja": "失業保険",
+  "term_vi": "Bảo hiểm thất nghiệp",
+  "category_ja": "社会保険",
+  "keys_ja": [
+    "失業保険"
+  ],
+  "keys_vi": [
+    "bảo hiểm thất nghiệp",
+    "BHTN"
+  ],
+  "hub_slug": "social-insurance",
+  "short_ja": "仕事を失ったときに手当を受けるための保険。会社と従業員が保険料を払う。",
+  "short_vi": "Bảo hiểm để nhận trợ cấp khi mất việc; DN và NLĐ cùng đóng.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

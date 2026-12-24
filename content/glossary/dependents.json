@@ -1,0 +1,20 @@
+{
+  "id": "dependents",
+  "no": 22,
+  "term_ja": "扶養家族",
+  "term_vi": "Người phụ thuộc",
+  "category_ja": "税",
+  "keys_ja": [
+    "扶養家族"
+  ],
+  "keys_vi": [
+    "người phụ thuộc"
+  ],
+  "hub_slug": "pit",
+  "short_ja": "子ども・親など、本人が生活を支えている家族。所得の上限などの条件がある。",
+  "short_vi": "Người được NNT nuôi dưỡng (con, cha mẹ…), có điều kiện về thu nhập.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

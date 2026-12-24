@@ -1,0 +1,20 @@
+{
+  "id": "base-salary",
+  "no": 3,
+  "term_ja": "基礎給与",
+  "term_vi": "Lương cơ sở",
+  "category_ja": "賃金",
+  "keys_ja": [
+    "基礎給与"
+  ],
+  "keys_vi": [
+    "lương cơ sở"
+  ],
+  "hub_slug": "social-insurance",
+  "short_ja": "主に公務員の給与の計算に使う基準の額。民間企業でも、社会保険料の上限などの計算に使われる。",
+  "short_vi": "Mức lương dùng làm căn cứ tính lương khu vực nhà nước; cũng dùng để tính mức trần đóng BHXH.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

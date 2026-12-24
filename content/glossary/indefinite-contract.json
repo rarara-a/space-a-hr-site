@@ -1,0 +1,21 @@
+{
+  "id": "indefinite-contract",
+  "no": 29,
+  "term_ja": "期間の定めのない労働契約",
+  "term_vi": "HĐLĐ không xác định thời hạn",
+  "category_ja": "労働契約",
+  "keys_ja": [
+    "期間の定めのない労働契約",
+    "期間の定めのない"
+  ],
+  "keys_vi": [
+    "không xác định thời hạn"
+  ],
+  "hub_slug": "labor-contract",
+  "short_ja": "終わりの日を決めない労働契約。",
+  "short_vi": "Hợp đồng không xác định ngày kết thúc.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

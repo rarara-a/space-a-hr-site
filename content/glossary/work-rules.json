@@ -1,0 +1,20 @@
+{
+  "id": "work-rules",
+  "no": 33,
+  "term_ja": "就業規則",
+  "term_vi": "Nội quy lao động",
+  "category_ja": "労働契約",
+  "keys_ja": [
+    "就業規則"
+  ],
+  "keys_vi": [
+    "nội quy lao động"
+  ],
+  "hub_slug": "work-rules",
+  "short_ja": "会社の働き方のルールを書いた文書。一定の人数以上の会社は作って届け出る。",
+  "short_vi": "Văn bản quy định kỷ luật, cách làm việc trong DN; DN đủ quy mô phải ban hành, đăng ký.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

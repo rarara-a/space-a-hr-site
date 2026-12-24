@@ -1,0 +1,21 @@
+{
+  "id": "wp-exemption",
+  "no": 45,
+  "term_ja": "労働許可の免除",
+  "term_vi": "Miễn giấy phép lao động",
+  "category_ja": "外国人雇用",
+  "keys_ja": [
+    "労働許可の免除",
+    "免除の確認"
+  ],
+  "keys_vi": [
+    "không thuộc diện cấp giấy phép lao động"
+  ],
+  "hub_slug": "foreign-workers",
+  "short_ja": "条件に当てはまる外国人は労働許可がいらない。その確認の手続き。",
+  "short_vi": "Trường hợp người nước ngoài không phải cấp GPLĐ và thủ tục xác nhận.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

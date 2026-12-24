@@ -1,0 +1,20 @@
+{
+  "id": "compensatory-day",
+  "no": 40,
+  "term_ja": "振替休日",
+  "term_vi": "Nghỉ bù",
+  "category_ja": "休日・休暇",
+  "keys_ja": [
+    "振替休日"
+  ],
+  "keys_vi": [
+    "nghỉ bù"
+  ],
+  "hub_slug": "leave",
+  "short_ja": "祝日が週の休みと重なったときなどに、代わりに休む日。",
+  "short_vi": "Ngày nghỉ thay khi ngày lễ trùng ngày nghỉ hằng tuần.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

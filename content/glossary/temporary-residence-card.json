@@ -1,0 +1,21 @@
+{
+  "id": "temporary-residence-card",
+  "no": 47,
+  "term_ja": "一時滞在許可（TRC）",
+  "term_vi": "Thẻ tạm trú",
+  "category_ja": "外国人雇用",
+  "keys_ja": [
+    "一時滞在許可",
+    "滞在許可"
+  ],
+  "keys_vi": [
+    "thẻ tạm trú"
+  ],
+  "hub_slug": "foreign-workers",
+  "short_ja": "外国人がベトナムに長く住むためのカード。",
+  "short_vi": "Thẻ cho phép người nước ngoài cư trú dài hạn.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

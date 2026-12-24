@@ -1,0 +1,20 @@
+{
+  "id": "resolution",
+  "no": 60,
+  "term_ja": "決議（Nghị quyết）",
+  "term_vi": "Nghị quyết",
+  "category_ja": "法令の種類",
+  "keys_ja": [
+    "決議"
+  ],
+  "keys_vi": [
+    "nghị quyết"
+  ],
+  "hub_slug": "",
+  "short_ja": "国会や国会常務委員会が決めること。控除額などを決めることがある。",
+  "short_vi": "Văn bản do Quốc hội, UBTVQH thông qua.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

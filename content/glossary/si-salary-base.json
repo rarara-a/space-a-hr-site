@@ -1,0 +1,20 @@
+{
+  "id": "si-salary-base",
+  "no": 11,
+  "term_ja": "保険料の算定基礎（給与）",
+  "term_vi": "Tiền lương làm căn cứ đóng BHXH",
+  "category_ja": "社会保険",
+  "keys_ja": [
+    "算定基礎"
+  ],
+  "keys_vi": [
+    "tiền lương làm căn cứ đóng"
+  ],
+  "hub_slug": "social-insurance",
+  "short_ja": "社会保険料を計算するもとになる月の給与。基本給や一部の手当を含む。",
+  "short_vi": "Tiền lương tháng dùng để tính số tiền đóng bảo hiểm.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

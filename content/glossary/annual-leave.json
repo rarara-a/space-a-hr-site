@@ -1,0 +1,20 @@
+{
+  "id": "annual-leave",
+  "no": 38,
+  "term_ja": "年次有給休暇",
+  "term_vi": "Nghỉ hằng năm",
+  "category_ja": "休日・休暇",
+  "keys_ja": [
+    "年次有給休暇"
+  ],
+  "keys_vi": [
+    "nghỉ hằng năm"
+  ],
+  "hub_slug": "leave",
+  "short_ja": "給料をもらいながら休める、年ごとの休み。日数は働いた年数などで決まる。",
+  "short_vi": "Ngày nghỉ hưởng nguyên lương mỗi năm, số ngày tùy thâm niên.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

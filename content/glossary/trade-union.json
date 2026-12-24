@@ -1,0 +1,20 @@
+{
+  "id": "trade-union",
+  "no": 41,
+  "term_ja": "労働組合",
+  "term_vi": "Công đoàn",
+  "category_ja": "労働組合",
+  "keys_ja": [
+    "労働組合"
+  ],
+  "keys_vi": [
+    "công đoàn"
+  ],
+  "hub_slug": "trade-union",
+  "short_ja": "従業員が集まって、働く条件などを会社と話し合うための団体。",
+  "short_vi": "Tổ chức của NLĐ để đại diện, thương lượng với DN.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

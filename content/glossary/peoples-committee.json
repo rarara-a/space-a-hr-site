@@ -1,0 +1,21 @@
+{
+  "id": "peoples-committee",
+  "no": 65,
+  "term_ja": "人民委員会",
+  "term_vi": "Ủy ban nhân dân (UBND)",
+  "category_ja": "役所",
+  "keys_ja": [
+    "人民委員会"
+  ],
+  "keys_vi": [
+    "UBND",
+    "ủy ban nhân dân"
+  ],
+  "hub_slug": "foreign-workers",
+  "short_ja": "省や社（市町村）の行政を行う役所。",
+  "short_vi": "Cơ quan hành chính ở cấp tỉnh, cấp xã.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "effective-date",
+  "no": 62,
+  "term_ja": "施行日",
+  "term_vi": "Ngày có hiệu lực",
+  "category_ja": "法令の種類",
+  "keys_ja": [
+    "施行日"
+  ],
+  "keys_vi": [
+    "ngày hiệu lực",
+    "có hiệu lực"
+  ],
+  "hub_slug": "",
+  "short_ja": "法令が実際に効力を持ち始める日。会社はこの日までに対応する。",
+  "short_vi": "Ngày văn bản bắt đầu có hiệu lực; DN cần chuẩn bị trước ngày này.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

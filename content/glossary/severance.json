@@ -1,0 +1,20 @@
+{
+  "id": "severance",
+  "no": 35,
+  "term_ja": "退職手当",
+  "term_vi": "Trợ cấp thôi việc",
+  "category_ja": "退職",
+  "keys_ja": [
+    "退職手当"
+  ],
+  "keys_vi": [
+    "trợ cấp thôi việc"
+  ],
+  "hub_slug": "termination",
+  "short_ja": "条件を満たして退職する従業員に、会社が払うお金。",
+  "short_vi": "Khoản DN trả cho NLĐ nghỉ việc khi đủ điều kiện.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

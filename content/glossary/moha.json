@@ -1,0 +1,22 @@
+{
+  "id": "moha",
+  "no": 66,
+  "term_ja": "内務省・内務局",
+  "term_vi": "Bộ Nội vụ / Sở Nội vụ",
+  "category_ja": "役所",
+  "keys_ja": [
+    "内務省",
+    "内務局"
+  ],
+  "keys_vi": [
+    "Bộ Nội vụ",
+    "Sở Nội vụ"
+  ],
+  "hub_slug": "",
+  "short_ja": "労働・雇用・社会保険などを担当する国の省（省ごとの窓口は内務局）。",
+  "short_vi": "Bộ phụ trách lao động, việc làm, BHXH; cấp tỉnh là Sở Nội vụ.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

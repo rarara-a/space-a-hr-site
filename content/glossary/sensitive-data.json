@@ -1,0 +1,21 @@
+{
+  "id": "sensitive-data",
+  "no": 49,
+  "term_ja": "センシティブな個人データ",
+  "term_vi": "Dữ liệu cá nhân nhạy cảm",
+  "category_ja": "個人データ",
+  "keys_ja": [
+    "センシティブ"
+  ],
+  "keys_vi": [
+    "dữ liệu cá nhân nhạy cảm",
+    "nhạy cảm"
+  ],
+  "hub_slug": "personal-data",
+  "short_ja": "健康・宗教・銀行口座など、もれると影響が大きい個人データ。特に注意して扱う。",
+  "short_vi": "Dữ liệu ảnh hưởng lớn nếu lộ (sức khỏe, tôn giáo, tài khoản…), phải bảo vệ đặc biệt.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

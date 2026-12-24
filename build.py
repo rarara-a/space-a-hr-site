@@ -146,7 +146,7 @@ def page(title_ja, title_vi, body, path, desc_ja="", desc_vi=""):
 <footer class="site-foot"><div class="wrap">
 <div class="cols">
 <div><div class="brand">HR insight</div><div class="lines" style="margin-top:10px">{t("運営：", "Vận hành: ")}SPACE A Co.,Ltd<br>132 Le Quang Dao, Ngu Hanh Son, Da Nang</div></div>
-<div><b>{t("信頼への取り組み", "Cam kết tin cậy")}</b><div class="lines"><a href="{up}index.html#team">{t("つくっている人", "Đội ngũ")}</a><br><a href="{up}legal/index.html">{t("ご利用について", "Điều khoản sử dụng")}</a></div></div>
+<div><b>{t("信頼への取り組み", "Cam kết tin cậy")}</b><div class="lines"><a href="{up}index.html#team">{t("つくっている人", "Đội ngũ")}</a><br><a href="{up}legal/index.html">{t("ご利用について", "Điều khoản sử dụng")}</a>{('<br><a href="' + up + 'glossary/index.html">' + t("用語集", "Thuật ngữ") + '</a>') if GLOSSARY else ""}</div></div>
 <div><b>{t("データの扱い", "Xử lý dữ liệu")}</b><div class="lines">{t("個人情報は集めていません", "Không thu thập thông tin cá nhân")}<br>{t("入力はブラウザの中だけで処理", "Dữ liệu nhập chỉ xử lý trong trình duyệt")}</div></div>
 <div><b>{t("無料の道具", "Công cụ miễn phí")}</b><div class="lines"><a href="{up}tools/minwage/index.html">{t("最低賃金チェック", "Kiểm tra lương tối thiểu")}</a><br><a href="{up}tools/calc/index.html">{t("計算ツール", "Công cụ tính toán")}</a><br><a href="{up}tools/reports/index.html">{t("年次報告の提出準備", "Chuẩn bị báo cáo định kỳ")}</a><br><a href="{up}tools/docs/index.html">{t("書類のかんたん作成", "Lập văn bản nhanh")}</a></div></div>
 </div>
@@ -1003,6 +1003,141 @@ list.forEach(function(h){{ var tp=D.tp[h.id]; if(!tp) return;
                 "Hiển thị chủ đề luật lao động Việt Nam cần xem và việc cần làm theo mức ưu tiên.")
 
 
+# ---------- 用語解説（用語集）と自動リンク ----------
+# 用語は content/glossary/*.json。代表が確認した（approved: true）用語だけ公開・リンクする。
+# リンクは各ページで「その用語が最初に出てくる1か所だけ」。見出し・リンク・ボタン・バッジの中には入れない。
+GLOSS = ROOT / "content" / "glossary"
+GLOSSARY = []
+GL_CAT_VI = {"賃金": "Tiền lương", "労働時間": "Thời giờ làm việc", "社会保険": "Bảo hiểm xã hội", "税": "Thuế",
+             "IT・手続き": "CNTT · Thủ tục", "労働契約": "Hợp đồng lao động", "退職": "Nghỉ việc", "休日・休暇": "Ngày nghỉ",
+             "労働組合": "Công đoàn", "外国人雇用": "Lao động nước ngoài", "個人データ": "Dữ liệu cá nhân", "罰則": "Xử phạt",
+             "労働安全": "An toàn lao động", "手続き": "Thủ tục", "法令の種類": "Loại văn bản pháp luật", "役所": "Cơ quan nhà nước",
+             "このサイトの言葉": "Từ dùng trên trang này"}
+GL_SKIP = {"a", "h1", "h2", "h3", "script", "style", "button", "title", "summary", "label", "option", "select", "textarea", "svg", "nav"}
+GL_VOID = {"br", "img", "input", "meta", "link", "hr", "source", "path", "circle", "rect", "line", "polyline", "wbr"}
+GL_MENTIONS = {}  # (lang, slug) -> {path: title}
+
+
+def load_glossary():
+    out = []
+    for f in sorted(GLOSS.glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if d.get("approved") or INCLUDE_DRAFTS:
+            out.append(d)
+    return sorted(out, key=lambda d: d.get("no", 999))
+
+
+def gl_link(doc, path, exclude=""):
+    """ページの <main> の中で、各用語の最初の1か所をリンクにする（書き出している言語 LANG で探す）"""
+    if not GLOSSARY or "<main>" not in doc:
+        return doc
+    head, rest = doc.split("<main>", 1)
+    main_html, tail = rest.split("</main>", 1)
+    up = "../" * path.count("/")
+    keys = [(k, d) for d in GLOSSARY if d["id"] != exclude for k in d.get("keys_" + LANG, []) if k]
+    if not keys:
+        return doc
+    keys.sort(key=lambda x: -len(x[0]))
+    if LANG == "vi":
+        pat = re.compile("|".join(r"(?<![\wÀ-ỹ])" + re.escape(k) + r"(?![\wÀ-ỹ])" for k, _ in keys), re.I)
+    else:
+        pat = re.compile("|".join(re.escape(k) for k, _ in keys))
+    norm = (lambda k: k.lower()) if LANG == "vi" else (lambda k: k)
+    bykey = {norm(k): d for k, d in keys}
+    m = re.search(r"<title>(.*?) \| HR insight</title>", head)
+    title = html.unescape(m.group(1)) if m else path
+    done, stack, out = set(), [], []
+
+    def rep(mm):
+        k = mm.group(0)
+        d = bykey.get(norm(k))
+        if not d or d["id"] in done:
+            return k
+        done.add(d["id"])
+        GL_MENTIONS.setdefault((LANG, d["id"]), {})[path] = title
+        return f'<a class="gl" href="{up}glossary/{d["id"]}.html" data-tip="{E(d["short_" + LANG])}">{k}</a>'
+
+    for tok in re.split(r"(<[^>]+>)", main_html):
+        if tok.startswith("<"):
+            mt = re.match(r"<(/?)([a-zA-Z0-9]+)([^>]*)>", tok)
+            if mt and not tok.endswith("/>") and mt.group(2).lower() not in GL_VOID:
+                name = mt.group(2).lower()
+                if mt.group(1):
+                    for i in range(len(stack) - 1, -1, -1):
+                        if stack[i][0] == name:
+                            del stack[i:]
+                            break
+                else:
+                    cls = re.search(r'class="([^"]*)"', mt.group(3) or "")
+                    skip = name in GL_SKIP or bool(cls and re.search(r"(^|\s)(badge|b-[a-z]+|cnt|cnt-n|kicker|tile|crumbs|trial-pill)(\s|$)", cls.group(1)))
+                    stack.append((name, skip))
+            out.append(tok)
+        elif not tok.strip() or any(sk for _, sk in stack):
+            out.append(tok)
+        else:
+            out.append(pat.sub(rep, tok))
+    return head + "<main>" + "".join(out) + "</main>" + tail
+
+
+def gl_name(d):
+    return d["term_ja"] if LANG == "ja" else d["term_vi"]
+
+
+def glossary_page(d, topics):
+    other = (f'{t("ベトナム語：", "Tiếng Nhật: ")}<b lang="{"vi" if LANG == "ja" else "ja"}">{E(d["term_vi"] if LANG == "ja" else d["term_ja"])}</b>')
+    slug = d.get("hub_slug", "")
+    hub = topics.get(slug)
+    hub_html = ""
+    if hub:
+        hub_html = (f'<h2>{t("関係するテーマ", "Chủ đề liên quan")}</h2>'
+                    f'<a class="tile g-{HUB.get(slug, (0,) * 5)[4]}" href="../topics/{slug}.html">{topic_icon(slug, "../", 56)}'
+                    f'<span class="tx">{t(hub["title_ja"], hub["title_vi"], "b")}{t("いまの結論・会社がやること", "Kết luận hiện tại · việc cần làm", "small")}</span><span class="go">›</span></a>')
+    ment = GL_MENTIONS.get((LANG, d["id"]), {})
+    ups = [(p, ti) for p, ti in ment.items() if p.startswith("updates/U-")]
+    rest = [(p, ti) for p, ti in ment.items() if not p.startswith("updates/") and p != "index.html"]
+    li = lambda lst: "".join(f'<li><a href="../{p}">{E(ti)}</a></li>' for p, ti in lst[:8])
+    ups_html = (f'<h2>{t("この言葉が出てくる最新の法令", "Văn bản mới có dùng từ này")}</h2><ul class="gl-pages">{li(ups)}</ul>' if ups else "")
+    rest_html = (f'<h2>{t("この言葉が出てくるページ", "Các trang có dùng từ này")}</h2><ul class="gl-pages">{li(rest)}</ul>' if rest else "")
+    rev = d.get("reviewed_at") or ""
+    draft = "" if d.get("approved") else f'<p class="gl-draft">{t("下書き（代表の確認前）", "Bản nháp (chưa duyệt)")}</p>'
+    body = f"""<div class="page-head"><div class="wrap">
+<div class="crumbs"><a href="../index.html">{t("トップ", "Trang chủ")}</a> › <a href="index.html">{t("用語集", "Thuật ngữ")}</a></div>
+<div class="kicker">GLOSSARY · {t(d["category_ja"], GL_CAT_VI.get(d["category_ja"], d["category_ja"]))}</div>
+<h1>{E(gl_name(d))}</h1>
+<p class="sub">{other}</p>
+</div></div>
+<div class="wrap"><article class="post gl-post">
+{draft}
+<div class="gl-def"><div class="lb">{t("ひとことで言うと", "Nói ngắn gọn")}</div>{t(d["short_ja"], d["short_vi"], "p")}</div>
+{hub_html}
+{ups_html}
+{rest_html}
+<p class="back"><a href="index.html">{t("用語集の一覧へ →", "Xem tất cả thuật ngữ →")}</a></p>
+<p class="note">{t("初めての人向けに、言葉の意味をやさしく説明したものです。正確な定義や数字は、関係する法令の原文と各ページの出典をご確認ください。法的助言ではありません。最終的な判断と責任は利用する会社にあります。", "Giải thích dễ hiểu cho người mới. Định nghĩa và con số chính xác xin xem văn bản gốc và nguồn ở từng trang. Không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng.")}<br>
+{t("作成 ", "Soạn ")}{dfmt(d.get("written_at"))}{(" ／ " + t("担当者の確認 ", "Người phụ trách kiểm tra ") + dfmt(rev)) if rev else ""}</p>
+</article></div>"""
+    return page(d["term_ja"] + "とは（用語集）", d["term_vi"] + " là gì? (Thuật ngữ)", body, f'glossary/{d["id"]}.html',
+                d["short_ja"], d["short_vi"])
+
+
+def glossary_index_page(terms):
+    groups = {}
+    for d in terms:
+        groups.setdefault(d["category_ja"], []).append(d)
+    secs = ""
+    for cat, lst in groups.items():
+        items = "".join(f'<a class="gl-item" href="{d["id"]}.html"><b>{E(gl_name(d))}</b><span>{E(d["short_" + LANG])}</span></a>' for d in lst)
+        secs += f'<h2>{t(cat, GL_CAT_VI.get(cat, cat))}<span class="cnt-n">{len(lst)}</span></h2><div class="gl-grid">{items}</div>'
+    body = (f'<div class="page-head"><div class="wrap"><div class="kicker">GLOSSARY</div>{t("用語集", "Thuật ngữ", "h1")}'
+            f'{t("人事や法令の言葉を、初めての人にもわかるように一言で説明しています。サイトの中で点線のついた言葉にマウスを乗せると説明が出て、クリックするとここに来られます。", "Giải thích ngắn gọn các thuật ngữ nhân sự, pháp luật cho người mới. Di chuột vào từ có gạch chấm để xem giải thích, bấm để đến trang này.", "p", CLS_SUB)}'
+            f'</div></div><section class="pad"><div class="wrap">{secs}'
+            f'<p class="note">{t("言葉の意味をやさしく説明したもので、法的助言ではありません。最終的な判断と責任は利用する会社にあります。", "Giải thích dễ hiểu, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng.")}<br>{t("最終更新 " + UPDATED, "Cập nhật " + UPDATED)}</p>'
+            f'</div></section>')
+    return page("用語集", "Thuật ngữ", body, "glossary/index.html",
+                "ベトナムの人事・法令の言葉を、初めての人向けに日越で一言説明する用語集。",
+                "Thuật ngữ nhân sự, pháp luật Việt Nam giải thích ngắn gọn bằng tiếng Việt và tiếng Nhật.")
+
+
 def main():
     global LANG
     items = load_articles()
@@ -1010,6 +1145,8 @@ def main():
     global UPDATES, ARTICLES
     UPDATES = load_updates()
     ARTICLES = items
+    global GLOSSARY
+    GLOSSARY = load_glossary()
     pages = {"index.html": lambda: index_page(items, topics),
              "topics/index.html": lambda: topics_index_page(topics),
              "articles/index.html": lambda: list_page(items),
@@ -1027,15 +1164,21 @@ def main():
     # 前回の日本語版を消してから作り直す（消した記事が残らないように）
     if (SITE / "ja").exists():
         shutil.rmtree(SITE / "ja")
-    for sub in ("articles", "topics", "updates"):
+    for sub in ("articles", "topics", "updates", "glossary"):
         for f in (SITE / sub).glob("*.html"):
             f.unlink()
     for LANG in LANGS:
         root = SITE / "ja" if LANG == "ja" else SITE
-        for path, make in pages.items():
+        built = {path: gl_link(make(), path) for path, make in pages.items()}
+        if GLOSSARY:  # 用語のページは、ほかのページで「どこに出てくるか」を集めてから作る
+            built["glossary/index.html"] = glossary_index_page(GLOSSARY)
+            for d in GLOSSARY:
+                p = f'glossary/{d["id"]}.html'
+                built[p] = gl_link(glossary_page(d, topics), p, exclude=d["id"])
+        for path, html_text in built.items():
             dest = root / path
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_text(make(), encoding="utf-8")
+            dest.write_text(html_text, encoding="utf-8")
     # 1法令1ページに統合した旧URL（図解記事）を、速報のページへ転送する（2026-12-25）
     lines = []
     for old, new in MOVED.items():
@@ -1054,7 +1197,8 @@ def main():
     (SITE / "data").mkdir(exist_ok=True)
     summary = [{k: d.get(k) for k in ("id", "title_ja", "title_vi", "lead_ja", "lead_vi", "deadline", "approved")} for d in items]
     (SITE / "data" / "articles.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
-    all_paths = list(pages) + [f"tools/{n}/index.html" for n in HAND_TOOLS]
+    gl_paths = (["glossary/index.html"] + [f'glossary/{d["id"]}.html' for d in GLOSSARY]) if GLOSSARY else []
+    all_paths = list(pages) + gl_paths + [f"tools/{n}/index.html" for n in HAND_TOOLS]
     (SITE / "sitemap.xml").write_text(sitemap(all_paths), encoding="utf-8")
     print(f"{len(items)}本の記事で、ベトナム語（/）と日本語（/ja/）のページを作りました"
           f"（{len(all_paths)}ページ×2言語、下書きを含む: {INCLUDE_DRAFTS}）")

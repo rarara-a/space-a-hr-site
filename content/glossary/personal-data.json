@@ -1,0 +1,20 @@
+{
+  "id": "personal-data",
+  "no": 48,
+  "term_ja": "個人データ",
+  "term_vi": "Dữ liệu cá nhân",
+  "category_ja": "個人データ",
+  "keys_ja": [
+    "個人データ"
+  ],
+  "keys_vi": [
+    "dữ liệu cá nhân"
+  ],
+  "hub_slug": "personal-data",
+  "short_ja": "名前・住所・番号など、特定の人が分かる情報。",
+  "short_vi": "Thông tin giúp xác định một người cụ thể.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

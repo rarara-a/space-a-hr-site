@@ -1,0 +1,21 @@
+{
+  "id": "transitional",
+  "no": 63,
+  "term_ja": "経過措置",
+  "term_vi": "Quy định chuyển tiếp",
+  "category_ja": "法令の種類",
+  "keys_ja": [
+    "経過措置"
+  ],
+  "keys_vi": [
+    "quy định chuyển tiếp",
+    "chuyển tiếp"
+  ],
+  "hub_slug": "",
+  "short_ja": "古いルールから新しいルールへ移るときの、途中の扱いを決めたもの。",
+  "short_vi": "Quy định cách áp dụng trong thời gian chuyển từ quy định cũ sang mới.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

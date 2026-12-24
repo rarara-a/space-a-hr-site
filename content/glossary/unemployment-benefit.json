@@ -1,0 +1,20 @@
+{
+  "id": "unemployment-benefit",
+  "no": 10,
+  "term_ja": "失業手当",
+  "term_vi": "Trợ cấp thất nghiệp",
+  "category_ja": "社会保険",
+  "keys_ja": [
+    "失業手当"
+  ],
+  "keys_vi": [
+    "trợ cấp thất nghiệp"
+  ],
+  "hub_slug": "social-insurance",
+  "short_ja": "失業保険に入っていた人が、仕事を失ったあとに受け取るお金。",
+  "short_vi": "Khoản tiền người tham gia BHTN nhận sau khi mất việc.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

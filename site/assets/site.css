@@ -336,3 +336,20 @@ button.btn{border:0;cursor:pointer;font-family:inherit}button.btn.btn-ghost{bord
 .fig-img{margin:8px 0 22px}.fig-img img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
 .upd-list .post-card{flex-direction:row}.upd-list .post-card .th{width:140px;height:auto;flex:none}
 .b-fig{background:#FFF1DE;color:#A8641B}
+
+/* ---- 用語集・自動リンク（2026-12-25） ---- */
+a.gl{color:inherit;text-decoration:none;border-bottom:1.5px dotted #3d8a8a;position:relative;cursor:help}
+a.gl:hover,a.gl:focus{color:#1f5f5f;background:#eaf5f5}
+a.gl:hover::after,a.gl:focus::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);width:min(280px,78vw);
+  background:#1f3d3d;color:#fff;font-size:12.5px;font-weight:400;line-height:1.55;padding:9px 11px;border-radius:9px;z-index:30;
+  white-space:normal;box-shadow:0 6px 18px rgba(0,0,0,.18);pointer-events:none}
+.gl-def{background:#f3f8f8;border:1px solid #d5e8e8;border-radius:14px;padding:16px 18px;margin:8px 0 22px}
+.gl-def .lb{font-size:12px;font-weight:700;color:#3d8a8a;margin-bottom:4px}
+.gl-def p{margin:0;font-size:17px;line-height:1.75}
+.gl-pages{padding-left:1.2em;line-height:1.9}
+.gl-draft{display:inline-block;background:#fff4e0;color:#9a5b12;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:700}
+.gl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:26px}
+.gl-item{display:block;background:#fff;border:1px solid #e1ecec;border-radius:12px;padding:12px 14px;color:inherit;text-decoration:none}
+.gl-item:hover{border-color:#3d8a8a}
+.gl-item b{display:block;font-size:15px;margin-bottom:3px}
+.gl-item span{display:block;font-size:12.5px;color:#5b6b6b;line-height:1.55}

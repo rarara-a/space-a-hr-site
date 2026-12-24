@@ -1,0 +1,21 @@
+{
+  "id": "progressive-tax",
+  "no": 23,
+  "term_ja": "累進税率",
+  "term_vi": "Biểu thuế lũy tiến",
+  "category_ja": "税",
+  "keys_ja": [
+    "累進税率",
+    "累進"
+  ],
+  "keys_vi": [
+    "biểu thuế lũy tiến"
+  ],
+  "hub_slug": "pit",
+  "short_ja": "所得が多いほど高い税率がかかる仕組み。段階ごとに率が決まっている。",
+  "short_vi": "Thu nhập càng cao thì thuế suất càng cao, chia theo bậc.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

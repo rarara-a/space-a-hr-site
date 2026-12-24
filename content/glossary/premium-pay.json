@@ -1,0 +1,20 @@
+{
+  "id": "premium-pay",
+  "no": 4,
+  "term_ja": "割増賃金",
+  "term_vi": "Tiền lương làm thêm giờ",
+  "category_ja": "賃金",
+  "keys_ja": [
+    "割増賃金"
+  ],
+  "keys_vi": [
+    "tiền lương làm thêm"
+  ],
+  "hub_slug": "wages",
+  "short_ja": "残業・休日・夜の仕事をしたときに、ふだんの給料に上乗せして払うお金。",
+  "short_vi": "Tiền trả thêm khi làm thêm giờ, làm vào ngày nghỉ hoặc ban đêm.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

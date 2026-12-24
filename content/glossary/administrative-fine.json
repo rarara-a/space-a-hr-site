@@ -1,0 +1,22 @@
+{
+  "id": "administrative-fine",
+  "no": 52,
+  "term_ja": "行政罰（罰金）",
+  "term_vi": "Xử phạt vi phạm hành chính",
+  "category_ja": "罰則",
+  "keys_ja": [
+    "行政罰",
+    "罰金"
+  ],
+  "keys_vi": [
+    "xử phạt vi phạm hành chính",
+    "phạt tiền"
+  ],
+  "hub_slug": "penalties",
+  "short_ja": "法律違反に対して役所が科す罰金など。刑事罰とは別。",
+  "short_vi": "Hình thức phạt (chủ yếu là phạt tiền) do cơ quan nhà nước áp dụng.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

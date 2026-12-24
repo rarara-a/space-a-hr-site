@@ -1,0 +1,20 @@
+{
+  "id": "si-agency",
+  "no": 67,
+  "term_ja": "社会保険機関",
+  "term_vi": "Cơ quan bảo hiểm xã hội",
+  "category_ja": "役所",
+  "keys_ja": [
+    "社会保険機関"
+  ],
+  "keys_vi": [
+    "cơ quan bảo hiểm xã hội"
+  ],
+  "hub_slug": "social-insurance",
+  "short_ja": "社会保険・健康保険・失業保険の加入や支払いを扱う役所。",
+  "short_vi": "Cơ quan quản lý tham gia, chi trả BHXH, BHYT, BHTN.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

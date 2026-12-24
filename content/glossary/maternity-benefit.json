@@ -1,0 +1,22 @@
+{
+  "id": "maternity-benefit",
+  "no": 15,
+  "term_ja": "出産の手当（thai sản）",
+  "term_vi": "Chế độ thai sản",
+  "category_ja": "社会保険",
+  "keys_ja": [
+    "出産の手当",
+    "出産"
+  ],
+  "keys_vi": [
+    "chế độ thai sản",
+    "thai sản"
+  ],
+  "hub_slug": "social-insurance",
+  "short_ja": "出産や妊娠に関わる休みのときに、社会保険から受け取るお金。",
+  "short_vi": "Tiền BHXH trả khi nghỉ do mang thai, sinh con.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "replacement",
+  "no": 64,
+  "term_ja": "置き換え・失効",
+  "term_vi": "Thay thế / hết hiệu lực",
+  "category_ja": "法令の種類",
+  "keys_ja": [
+    "置き換え"
+  ],
+  "keys_vi": [
+    "thay thế"
+  ],
+  "hub_slug": "",
+  "short_ja": "新しい法令ができて、古い法令が使われなくなること。",
+  "short_vi": "Văn bản mới thay thế, văn bản cũ không còn hiệu lực.",
+  "approved": false,
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "written_at": "2026-12-25"
+}
