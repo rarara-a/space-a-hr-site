@@ -37,6 +37,14 @@ STEP-1（3つの機能）の土台として、まず SPACE A の既存の日系�
 - 公開するURLの先頭は `build.py` の `SITE_URL`（または環境変数 `SITE_URL`）。独自ドメインが決まったら変える
 - 一般公開のときは、`_headers` と `robots.txt` の noindex を外し、`robots.txt` に `Sitemap: <SITE_URL>/sitemap.xml` を足す
 
+## トピック・ハブ（基本の法令）
+
+- `content/topics/<テーマ>.json` に1テーマ1ファイル。`"approved": true` のものだけ `/topics/<テーマ>.html`（日本語は `/ja/topics/`）になる
+- 15テーマの一覧は `build.py` の `HUBS`。一覧ページ（`/topics/`）では、まだないテーマは「準備中」と表示する
+- 中身：いまの結論／表／会社がやること／改正の履歴／使ってみる（ツール）／関係する解説／根拠の文書／出典／注意書きと確認日
+- 数字・日付は法令データベースの「確定」分からだけ入れる。`pending_ja` は確認待ちの点のメモで、ページには出さない
+- 新しい法令が出たら、ハブの「いまの結論」「表」「改正の履歴」を書き換え、もう一度人の確認を受けてから出す
+
 ## 記事を公開する流れ
 
 1. AIの下書き（`pipeline/drafts/`）を、`pipeline/review_checklist.md` で人が確認する

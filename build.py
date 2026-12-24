@@ -32,6 +32,7 @@ import sys
 ROOT = pathlib.Path(__file__).parent
 SITE = ROOT / "site"
 CONTENT = ROOT / "content" / "articles"
+TOPICS = ROOT / "content" / "topics"
 INCLUDE_DRAFTS = "--include-drafts" in sys.argv
 UPDATED = "2026-12-23"  # トップの「最終更新」。記事を公開したら更新する
 E = html.escape
@@ -107,11 +108,11 @@ def page(title_ja, title_vi, body, path, desc_ja="", desc_vi=""):
              (f"最終更新 {UPDATED}", f"Cập nhật {UPDATED}"),
              ("入力した内容はブラウザの中だけで処理", "Dữ liệu nhập chỉ xử lý trong trình duyệt")]
     titems = "".join(f'<span>{ic("check", 15, "#9FD3D3", 2.4)}{t(a, b)}</span>' for a, b in trust)
-    nav = [("index.html#new", "最新の法令", "Pháp luật mới"),
+    nav = [("topics/index.html", "法令を調べる", "Tra cứu pháp luật"),
+           ("index.html#new", "最新の法令", "Pháp luật mới"),
            ("tools/reports/index.html", "HRカレンダー", "Lịch HR"),
            ("index.html#tools", "ツール・書式", "Công cụ · Biểu mẫu"),
-           ("index.html#learn", "学ぶ・つながる", "Học · Kết nối"),
-           ("legal/index.html", "ご利用について", "Điều khoản")]
+           ("index.html#learn", "学ぶ・つながる", "Học · Kết nối")]
     navh = "".join(f'<a href="{up}{h}">{t(a, b)}</a>' for h, a, b in nav)
     return f"""<!DOCTYPE html>
 <html lang="{LANG}">
@@ -375,6 +376,96 @@ def list_page(items):
                 "Danh sách bài giải thích pháp luật lao động Việt Nam đã được duyệt, có căn cứ, nguồn và ngày kiểm tra.")
 
 
+# ---------- トピック・ハブ（基本の法令） ----------
+# 15テーマ（キャンバス「法令コンテンツの全体像」）。content/topics/<slug>.json があり承認済みのものだけページになる
+HUBS = [("minimum-wage", "最低賃金", "Lương tối thiểu vùng", 1), ("social-insurance", "社会保険・失業保険", "BHXH · bảo hiểm thất nghiệp", 1),
+        ("pit", "個人所得税（給与）", "Thuế TNCN (tiền lương)", 1), ("penalties", "罰則（労働・社会保険）", "Xử phạt (lao động · BHXH)", 2),
+        ("personal-data", "従業員の個人データ", "Dữ liệu cá nhân người lao động", 2), ("safety", "労働安全衛生", "An toàn, vệ sinh lao động", 3),
+        ("labor-contract", "労働契約", "Hợp đồng lao động", 3), ("working-hours", "労働時間・残業・深夜", "Thời giờ làm việc · làm thêm · ban đêm", 3),
+        ("wages", "賃金・手当・賞与", "Tiền lương · phụ cấp · thưởng", 4), ("leave", "休日・休暇", "Nghỉ lễ · nghỉ phép", 4),
+        ("work-rules", "就業規則・懲戒", "Nội quy · kỷ luật", 4), ("termination", "解雇・退職・退職手当", "Sa thải · nghỉ việc · trợ cấp thôi việc", 4),
+        ("foreign-workers", "外国人の雇用", "Lao động nước ngoài", 4), ("trade-union", "労働組合・組合費", "Công đoàn · kinh phí công đoàn", 4),
+        ("reports", "労働報告・行政への届出", "Báo cáo lao động · khai báo", 4)]
+
+
+def load_topics():
+    out = {}
+    if TOPICS.exists():
+        for p in sorted(TOPICS.glob("*.json")):
+            d = json.loads(p.read_text(encoding="utf-8"))
+            if d.get("approved") is True or INCLUDE_DRAFTS:
+                out[d["id"]] = d
+    return out
+
+
+def topic_page(d, items):
+    """1テーマ1ページ。いまの結論・表・会社がやること・改正の履歴・関係する記事・ツール・根拠の文書"""
+    tb = d.get("table") or {}
+    def table(k):
+        head = "".join(f"<th>{E(c)}</th>" for c in tb.get(f"head_{k}", []))
+        rows = "".join("<tr>" + "".join(f"<td>{E(c)}</td>" for c in r) + "</tr>" for r in tb.get(f"rows_{k}", []))
+        return f'<table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table><p class="tnote">{E(tb.get(f"note_{k}", ""))}</p>'
+    tbl = table(LANG) if tb else ""
+    tj, tv = as_list(d.get("todo_ja")), as_list(d.get("todo_vi"))
+    todos = "".join(t(a, tv[i] if i < len(tv) else a, "li") for i, a in enumerate(tj))
+    hist = "".join(
+        f'<li class="{"cur" if h.get("current") else ""}"><span class="d">{t("適用 " + h["from"], "Áp dụng từ " + h["from"])}</span>'
+        f'<b>{E(h["law_no"])}</b>{t(h["ja"], h["vi"], "span", " class=\"x\"")}</li>'
+        for h in sorted(d.get("history", []), key=lambda h: h["from"], reverse=True))
+    ids = set(d.get("law_ids", []))
+    rel = [a for a in items if a.get("id") in ids]
+    rel_html = "".join(f'<li><a href="../articles/{E(a["id"])}.html">{t(a["title_ja"], a["title_vi"])}</a></li>' for a in rel)
+    tools = "".join(f'<li><a href="../{E(x["href"])}">{t(x["ja"], x["vi"])}</a></li>' for x in d.get("tools", []))
+    laws = "".join(f'<li><b>{E(x["law_no"])}</b> {t(x["status_ja"], x["status_vi"])}</li>' for x in d.get("laws", []))
+    srcs = "".join(f'<li><a href="{E(u)}" rel="noopener">{E(u)}</a></li>' for u in d.get("sources", []))
+    day = (d.get("reviewed_at") or "")[:10]
+    flag = "" if d.get("approved") is True else badge("下書き（確認中）", "Bản nháp (đang kiểm tra)", "warn")
+    body = f"""<div class="page-head"><div class="wrap">
+<div class="crumbs"><a href="../index.html">{t("トップ", "Trang chủ")}</a> › <a href="index.html">{t("法令を調べる", "Tra cứu pháp luật")}</a></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">{badge("トピック", "Chủ đề", "mute")}{flag}</div>
+{t(d["title_ja"], d["title_vi"], "h1")}
+{t(d["lead_ja"], d["lead_vi"], "p", ' class="sub"')}
+</div></div>
+<div class="wrap"><article class="post hub">
+<section class="now"><div class="k">{t("いまの結論", "Kết luận hiện tại")}</div>{t(d["conclusion_ja"], d["conclusion_vi"], "p")}</section>
+{tbl}
+<h2>{t("会社がやること", "Doanh nghiệp cần làm")}</h2>
+<ul class="todo">{todos}</ul>
+<h2>{t("改正の履歴", "Lịch sử sửa đổi")}</h2>
+<ol class="hist">{hist}</ol>
+<div class="hub-links">
+<div><h3>{t("使ってみる", "Dùng thử")}</h3><ul>{tools}</ul></div>
+<div><h3>{t("関係する解説", "Bài giải thích liên quan")}</h3><ul>{rel_html or t("承認済みの解説ができたら、ここに並びます。", "Bài giải thích đã duyệt sẽ hiện ở đây.", "li")}</ul></div>
+<div><h3>{t("根拠の文書", "Văn bản căn cứ")}</h3><ul>{laws}</ul></div>
+</div>
+<h2>{t("出典", "Nguồn")}</h2>
+<ul class="srcs">{srcs}</ul>
+<p class="note">{t("このページは公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は、利用する会社にあります。個別の判断は専門家にご確認ください。", "Trang này là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng hỏi chuyên gia cho từng trường hợp cụ thể.")}<br>
+{t("AIが法令データベースの確定データから下書きし、編集担当が原文と照らして確認しました。改正があるたびに書き換えます。", "AI soạn nháp từ dữ liệu đã xác nhận trong cơ sở dữ liệu pháp luật; biên tập viên đã đối chiếu với văn bản gốc. Trang được cập nhật mỗi lần có sửa đổi.")}<br>
+{t(f"データの確認日：{d.get('data_checked', '—')}　ページの確認日：{day or '—'}", f"Ngày kiểm tra dữ liệu: {d.get('data_checked', '—')}　Ngày kiểm tra trang: {day or '—'}")}</p>
+</article></div>"""
+    return page(d["title_ja"], d["title_vi"], body, f'topics/{d["id"]}.html', d["lead_ja"], d["lead_vi"])
+
+
+def topics_index_page(topics):
+    PRI = {1: ("最初に作る", "Làm trước"), 2: ("2か月目", "Tháng 2"), 3: ("3か月目", "Tháng 3"), 4: ("準備中", "Đang chuẩn bị")}
+    cards = ""
+    for slug, ja, vi, pr in HUBS:
+        if slug in topics:
+            d = topics[slug]
+            cards += (f'<a class="hub-card on" href="{slug}.html">{t(ja, vi, "b")}'
+                      f'{t(d["conclusion_ja"][:60] + "…", d["conclusion_vi"][:80] + "…", "span")}</a>')
+        else:
+            cards += f'<div class="hub-card">{t(ja, vi, "b")}{t(PRI[pr][0], PRI[pr][1], "small")}</div>'
+    body = (f'<div class="page-head"><div class="wrap"><div class="kicker">TOPICS</div>{t("法令を調べる（テーマ別）", "Tra cứu pháp luật (theo chủ đề)", "h1")}'
+            f'{t("テーマごとに、いまの結論・改正の履歴・会社がやることをまとめています。改正があるたびに書き換えます。", "Mỗi chủ đề có kết luận hiện tại, lịch sử sửa đổi và việc doanh nghiệp cần làm. Được cập nhật mỗi lần có sửa đổi.", "p", " class=\"sub\"")}</div></div>'
+            f'<section class="pad"><div class="wrap"><div class="hub-grid">{cards}</div>'
+            f'<p class="note">{t("公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。", "Giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng.")}<br>{t("最終更新 " + UPDATED, "Cập nhật " + UPDATED)}</p></div></section>')
+    return page("法令を調べる（テーマ別）", "Tra cứu pháp luật (theo chủ đề)", body, "topics/index.html",
+                "ベトナムのHR担当者向けに、最低賃金・社会保険・所得税などのテーマごとに、いまの結論と改正の履歴をまとめています。",
+                "Tổng hợp theo chủ đề cho người làm HR tại Việt Nam: lương tối thiểu, BHXH, thuế TNCN… với kết luận hiện tại và lịch sử sửa đổi.")
+
+
 def legal_page():
     items = [
         ("本サイトの情報は、公開されている法令をもとにした一般的な解説です。法的助言ではありません。", "Thông tin trên trang là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý."),
@@ -529,17 +620,22 @@ def sitemap(paths):
 def main():
     global LANG
     items = load_articles()
+    topics = load_topics()
     pages = {"index.html": lambda: index_page(items),
+             "topics/index.html": lambda: topics_index_page(topics),
              "articles/index.html": lambda: list_page(items),
              "legal/index.html": legal_page,
              "tools/minwage/index.html": minwage_page}
     for d in items:
         pages[f'articles/{d["id"]}.html'] = (lambda d=d: article_page(d))
+    for d in topics.values():
+        pages[f'topics/{d["id"]}.html'] = (lambda d=d: topic_page(d, items))
     # 前回の日本語版を消してから作り直す（消した記事が残らないように）
     if (SITE / "ja").exists():
         shutil.rmtree(SITE / "ja")
-    for f in (SITE / "articles").glob("*.html"):
-        f.unlink()
+    for sub in ("articles", "topics"):
+        for f in (SITE / sub).glob("*.html"):
+            f.unlink()
     for LANG in LANGS:
         root = SITE / "ja" if LANG == "ja" else SITE
         for path, make in pages.items():
