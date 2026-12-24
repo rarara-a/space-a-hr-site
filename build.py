@@ -454,6 +454,18 @@ def topic_page(d, items, all_topics=()):
     tbl = table(LANG) if tb else ""
     tj, tv = as_list(d.get("todo_ja")), as_list(d.get("todo_vi"))
     todos = "".join(t(a, tv[i] if i < len(tv) else a, "li") for i, a in enumerate(tj))
+    # 絵つきの表示（points / todo_icons があるテーマだけ。素材は pipeline/visuals/action_icons.py）
+    act = lambda name, size: f'<img src="../{A()}assets/icons/act-{name}.svg" width="{size}" height="{size}" alt="">'
+    pts = d.get("points") or []
+    pts_html = "".join(f'<div class="pt">{act(p["icon"], 52)}<div>{t(p["value_ja"], p["value_vi"], "b")}{t(p["label_ja"], p["label_vi"], "small")}</div></div>' for p in pts)
+    ti = d.get("todo_icons") or []
+    steps = "".join(f'<li class="step"><span class="no">{i + 1}</span>{act(ti[i], 64)}{t(a, tv[i] if i < len(tv) else a, "p")}</li>' for i, a in enumerate(tj)) if len(ti) == len(tj) else ""
+    now_html = (f'<section class="now now-ill"><div class="now-body"><div class="k">{t("いまの結論", "Kết luận hiện tại")}</div>'
+                f'{t(d["conclusion_ja"], d["conclusion_vi"], "p")}</div><img class="now-fig" src="../{A()}assets/illust/hub-now.svg" alt=""></section>'
+                f'<div class="pts">{t("ひと目でわかるポイント", "Điểm chính trong nháy mắt", "div", " class=\"pts-k\"")}<div class="pts-row">{pts_html}</div></div>'
+                if pts else f'<section class="now"><div class="k">{t("いまの結論", "Kết luận hiện tại")}</div>{t(d["conclusion_ja"], d["conclusion_vi"], "p")}</section>')
+    todo_html = (f'<div class="todo-ill"><img src="../{A()}assets/illust/hub-todo.svg" alt="">{t("上から順に確認しましょう。", "Hãy kiểm tra lần lượt từ trên xuống.", "p")}</div><ol class="steps">{steps}</ol>'
+                 if steps else f'<ul class="todo">{todos}</ul>')
     hist = "".join(
         f'<li class="{"cur" if h.get("current") else ""}"><span class="d">{t("適用 " + h["from"], "Áp dụng từ " + h["from"])}</span>'
         f'<b>{E(h["law_no"])}</b>{t(h["ja"], h["vi"], "span", " class=\"x\"")}</li>'
@@ -479,10 +491,10 @@ def topic_page(d, items, all_topics=()):
 </div>{topic_icon(d["id"], "../", 112)}</div>
 </div></div>
 <div class="wrap"><article class="post hub">
-<section class="now"><div class="k">{t("いまの結論", "Kết luận hiện tại")}</div>{t(d["conclusion_ja"], d["conclusion_vi"], "p")}</section>
+{now_html}
 {tbl}
 <h2>{t("会社がやること", "Doanh nghiệp cần làm")}</h2>
-<ul class="todo">{todos}</ul>
+{todo_html}
 <h2>{t("改正の履歴", "Lịch sử sửa đổi")}</h2>
 {f'<ol class="hist">{hist}</ol>' if hist else t("このテーマの改正の履歴は、法令データベースで確認が済んだものから足していきます。", "Lịch sử sửa đổi của chủ đề này sẽ được bổ sung khi đã xác nhận trong cơ sở dữ liệu pháp luật.", "p", ' class="tnote"')}
 <div class="hub-links">
