@@ -1,7 +1,7 @@
 {
  "id": "social-insurance",
- "approved": false,
- "status": "draft",
+ "approved": true,
+ "status": "approved",
  "category": "insurance",
  "order": 2,
  "data_ready": true,
@@ -167,6 +167,14 @@
    "who": "Claude",
    "action": "created",
    "note": "法令データベース「法令サンプル」「義務・期限一覧」の確定分（2026-12-15確認）から作成。"
+  },
+  {
+   "at": "2026-12-24",
+   "who": "代表",
+   "action": "approve",
+   "note": "下書きプレビューで全テーマを確認しOK"
   }
- ]
+ ],
+ "reviewed_at": "2026-12-24",
+ "reviewed_by": "代表（下書きプレビューで内容を確認）"
 }
