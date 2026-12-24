@@ -1,0 +1,73 @@
+{
+ "id": "L-021",
+ "summary_ja": "2027年3月から研修と事故の通報が変わる",
+ "summary_vi": "Từ 3/2027 đổi quy định huấn luyện, báo tai nạn",
+ "figure_vi": {
+  "type": "ポイント",
+  "rows": [
+   [
+    "Nội dung",
+    "Thay đổi từ 01/3/2027"
+   ],
+   [
+    "Huấn luyện ATVSLĐ",
+    "Tự tổ chức hoặc thuê đơn vị; DN chịu trách nhiệm chất lượng"
+   ],
+   [
+    "Tai nạn chết/thương nặng từ 2 người",
+    "Báo ngay cơ quan chuyên môn cấp tỉnh"
+   ],
+   [
+    "Tai nạn chết người",
+    "Báo thêm công an cấp xã"
+   ],
+   [
+    "Trách nhiệm điều tra",
+    "3 cấp: DN, tỉnh, trung ương"
+   ]
+  ]
+ },
+ "figure_todo_ja": [
+  "研修は自社か委託かを決め、記録を残す",
+  "事故の通報先と手順を現場に掲示"
+ ],
+ "figure_todo_vi": [
+  "Chọn tự huấn luyện hay thuê, lưu hồ sơ",
+  "Niêm yết nơi báo và quy trình báo tai nạn"
+ ],
+ "facebook_vi": "Luật ATVSLĐ sửa đổi có hiệu lực từ 01/3/2027 📌\nDoanh nghiệp có thể tự huấn luyện ATVSLĐ hoặc thuê tổ chức huấn luyện và chịu trách nhiệm về chất lượng. Tai nạn làm chết hoặc bị thương nặng từ 2 người phải báo ngay cơ quan chuyên môn cấp tỉnh (Luật 57/2026).\nViệc nên làm: xác định quy trình báo tai nạn và niêm yết tại nơi làm việc.\nChi tiết: {{URL}}\n#HRVietNam #ATVSLD #NhanSu",
+ "zalo_vi": "Từ 01/3/2027 Luật ATVSLĐ sửa đổi có hiệu lực (Luật 57/2026): DN tự huấn luyện hoặc thuê đơn vị; tai nạn nghiêm trọng phải báo ngay cấp tỉnh. Chi tiết: {{URL}}",
+ "newsletter": {
+  "title_ja": "2027年3月から労働安全衛生法が変わります",
+  "body_ja": "法57/2026で、安全衛生研修の進め方と重大事故の通報先が決まりました。研修の記録と通報の手順を見直しましょう。",
+  "title_vi": "Luật ATVSLĐ sửa đổi có hiệu lực từ 3/2027",
+  "body_vi": "Luật 57/2026 quy định cách tổ chức huấn luyện ATVSLĐ và nơi báo tai nạn nghiêm trọng. Hãy rà soát hồ sơ huấn luyện và quy trình báo tai nạn."
+ },
+ "short": [
+  {
+   "sec": "0–3",
+   "vi": "Luật ATVSLĐ đổi từ 3/2027",
+   "ja": "2027年3月、労働安全衛生法が変わる"
+  },
+  {
+   "sec": "3–6",
+   "vi": "DN tự huấn luyện hoặc thuê đơn vị",
+   "ja": "研修は自社か研修機関で"
+  },
+  {
+   "sec": "6–9",
+   "vi": "Tai nạn nghiêm trọng: báo ngay cấp tỉnh",
+   "ja": "重大事故は省の機関へすぐ通報"
+  },
+  {
+   "sec": "9–12",
+   "vi": "Niêm yết quy trình báo tai nạn",
+   "ja": "通報の手順を現場に掲示"
+  },
+  {
+   "sec": "12–15",
+   "vi": "Chi tiết tại HR insight",
+   "ja": "詳しくはHR insightで（法57/2026）"
+  }
+ ]
+}

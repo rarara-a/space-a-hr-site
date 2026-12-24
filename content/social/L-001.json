@@ -1,0 +1,83 @@
+{
+ "id": "L-001",
+ "summary_ja": "2027年1月から最低賃金が上がる",
+ "summary_vi": "Từ 1/2027 lương tối thiểu vùng tăng",
+ "figure_vi": {
+  "rows": [
+   [
+    "Vùng",
+    "2026 (NĐ 293/2025)",
+    "Từ 1/2027 (NĐ 399/2026)",
+    "Mức tăng"
+   ],
+   [
+    "Vùng I",
+    "5.310.000 đ",
+    "5.700.000 đ",
+    "+390.000 đ"
+   ],
+   [
+    "Vùng II",
+    "4.730.000 đ",
+    "5.080.000 đ",
+    "+350.000 đ"
+   ],
+   [
+    "Vùng III",
+    "4.140.000 đ",
+    "4.450.000 đ",
+    "+310.000 đ"
+   ],
+   [
+    "Vùng IV",
+    "3.700.000 đ",
+    "4.040.000 đ",
+    "+340.000 đ"
+   ]
+  ],
+  "type": "金額表"
+ },
+ "figure_todo_ja": [
+  "全員の月給を、勤務地の新しい最低額と比べる",
+  "足りない人は1月分から見直し、契約の付録を作る"
+ ],
+ "figure_todo_vi": [
+  "So sánh lương từng người với mức mới của vùng",
+  "Người thiếu: điều chỉnh từ tháng 1, lập phụ lục HĐLĐ"
+ ],
+ "facebook_vi": "Từ 01/01/2027, lương tối thiểu vùng tăng 310.000–390.000 đồng/tháng 📌\nVùng I: 5.310.000 → 5.700.000 đồng (NĐ 399/2026). Áp dụng cho mọi người lao động theo hợp đồng lao động.\nViệc nên làm trước kỳ lương tháng 1: so sánh lương từng người với mức mới của vùng nơi làm việc.\nXem bảng 4 vùng: {{URL}}\n#HRVietNam #LuongToiThieu #NhanSu",
+ "zalo_vi": "Từ 01/01/2027 lương tối thiểu vùng tăng (Vùng I: 5.700.000 đ/tháng, NĐ 399/2026). Việc cần làm: kiểm tra lương tháng của từng người trước kỳ lương tháng 1. Chi tiết: {{URL}}",
+ "newsletter": {
+  "body_ja": "地域別の最低賃金（月額）が31万〜39万ドン上がります（政令399/2026）。1月分の給与の前に、全従業員の月給が新しい額を下回らないか確認しましょう。",
+  "body_vi": "Mức lương tối thiểu tháng theo vùng tăng 310.000–390.000 đồng (Nghị định 399/2026). Hãy kiểm tra lương tháng của toàn bộ người lao động trước kỳ lương tháng 1.",
+  "title_ja": "2027年1月から最低賃金が上がります",
+  "title_vi": "Lương tối thiểu vùng tăng từ 01/01/2027"
+ },
+ "short": [
+  {
+   "ja": "2027年1月から、最低賃金が上がります",
+   "sec": "0–3",
+   "vi": "Từ 01/01/2027 lương tối thiểu vùng TĂNG"
+  },
+  {
+   "ja": "地域I 5,310,000→5,700,000ドン",
+   "sec": "3–6",
+   "vi": "Vùng I: 5.310.000 → 5.700.000 đ"
+  },
+  {
+   "ja": "労働契約で働く全従業員が対象",
+   "sec": "6–9",
+   "vi": "Áp dụng cho mọi người lao động có HĐLĐ"
+  },
+  {
+   "ja": "全員の月給を新しい額と比べる",
+   "sec": "9–12",
+   "vi": "Việc cần làm: so sánh lương với mức mới"
+  },
+  {
+   "ja": "詳しくはHR insightで（政令399/2026）",
+   "sec": "12–15",
+   "vi": "Chi tiết tại HR insight"
+  }
+ ]
+}

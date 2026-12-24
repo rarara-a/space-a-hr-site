@@ -333,3 +333,5 @@ button.btn{border:0;cursor:pointer;font-family:inherit}button.btn.btn-ghost{bord
 .upd-key th{width:30%;text-align:left;background:#F6FAF9}
 .post.upd .facts li{margin:6px 0}
 @media(max-width:760px){.upd-list{grid-template-columns:1fr}}
+.fig-img{margin:8px 0 22px}.fig-img img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+.upd-list .post-card{flex-direction:row}.upd-list .post-card .th{width:140px;height:auto;flex:none}

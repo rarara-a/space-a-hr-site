@@ -1,0 +1,58 @@
+{
+ "id": "L-021",
+ "law_no": "57/2026/QH16",
+ "title_ja": "2027年3月から労働安全衛生法が変わります：研修と事故の通報",
+ "title_vi": "Luật ATVSLĐ sửa đổi từ 3/2027: huấn luyện và báo cáo tai nạn",
+ "lead_ja": "2027年3月1日から、労働安全衛生法の改正（法57/2026）が施行されます。安全衛生研修は会社が自社で行うか研修機関に頼めるようになり、研修の質に会社が責任を持ちます。重大な事故の通報先も決まりました。",
+ "lead_vi": "Từ ngày 01/3/2027, Luật sửa đổi Luật An toàn, vệ sinh lao động (Luật 57/2026) có hiệu lực. Doanh nghiệp có thể tự huấn luyện ATVSLĐ hoặc thuê tổ chức huấn luyện và chịu trách nhiệm về chất lượng. Nơi báo tai nạn nghiêm trọng cũng được quy định rõ.",
+ "figure": {
+  "type": "ポイント",
+  "rows": [
+   [
+    "項目",
+    "2027年3月1日から変わること"
+   ],
+   [
+    "安全衛生研修",
+    "自社で行うか研修機関に委託。質は会社の責任"
+   ],
+   [
+    "2人以上の死亡・重傷の事故",
+    "省の専門機関へすぐ通報"
+   ],
+   [
+    "死亡事故",
+    "地元（社）の公安にも通報"
+   ],
+   [
+    "事故調査の責任",
+    "会社・省・中央の3段階"
+   ]
+  ]
+ },
+ "todo_ja": [
+  "安全衛生研修を自社で行うか、研修機関に頼むかを決める",
+  "研修の実施記録を残す仕組みを見直す",
+  "事故の通報先（省の専門機関・地元〈社〉の公安）と連絡の手順を決め、現場に掲示する",
+  "半期の労働衛生・労災の報告（7月5日・1月10日より前）を続ける"
+ ],
+ "todo_vi": [
+  "Quyết định tự huấn luyện ATVSLĐ hay thuê tổ chức huấn luyện",
+  "Rà soát cách lưu hồ sơ huấn luyện",
+  "Xác định nơi báo tai nạn (cơ quan chuyên môn cấp tỉnh, công an cấp xã) và quy trình liên lạc, niêm yết tại nơi làm việc",
+  "Tiếp tục báo cáo y tế lao động, tai nạn lao động 6 tháng (trước 5/7 và 10/1)"
+ ],
+ "deadline": "2027-03-01",
+ "impact": "要確認",
+ "sources": [
+  "https://luatvietnam.vn/legal-updates/law-amending-the-law-on-occupational-safety-and-health-2026-issued-892-116677-article.html",
+  "https://tcnnld.vn/news/detail/74140/100-dai-bieu-Quoc-hoi-co-mat-bieu-quyet-tan-thanh-thong-qua-Luat-sua-doi-bo-sung-mot-so-dieu-cua-Luat-An-toan-ve-sinh-lao-dong.html"
+ ],
+ "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+ "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+ "needs_lawyer": false,
+ "reviewed_at": "2026-12-25",
+ "thumb": "penalty",
+ "approved": true,
+ "approved_via": "代表がチャットで確認OK（2026-12-25）"
+}

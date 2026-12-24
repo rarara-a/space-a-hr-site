@@ -86,3 +86,7 @@ cd site && python3 -m http.server 8000   # http://localhost:8000 で確認
 - `content/updates/U-<法令ID>.json`。法令DBの「確定」データだけから作り、確認画面（kind: update）で人が承認したものだけを `approved: true` で置く。
 - 速報には図解・SNS・ショートを作らない。各速報は関係するテーマのページにリンクし、テーマのページにも「このテーマの最新の法令」として並ぶ。
 - 載せる範囲：2025年7月1日以降に施行された、またはこれから施行される、会社の人事に関係する法令。
+
+## 図解記事の画像
+- 承認した図解記事は `python3 pipeline/visuals/figures.py --draft content/articles/ID.json --social content/social/ID.json --out site/assets/figures` で画像を作り、`site/assets/figures/` に置く（記事ページの上に横長の図解が出る。正方形はSNS用）。
+- 記事の数字を直したら、画像も必ず作り直す。

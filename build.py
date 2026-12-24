@@ -240,6 +240,17 @@ def article_page(d):
     todo_ja, todo_vi = as_list(d.get("todo_ja")), as_list(d.get("todo_vi"))
     todos = "".join(t(a, todo_vi[i] if i < len(todo_vi) else a, "li") for i, a in enumerate(todo_ja))
     srcs = "".join(f'<li><a href="{E(u)}" rel="noopener">{E(u)}</a></li>' for u in as_list(d.get("sources")))
+    # 図解の画像（pipeline/visuals/figures.py で作って site/assets/figures に置いたもの）
+    fname = f'{d["id"]}-{LANG}-wide.png'
+    fig_img = (f'<figure class="fig-img"><img src="../{A()}assets/figures/{fname}" alt="{E(d.get("title_" + LANG, ""))}" width="1200" height="630" loading="lazy"></figure>'
+               if (SITE / "assets" / "figures" / fname).exists() else "")
+    upd = next((u for u in UPDATES if u.get("law_id") == d["id"]), None)
+    rel = ""
+    if upd:
+        slug = upd.get("hub_slug", "")
+        rel = (f'<h2>{t("あわせて見る", "Xem thêm")}</h2><div class="upd-list">{update_card(upd, "../")}'
+               + (f'<a class="upd-card" href="../topics/{slug}.html">{topic_icon(slug, "../", 52)}<div class="b">{t("このテーマのいまのルール", "Quy định hiện hành của chủ đề", "div", CLS_T)}<div class="m">{t("いまの結論・会社がやること・改正の履歴", "Kết luận · việc cần làm · lịch sử sửa đổi")}</div></div></a>' if slug else "")
+               + '</div>')
     body = f"""<div class="page-head"><div class="wrap">
 <div style="display:flex;gap:6px;flex-wrap:wrap">{badges(d)}</div>
 {t(d["title_ja"], d["title_vi"], "h1")}
@@ -247,9 +258,11 @@ def article_page(d):
 </div></div>
 <div class="wrap"><article class="post">
 {t(d["lead_ja"], d["lead_vi"], "p", ' class="lead"')}
+{fig_img}
 {table}
 <h2>{t("会社がやること", "Doanh nghiệp cần làm")}</h2>
 <ul class="todo">{todos}</ul>
+{rel}
 <details class="src-box"><summary>{t("出典を見る", "Xem nguồn")}<span class="cnt">{len(as_list(d.get("sources")))}</span></summary><ul class="srcs">{srcs}</ul></details>
 <p class="note">{t(d.get("disclaimer_ja", ""), d.get("disclaimer_vi", ""))}</p>
 {review_note(d)}
@@ -413,6 +426,7 @@ HUBS = [
 ]
 HUB = {h[0]: h for h in HUBS}
 UPDATES = []
+ARTICLES = []
 
 
 def topic_icon(slug, up="", size=64):
@@ -743,6 +757,8 @@ def update_page(d, topics):
     facts = "".join(t(a, fv[i] if i < len(fv) else a, "li") for i, a in enumerate(fj))
     todos = "".join(t(a, tv[i] if i < len(tv) else a, "li") for i, a in enumerate(tj))
     srcs = "".join(f'<li><a href="{E(u)}" rel="noopener">{E(u)}</a></li>' for u in as_list(d.get("sources")))
+    art = next((x for x in ARTICLES if x.get("id") == d.get("law_id")), None)
+    art_html = (f'<h2>{t("図解でくわしく", "Xem giải thích bằng hình")}</h2><div class="upd-list">{article_card(art, "../")}</div>' if art else "")
     hub_html = ""
     if hub:
         hub_html = (f'<h2>{t("このテーマのいまのルール", "Quy định hiện hành của chủ đề")}</h2>'
@@ -765,6 +781,7 @@ def update_page(d, topics):
 <ul class="facts">{facts}</ul>
 <h2>{t("会社がやること", "Doanh nghiệp cần làm")}</h2>
 <ul class="todo">{todos}</ul>
+{art_html}
 {hub_html}
 <details class="src-box"><summary>{t("出典を見る", "Xem nguồn")}<span class="cnt">{len(as_list(d.get("sources")))}</span></summary><ul class="srcs">{srcs}</ul></details>
 <p class="note">{t(d.get("disclaimer_ja", ""), d.get("disclaimer_vi", ""))}<br>
@@ -974,8 +991,9 @@ def main():
     global LANG
     items = load_articles()
     topics = load_topics()
-    global UPDATES
+    global UPDATES, ARTICLES
     UPDATES = load_updates()
+    ARTICLES = items
     pages = {"index.html": lambda: index_page(items, topics),
              "topics/index.html": lambda: topics_index_page(topics),
              "articles/index.html": lambda: list_page(items),

@@ -1,0 +1,68 @@
+{
+ "id": "L-001",
+ "law_no": "399/2026/NĐ-CP",
+ "title_ja": "2027年1月から最低賃金が上がります",
+ "title_vi": "Lương tối thiểu vùng tăng từ ngày 01/01/2027",
+ "lead_ja": "2027年1月1日から、地域別の最低賃金（月額）が31万〜39万ドン上がります（政令399/2026）。労働契約で働く全従業員が対象です。1月分の給与の前に、賃金表と労働契約を見直しましょう。",
+ "lead_vi": "Từ ngày 01/01/2027, mức lương tối thiểu tháng theo vùng tăng thêm 310.000–390.000 đồng (Nghị định 399/2026). Quy định áp dụng cho toàn bộ người lao động làm việc theo hợp đồng lao động. Doanh nghiệp nên rà soát bảng lương và hợp đồng lao động trước kỳ lương tháng 1.",
+ "figure": {
+  "rows": [
+   [
+    "地域",
+    "2026年（政令293/2025）",
+    "2027年1月〜（政令399/2026）",
+    "上がる額"
+   ],
+   [
+    "地域I",
+    "5,310,000ドン",
+    "5,700,000ドン",
+    "+390,000ドン"
+   ],
+   [
+    "地域II",
+    "4,730,000ドン",
+    "5,080,000ドン",
+    "+350,000ドン"
+   ],
+   [
+    "地域III",
+    "4,140,000ドン",
+    "4,450,000ドン",
+    "+310,000ドン"
+   ],
+   [
+    "地域IV",
+    "3,700,000ドン",
+    "4,040,000ドン",
+    "+340,000ドン"
+   ]
+  ],
+  "type": "金額表"
+ },
+ "todo_ja": [
+  "全従業員の月給が、勤務地の地域の新しい最低額を下回らないか確認する",
+  "下回る人がいれば、2027年1月分から賃金を見直し、労働契約の変更（付録）を作る",
+  "賃金表・給与規程に書いてある金額を新しい額に合わせる",
+  "最低賃金をもとに決めている手当や基準がないか確認する"
+ ],
+ "todo_vi": [
+  "Kiểm tra lương tháng của toàn bộ người lao động không thấp hơn mức tối thiểu mới của vùng nơi làm việc",
+  "Nếu có người thấp hơn, điều chỉnh lương từ kỳ lương tháng 01/2027 và lập phụ lục hợp đồng lao động",
+  "Cập nhật mức tiền trong bảng lương và quy chế trả lương theo mức mới",
+  "Kiểm tra các khoản phụ cấp hoặc mức chuẩn được tính dựa trên lương tối thiểu"
+ ],
+ "deadline": "2027-01-01",
+ "impact": "対応必須",
+ "sources": [
+  "https://baophapluat.vn/tang-luong-toi-thieu-tu-1-1-2027-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong.html",
+  "https://www.vietnamplus.vn/luong-toi-thieu-chinh-thuc-tang-tu-dau-nam-2027-muc-thap-nhat-la-404-trieu-dong-post1145853.vnp"
+ ],
+ "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+ "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+ "needs_lawyer": false,
+ "reviewed_at": "2026-12-25",
+ "thumb": "wage",
+ "approved": true,
+ "approved_via": "代表がチャットで確認OK（2026-12-25）"
+}
