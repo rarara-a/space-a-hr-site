@@ -2,6 +2,7 @@
 型：flow（流れ）、compare（比べる）、levels（段階）、bar（割合）、chips（中身）、equation（式）
 文字は ["日本語", "ベトナム語"]。図の中の言葉は承認の対象（用語のJSONに入っている）。"""
 import html
+import re
 import pathlib
 import sys
 
@@ -10,7 +11,11 @@ from action_icons import ICONS  # noqa: E402  サイト共通のアイコン（9
 
 E = html.escape
 W = 680
-TEAL, TEAL_L, ORANGE, ORANGE_L, INK, MUTE, CREAM = "#336666", "#E3F1F1", "#D9822B", "#FBEBD8", "#1F3333", "#5B6B6B", "#F7F1E8"
+# 配色は「文字・背景・メイン」の3色＋どうしても区別が必要なときの1色（アクセント）だけ
+INK, BG, TEAL, ACCENT = "#22302F", "#F4F7F7", "#2E6B6B", "#D9822B"
+MUTE, LINE, TINT = "#61706F", "#D3DEDD", "#E4EEED"  # 文字の補助・枠線・メインの薄い色
+ORANGE = ACCENT
+TEAL_L, ORANGE_L, CREAM = "card", "hl", "card"  # カードの種類（box() が色に直す）
 FONT = "'Noto Sans JP','Be Vietnam Pro',sans-serif"
 
 
@@ -45,10 +50,30 @@ def icon_for(item, lang_text=""):
     return "list"
 
 
-def icon(name, x, y, size):
-    bg, inner = ICONS.get(name, ICONS["list"])
+def icon(name, x, y, size, color=None):
+    """アイコンは雰囲気をそろえるため1色にする（白はそのまま）"""
+    color = color or TEAL
+    _bg, inner = ICONS.get(name, ICONS["list"])
+    dark = "#8A4A12" if color == ACCENT else "#173B3B"
+    light = "#F6D2AE" if color == ACCENT else "#B9D3D2"
+
+    def tone(m):  # 明るい色→薄いメイン色、ふつう→メイン色、濃い色→濃いメイン色（形の区別は残す）
+        h = m.group(0).lstrip("#")
+        if len(h) == 3:
+            h = "".join(c * 2 for c in h)
+        r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+        lum = 0.299 * r + 0.587 * g + 0.114 * b
+        if lum > 0.95:
+            return "#FFFFFF"
+        if lum > 0.78:
+            return light
+        if lum < 0.3:
+            return dark
+        return color
+    inner = re.sub(r"#[0-9A-Fa-f]{6}\b|#[0-9A-Fa-f]{3}\b", tone, inner)
+    bg = "#FCEFE2" if color == ACCENT else TINT
     sc = size / 96
-    return f'<g transform="translate({x:.1f},{y:.1f}) scale({sc:.4f})"><rect width="96" height="96" rx="28" fill="{bg}"/>{inner}</g>'
+    return f'<g transform="translate({x:.1f},{y:.1f}) scale({sc:.4f})"><rect width="96" height="96" rx="48" fill="{bg}"/>{inner}</g>'
 
 
 def tx(v, lang):
@@ -96,7 +121,11 @@ def text_block(lines, cx, cy, fs, color=INK, weight=500, lh=1.35):
 
 
 def box(x, y, w, h, fill, stroke=None, r=12):
-    s = f' stroke="{stroke}" stroke-width="1.5"' if stroke else ""
+    if fill == "card":
+        fill, stroke = "#FFFFFF", LINE
+    elif fill == "hl":
+        fill, stroke = "#FFFFFF", ACCENT
+    s = f' stroke="{stroke}" stroke-width="{2 if stroke == ACCENT else 1.5}"' if stroke else ""
     return f'<rect x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" rx="{r}" fill="{fill}"{s}/>'
 
 
@@ -112,10 +141,10 @@ def card_text(item, lang, x, y, w, h, fill, head_color=INK, fs=16, sfs=12.5, ic=
         where, sz = ic
         name = icon_for(item)
         if where == "top":
-            pre = icon(name, x + w / 2 - sz / 2, y + 10, sz)
+            pre = icon(name, x + w / 2 - sz / 2, y + 10, sz, ACCENT if head_color == ACCENT else TEAL)
             y, h = y + sz + 12, h - sz - 14
         else:
-            pre = icon(name, x + 10, y + h / 2 - sz / 2, sz)
+            pre = icon(name, x + 10, y + h / 2 - sz / 2, sz, ACCENT if head_color == ACCENT else TEAL)
             x, w = x + sz + 12, w - sz - 18
     if isinstance(item, dict):
         t, s = tx(item["t"], lang), tx(item.get("s", ""), lang)
@@ -199,11 +228,11 @@ def render(fig, lang, narrow=False):
             frac = 1 - i * ((0.28 if narrow else 0.5) / max(n - 1, 1)) if fig.get("pyramid", True) else 1
             w = (W - 2 * pad - (0 if narrow else 200)) * frac + (0 if narrow else 200)
             x = (W - w) / 2
-            fill = TEAL if i == 0 else (TEAL_L if i < n - 1 else CREAM)
+            fill = TEAL if i == 0 else "card"
             col = "#fff" if i == 0 else INK
             y = 24 + i * (rh + 8)
             parts.append(box(x, y, w, rh, fill, None, 10))
-            parts.append(icon(icon_for(it), x + 6, y + 5, rh - 10))
+            parts.append(icon(icon_for(it), x + 6, y + 5, rh - 10, TEAL))
             label = tx(it["t"] if isinstance(it, dict) else it, lang)
             sub = tx(it.get("s", ""), lang) if isinstance(it, dict) else ""
             line = label + ("　" + sub if sub and lang == "ja" else ("  ·  " + sub if sub else ""))
@@ -217,17 +246,18 @@ def render(fig, lang, narrow=False):
         tot = sum(it["v"] for it in items)
         x = pad
         bw = W - 2 * pad
-        cols = [TEAL, ORANGE, "#8FBFBF", "#E9B57E"]
+        cols = [TEAL, "#7FA9A8", "#A9C6C5", ACCENT]
         for i, it in enumerate(items):
             w = bw * it["v"] / tot
             parts.append(f'<rect x="{x:.0f}" y="50" width="{w:.0f}" height="54" fill="{it.get("c", cols[i % 4])}"/>')
             lab = tx(it["t"], lang)
             if min(width(wd, 14, lang) for wd in (lab.split(" ") if lang == "vi" else [lab[:2]])) <= w - 8:
-                parts.append(text_block(wrap(lab, 14, w - 12, lang)[:2], x + w / 2, 77, 14, "#fff", 700))
+                segc = it.get("c", cols[i % 4])
+                parts.append(text_block(wrap(lab, 14, w - 12, lang)[:2], x + w / 2, 77, 14, INK if segc in ("#A9C6C5", "#7FA9A8") else "#fff", 700))
             if it.get("s"):
                 parts.append(text_block(wrap(tx(it["s"], lang), 12.5, max(w, 120) - 8, lang)[:2], x + w / 2, 128, 12.5, MUTE, 500))
             x += w
-        parts.insert(0, f'<rect x="{pad}" y="50" width="{bw}" height="54" rx="10" fill="#eee"/>')
+        parts.insert(0, f'<rect x="{pad}" y="50" width="{bw}" height="54" rx="10" fill="{TINT}"/>')
         if fig.get("title"):
             ttl = tx(fig["title"], lang)
             tw = width(ttl, 14, lang)
@@ -254,5 +284,7 @@ def render(fig, lang, narrow=False):
         parts.append(text_block(nl, W / 2, H + 4 + len(nl) * 9, 13, MUTE, 500))
         H += 14 + len(nl) * 18
     alt = tx(fig.get("alt", ""), lang)
-    return (f'<svg class="gl-fig {"mob" if narrow else "desk"}" viewBox="0 0 {W} {H:.0f}" role="img" aria-label="{E(alt)}" xmlns="http://www.w3.org/2000/svg" '
-            f'style="font-family:{FONT}">' + "".join(parts) + "</svg>")
+    FH = max(H + 16, W * 9 / 16) if not narrow else H + 16  # PCは16:9の枠にそろえ、中身を上下の真ん中に置く
+    dy = (FH - H) / 2
+    return (f'<svg class="gl-fig {"mob" if narrow else "desk"}" viewBox="0 0 {W} {FH:.0f}" role="img" aria-label="{E(alt)}" xmlns="http://www.w3.org/2000/svg" '
+            f'style="font-family:{FONT}"><rect width="{W}" height="{FH:.0f}" rx="16" fill="{BG}"/><g transform="translate(0,{dy:.1f})">' + "".join(parts) + "</g></svg>")
