@@ -315,8 +315,5 @@ button.btn{border:0;cursor:pointer;font-family:inherit}button.btn.btn-ghost{bord
 .src-box .srcs a{color:#5B6E6A}
 @media print{.src-box .srcs{display:block}}
 
-/* ロゴ（HR insight） */
-.logo .mark-img{border-radius:12px;flex:none}
-.logo .words b{letter-spacing:-.01em;font-family:"Be Vietnam Pro",sans-serif;font-size:21px;color:#1E3F3A}
-.logo .words b i{font-style:normal;font-weight:600;color:#279F9F}
-.logo .words small{letter-spacing:.2em;color:#6B7F7B;font-size:10px}
+/* サイト名（ロゴは一旦なし。2026-12-24） */
+.logo .words b{letter-spacing:.02em;font-family:"Be Vietnam Pro",sans-serif;font-size:21px;color:#1E3F3A}

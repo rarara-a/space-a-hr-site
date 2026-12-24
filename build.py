@@ -121,7 +121,6 @@ def page(title_ja, title_vi, body, path, desc_ja="", desc_vi=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>{E(title)} | HR insight</title>
-<link rel="icon" href="{up}{A()}assets/logo-mark.svg" type="image/svg+xml">
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{abs_url(LANG, path)}">
 {alts}
@@ -134,7 +133,7 @@ def page(title_ja, title_vi, body, path, desc_ja="", desc_vi=""):
 <div class="trust"><div class="wrap"><div class="items">{titems}</div>
 <nav class="lang" aria-label="言語 / Ngôn ngữ">{langsw}</nav></div></div>
 <header class="site-head"><div class="wrap">
-<a class="logo" href="{up}index.html" aria-label="HR insight"><img class="mark-img" src="{up}{A()}assets/logo-mark.svg" width="40" height="40" alt=""><span class="words"><b>HR <i>insight</i></b><small>BY SPACE A</small></span></a>
+<a class="logo" href="{up}index.html"><span class="words"><b>HR insight</b></span></a>
 <nav aria-label="{"メインメニュー" if LANG == "ja" else "Menu chính"}">{navh}</nav>
 {t("試用版", "Bản dùng thử", "span", ' class="trial-pill"')}
 </div></header>
