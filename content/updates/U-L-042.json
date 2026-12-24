@@ -1,0 +1,48 @@
+{
+  "id": "U-L-042",
+  "kind": "update",
+  "law_id": "L-042",
+  "law_no": "318/2025/NĐ-CP",
+  "issued": "2025-12-12",
+  "effective": "2026-01-01",
+  "deadline": "2026-01-01",
+  "impact": "要確認",
+  "hub": "social-insurance（社会保険・失業保険）",
+  "hub_slug": "social-insurance",
+  "title_ja": "社会保険の加入申告で「労働登録」もすることに（政令318/2025）",
+  "title_vi": "Đăng ký lao động qua Tờ khai đăng ký tham gia BHXH (Nghị định 318/2025)",
+  "lead_ja": "2026年1月1日から、労働登録の政令（政令318/2025）が施行されています。強制社会保険に入る従業員は、社会保険の加入申告書に職務・契約の種類・勤務地などを足して出すことで労働登録をします。この手続きは2026年7月1日から適用されています。",
+  "lead_vi": "Từ ngày 01/01/2026, Nghị định 318/2025 về đăng ký lao động có hiệu lực. Người lao động thuộc đối tượng BHXH bắt buộc đăng ký lao động thông qua Tờ khai đăng ký tham gia BHXH có bổ sung thông tin chức danh, loại hợp đồng, địa điểm làm việc. Thủ tục này áp dụng từ ngày 01/7/2026.",
+  "facts_ja": [
+    "強制社会保険の従業員は、社会保険の加入申告書で労働登録する",
+    "申告書に職務・契約の種類・勤務地・会社の情報を足す",
+    "この手続きは2026年7月1日から"
+  ],
+  "facts_vi": [
+    "NLĐ thuộc đối tượng BHXH bắt buộc đăng ký lao động qua Tờ khai đăng ký tham gia BHXH",
+    "Bổ sung thông tin chức danh, loại hợp đồng, địa điểm làm việc, thông tin người sử dụng lao động",
+    "Thủ tục áp dụng từ 01/7/2026"
+  ],
+  "todo_ja": [
+    "採用・変更・退職のときの社会保険の届出に、職務・契約の種類・勤務地を正しく入れる"
+  ],
+  "todo_vi": [
+    "Khi tuyển dụng, thay đổi, chấm dứt, khai đúng chức danh, loại hợp đồng, địa điểm làm việc trong hồ sơ BHXH"
+  ],
+  "replaces_ja": "雇用法2025（法74/2025、L-003）の細則",
+  "replaces_vi": "Hướng dẫn Luật Việc làm 2025 (Luật 74/2025, L-003)",
+  "sources": [
+    "https://thuvienphapluat.vn/documents/law.aspx?id=E%3DpnME16ZzTm",
+    "https://thuvienphapluat.vn/documents/law.aspx?id=c%3DpFd01UTXTn"
+  ],
+  "check_points": [
+    "出典2は手続きの決定（2026年7月1日から）のページ。出典を別サイトにもう1つ足すか判断する"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": false,
+  "approved": true,
+  "data_checked": "2026-12-25",
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25"
+}

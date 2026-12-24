@@ -1,0 +1,49 @@
+{
+  "id": "U-L-040",
+  "kind": "update",
+  "law_id": "L-040",
+  "law_no": "337/2025/NĐ-CP",
+  "issued": "2025-12-24",
+  "effective": "2026-01-01",
+  "deadline": "2026-01-01",
+  "impact": "要確認",
+  "hub": "labor-contract（労働契約）",
+  "hub_slug": "labor-contract",
+  "title_ja": "電子の労働契約のルールができました（政令337/2025）",
+  "title_vi": "Quy định về hợp đồng lao động điện tử (Nghị định 337/2025)",
+  "lead_ja": "2026年1月1日から、電子労働契約の政令（政令337/2025）が施行されています。電子契約は、最後の当事者がタイムスタンプ付きの電子署名をした時点で効力が生じます。国の電子労働契約プラットフォームは2026年7月1日までに動き始めます。",
+  "lead_vi": "Từ ngày 01/01/2026, Nghị định 337/2025 về hợp đồng lao động điện tử có hiệu lực. Hợp đồng điện tử có hiệu lực khi bên cuối cùng ký số có dấu thời gian. Nền tảng hợp đồng lao động điện tử quốc gia vận hành chậm nhất từ ngày 01/7/2026.",
+  "facts_ja": [
+    "最後の当事者がタイムスタンプ付きの電子署名をした時点で効力",
+    "電子契約サービス事業者は24時間以内に国のプラットフォームへ送り、IDを付ける",
+    "プラットフォームは2026年7月1日までに稼働"
+  ],
+  "facts_vi": [
+    "Có hiệu lực khi bên cuối cùng ký số có dấu thời gian",
+    "Nhà cung cấp eContract gửi lên Nền tảng trong 24 giờ để cấp ID",
+    "Nền tảng vận hành chậm nhất từ 01/7/2026"
+  ],
+  "todo_ja": [
+    "電子で労働契約を結ぶ場合は、使うサービスが国のプラットフォームにつながるかを確認する"
+  ],
+  "todo_vi": [
+    "Nếu ký HĐLĐ điện tử, kiểm tra nhà cung cấp eContract có kết nối với Nền tảng không"
+  ],
+  "replaces_ja": "労働法典2019の電子契約の規定（第14条）の細則",
+  "replaces_vi": "Hướng dẫn quy định về HĐLĐ điện tử của Bộ luật Lao động 2019 (Điều 14)",
+  "sources": [
+    "https://amis.misa.vn/259491/",
+    "https://tcnnld.vn/news/detail/73765/Hop-dong-lao--dong-dien-tu-Dieu-kien-co-hieu-luc-va%20quy-trinh-giao-ket-dung-quy-dinh.html"
+  ],
+  "check_points": [
+    "出典1のURLが記事の個別ページか確認する（短縮URL）",
+    "根拠条文（第14条）を原文で確認する"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": false,
+  "approved": true,
+  "data_checked": "2026-12-25",
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25"
+}

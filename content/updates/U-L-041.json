@@ -1,0 +1,49 @@
+{
+  "id": "U-L-041",
+  "kind": "update",
+  "law_id": "L-041",
+  "law_no": "08/2026/TT-BNV",
+  "issued": "2026-05-15",
+  "effective": "2026-07-01",
+  "deadline": "2026-07-01",
+  "impact": "要確認",
+  "hub": "labor-contract（労働契約）",
+  "hub_slug": "labor-contract",
+  "title_ja": "電子の労働契約に1件ずつIDが付きます（通達08/2026/TT-BNV）",
+  "title_vi": "Mỗi hợp đồng lao động điện tử được cấp một mã định danh (Thông tư 08/2026/TT-BNV)",
+  "lead_ja": "2026年7月1日から、電子労働契約の通達（通達08/2026/TT-BNV）が施行されています。電子で結んだ労働契約は国のプラットフォームに送られ、1件ずつ固有のIDが付きます。紙の契約を電子に切り替える義務ではありません。",
+  "lead_vi": "Từ ngày 01/7/2026, Thông tư 08/2026/TT-BNV về hợp đồng lao động điện tử có hiệu lực. HĐLĐ điện tử sau khi giao kết được gửi về Nền tảng và cấp một mã định danh riêng. Thông tư không bắt buộc chuyển hợp đồng giấy sang điện tử.",
+  "facts_ja": [
+    "IDは英字1字と数字12字、受信から最大24時間で自動付与",
+    "契約データは契約終了から10年保存",
+    "プラットフォームへのアクセスはVNeIDを使う"
+  ],
+  "facts_vi": [
+    "ID gồm 1 ký tự chữ và 12 ký tự số, cấp tự động trong tối đa 24 giờ",
+    "Dữ liệu hợp đồng lưu 10 năm kể từ khi chấm dứt",
+    "Truy cập Nền tảng bằng tài khoản VNeID"
+  ],
+  "todo_ja": [
+    "電子契約を使っている場合、7月1日以降の契約にIDが付いているかを確認する"
+  ],
+  "todo_vi": [
+    "Nếu dùng HĐLĐ điện tử, kiểm tra hợp đồng từ 01/7/2026 đã được cấp ID chưa"
+  ],
+  "replaces_ja": "政令337/2025（L-040）の細則",
+  "replaces_vi": "Hướng dẫn Nghị định 337/2025 (L-040)",
+  "sources": [
+    "https://thuvienphapluat.vn/documents/law.aspx?id=M%3DpBMU9UYzTn",
+    "https://luatvietnam.vn/linh-vuc-khac/quy-trinh-cap-ma-dinh-danh-hop-dong-lao-dong-dien-tu-tu-01-7-2026-883-109251-article.html"
+  ],
+  "check_points": [
+    "施行日を2026-07-20とする記事もある。原文の最終条で確認する",
+    "「紙の契約を切り替える義務ではない」は解説記事の説明。原文の範囲で確認する"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": false,
+  "approved": true,
+  "data_checked": "2026-12-25",
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25"
+}

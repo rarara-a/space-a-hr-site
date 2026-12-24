@@ -1,0 +1,48 @@
+{
+  "id": "U-L-043",
+  "kind": "update",
+  "law_id": "L-043",
+  "law_no": "374/2025/NĐ-CP",
+  "issued": "2025-12-31",
+  "effective": "2026-01-01",
+  "deadline": "2026-01-01",
+  "impact": "要確認",
+  "hub": "social-insurance（社会保険・失業保険）",
+  "hub_slug": "social-insurance",
+  "title_ja": "失業保険の細則、障害のある人を新たに雇うと会社負担が最長12か月0%に（政令374/2025）",
+  "title_vi": "Giảm đóng BHTN về 0% tối đa 12 tháng khi tuyển mới người khuyết tật (Nghị định 374/2025)",
+  "lead_ja": "2026年1月1日から、失業保険の細則（政令374/2025）が施行されています。保険料は従業員1%・会社1%のままです。障害のある人を新たに雇った会社は、会社負担分を最長12か月、0%に減らせます。",
+  "lead_vi": "Từ ngày 01/01/2026, Nghị định 374/2025 hướng dẫn về bảo hiểm thất nghiệp có hiệu lực. Mức đóng giữ nguyên: người lao động 1%, doanh nghiệp 1%. Doanh nghiệp tuyển mới người khuyết tật được giảm phần đóng của mình về 0% tối đa 12 tháng.",
+  "facts_ja": [
+    "保険料は従業員1%・会社1%（変更なし）",
+    "障害のある人を新たに雇うと、会社負担分を最長12か月0%に",
+    "減額には、加入届に障害の確認書類の写しを付ける"
+  ],
+  "facts_vi": [
+    "Mức đóng: NLĐ 1%, DN 1% (không đổi)",
+    "Tuyển mới người khuyết tật: giảm phần DN đóng về 0% tối đa 12 tháng",
+    "Khi đăng ký phải kèm bản sao giấy xác nhận khuyết tật"
+  ],
+  "todo_ja": [
+    "障害のある人を新たに雇ったときは、確認書類の写しを付けて減額を申請する"
+  ],
+  "todo_vi": [
+    "Khi tuyển mới người khuyết tật, đăng ký giảm đóng kèm bản sao giấy xác nhận khuyết tật"
+  ],
+  "replaces_ja": "雇用法2025（法74/2025、L-003）の細則",
+  "replaces_vi": "Hướng dẫn Luật Việc làm 2025 (Luật 74/2025, L-003)",
+  "sources": [
+    "https://vneconomy.vn/tang-muc-huong-tro-cap-that-nghiep-toi-da-tu-112026-1281915.htm",
+    "https://luatvietnam.vn/tin-van-ban-moi/mien-tien-dong-bao-hiem-that-nghiep-cho-lao-dong-khuyet-tat-trong-nam-dau-tien-sau-khi-tuyen-dung-186-106380-article.html"
+  ],
+  "check_points": [
+    "失業手当の上限額は法令データに入れていないので書いていない"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": false,
+  "approved": true,
+  "data_checked": "2026-12-25",
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25"
+}

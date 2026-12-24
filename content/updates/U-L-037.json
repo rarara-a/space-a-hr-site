@@ -1,0 +1,49 @@
+{
+  "id": "U-L-037",
+  "kind": "update",
+  "law_id": "L-037",
+  "law_no": "188/2025/NĐ-CP",
+  "issued": "2025-07-01",
+  "effective": "2025-08-15",
+  "deadline": "2025-08-15",
+  "impact": "参考",
+  "hub": "social-insurance（社会保険・失業保険）",
+  "hub_slug": "social-insurance",
+  "title_ja": "健康保険法の細則が施行、保険料は月給の4.5%で据え置き（政令188/2025）",
+  "title_vi": "Nghị định hướng dẫn Luật BHYT có hiệu lực, mức đóng giữ 4,5% tiền lương (Nghị định 188/2025)",
+  "lead_ja": "2025年8月15日から、健康保険法の細則（政令188/2025）が施行されています。会社と従業員が納める健康保険料は、社会保険の算定基礎となる月給の4.5%のままで、会社が3分の2、従業員が3分の1を負担します。",
+  "lead_vi": "Từ ngày 15/8/2025, Nghị định 188/2025 hướng dẫn Luật Bảo hiểm y tế có hiệu lực. Mức đóng BHYT của người lao động và doanh nghiệp vẫn là 4,5% tiền lương tháng làm căn cứ đóng BHXH bắt buộc, doanh nghiệp đóng 2/3, người lao động đóng 1/3.",
+  "facts_ja": [
+    "健康保険料は、社会保険の算定基礎となる月給の4.5%",
+    "負担は会社3分の2・従業員3分の1",
+    "自分で加入する人の保険料も基礎給与の4.5%で据え置き"
+  ],
+  "facts_vi": [
+    "Mức đóng BHYT bằng 4,5% tiền lương tháng làm căn cứ đóng BHXH bắt buộc",
+    "Doanh nghiệp đóng 2/3, người lao động đóng 1/3",
+    "Nhóm tự đóng vẫn 4,5% lương cơ sở"
+  ],
+  "todo_ja": [
+    "給与計算の健康保険料（4.5%、会社2/3・従業員1/3）が正しいか確認する"
+  ],
+  "todo_vi": [
+    "Kiểm tra mức đóng BHYT trong bảng lương (4,5%, DN 2/3, NLĐ 1/3)"
+  ],
+  "replaces_ja": "健康保険法の改正（法51/2024）の細則",
+  "replaces_vi": "Hướng dẫn Luật BHYT sửa đổi (Luật 51/2024)",
+  "sources": [
+    "https://vneconomy.vn/chinh-phu-quyet-dinh-giu-nguyen-muc-dong-bao-hiem-y-te-4-5-luong-co-so.htm",
+    "https://tapchicongthuong.vn/ho-tro-100--muc-dong-bhyt-doi-voi-nguoi-thuoc-ho-gia-dinh-can-ngheo-142910.htm"
+  ],
+  "check_points": [
+    "施行日は2025-08-15とする報道と2025-07-01とする報道がある。原文の最終条で確認する",
+    "料率は変更なし（据え置き）であることを確認"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": false,
+  "approved": true,
+  "data_checked": "2026-12-25",
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25"
+}

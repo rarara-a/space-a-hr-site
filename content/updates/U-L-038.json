@@ -1,0 +1,49 @@
+{
+  "id": "U-L-038",
+  "kind": "update",
+  "law_id": "L-038",
+  "law_no": "12/2025/TT-BNV",
+  "issued": "2025-06-30",
+  "effective": "2025-07-01",
+  "deadline": "2025-07-01",
+  "impact": "要確認",
+  "hub": "social-insurance（社会保険・失業保険）",
+  "hub_slug": "social-insurance",
+  "title_ja": "病気休暇と出産の手当の判定方法を定めた通達（通達12/2025/TT-BNV）",
+  "title_vi": "Thông tư hướng dẫn xác định chế độ ốm đau, thai sản (Thông tư 12/2025/TT-BNV)",
+  "lead_ja": "2025年7月1日から、強制社会保険の細則（通達12/2025/TT-BNV）が適用されています。病気休暇（ốm đau）の対象と受給できる期間、出産（thai sản）の受給条件の判定方法などが定められました。",
+  "lead_vi": "Từ ngày 01/7/2025, Thông tư 12/2025/TT-BNV hướng dẫn Luật BHXH về BHXH bắt buộc được áp dụng. Thông tư hướng dẫn xác định trường hợp và thời gian hưởng chế độ ốm đau, điều kiện hưởng chế độ thai sản.",
+  "facts_ja": [
+    "病気休暇の手当を受けられる場合と期間の決め方を規定",
+    "出産の手当を受ける条件の判定方法を規定",
+    "社会保険法2024にあわせた内務省の通達"
+  ],
+  "facts_vi": [
+    "Hướng dẫn xác định trường hợp và thời gian hưởng chế độ ốm đau",
+    "Hướng dẫn xác định điều kiện hưởng chế độ thai sản",
+    "Thông tư của Bộ Nội vụ hướng dẫn Luật BHXH 2024"
+  ],
+  "todo_ja": [
+    "病気休暇・出産の申請を受けたときの確認手順を、通達にあわせて見直す"
+  ],
+  "todo_vi": [
+    "Rà soát quy trình tiếp nhận hồ sơ ốm đau, thai sản theo Thông tư"
+  ],
+  "replaces_ja": "社会保険法2024（法41/2024）の細則",
+  "replaces_vi": "Hướng dẫn Luật BHXH 2024 (Luật 41/2024)",
+  "sources": [
+    "https://thuvienphapluat.vn/bulletin/document.aspx?key1=g%3DpNME56a3Tm",
+    "https://news.laodong.vn/cong-doan/6-truong-hop-nghi-viec-huong-che-do-om-dau-1536926.ldo"
+  ],
+  "check_points": [
+    "通達の施行日（2025-07-01）を原文の最終条で確認する",
+    "期間や日数の具体的な数字は法令データにないので書いていない"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": false,
+  "approved": true,
+  "data_checked": "2026-12-25",
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25"
+}

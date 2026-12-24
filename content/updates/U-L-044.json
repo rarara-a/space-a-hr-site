@@ -1,0 +1,49 @@
+{
+  "id": "U-L-044",
+  "kind": "update",
+  "law_id": "L-044",
+  "law_no": "161/2026/NĐ-CP",
+  "issued": "2026-05-15",
+  "effective": "2026-07-01",
+  "deadline": "2026-07-01",
+  "impact": "要確認",
+  "hub": "social-insurance（社会保険・失業保険）",
+  "hub_slug": "social-insurance",
+  "title_ja": "基礎給与が月2,530,000ドンに、社会保険料の算定上限も上がります（政令161/2026）",
+  "title_vi": "Lương cơ sở tăng lên 2.530.000 đồng/tháng, mức trần đóng BHXH cũng tăng (Nghị định 161/2026)",
+  "lead_ja": "2026年7月1日から、基礎給与（lương cơ sở）が月2,340,000ドンから2,530,000ドンに上がりました（政令161/2026）。主に公務員などの給与の基準ですが、民間企業でも社会保険料の算定上限が変わります。",
+  "lead_vi": "Từ ngày 01/7/2026, lương cơ sở tăng từ 2.340.000 lên 2.530.000 đồng/tháng (Nghị định 161/2026). Đây chủ yếu là căn cứ lương của khu vực nhà nước, nhưng mức trần tiền lương đóng BHXH của doanh nghiệp cũng thay đổi.",
+  "facts_ja": [
+    "基礎給与 月2,340,000 → 2,530,000ドン（+190,000ドン）",
+    "社会保険料の算定上限（基礎給与の20倍）は月46.8百万 → 50.6百万ドン",
+    "政令73/2024を置き換え"
+  ],
+  "facts_vi": [
+    "Lương cơ sở 2.340.000 → 2.530.000 đồng/tháng (+190.000 đồng)",
+    "Mức trần tiền lương đóng BHXH (20 lần lương cơ sở) 46,8 triệu → 50,6 triệu đồng/tháng",
+    "Thay thế Nghị định 73/2024"
+  ],
+  "todo_ja": [
+    "給与の高い従業員の社会保険料を、7月分から新しい上限（月50.6百万ドン）で計算する"
+  ],
+  "todo_vi": [
+    "Tính BHXH cho NLĐ lương cao theo mức trần mới (50,6 triệu đồng/tháng) từ tháng 7/2026"
+  ],
+  "replaces_ja": "政令73/2024を置き換え",
+  "replaces_vi": "Thay thế Nghị định 73/2024",
+  "sources": [
+    "https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/nghi-dinh-161-2026-nd-cp-tang-muc-luong-co-so-tu-ngay-1-thang-7-nam-2026",
+    "https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-tang-luong-co-so-len-2530000-dong-thang-tu-01-7-2026-186-109005-article.html"
+  ],
+  "check_points": [
+    "算定上限（20倍）が社会保険・健康保険のどちらに当てはまるか、社会保険法2024の条文で確認する（失業保険の上限は最低賃金の20倍で別）",
+    "上限額の出典を公的なものに足す"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": true,
+  "approved": true,
+  "data_checked": "2026-12-25",
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25"
+}

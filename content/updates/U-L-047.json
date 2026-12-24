@@ -1,0 +1,49 @@
+{
+  "id": "U-L-047",
+  "kind": "update",
+  "law_id": "L-047",
+  "law_no": "89/2026/TT-BTC",
+  "issued": "2026-06-30",
+  "effective": "2026-07-01",
+  "deadline": "2026-07-01",
+  "impact": "対応必須",
+  "hub": "pit（個人所得税）",
+  "hub_slug": "pit",
+  "title_ja": "給与の源泉徴収分の申告は四半期ごとに、月次申告は廃止（通達89/2026/TT-BTC）",
+  "title_vi": "Khai thuế TNCN từ tiền lương theo quý, bãi bỏ khai theo tháng (Thông tư 89/2026/TT-BTC)",
+  "lead_ja": "2026年7月1日から、税務管理の通達（通達89/2026/TT-BTC）が施行されています。給与を払う会社は、源泉徴収した個人所得税を四半期ごとに申告します。月ごとの申告はなくなりました。年次の確定申告（quyết toán）は引き続き必要です。",
+  "lead_vi": "Từ ngày 01/7/2026, Thông tư 89/2026/TT-BTC hướng dẫn Luật Quản lý thuế có hiệu lực. Tổ chức trả lương khai số thuế TNCN đã khấu trừ theo quý; bãi bỏ kỳ khai theo tháng. Vẫn phải quyết toán thuế năm.",
+  "facts_ja": [
+    "給与の源泉徴収分の申告は四半期ごと",
+    "月次の申告（様式05/KK-TNCN の月次）は廃止",
+    "年次の確定申告と、従業員に代わる確定申告は引き続き必要"
+  ],
+  "facts_vi": [
+    "Khai thuế TNCN đã khấu trừ từ tiền lương theo quý",
+    "Bãi bỏ kỳ khai tháng (mẫu 05/KK-TNCN)",
+    "Vẫn phải quyết toán năm và quyết toán thay cho cá nhân"
+  ],
+  "todo_ja": [
+    "経理の申告スケジュールを、月次から四半期ごとに切り替える"
+  ],
+  "todo_vi": [
+    "Chuyển lịch khai thuế TNCN của kế toán từ tháng sang quý"
+  ],
+  "replaces_ja": "税務管理法の細則。通達80/2021を置き換え",
+  "replaces_vi": "Hướng dẫn Luật Quản lý thuế. Thay thế Thông tư 80/2021",
+  "sources": [
+    "https://luatvietnam.vn/tin-van-ban-moi/thong-tu-89-2026-tt-btc-chinh-thuc-khai-thue-tncn-theo-quy-doi-voi-tien-luong-tien-cong-186-110493-article.html",
+    "https://www.crowe.com/vn/vi-vn/news/circular-89-2026-consolidates-guidance-on-the-law-on-tax-administration"
+  ],
+  "check_points": [
+    "四半期申告の期限日は法令データにないので書いていない",
+    "通達80/2021の置き換えを原文で確認する"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": true,
+  "approved": true,
+  "data_checked": "2026-12-25",
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "U-L-039",
+  "kind": "update",
+  "law_id": "L-039",
+  "law_no": "128/2025/NĐ-CP",
+  "issued": "2025-06-11",
+  "effective": "2025-07-01",
+  "deadline": "2025-07-01",
+  "impact": "要確認",
+  "hub": "foreign-workers（外国人の雇用）",
+  "hub_slug": "foreign-workers",
+  "title_ja": "外国人の労働許可は省の人民委員会委員長が出すことに（政令128/2025）",
+  "title_vi": "Chủ tịch UBND cấp tỉnh cấp giấy phép lao động cho người nước ngoài (Nghị định 128/2025)",
+  "lead_ja": "2025年7月1日から、内務分野の権限の移管（政令128/2025）で、外国人の労働許可の発給・再発給・延長・取消しなどが、労働省から省の人民委員会委員長に移りました。",
+  "lead_vi": "Từ ngày 01/7/2025, theo Nghị định 128/2025 về phân quyền, phân cấp lĩnh vực nội vụ, việc cấp, cấp lại, gia hạn, thu hồi giấy phép lao động cho người nước ngoài chuyển từ Bộ LĐ-TB&XH sang Chủ tịch UBND cấp tỉnh.",
+  "facts_ja": [
+    "外国人の雇用ニーズの承認、労働許可の免除の確認も省の委員長へ",
+    "労働許可の発給・再発給・延長・取消しは省の委員長へ",
+    "手続き中の案件は引き続き処理される"
+  ],
+  "facts_vi": [
+    "Chấp thuận nhu cầu sử dụng lao động nước ngoài, xác nhận không thuộc diện cấp GPLĐ chuyển cho Chủ tịch UBND tỉnh",
+    "Cấp, cấp lại, gia hạn, thu hồi GPLĐ do Chủ tịch UBND tỉnh thực hiện",
+    "Hồ sơ đang xử lý vẫn tiếp tục được giải quyết"
+  ],
+  "todo_ja": [
+    "外国人の労働許可の申請先が、勤務地の省（内務局）になっていることを確認する"
+  ],
+  "todo_vi": [
+    "Kiểm tra nơi nộp hồ sơ GPLĐ là UBND tỉnh (Sở Nội vụ) nơi làm việc"
+  ],
+  "replaces_ja": "政令152/2020の様式などを改正。外国人の就労はその後、政令219/2025（L-005）で全面的に定め直し",
+  "replaces_vi": "Sửa đổi mẫu biểu của Nghị định 152/2020. Sau đó được quy định lại toàn diện tại Nghị định 219/2025 (L-005)",
+  "sources": [
+    "https://luatvietnam.vn/tin-van-ban-moi/tu-01-7-2025-ubnd-cap-tinh-cap-giay-phep-lao-dong-cho-nguoi-nuoc-ngoai-186-102524-article.html",
+    "https://news.laodong.vn/cong-doan/thoi-gian-ubnd-cap-tinh-cap-giay-phep-lao-dong-cho-nguoi-nuoc-ngoai-1523660.ldo"
+  ],
+  "check_points": [
+    "政令は2027年3月1日に失効する予定と報じられている。書くなら原文で確認する",
+    "現在の手続きは政令219/2025（L-005）の速報と矛盾がないか確認"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": false,
+  "approved": true,
+  "data_checked": "2026-12-25",
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25"
+}

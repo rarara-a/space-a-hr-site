@@ -1,0 +1,50 @@
+{
+  "id": "U-L-045",
+  "kind": "update",
+  "law_id": "L-045",
+  "law_no": "253/2026/NĐ-CP",
+  "issued": "2026-06-30",
+  "effective": "2026-07-01",
+  "deadline": "2026-07-01",
+  "impact": "対応必須",
+  "hub": "pit（個人所得税）",
+  "hub_slug": "pit",
+  "title_ja": "個人所得税法2025の細則、医療・教育費の控除が加わります（政令253/2026）",
+  "title_vi": "Nghị định hướng dẫn Luật Thuế TNCN 2025, bổ sung giảm trừ chi phí y tế, giáo dục (Nghị định 253/2026)",
+  "lead_ja": "2026年7月1日から、個人所得税法2025の細則（政令253/2026）が施行されています。医療・教育の費用を差し引けるようになり、扶養家族の扱いも定められました。給与所得については2026年の課税期間から適用されます。",
+  "lead_vi": "Từ ngày 01/7/2026, Nghị định 253/2026 hướng dẫn Luật Thuế TNCN 2025 có hiệu lực. Bổ sung khoản giảm trừ chi phí y tế, giáo dục và hướng dẫn về người phụ thuộc. Với thu nhập từ tiền lương, áp dụng từ kỳ tính thuế 2026.",
+  "facts_ja": [
+    "医療・教育の費用の控除を追加",
+    "扶養家族の扱いを規定",
+    "給与所得の累進税率は7段階から5段階に（経過措置を規定）"
+  ],
+  "facts_vi": [
+    "Bổ sung giảm trừ chi phí y tế, giáo dục",
+    "Hướng dẫn về người phụ thuộc",
+    "Biểu thuế lũy tiến từ 7 bậc xuống 5 bậc (có quy định chuyển tiếp)"
+  ],
+  "todo_ja": [
+    "給与計算の税率表と控除の項目を、新しい個人所得税のルールに合わせる"
+  ],
+  "todo_vi": [
+    "Cập nhật biểu thuế và các khoản giảm trừ trong hệ thống tính lương theo quy định mới"
+  ],
+  "replaces_ja": "個人所得税法2025（法109/2025、L-009）の細則。政令65/2013などを置き換え",
+  "replaces_vi": "Hướng dẫn Luật Thuế TNCN 2025 (Luật 109/2025, L-009). Thay thế Nghị định 65/2013 và một số văn bản",
+  "sources": [
+    "https://www.ey.com/content/dam/ey-unified-site/ey-com/vi-vn/technical/tax/documents/ey-decree-253-providing-guidance-on-the-implementation-of-personal-income-tax-law-109-vi.pdf",
+    "https://www.crowe.com/vn/vi-vn/news/key-changes-to-pit-relating-to-salaries-and-wages-2026"
+  ],
+  "check_points": [
+    "医療・教育費の控除の上限額や条件は法令データにないので書いていない",
+    "累進税率5段階の各税率を書く場合は原文で確認する",
+    "置き換える旧政令（65/2013）を原文で確認する"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": true,
+  "approved": true,
+  "data_checked": "2026-12-25",
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25"
+}

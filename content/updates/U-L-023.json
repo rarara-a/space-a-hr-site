@@ -1,0 +1,48 @@
+{
+  "id": "U-L-023",
+  "kind": "update",
+  "law_id": "L-023",
+  "law_no": "97/2025/QH15",
+  "issued": "2025-06-27",
+  "effective": "2025-07-01",
+  "deadline": "2025-07-01",
+  "impact": "参考",
+  "hub": "trade-union（労働組合・組合費）",
+  "hub_slug": "trade-union",
+  "title_ja": "組合費2%を納める対象に、国の予算で給与を全額まかなわない公的機関も（法97/2025）",
+  "title_vi": "Đơn vị sự nghiệp không hưởng 100% lương từ NSNN cũng phải đóng kinh phí công đoàn 2% (Luật 97/2025)",
+  "lead_ja": "2025年7月1日から、労働組合法などの改正（法97/2025）が施行されています。組合費2%を納める主体として、企業・協同組合に加え、給与の100%を国家予算から受けていない公的事業単位が明記されました。",
+  "lead_vi": "Từ ngày 01/7/2025, Luật sửa đổi Luật Công đoàn và một số luật (Luật 97/2025) có hiệu lực. Ngoài doanh nghiệp, hợp tác xã, luật quy định rõ đơn vị sự nghiệp không hưởng 100% lương từ ngân sách nhà nước cũng phải đóng kinh phí công đoàn 2%.",
+  "facts_ja": [
+    "組合費2%を納める主体に、給与の100%を国家予算から受けていない公的事業単位を明記",
+    "ベトナム労働総同盟を、国レベルで労働者を代表する唯一の組織と明記",
+    "組合費の率（2%）は変わらない"
+  ],
+  "facts_vi": [
+    "Quy định rõ đơn vị sự nghiệp không hưởng 100% lương từ NSNN là đối tượng đóng kinh phí công đoàn 2%",
+    "Công đoàn Việt Nam là tổ chức duy nhất đại diện người lao động ở cấp quốc gia",
+    "Mức đóng 2% không thay đổi"
+  ],
+  "todo_ja": [
+    "自社（または関連する公的機関）が組合費2%の納付対象に当たるかを確認する"
+  ],
+  "todo_vi": [
+    "Kiểm tra doanh nghiệp (hoặc đơn vị liên quan) có thuộc đối tượng đóng kinh phí công đoàn 2% không"
+  ],
+  "replaces_ja": "労働組合法2024（法50/2024）などを改正",
+  "replaces_vi": "Sửa đổi Luật Công đoàn 2024 (Luật 50/2024) và một số luật",
+  "sources": [
+    "https://thuvienphapluat.vn/documents/law.aspx?id=U%3DpZek56QTTm",
+    "https://luatvietnam.vn/tin-van-ban-moi/tu-01-7-2025-don-vi-su-nghiep-khong-huong-100-luong-tu-nsnn-phai-dong-kinh-phi-cong-doan-186-103081-article.html"
+  ],
+  "check_points": [
+    "一般の民間企業への影響は小さい（参考扱い）。公開するかを判断する"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": false,
+  "approved": true,
+  "data_checked": "2026-12-25",
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25"
+}

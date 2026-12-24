@@ -1,0 +1,48 @@
+{
+  "id": "U-L-046",
+  "kind": "update",
+  "law_id": "L-046",
+  "law_no": "87/2026/TT-BTC",
+  "issued": "2026-06-30",
+  "effective": "2026-07-01",
+  "deadline": "2026-07-01",
+  "impact": "対応必須",
+  "hub": "pit（個人所得税）",
+  "hub_slug": "pit",
+  "title_ja": "扶養家族と認められる所得の上限が月3百万ドンに（通達87/2026/TT-BTC）",
+  "title_vi": "Ngưỡng thu nhập của người phụ thuộc nâng lên 3 triệu đồng/tháng (Thông tư 87/2026/TT-BTC)",
+  "lead_ja": "2026年7月1日から、個人所得税の通達（通達87/2026/TT-BTC）が施行されています。扶養家族と認められる所得の上限が、月1百万ドンから月3百万ドンに上がりました。扶養の証明書類も定められています。",
+  "lead_vi": "Từ ngày 01/7/2026, Thông tư 87/2026/TT-BTC hướng dẫn thuế TNCN có hiệu lực. Ngưỡng thu nhập để xác định người phụ thuộc nâng từ 1 triệu lên 3 triệu đồng/tháng. Thông tư cũng quy định hồ sơ chứng minh người phụ thuộc.",
+  "facts_ja": [
+    "扶養家族の所得の上限 月1百万 → 3百万ドン",
+    "扶養の証明書類を種類ごとに規定",
+    "通達111/2013を置き換え。給与所得の部分は2026年の課税期間から"
+  ],
+  "facts_vi": [
+    "Ngưỡng thu nhập người phụ thuộc 1 triệu → 3 triệu đồng/tháng",
+    "Quy định hồ sơ chứng minh người phụ thuộc theo từng nhóm",
+    "Thay thế Thông tư 111/2013. Phần tiền lương áp dụng từ kỳ tính thuế 2026"
+  ],
+  "todo_ja": [
+    "従業員の扶養登録を、新しい上限（月3百万ドン）と証明書類で見直す"
+  ],
+  "todo_vi": [
+    "Rà soát đăng ký người phụ thuộc của NLĐ theo ngưỡng mới (3 triệu đồng/tháng) và hồ sơ chứng minh"
+  ],
+  "replaces_ja": "通達111/2013を置き換え",
+  "replaces_vi": "Thay thế Thông tư 111/2013",
+  "sources": [
+    "https://www.pwc.com/vn/vn/publications/news-brief/260717-circular-87-personal-income-tax-law.html",
+    "https://sme.misa.vn/348911/thong-tu-87-2026-tt-btc/"
+  ],
+  "check_points": [
+    "扶養控除の額（月6.2百万ドン）は決議110/2025（L-020）の速報と合わせて確認"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": true,
+  "approved": true,
+  "data_checked": "2026-12-25",
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25"
+}
