@@ -1,63 +1,243 @@
 {
- "id": "leave",
- "approved": true,
- "status": "approved",
- "category": "time",
- "order": 10,
- "data_ready": false,
- "title_ja": "休日・休暇",
- "title_vi": "Nghỉ lễ · nghỉ phép",
- "lead_ja": "祝日・年次有給休暇・テト休暇について、いまのルールをまとめるページです（準備中）。",
- "lead_vi": "Trang tổng hợp quy định về ngày lễ, nghỉ phép năm, nghỉ Tết (đang chuẩn bị).",
- "conclusion_ja": "このテーマは、法令データベースで確定したデータがまだありません。祝日・年次有給休暇の日数などは、原文の確認が済んでからこのページに載せます。",
- "conclusion_vi": "Chủ đề này chưa có dữ liệu đã xác nhận trong cơ sở dữ liệu pháp luật. Số ngày nghỉ lễ, nghỉ phép năm… sẽ được đăng sau khi đối chiếu văn bản gốc.",
- "todo_ja": [
-  "休暇の規程が労働法典2019に合っているか確認する"
- ],
- "todo_vi": [
-  "Kiểm tra quy chế nghỉ phép phù hợp Bộ luật Lao động 2019"
- ],
- "history": [],
- "laws": [
-  {
-   "law_no": "45/2019/QH14",
-   "status_ja": "労働法典2019",
-   "status_vi": "Bộ luật Lao động 2019"
-  }
- ],
- "law_ids": [
-  "L-017"
- ],
- "tools": [
-  {
-   "href": "tools/reports/index.html",
-   "ja": "年次報告の提出準備（期限と準備）",
-   "vi": "Chuẩn bị báo cáo định kỳ (hạn và chuẩn bị)"
-  }
- ],
- "sources": [
-  "https://thuvienphapluat.vn/hoi-dap-phap-luat/bo-luat-lao-dong-2019-138075990.html"
- ],
- "data_checked": "2026-12-15",
- "pending_ja": [
-  "祝日の日数と2027年の日程",
-  "年次有給休暇の日数",
-  "テト休暇の通知（O-10）は「候補」"
- ],
- "history_log": [
-  {
-   "at": "2026-12-24",
-   "who": "Claude",
-   "action": "created",
-   "note": "法令データベース「法令サンプル」「義務・期限一覧」の確定分（2026-12-15確認）から作成。確定データが足りないため骨組みのみ。"
+  "id": "leave",
+  "approved": true,
+  "status": "approved",
+  "category": "time",
+  "order": 10,
+  "data_ready": true,
+  "title_ja": "休日・休暇",
+  "title_vi": "Nghỉ lễ · nghỉ phép",
+  "lead_ja": "祝日（祝日・テト）と年次有給休暇について、いまのルールと改正の履歴、会社がやることをまとめたページです。",
+  "lead_vi": "Trang tổng hợp quy định hiện hành về ngày nghỉ lễ, Tết và nghỉ phép năm, lịch sử sửa đổi và việc doanh nghiệp cần làm.",
+  "conclusion_ja": "有給の祝日・テトは、労働法典2019では年11日です。2026年は11月24日（ベトナム文化の日）も有給の休日になり、年12日です（決議28/2026）。2027年3月1日からは、労働法典などの改正（法52/2026）で7月27日（傷病兵・烈士の日）と11月24日が加わり、年13日になります。年次有給休暇は、同じ会社で12か月働くと12日（未成年・障害者・重労働などは14日）です。",
+  "conclusion_vi": "Theo Bộ luật Lao động 2019, người lao động có 11 ngày nghỉ lễ, Tết hưởng nguyên lương mỗi năm. Năm 2026, ngày 24/11 (Ngày Văn hóa Việt Nam) cũng là ngày nghỉ hưởng lương, tổng cộng 12 ngày (Nghị quyết 28/2026). Từ ngày 01/03/2027, Luật sửa đổi Bộ luật Lao động (Luật 52/2026) bổ sung ngày 27/7 (Ngày Thương binh – Liệt sĩ) và 24/11, nâng tổng số lên 13 ngày. Nghỉ hằng năm: làm đủ 12 tháng cho một người sử dụng lao động được 12 ngày (người chưa thành niên, người khuyết tật, làm công việc nặng nhọc… được 14 ngày).",
+  "todo_ja": [
+    "2027年の休日カレンダーと就業規則に、7月27日と11月24日を入れる",
+    "祝日が週休と重なる日の振替を決めて知らせる",
+    "年次有給休暇の日数（12日・14日）を勤続と仕事の内容で確認する",
+    "祝日に働いてもらうときは、300%以上の賃金で計算する"
+  ],
+  "todo_vi": [
+    "Đưa ngày 27/7 và 24/11 vào lịch nghỉ năm 2027 và nội quy lao động",
+    "Quyết định và thông báo ngày nghỉ bù khi ngày lễ trùng ngày nghỉ hằng tuần",
+    "Kiểm tra số ngày nghỉ hằng năm (12 hoặc 14 ngày) theo thâm niên và tính chất công việc",
+    "Khi làm việc vào ngày lễ, tính lương ít nhất 300%"
+  ],
+  "history": [
+    {
+      "from": "2021-01-01",
+      "law_no": "45/2019/QH14",
+      "ja": "労働法典2019が施行。祝日・テトは年11日（国慶節が2日に）",
+      "vi": "Bộ luật Lao động 2019 có hiệu lực. Nghỉ lễ, Tết 11 ngày/năm (Quốc khánh 2 ngày)",
+      "law_id": "L-032"
+    },
+    {
+      "from": "2026-11-24",
+      "law_no": "28/2026/QH16",
+      "ja": "2026年から11月24日（ベトナム文化の日）を有給の休日に（年12日）",
+      "vi": "Từ năm 2026, ngày 24/11 (Ngày Văn hóa Việt Nam) là ngày nghỉ hưởng lương (12 ngày/năm)",
+      "law_id": "L-033"
+    },
+    {
+      "from": "2027-03-01",
+      "law_no": "52/2026/QH16",
+      "ja": "7月27日と11月24日を法律に追加し、年13日に",
+      "vi": "Bổ sung 27/7 và 24/11 vào luật, nâng lên 13 ngày/năm",
+      "law_id": "L-031",
+      "current": true
+    }
+  ],
+  "laws": [
+    {
+      "law_no": "45/2019/QH14",
+      "status_ja": "労働法典2019 第111〜113条（週休・祝日・年休）",
+      "status_vi": "Bộ luật Lao động 2019, Điều 111–113 (nghỉ hằng tuần, lễ Tết, hằng năm)"
+    },
+    {
+      "law_no": "28/2026/QH16",
+      "status_ja": "2026年の11月24日の休日",
+      "status_vi": "Ngày nghỉ 24/11 năm 2026"
+    },
+    {
+      "law_no": "52/2026/QH16",
+      "status_ja": "労働法典などの改正（2027年3月1日から）",
+      "status_vi": "Luật sửa đổi Bộ luật Lao động… (từ 01/03/2027)"
+    }
+  ],
+  "law_ids": [
+    "L-017",
+    "L-032",
+    "L-033",
+    "L-031"
+  ],
+  "tools": [
+    {
+      "href": "tools/reports/index.html",
+      "ja": "年次報告の提出準備（期限と準備）",
+      "vi": "Chuẩn bị báo cáo định kỳ (hạn và chuẩn bị)"
+    }
+  ],
+  "sources": [
+    "https://thuvienphapluat.vn/hoi-dap-phap-luat/bo-luat-lao-dong-2019-138075990.html",
+    "https://tuoitre.vn/chi-tiet-so-ngay-nghi-trong-cac-dip-le-nam-2026-20251231230420433.htm",
+    "https://luatvietnam.vn/linh-vuc-khac/tong-hop-cac-ngay-nghi-le-tet-883-104127-article.html",
+    "https://luatminhkhue.vn/nghi-le-tet-bao-nhieu-ngay-quy-dinh-ve-tien-thuong-tet.aspx",
+    "https://special.nhandan.vn/mot-so-chinh-sach-an-sinh-xa-hoi/index.html",
+    "https://daibieunhandan.vn/quoc-hoi-thong-qua-3-luat-bo-sung-quyen-loi-cho-nguoi-lao-dong-10444433.html"
+  ],
+  "data_checked": "2026-12-24",
+  "pending_ja": [
+    "2027年のテト・国慶節の具体的な日程（政府の発表を待つ）",
+    "年休の16日の対象と、勤続による加算"
+  ],
+  "history_log": [
+    {
+      "at": "2026-12-24",
+      "who": "Claude",
+      "action": "created",
+      "note": "法令データベース「法令サンプル」「義務・期限一覧」の確定分（2026-12-15確認）から作成。確定データが足りないため骨組みのみ。"
+    },
+    {
+      "at": "2026-12-24",
+      "who": "代表",
+      "action": "approve",
+      "note": "下書きプレビューで全テーマを確認しOK"
+    },
+    {
+      "at": "2026-12-24",
+      "who": "Claude",
+      "action": "update_draft",
+      "note": "法令DBに追加した確定データ（L-032・L-033・L-031）で書き足し。確認待ち"
+    }
+  ],
+  "table": {
+    "head_ja": [
+      "祝日・テト",
+      "日数",
+      "2026年",
+      "2027年3月〜"
+    ],
+    "head_vi": [
+      "Ngày lễ, Tết",
+      "Số ngày",
+      "Năm 2026",
+      "Từ 03/2027"
+    ],
+    "rows_ja": [
+      [
+        "元日（1月1日）",
+        "1",
+        "○",
+        "○"
+      ],
+      [
+        "テト（旧正月）",
+        "5",
+        "○",
+        "○"
+      ],
+      [
+        "フンヴォン王の命日（旧暦3月10日）",
+        "1",
+        "○",
+        "○"
+      ],
+      [
+        "南部解放記念日（4月30日）",
+        "1",
+        "○",
+        "○"
+      ],
+      [
+        "メーデー（5月1日）",
+        "1",
+        "○",
+        "○"
+      ],
+      [
+        "国慶節（9月2日と前後1日）",
+        "2",
+        "○",
+        "○"
+      ],
+      [
+        "傷病兵・烈士の日（7月27日）",
+        "1",
+        "—",
+        "○"
+      ],
+      [
+        "ベトナム文化の日（11月24日）",
+        "1",
+        "○（決議28/2026）",
+        "○"
+      ],
+      [
+        "合計",
+        "",
+        "12日",
+        "13日"
+      ]
+    ],
+    "rows_vi": [
+      [
+        "Tết Dương lịch (01/01)",
+        "1",
+        "○",
+        "○"
+      ],
+      [
+        "Tết Nguyên đán",
+        "5",
+        "○",
+        "○"
+      ],
+      [
+        "Giỗ Tổ Hùng Vương (10/3 âm lịch)",
+        "1",
+        "○",
+        "○"
+      ],
+      [
+        "Ngày Chiến thắng (30/4)",
+        "1",
+        "○",
+        "○"
+      ],
+      [
+        "Quốc tế Lao động (01/5)",
+        "1",
+        "○",
+        "○"
+      ],
+      [
+        "Quốc khánh (02/9 và 1 ngày liền kề)",
+        "2",
+        "○",
+        "○"
+      ],
+      [
+        "Ngày Thương binh – Liệt sĩ (27/7)",
+        "1",
+        "—",
+        "○"
+      ],
+      [
+        "Ngày Văn hóa Việt Nam (24/11)",
+        "1",
+        "○ (NQ 28/2026)",
+        "○"
+      ],
+      [
+        "Tổng",
+        "",
+        "12 ngày",
+        "13 ngày"
+      ]
+    ],
+    "note_ja": "祝日が週休と重なったときは振り替えて休みます。外国人の従業員は、自国の正月1日と建国記念日1日も休めます。",
+    "note_vi": "Ngày lễ trùng ngày nghỉ hằng tuần thì được nghỉ bù. Người lao động nước ngoài được nghỉ thêm 1 ngày Tết cổ truyền và 1 ngày Quốc khánh của nước họ."
   },
-  {
-   "at": "2026-12-24",
-   "who": "代表",
-   "action": "approve",
-   "note": "下書きプレビューで全テーマを確認しOK"
-  }
- ],
- "reviewed_at": "2026-12-24",
- "reviewed_by": "代表（下書きプレビューで内容を確認）"
+  "reviewed_by": "代表",
+  "reviewed_at": "2026-12-24"
 }

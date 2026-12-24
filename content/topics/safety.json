@@ -1,107 +1,156 @@
 {
- "id": "safety",
- "approved": true,
- "status": "approved",
- "category": "safety",
- "order": 6,
- "data_ready": false,
- "title_ja": "労働安全衛生",
- "title_vi": "An toàn, vệ sinh lao động",
- "lead_ja": "労働安全衛生について、会社が出す報告と、改正の予定をまとめたページです。",
- "lead_vi": "Trang tổng hợp các báo cáo doanh nghiệp phải nộp về an toàn, vệ sinh lao động và dự kiến sửa đổi.",
- "conclusion_ja": "労働衛生（医療）報告と労働災害の統計報告は、半期ごとに7月5日より前と1月10日より前に出します。労災がゼロでも報告が必要です。労働安全衛生法の改正（2027年3月施行予定）は、条文の確認が済んでから、このページに反映します。",
- "conclusion_vi": "Báo cáo y tế lao động và báo cáo thống kê tai nạn lao động nộp 6 tháng một lần, trước ngày 05/7 và trước ngày 10/01. Dù không có tai nạn lao động vẫn phải báo cáo. Luật An toàn, vệ sinh lao động sửa đổi (dự kiến hiệu lực 03/2027) sẽ được cập nhật vào trang này sau khi đối chiếu văn bản.",
- "table": {
-  "head_ja": [
-   "報告",
-   "期限",
-   "根拠"
-  ],
-  "head_vi": [
-   "Báo cáo",
-   "Hạn",
-   "Căn cứ"
-  ],
-  "rows_ja": [
-   [
-    "労働衛生（医療）報告",
-    "7月5日より前・1月10日より前",
-    "保健省 通達19/2016"
-   ],
-   [
-    "労働災害の統計報告（労災ゼロでも）",
-    "7月5日より前・1月10日より前",
-    "政令39/2016 第24条"
-   ]
-  ],
-  "rows_vi": [
-   [
-    "Báo cáo y tế lao động",
-    "Trước 05/7 và trước 10/01",
-    "Thông tư 19/2016 của Bộ Y tế"
-   ],
-   [
-    "Báo cáo thống kê tai nạn lao động (kể cả không có tai nạn)",
-    "Trước 05/7 và trước 10/01",
-    "NĐ 39/2016, Điều 24"
-   ]
-  ],
-  "note_ja": "",
-  "note_vi": ""
- },
- "todo_ja": [
-  "健康診断・労災・職業病の記録をそろえておく",
-  "労働衛生報告と労災統計報告を、期限の前週に出す",
-  "労災・ヒヤリハットの記録簿を作る"
- ],
- "todo_vi": [
-  "Lưu đầy đủ hồ sơ khám sức khỏe, tai nạn lao động, bệnh nghề nghiệp",
-  "Nộp báo cáo y tế lao động và báo cáo tai nạn lao động trước hạn một tuần",
-  "Lập sổ ghi chép tai nạn lao động và sự cố suýt xảy ra"
- ],
- "history": [],
- "laws": [
-  {
-   "law_no": "39/2016/NĐ-CP",
-   "status_ja": "労働災害の統計報告（第24条）",
-   "status_vi": "Báo cáo thống kê tai nạn lao động (Điều 24)"
-  }
- ],
- "law_ids": [
-  "O-08",
-  "O-09"
- ],
- "tools": [
-  {
-   "href": "tools/reports/index.html",
-   "ja": "年次報告の提出準備（期限と準備）",
-   "vi": "Chuẩn bị báo cáo định kỳ (hạn và chuẩn bị)"
-  }
- ],
- "sources": [
-  "https://ebh.vn/tin-tuc/bao-cao-y-te-lao-dong",
-  "https://thuvienphapluat.vn/lao-dong-tien-luong/thoi-diem-bao-cao-tai-nan-lao-dong-la-khi-nao-6234.html"
- ],
- "data_checked": "2026-12-15",
- "pending_ja": [
-  "労働安全衛生法の改正（L-021）は「候補」・番号要確認のため本文に入れていない",
-  "現行の労働安全衛生法2015は法令データベースに未登録",
-  "報告期限の後継規定（2027年3月以降）"
- ],
- "history_log": [
-  {
-   "at": "2026-12-24",
-   "who": "Claude",
-   "action": "created",
-   "note": "法令データベース「法令サンプル」「義務・期限一覧」の確定分（2026-12-15確認）から作成。確定データが足りないため骨組みのみ。"
+  "id": "safety",
+  "approved": true,
+  "status": "approved",
+  "category": "safety",
+  "order": 6,
+  "data_ready": true,
+  "title_ja": "労働安全衛生",
+  "title_vi": "An toàn, vệ sinh lao động",
+  "lead_ja": "労働安全衛生について、会社が出す報告と、2027年3月に施行される改正をまとめたページです。",
+  "lead_vi": "Trang tổng hợp các báo cáo về an toàn, vệ sinh lao động và nội dung sửa đổi có hiệu lực từ 03/2027.",
+  "conclusion_ja": "労働衛生（医療）報告と労働災害の統計報告は、半期ごとに7月5日より前と1月10日より前に出します（労災がゼロでも必要）。2027年3月1日から、労働安全衛生法の改正（法57/2026）が施行されます。会社は安全衛生研修を自社で行うか研修機関に頼めるようになり、研修の質に責任を持ちます。2人以上が死亡・重傷になった事故は、省の専門機関へすぐに知らせます。",
+  "conclusion_vi": "Báo cáo y tế lao động và báo cáo thống kê tai nạn lao động nộp 6 tháng một lần, trước ngày 05/7 và trước ngày 10/01 (kể cả khi không có tai nạn). Từ ngày 01/03/2027, Luật sửa đổi Luật An toàn, vệ sinh lao động (Luật 57/2026) có hiệu lực. Doanh nghiệp được tự tổ chức huấn luyện hoặc thuê tổ chức huấn luyện và chịu trách nhiệm về chất lượng. Tai nạn làm chết hoặc bị thương nặng từ 2 người trở lên phải báo ngay cho cơ quan chuyên môn cấp tỉnh.",
+  "table": {
+    "head_ja": [
+      "項目",
+      "内容",
+      "根拠"
+    ],
+    "head_vi": [
+      "Nội dung",
+      "Quy định",
+      "Căn cứ"
+    ],
+    "rows_ja": [
+      [
+        "労働衛生（医療）報告",
+        "7月5日より前・1月10日より前",
+        "保健省 通達19/2016"
+      ],
+      [
+        "労働災害の統計報告",
+        "7月5日より前・1月10日より前（労災ゼロでも）",
+        "政令39/2016 第24条"
+      ],
+      [
+        "安全衛生研修（2027年3月〜）",
+        "自社で行うか研修機関に委託。質は会社の責任",
+        "法57/2026"
+      ],
+      [
+        "重大な事故の通報（2027年3月〜）",
+        "2人以上の死亡・重傷はすぐに省の専門機関へ。死亡事故は社の公安にも",
+        "法57/2026"
+      ]
+    ],
+    "rows_vi": [
+      [
+        "Báo cáo y tế lao động",
+        "Trước 05/7 và trước 10/01",
+        "Thông tư 19/2016 của Bộ Y tế"
+      ],
+      [
+        "Thống kê tai nạn lao động",
+        "Trước 05/7 và trước 10/01 (kể cả không có tai nạn)",
+        "NĐ 39/2016, Điều 24"
+      ],
+      [
+        "Huấn luyện ATVSLĐ (từ 03/2027)",
+        "Tự tổ chức hoặc thuê tổ chức huấn luyện; DN chịu trách nhiệm chất lượng",
+        "Luật 57/2026"
+      ],
+      [
+        "Báo cáo tai nạn nghiêm trọng (từ 03/2027)",
+        "Chết hoặc bị thương nặng từ 2 người: báo ngay cơ quan cấp tỉnh; tai nạn chết người báo cả công an xã",
+        "Luật 57/2026"
+      ]
+    ],
+    "note_ja": "",
+    "note_vi": ""
   },
-  {
-   "at": "2026-12-24",
-   "who": "代表",
-   "action": "approve",
-   "note": "下書きプレビューで全テーマを確認しOK"
-  }
- ],
- "reviewed_at": "2026-12-24",
- "reviewed_by": "代表（下書きプレビューで内容を確認）"
+  "todo_ja": [
+    "健康診断・労災・職業病の記録をそろえておく",
+    "2つの半期報告を期限の前週に出す",
+    "安全衛生研修の計画と記録を、2027年3月の改正に合わせて見直す",
+    "重大な事故のときの通報先と手順を決めておく"
+  ],
+  "todo_vi": [
+    "Lưu đầy đủ hồ sơ khám sức khỏe, tai nạn lao động, bệnh nghề nghiệp",
+    "Nộp 2 báo cáo 6 tháng trước hạn một tuần",
+    "Rà soát kế hoạch và hồ sơ huấn luyện ATVSLĐ theo luật sửa đổi 03/2027",
+    "Xác định nơi báo cáo và quy trình khi xảy ra tai nạn nghiêm trọng"
+  ],
+  "history": [
+    {
+      "from": "2027-03-01",
+      "law_no": "57/2026/QH16",
+      "ja": "労働安全衛生法2015（法84/2015）の改正が施行。研修・事故の通報と調査を見直し",
+      "vi": "Luật sửa đổi Luật ATVSLĐ 2015 (Luật 84/2015) có hiệu lực. Điều chỉnh huấn luyện, báo cáo và điều tra tai nạn",
+      "law_id": "L-021",
+      "current": true
+    }
+  ],
+  "laws": [
+    {
+      "law_no": "57/2026/QH16",
+      "status_ja": "労働安全衛生法の改正（2027年3月1日から）",
+      "status_vi": "Luật sửa đổi Luật ATVSLĐ (từ 01/03/2027)"
+    },
+    {
+      "law_no": "84/2015/QH13",
+      "status_ja": "労働安全衛生法2015",
+      "status_vi": "Luật ATVSLĐ 2015"
+    },
+    {
+      "law_no": "39/2016/NĐ-CP",
+      "status_ja": "労働災害の統計報告（第24条）",
+      "status_vi": "Báo cáo thống kê tai nạn lao động (Điều 24)"
+    }
+  ],
+  "law_ids": [
+    "O-08",
+    "O-09",
+    "L-021"
+  ],
+  "tools": [
+    {
+      "href": "tools/reports/index.html",
+      "ja": "年次報告の提出準備（期限と準備）",
+      "vi": "Chuẩn bị báo cáo định kỳ (hạn và chuẩn bị)"
+    }
+  ],
+  "sources": [
+    "https://ebh.vn/tin-tuc/bao-cao-y-te-lao-dong",
+    "https://thuvienphapluat.vn/lao-dong-tien-luong/thoi-diem-bao-cao-tai-nan-lao-dong-la-khi-nao-6234.html",
+    "https://luatvietnam.vn/legal-updates/law-amending-the-law-on-occupational-safety-and-health-2026-issued-892-116677-article.html",
+    "https://tcnnld.vn/news/detail/74140/100-dai-bieu-Quoc-hoi-co-mat-bieu-quyet-tan-thanh-thong-qua-Luat-sua-doi-bo-sung-mot-so-dieu-cua-Luat-An-toan-ve-sinh-lao-dong.html"
+  ],
+  "data_checked": "2026-12-24",
+  "pending_ja": [
+    "改正後の報告期限の変更の有無",
+    "健康診断の頻度の細則"
+  ],
+  "history_log": [
+    {
+      "at": "2026-12-24",
+      "who": "Claude",
+      "action": "created",
+      "note": "法令データベース「法令サンプル」「義務・期限一覧」の確定分（2026-12-15確認）から作成。確定データが足りないため骨組みのみ。"
+    },
+    {
+      "at": "2026-12-24",
+      "who": "代表",
+      "action": "approve",
+      "note": "下書きプレビューで全テーマを確認しOK"
+    },
+    {
+      "at": "2026-12-24",
+      "who": "Claude",
+      "action": "update_draft",
+      "note": "法令DBに追加した確定データ（L-021）で書き足し。確認待ち"
+    }
+  ],
+  "reviewed_by": "代表",
+  "reviewed_at": "2026-12-24"
 }

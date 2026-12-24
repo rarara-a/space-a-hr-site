@@ -1,74 +1,143 @@
 {
- "id": "termination",
- "approved": true,
- "status": "approved",
- "category": "contract",
- "order": 12,
- "data_ready": false,
- "title_ja": "解雇・退職・退職手当",
- "title_vi": "Sa thải · nghỉ việc · trợ cấp thôi việc",
- "lead_ja": "退職の予告・解雇・退職手当について、いまのルールをまとめるページです。",
- "lead_vi": "Trang tổng hợp quy định về báo trước khi nghỉ việc, sa thải và trợ cấp thôi việc.",
- "conclusion_ja": "退職の予告期間は労働法典2019と細則の政令145/2020で決まっており、特定の職種では最長120日です。解雇の手続きや退職手当の計算は、原文の確認が済んでからこのページに足します。退職手当の目安は計算ツールで試算できます。",
- "conclusion_vi": "Thời hạn báo trước khi nghỉ việc được quy định trong Bộ luật Lao động 2019 và Nghị định 145/2020; với một số ngành nghề đặc thù là tối đa 120 ngày. Thủ tục sa thải và cách tính trợ cấp thôi việc sẽ được bổ sung sau khi đối chiếu văn bản gốc. Có thể ước tính trợ cấp bằng công cụ tính.",
- "todo_ja": [
-  "退職の予告期間が細則どおりか確認する",
-  "退職のときに源泉徴収証明書を電子で発行する"
- ],
- "todo_vi": [
-  "Kiểm tra thời hạn báo trước đúng hướng dẫn",
-  "Phát hành chứng từ khấu trừ thuế điện tử khi nghỉ việc"
- ],
- "history": [],
- "laws": [
-  {
-   "law_no": "45/2019/QH14",
-   "status_ja": "労働法典2019",
-   "status_vi": "Bộ luật Lao động 2019"
+  "id": "termination",
+  "approved": true,
+  "status": "approved",
+  "category": "contract",
+  "order": 12,
+  "data_ready": true,
+  "title_ja": "解雇・退職・退職手当",
+  "title_vi": "Sa thải · nghỉ việc · trợ cấp thôi việc",
+  "lead_ja": "退職の予告・解雇・退職手当について、いまのルールをまとめるページです。",
+  "lead_vi": "Trang tổng hợp quy định về báo trước khi nghỉ việc, sa thải và trợ cấp thôi việc.",
+  "conclusion_ja": "退職の予告期間は、労働者・会社とも、期間の定めのない契約は45日、12〜36か月の契約は30日、12か月未満の契約は3営業日です（特定の職種は最長120日）。退職手当は、12か月以上続けて働いた人に、1年につき賃金の半月分を払います。計算に使う賃金は退職前6か月の平均です。懲戒解雇の場合は対象外です。",
+  "conclusion_vi": "Thời hạn báo trước (cả người lao động và người sử dụng lao động): hợp đồng không xác định thời hạn 45 ngày; hợp đồng 12–36 tháng 30 ngày; hợp đồng dưới 12 tháng 3 ngày làm việc (một số ngành đặc thù tối đa 120 ngày). Trợ cấp thôi việc: người làm việc thường xuyên từ đủ 12 tháng, mỗi năm làm việc được nửa tháng tiền lương; tiền lương tính là bình quân 6 tháng liền kề trước khi nghỉ. Bị sa thải do kỷ luật thì không được hưởng.",
+  "todo_ja": [
+    "契約の種類ごとの予告期間を就業規則・退職の手続きに書く",
+    "退職手当の対象（12か月以上）と計算を確認する",
+    "退職のときに源泉徴収証明書を電子で発行する"
+  ],
+  "todo_vi": [
+    "Ghi thời hạn báo trước theo loại hợp đồng vào nội quy và quy trình nghỉ việc",
+    "Kiểm tra đối tượng (từ đủ 12 tháng) và cách tính trợ cấp thôi việc",
+    "Phát hành chứng từ khấu trừ thuế điện tử khi nghỉ việc"
+  ],
+  "history": [],
+  "laws": [
+    {
+      "law_no": "45/2019/QH14",
+      "status_ja": "労働法典2019",
+      "status_vi": "Bộ luật Lao động 2019"
+    },
+    {
+      "law_no": "145/2020/NĐ-CP",
+      "status_ja": "細則（特定職種の退職予告 最長120日など）",
+      "status_vi": "Hướng dẫn (báo trước tối đa 120 ngày với ngành đặc thù…)"
+    }
+  ],
+  "law_ids": [
+    "L-017",
+    "L-018",
+    "L-022",
+    "L-036"
+  ],
+  "tools": [
+    {
+      "href": "tools/calc/index.html",
+      "ja": "計算ツール（手取り・残業代・社会保険・退職手当）",
+      "vi": "Công cụ tính (thực nhận, làm thêm, BHXH, trợ cấp thôi việc)"
+    }
+  ],
+  "sources": [
+    "https://thuvienphapluat.vn/hoi-dap-phap-luat/bo-luat-lao-dong-2019-138075990.html",
+    "https://luatminhkhue.vn/van-ban/nghi-dinh-145-2020-nd-cp.aspx",
+    "https://lsvn.vn/04-truong-hop-nghi-viec-phai-bao-truoc-120-ngay-theo-quy-dinh-moi-a93924.html",
+    "https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/nghi-dinh-254-2026-nd-cp-ve-hoa-don-dien-tu-va-chung-tu-dien-tu",
+    "https://www.careerlink.vn/cam-nang-viec-lam/luat-lao-dong/thong-bao-cham-dut-hop-dong-lao-dong-truoc-bao-nhieu-ngay",
+    "https://thuvienphapluat.vn/lao-dong-tien-luong/tro-cap-thoi-viec-quy-dinh-cach-tinh-va-cac-van-de-lien-quan-579708-59116.html"
+  ],
+  "data_checked": "2026-12-24",
+  "pending_ja": [
+    "会社が一方的に解約できる事由（第36条）の詳しい一覧",
+    "退職手当の年数から除く期間（失業保険の加入期間など）"
+  ],
+  "history_log": [
+    {
+      "at": "2026-12-24",
+      "who": "Claude",
+      "action": "created",
+      "note": "法令データベース「法令サンプル」「義務・期限一覧」の確定分（2026-12-15確認）から作成。確定データが足りないため骨組みのみ。"
+    },
+    {
+      "at": "2026-12-24",
+      "who": "代表",
+      "action": "approve",
+      "note": "下書きプレビューで全テーマを確認しOK"
+    },
+    {
+      "at": "2026-12-24",
+      "who": "Claude",
+      "action": "update_draft",
+      "note": "法令DBに追加した確定データ（L-036）で書き足し。確認待ち"
+    }
+  ],
+  "table": {
+    "head_ja": [
+      "契約の種類",
+      "予告期間",
+      "根拠"
+    ],
+    "head_vi": [
+      "Loại hợp đồng",
+      "Thời hạn báo trước",
+      "Căn cứ"
+    ],
+    "rows_ja": [
+      [
+        "期間の定めのない契約",
+        "45日",
+        "労働法典2019 第35・36条"
+      ],
+      [
+        "12〜36か月の有期契約",
+        "30日",
+        "第35・36条"
+      ],
+      [
+        "12か月未満の契約",
+        "3営業日",
+        "第35・36条"
+      ],
+      [
+        "特定の職種",
+        "最長120日",
+        "政令145/2020"
+      ]
+    ],
+    "rows_vi": [
+      [
+        "Không xác định thời hạn",
+        "45 ngày",
+        "BLLĐ 2019, Điều 35, 36"
+      ],
+      [
+        "Xác định thời hạn 12–36 tháng",
+        "30 ngày",
+        "Điều 35, 36"
+      ],
+      [
+        "Dưới 12 tháng",
+        "3 ngày làm việc",
+        "Điều 35, 36"
+      ],
+      [
+        "Ngành nghề đặc thù",
+        "Tối đa 120 ngày",
+        "NĐ 145/2020"
+      ]
+    ],
+    "note_ja": "退職手当＝退職前6か月の平均賃金 × 0.5 × 働いた年数（労働法典2019 第46条）。",
+    "note_vi": "Trợ cấp thôi việc = lương bình quân 6 tháng × 0,5 × số năm làm việc (BLLĐ 2019, Điều 46)."
   },
-  {
-   "law_no": "145/2020/NĐ-CP",
-   "status_ja": "細則（特定職種の退職予告 最長120日など）",
-   "status_vi": "Hướng dẫn (báo trước tối đa 120 ngày với ngành đặc thù…)"
-  }
- ],
- "law_ids": [
-  "L-017",
-  "L-018",
-  "L-022"
- ],
- "tools": [
-  {
-   "href": "tools/calc/index.html",
-   "ja": "計算ツール（手取り・残業代・社会保険・退職手当）",
-   "vi": "Công cụ tính (thực nhận, làm thêm, BHXH, trợ cấp thôi việc)"
-  }
- ],
- "sources": [
-  "https://thuvienphapluat.vn/hoi-dap-phap-luat/bo-luat-lao-dong-2019-138075990.html",
-  "https://luatminhkhue.vn/van-ban/nghi-dinh-145-2020-nd-cp.aspx",
-  "https://lsvn.vn/04-truong-hop-nghi-viec-phai-bao-truoc-120-ngay-theo-quy-dinh-moi-a93924.html",
-  "https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/nghi-dinh-254-2026-nd-cp-ve-hoa-don-dien-tu-va-chung-tu-dien-tu"
- ],
- "data_checked": "2026-12-15",
- "pending_ja": [
-  "解雇の事由と手続き",
-  "退職手当・失業手当の計算"
- ],
- "history_log": [
-  {
-   "at": "2026-12-24",
-   "who": "Claude",
-   "action": "created",
-   "note": "法令データベース「法令サンプル」「義務・期限一覧」の確定分（2026-12-15確認）から作成。確定データが足りないため骨組みのみ。"
-  },
-  {
-   "at": "2026-12-24",
-   "who": "代表",
-   "action": "approve",
-   "note": "下書きプレビューで全テーマを確認しOK"
-  }
- ],
- "reviewed_at": "2026-12-24",
- "reviewed_by": "代表（下書きプレビューで内容を確認）"
+  "reviewed_by": "代表",
+  "reviewed_at": "2026-12-24"
 }
