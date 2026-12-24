@@ -1,0 +1,48 @@
+{
+  "id": "U-L-011",
+  "kind": "update",
+  "law_id": "L-011",
+  "law_no": "105/2026/NĐ-CP",
+  "issued": "2026-03-31",
+  "effective": "2026-05-16",
+  "deadline": "2026-05-16",
+  "impact": "要確認",
+  "hub": "trade-union（労働組合・組合費）",
+  "hub_slug": "trade-union",
+  "title_ja": "組合費の納付期限が初めて明記されました（政令105/2026）",
+  "title_vi": "Lần đầu quy định rõ hạn đóng kinh phí công đoàn (Nghị định 105/2026)",
+  "lead_ja": "2026年5月16日から、労働組合費の細則（政令105/2026）が施行されています。納付期限が初めて明記され、免除・最大20%の減額・最長12か月の一時停止の条件が決まりました。",
+  "lead_vi": "Từ ngày 16/5/2026, Nghị định 105/2026 hướng dẫn về kinh phí công đoàn có hiệu lực. Lần đầu quy định rõ hạn đóng; điều kiện miễn, giảm tối đa 20%, tạm dừng tối đa 12 tháng.",
+  "facts_ja": [
+    "納付期限を初めて明記",
+    "遅納・未納の判定を規定",
+    "免除・最大20%の減額・最長12か月の一時停止を規定"
+  ],
+  "facts_vi": [
+    "Lần đầu quy định rõ hạn đóng",
+    "Quy định cách xác định chậm đóng, không đóng",
+    "Quy định miễn, giảm tối đa 20%, tạm dừng tối đa 12 tháng"
+  ],
+  "todo_ja": [
+    "組合費の納付期限・方法を確認し、経理の支払予定に入れる"
+  ],
+  "todo_vi": [
+    "Kiểm tra hạn và cách đóng kinh phí công đoàn, đưa vào lịch thanh toán của kế toán"
+  ],
+  "replaces_ja": "労働組合法2024の細則。政令191/2013を置き換え",
+  "replaces_vi": "Hướng dẫn Luật Công đoàn 2024. Thay thế Nghị định 191/2013",
+  "sources": [
+    "https://thuvienphapluat.vn/lao-dong-tien-luong/chi-tiet-7-thay-doi-ve-dong-kinh-phi-cong-doan-tu-1652026-ra-sao-60112.html",
+    "https://luatvietnam.vn/lao-dong-tien-luong/thay-doi-ve-dong-kinh-phi-cong-doan-tu-16-5-doanh-nghiep-can-chu-y-562-109046-article.html"
+  ],
+  "check_points": [
+    "納付期限の具体的な日付は法令データにないため、本文に書いていないことを確認（書く場合は原文で確認して足す）"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": false,
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
+  "data_checked": "2026-12-24"
+}

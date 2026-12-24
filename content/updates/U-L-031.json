@@ -1,0 +1,49 @@
+{
+  "id": "U-L-031",
+  "kind": "update",
+  "law_id": "L-031",
+  "law_no": "52/2026/QH16",
+  "issued": "2026-11-21",
+  "effective": "2027-03-01",
+  "deadline": "2027-03-01",
+  "impact": "対応必須",
+  "hub": "leave（休日・休暇）",
+  "hub_slug": "leave",
+  "title_ja": "祝日・テトが2027年3月から年13日に、7月27日と11月24日が加わります（法52/2026）",
+  "title_vi": "Từ 3/2027 nghỉ lễ, Tết là 13 ngày/năm, thêm 27/7 và 24/11 (Luật 52/2026)",
+  "lead_ja": "2027年3月1日から、労働法典などの改正（法52/2026）で、有給の祝日に7月27日（傷病兵・烈士の日）と11月24日（ベトナム文化の日）が加わり、祝日・テトは年13日になります。",
+  "lead_vi": "Từ ngày 01/3/2027, Luật sửa đổi Bộ luật Lao động và một số luật (Luật 52/2026) bổ sung ngày 27/7 (Ngày Thương binh – Liệt sĩ) và 24/11 (Ngày Văn hóa Việt Nam) vào ngày nghỉ hưởng lương; nghỉ lễ, Tết là 13 ngày/năm.",
+  "facts_ja": [
+    "有給の祝日に7月27日と11月24日を追加し、祝日・テトは年13日に",
+    "労働者派遣は、許可から供託・届出の仕組みに",
+    "全企業が対象"
+  ],
+  "facts_vi": [
+    "Thêm ngày 27/7 và 24/11 vào ngày nghỉ hưởng lương; nghỉ lễ, Tết 13 ngày/năm",
+    "Cho thuê lại lao động chuyển từ cấp phép sang ký quỹ và thông báo",
+    "Áp dụng cho mọi doanh nghiệp"
+  ],
+  "todo_ja": [
+    "2027年の休日カレンダーと就業規則に、7月27日と11月24日の祝日を入れる"
+  ],
+  "todo_vi": [
+    "Đưa ngày nghỉ lễ 27/7 và 24/11 vào lịch nghỉ năm 2027 và nội quy lao động"
+  ],
+  "replaces_ja": "労働法典2019などを改正",
+  "replaces_vi": "Sửa đổi Bộ luật Lao động 2019 và một số luật",
+  "sources": [
+    "https://special.nhandan.vn/mot-so-chinh-sach-an-sinh-xa-hoi/index.html",
+    "https://daibieunhandan.vn/quoc-hoi-thong-qua-3-luat-bo-sung-quyen-loi-cho-nguoi-lao-dong-10444433.html"
+  ],
+  "check_points": [
+    "公布日（2026-11-21）は可決日の可能性があるので原文で確認",
+    "労働者派遣の変更点は法令データの記載だけ。詳しく書く場合は原文で確認する"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": false,
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
+  "data_checked": "2026-12-24"
+}

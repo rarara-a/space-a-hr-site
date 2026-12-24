@@ -1,0 +1,49 @@
+{
+  "id": "U-L-008",
+  "kind": "update",
+  "law_id": "L-008",
+  "law_no": "283/2026/NĐ-CP",
+  "issued": "2026-07-15",
+  "effective": "2026-09-10",
+  "deadline": "2026-09-10",
+  "impact": "対応必須",
+  "hub": "penalties（罰則）",
+  "hub_slug": "penalties",
+  "title_ja": "労働・社会保険の新しい罰則、会社の罰金は個人の2倍（政令283/2026）",
+  "title_vi": "Quy định xử phạt mới về lao động, BHXH: tổ chức bị phạt gấp đôi (NĐ 283/2026)",
+  "lead_ja": "2026年9月10日から、労働・社会保険分野の罰則は政令283/2026で決まっています。政令に書いてある罰金は個人の額で、会社（組織）はその2倍です。社会保険の遅納は遅納額の12〜15%です。",
+  "lead_vi": "Từ ngày 10/9/2026, xử phạt trong lĩnh vực lao động, BHXH theo Nghị định 283/2026. Mức phạt ghi trong Nghị định là mức cho cá nhân, tổ chức bị phạt gấp đôi. Chậm đóng BHXH bị phạt 12–15% số tiền chậm đóng.",
+  "facts_ja": [
+    "記載の罰金は個人の額で、組織は2倍",
+    "社会保険の遅納は遅納額の12〜15%",
+    "全企業が対象"
+  ],
+  "facts_vi": [
+    "Mức phạt ghi là của cá nhân, tổ chức gấp đôi",
+    "Chậm đóng BHXH: 12–15% số tiền chậm đóng",
+    "Áp dụng cho mọi doanh nghiệp"
+  ],
+  "todo_ja": [
+    "給与の遅配、社会保険の遅納、労働者名簿の不備がないか社内で点検する"
+  ],
+  "todo_vi": [
+    "Tự rà soát việc trả lương chậm, chậm đóng BHXH, thiếu sót trong sổ quản lý lao động"
+  ],
+  "replaces_ja": "政令12/2022を置き換え",
+  "replaces_vi": "Thay thế Nghị định 12/2022",
+  "sources": [
+    "https://www.crowe.com/vn/news/decree-283-2026-on-administrative-penalties-in-the-fields-of-labour-and-si",
+    "https://moj.gov.vn/portal/tin-tuc/infographic/khong-thuc-hien-nghia-vu-qua-san-giao-dich-viec-lam-quoc-gia-bi-phat-en-3-trieu-ong-tlc07xb963.html"
+  ],
+  "check_points": [
+    "12〜15%の対象が「遅納額」であることを原文で確認",
+    "解説記事（L-008）と数字が一致していることを確認"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": true,
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
+  "data_checked": "2026-12-24"
+}

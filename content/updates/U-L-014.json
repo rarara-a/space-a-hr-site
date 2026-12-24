@@ -1,0 +1,48 @@
+{
+  "id": "U-L-014",
+  "kind": "update",
+  "law_id": "L-014",
+  "law_no": "330/2026/NĐ-CP",
+  "issued": "2026-08-19",
+  "effective": "2026-08-19",
+  "deadline": "2026-08-19",
+  "impact": "対応必須",
+  "hub": "personal-data（従業員の個人データ）",
+  "hub_slug": "personal-data",
+  "title_ja": "個人データの違反に罰金、無断の収集・処理は最大7,000万ドン（政令330/2026）",
+  "title_vi": "Phạt vi phạm dữ liệu cá nhân: thu thập, xử lý trái phép tới 70 triệu đồng (NĐ 330/2026)",
+  "lead_ja": "2026年8月19日から、個人データ保護の違反に対する罰金が政令330/2026で決まりました。公布日に施行され、移行期間はありません。無断の収集・処理は最大7,000万ドンです。",
+  "lead_vi": "Từ ngày 19/8/2026, mức phạt vi phạm bảo vệ dữ liệu cá nhân được quy định tại Nghị định 330/2026. Có hiệu lực ngay từ ngày ban hành, không có thời gian chuyển tiếp. Thu thập, xử lý trái phép bị phạt tới 70 triệu đồng.",
+  "facts_ja": [
+    "個人データ保護法の違反に罰金を規定",
+    "公布日に施行、移行期間なし",
+    "無断の収集・処理は最大7,000万ドン"
+  ],
+  "facts_vi": [
+    "Quy định mức phạt vi phạm Luật BVDLCN",
+    "Hiệu lực từ ngày ban hành, không có thời gian chuyển tiếp",
+    "Thu thập, xử lý trái phép: tối đa 70 triệu đồng"
+  ],
+  "todo_ja": [
+    "同意の記録、センシティブデータの扱い、漏えい時の通知手順を点検する"
+  ],
+  "todo_vi": [
+    "Rà soát việc lưu bằng chứng đồng ý, xử lý dữ liệu nhạy cảm, quy trình thông báo khi rò rỉ"
+  ],
+  "replaces_ja": "—（新しく定めた罰則）",
+  "replaces_vi": "— (quy định xử phạt mới)",
+  "sources": [
+    "https://www.ey.com/content/dam/ey-unified-site/ey-com/vi-vn/technical/tax/documents/ey-vn-decree-330-providing-sanctions-for-personal-data-protection.pdf",
+    "https://vov.vn/chinh-tri/tu-1982026-tu-y-thu-thap-xu-ly-du-lieu-ca-nhan-bi-phat-toi-70-trieu-dong-post1326424.vov"
+  ],
+  "check_points": [
+    "7,000万ドンが個人の額か組織の額かを原文で確認（書き方を合わせる）"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": true,
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
+  "data_checked": "2026-12-24"
+}

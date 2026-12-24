@@ -1,0 +1,48 @@
+{
+  "id": "U-L-022",
+  "kind": "update",
+  "law_id": "L-022",
+  "law_no": "254/2026/NĐ-CP",
+  "issued": "2026-06-30",
+  "effective": "2026-07-01",
+  "deadline": "2026-07-01",
+  "impact": "対応必須",
+  "hub": "pit（個人所得税）",
+  "hub_slug": "pit",
+  "title_ja": "源泉徴収証明書は電子で発行、電子署名が必要に（政令254/2026）",
+  "title_vi": "Chứng từ khấu trừ thuế TNCN phát hành điện tử, cần chữ ký số (NĐ 254/2026)",
+  "lead_ja": "2026年7月1日から、個人所得税の源泉徴収証明書は電子証憑として発行し、電子署名が必要です（政令254/2026）。",
+  "lead_vi": "Từ ngày 01/7/2026, chứng từ khấu trừ thuế TNCN được phát hành dưới dạng chứng từ điện tử và cần chữ ký số (Nghị định 254/2026).",
+  "facts_ja": [
+    "源泉徴収証明書は電子証憑として発行",
+    "電子署名が必要",
+    "給与を支払う全企業が対象"
+  ],
+  "facts_vi": [
+    "Chứng từ khấu trừ thuế TNCN là chứng từ điện tử",
+    "Cần chữ ký số",
+    "Áp dụng cho mọi doanh nghiệp trả lương"
+  ],
+  "todo_ja": [
+    "源泉徴収証明書を電子で発行できるよう、事前登録と電子署名を用意する"
+  ],
+  "todo_vi": [
+    "Đăng ký trước và chuẩn bị chữ ký số để phát hành chứng từ khấu trừ điện tử"
+  ],
+  "replaces_ja": "政令123/2020（70/2025で改正）を置き換え",
+  "replaces_vi": "Thay thế Nghị định 123/2020 (sửa đổi bởi 70/2025)",
+  "sources": [
+    "https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/nghi-dinh-254-2026-nd-cp-ve-hoa-don-dien-tu-va-chung-tu-dien-tu",
+    "https://thuvienphapluat.vn/hoi-dap-phap-luat/chung-tu-khau-tru-thue-thu-nhap-ca-nhan-theo-nghi-dinh-2542026-gom-nhung-noi-dung-gi-138097303.html"
+  ],
+  "check_points": [
+    "事前登録の要否と登録先を原文で確認（書くなら足す）"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": true,
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
+  "data_checked": "2026-12-24"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "U-L-012",
+  "kind": "update",
+  "law_id": "L-012",
+  "law_no": "91/2025/QH15",
+  "issued": "2025-06-26",
+  "effective": "2026-01-01",
+  "deadline": "2026-01-01",
+  "impact": "対応必須",
+  "hub": "personal-data（従業員の個人データ）",
+  "hub_slug": "personal-data",
+  "title_ja": "個人データ保護法が施行、個人データの売買は禁止に（法91/2025）",
+  "title_vi": "Luật Bảo vệ dữ liệu cá nhân có hiệu lực: cấm mua bán dữ liệu cá nhân (Luật 91/2025)",
+  "lead_ja": "2026年1月1日から個人データ保護法（法91/2025）が施行されています。個人データの売買は禁止され、本人には閲覧・訂正・削除・同意の撤回などの権利があります。",
+  "lead_vi": "Từ ngày 01/01/2026, Luật Bảo vệ dữ liệu cá nhân (Luật 91/2025) có hiệu lực. Cấm mua bán dữ liệu cá nhân; chủ thể dữ liệu có quyền xem, sửa, xóa, rút lại sự đồng ý…",
+  "facts_ja": [
+    "個人データの売買を禁止",
+    "本人の権利（閲覧・訂正・削除・同意の撤回など）を規定",
+    "個人データを扱う全企業が対象"
+  ],
+  "facts_vi": [
+    "Cấm mua bán dữ liệu cá nhân",
+    "Quy định quyền của chủ thể (xem, sửa, xóa, rút lại sự đồng ý…)",
+    "Áp dụng cho mọi doanh nghiệp xử lý dữ liệu cá nhân"
+  ],
+  "todo_ja": [
+    "従業員・応募者のデータについて、同意の取り方・利用目的・保管方法を見直す"
+  ],
+  "todo_vi": [
+    "Rà soát cách lấy sự đồng ý, mục đích sử dụng và cách lưu trữ dữ liệu của NLĐ, ứng viên"
+  ],
+  "replaces_ja": "政令13/2023を置き換え（政令356/2025とあわせて）",
+  "replaces_vi": "Thay thế Nghị định 13/2023 (cùng với Nghị định 356/2025)",
+  "sources": [
+    "https://luatvietnam.vn/tin-van-ban-moi/da-co-luat-bao-ve-du-lieu-ca-nhan-2025-so-91-2025-qh15-186-102925-article.html",
+    "https://vcci.com.vn/tin-tuc/luat-bao-ve-du-lieu-ca-nhan-luu-y-ve-hanh-lang-phap-ly-moi-cho-doanh-nghiep"
+  ],
+  "check_points": [
+    "本人の権利の一覧を原文で確認"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": false,
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
+  "data_checked": "2026-12-24"
+}

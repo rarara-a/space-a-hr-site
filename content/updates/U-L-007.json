@@ -1,0 +1,49 @@
+{
+  "id": "U-L-007",
+  "kind": "update",
+  "law_id": "L-007",
+  "law_no": "158/2025/NĐ-CP",
+  "issued": "2025-06-25",
+  "effective": "2025-07-01",
+  "deadline": "2025-07-01",
+  "impact": "要確認",
+  "hub": "social-insurance（社会保険・失業保険）",
+  "hub_slug": "social-insurance",
+  "title_ja": "強制社会保険の細則、試用期間は加入対象外などを明確化（政令158/2025）",
+  "title_vi": "Hướng dẫn BHXH bắt buộc: làm rõ thời gian thử việc không thuộc diện tham gia (NĐ 158/2025)",
+  "lead_ja": "2025年7月1日から、社会保険法2024の細則（政令158/2025）が施行されています。試用期間は加入対象外であることなどが明確になり、保険料の一時停止（最長12か月）の条件も決まりました。",
+  "lead_vi": "Từ ngày 01/7/2025, Nghị định 158/2025 hướng dẫn Luật BHXH 2024 có hiệu lực. Làm rõ thời gian thử việc không thuộc diện tham gia, đồng thời quy định điều kiện tạm dừng đóng (tối đa 12 tháng).",
+  "facts_ja": [
+    "試用期間は加入対象外などを明確化",
+    "保険料の一時停止（最長12か月）の条件を規定",
+    "社会保険法2024（法41/2024）の細則"
+  ],
+  "facts_vi": [
+    "Làm rõ thời gian thử việc không thuộc diện tham gia",
+    "Quy định điều kiện tạm dừng đóng (tối đa 12 tháng)",
+    "Hướng dẫn Luật BHXH 2024 (Luật 41/2024)"
+  ],
+  "todo_ja": [
+    "保険料の算定基礎（給与・手当・その他の支給）と、加入対象外のケースを確認する"
+  ],
+  "todo_vi": [
+    "Kiểm tra căn cứ tính đóng (lương, phụ cấp, khoản bổ sung khác) và các trường hợp không thuộc diện tham gia"
+  ],
+  "replaces_ja": "社会保険法2024の細則",
+  "replaces_vi": "Hướng dẫn Luật BHXH 2024",
+  "sources": [
+    "https://www.vcci.com.vn/tin-tuc/nghi-dinh-158-2025-nd-cp-quy-dinh-moi-ve-bao-hiem-xa-hoi-bat-buoc",
+    "https://www.crowe.com/vn/vi-vn/news/some-key-highlights-of-decree-1582025nd-cp-on-social-insurance-policies"
+  ],
+  "check_points": [
+    "一時停止の「最長12か月」の条件を原文で確認",
+    "試用期間の扱いを原文の条文番号つきで確認"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": false,
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
+  "data_checked": "2026-12-24"
+}

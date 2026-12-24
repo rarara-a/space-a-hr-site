@@ -1,0 +1,51 @@
+{
+  "id": "U-L-021",
+  "kind": "update",
+  "law_id": "L-021",
+  "law_no": "57/2026/QH16",
+  "issued": "2026-11-21",
+  "effective": "2027-03-01",
+  "deadline": "2027-03-01",
+  "impact": "要確認",
+  "hub": "safety（労働安全衛生）",
+  "hub_slug": "safety",
+  "title_ja": "労働安全衛生法の改正、2027年3月1日から研修と事故の通報が変わります（法57/2026）",
+  "title_vi": "Luật ATVSLĐ sửa đổi: thay đổi về huấn luyện và báo cáo tai nạn từ 01/3/2027 (Luật 57/2026)",
+  "lead_ja": "2027年3月1日から、労働安全衛生法の改正（法57/2026）が施行されます。会社は安全衛生研修を自社で行うか研修機関に頼めるようになり、研修の質に責任を持ちます。2人以上が死亡・重傷になった事故は、省の専門機関へすぐに知らせます。",
+  "lead_vi": "Từ ngày 01/3/2027, Luật sửa đổi Luật An toàn, vệ sinh lao động (Luật 57/2026) có hiệu lực. Doanh nghiệp có thể tự huấn luyện hoặc thuê tổ chức huấn luyện và chịu trách nhiệm về chất lượng. Tai nạn làm chết hoặc bị thương nặng từ 2 người phải báo ngay cho cơ quan chuyên môn cấp tỉnh.",
+  "facts_ja": [
+    "安全衛生研修は自社で行うか研修機関に委託でき、研修の質に会社が責任を持つ",
+    "2人以上の死亡・重傷の事故は省の専門機関へすぐ通報、死亡事故は社の公安にも通報",
+    "事故調査の責任を会社・省・中央の3段階で規定"
+  ],
+  "facts_vi": [
+    "DN có thể tự huấn luyện ATVSLĐ hoặc thuê tổ chức huấn luyện, chịu trách nhiệm về chất lượng",
+    "Tai nạn làm chết, bị thương nặng từ 2 người: báo ngay cho cơ quan chuyên môn cấp tỉnh; tai nạn chết người báo thêm công an cấp xã",
+    "Trách nhiệm điều tra tai nạn theo 3 cấp: doanh nghiệp, tỉnh, trung ương"
+  ],
+  "todo_ja": [
+    "安全衛生研修の実施と記録を見直す",
+    "労働災害の通報先と手順を決めておく"
+  ],
+  "todo_vi": [
+    "Rà soát việc tổ chức và lưu hồ sơ huấn luyện ATVSLĐ",
+    "Xác định nơi báo và quy trình báo tai nạn lao động"
+  ],
+  "replaces_ja": "労働安全衛生法2015（84/2015/QH13）を改正",
+  "replaces_vi": "Sửa đổi Luật ATVSLĐ 2015 (84/2015/QH13)",
+  "sources": [
+    "https://luatvietnam.vn/legal-updates/law-amending-the-law-on-occupational-safety-and-health-2026-issued-892-116677-article.html",
+    "https://tcnnld.vn/news/detail/74140/100-dai-bieu-Quoc-hoi-co-mat-bieu-quyet-tan-thanh-thong-qua-Luat-sua-doi-bo-sung-mot-so-dieu-cua-Luat-An-toan-ve-sinh-lao-dong.html"
+  ],
+  "check_points": [
+    "公布日（2026-11-21）は可決日の可能性があるので原文で確認",
+    "「社の公安」への通報の対象を原文で確認"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": false,
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
+  "data_checked": "2026-12-24"
+}

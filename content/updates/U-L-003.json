@@ -1,0 +1,49 @@
+{
+  "id": "U-L-003",
+  "kind": "update",
+  "law_id": "L-003",
+  "law_no": "74/2025/QH15",
+  "issued": "2025-06-16",
+  "effective": "2026-01-01",
+  "deadline": "2026-01-01",
+  "impact": "要確認",
+  "hub": "social-insurance（社会保険・失業保険）",
+  "hub_slug": "social-insurance",
+  "title_ja": "雇用法2025が施行、失業保険の労働者負担は最大1%に（法74/2025）",
+  "title_vi": "Luật Việc làm 2025 có hiệu lực: NLĐ đóng BHTN tối đa 1% (Luật 74/2025)",
+  "lead_ja": "2026年1月1日から雇用法2025（法74/2025）が施行され、失業保険の制度が見直されました。労働者の保険料は月給の最大1%です。",
+  "lead_vi": "Từ ngày 01/01/2026, Luật Việc làm 2025 (Luật 74/2025) có hiệu lực, chế độ bảo hiểm thất nghiệp được điều chỉnh. Người lao động đóng tối đa 1% tiền lương tháng.",
+  "facts_ja": [
+    "失業保険の制度を見直し",
+    "労働者の保険料は月給の最大1%",
+    "全企業が対象"
+  ],
+  "facts_vi": [
+    "Điều chỉnh chế độ bảo hiểm thất nghiệp",
+    "Người lao động đóng tối đa 1% tiền lương tháng",
+    "Áp dụng cho mọi doanh nghiệp"
+  ],
+  "todo_ja": [
+    "失業保険の加入対象と保険料率を給与システムで確認する"
+  ],
+  "todo_vi": [
+    "Kiểm tra đối tượng tham gia và tỷ lệ đóng BHTN trên hệ thống tính lương"
+  ],
+  "replaces_ja": "雇用法2013を置き換え",
+  "replaces_vi": "Thay thế Luật Việc làm 2013",
+  "sources": [
+    "https://thuvienphapluat.vn/van-ban/lao-dong-tien-luong/luat-viec-lam-2025-so-74-2025-qh15-530912.aspx",
+    "https://luatvietnam.vn/tin-van-ban-moi/da-co-luat-viec-lam-2025-so-74-2025-qh15-186-102931-article.html"
+  ],
+  "check_points": [
+    "「最大1%」の書き方（上限であること）を原文で確認",
+    "会社側の保険料率は法令データにないため、本文に書いていないことを確認"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": false,
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
+  "data_checked": "2026-12-24"
+}

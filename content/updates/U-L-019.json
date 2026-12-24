@@ -1,0 +1,49 @@
+{
+  "id": "U-L-019",
+  "kind": "update",
+  "law_id": "L-019",
+  "law_no": "51/2024/QH15",
+  "issued": "2024-11-27",
+  "effective": "2025-07-01",
+  "deadline": "2025-07-01",
+  "impact": "要確認",
+  "hub": "social-insurance（社会保険・失業保険）",
+  "hub_slug": "social-insurance",
+  "title_ja": "健康保険法の改正が施行、加入対象と保険料の負担を見直し（法51/2024）",
+  "title_vi": "Luật BHYT sửa đổi có hiệu lực: điều chỉnh đối tượng và mức đóng (Luật 51/2024)",
+  "lead_ja": "2025年7月1日から健康保険法の改正（法51/2024）が施行され、加入対象と保険料の負担が見直されました。一部の条文は2025年1月1日から施行されています。",
+  "lead_vi": "Từ ngày 01/7/2025, Luật sửa đổi Luật Bảo hiểm y tế (Luật 51/2024) có hiệu lực, điều chỉnh đối tượng tham gia và trách nhiệm đóng. Một số điều có hiệu lực từ ngày 01/01/2025.",
+  "facts_ja": [
+    "加入対象と保険料の負担を見直し",
+    "一部の条文は2025年1月1日から施行",
+    "全企業が対象"
+  ],
+  "facts_vi": [
+    "Điều chỉnh đối tượng tham gia và trách nhiệm đóng",
+    "Một số điều có hiệu lực từ 01/01/2025",
+    "Áp dụng cho mọi doanh nghiệp"
+  ],
+  "todo_ja": [
+    "健康保険の加入対象と保険料の負担を確認する"
+  ],
+  "todo_vi": [
+    "Kiểm tra đối tượng tham gia BHYT và trách nhiệm đóng"
+  ],
+  "replaces_ja": "健康保険法25/2008を改正",
+  "replaces_vi": "Sửa đổi Luật BHYT 25/2008",
+  "sources": [
+    "https://thuvienphapluat.vn/van-ban/Bao-hiem/Luat-Bao-hiem-y-te-sua-doi-2024-505750.aspx",
+    "https://vbpl.vn/TW/Lists/vbpq/Attachments/172923/51_2024_QH15_505750.doc"
+  ],
+  "check_points": [
+    "どの条文が2025年1月1日施行かを原文で確認",
+    "出典2は保健省の一覧ページなので、法51/2024の個別ページに差し替える"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": false,
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
+  "data_checked": "2026-12-24"
+}

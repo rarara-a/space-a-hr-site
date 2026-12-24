@@ -1,0 +1,49 @@
+{
+  "id": "U-L-013",
+  "kind": "update",
+  "law_id": "L-013",
+  "law_no": "356/2025/NĐ-CP",
+  "issued": "2025-12-31",
+  "effective": "2026-01-01",
+  "deadline": "2026-01-01",
+  "impact": "対応必須",
+  "hub": "personal-data（従業員の個人データ）",
+  "hub_slug": "personal-data",
+  "title_ja": "個人データ保護法の細則、データ保護の担当（DPO）の要件が決まりました（政令356/2025）",
+  "title_vi": "Hướng dẫn Luật BVDLCN: quy định điều kiện người phụ trách bảo vệ dữ liệu (NĐ 356/2025)",
+  "lead_ja": "2026年1月1日から、個人データ保護法の細則（政令356/2025）が施行されています。同意は録音・メール・サイト上などの形でも取れるようになり、データ保護の担当（DPO）の要件が決まりました。",
+  "lead_vi": "Từ ngày 01/01/2026, Nghị định 356/2025 hướng dẫn Luật Bảo vệ dữ liệu cá nhân có hiệu lực. Sự đồng ý có thể lấy bằng ghi âm, email, trên website…; quy định điều kiện đối với người phụ trách bảo vệ dữ liệu (DPO).",
+  "facts_ja": [
+    "同意の形式を拡大（録音・メール・サイト上など）",
+    "DPOの要件（2年以上の経験など）を規定",
+    "中小企業・スタートアップ以外はDPOが必要（中小企業は2031年1月まで猶予）"
+  ],
+  "facts_vi": [
+    "Mở rộng hình thức đồng ý (ghi âm, email, trên website…)",
+    "Quy định điều kiện DPO (từ 2 năm kinh nghiệm…)",
+    "Trừ DNNVV, startup, doanh nghiệp phải có DPO (DNNVV được lùi đến 01/2031)"
+  ],
+  "todo_ja": [
+    "データ保護の担当（DPO）を社内で任命するか、外部に委託するかを決める"
+  ],
+  "todo_vi": [
+    "Quyết định chỉ định DPO trong công ty hay thuê bên ngoài"
+  ],
+  "replaces_ja": "政令13/2023を置き換え",
+  "replaces_vi": "Thay thế Nghị định 13/2023",
+  "sources": [
+    "https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/nghi-dinh-so-356-2025-nd-cp-quy-dinh-chi-tiet-mot-so-dieu-va-bien-phap-thi-hanh-luat-bao-ve-du-lieu-ca-nhan",
+    "https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Nghi-dinh-356-2025-ND-CP-huong-dan-Luat-Bao-ve-du-lieu-ca-nhan-687428.aspx"
+  ],
+  "check_points": [
+    "中小企業の猶予（2031年1月まで）はテーマのページの記載から。原文の条文で確認する",
+    "DPOの要件「2年以上の経験など」の中身を原文で確認"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": false,
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
+  "data_checked": "2026-12-24"
+}

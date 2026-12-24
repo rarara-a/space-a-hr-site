@@ -317,3 +317,19 @@ button.btn{border:0;cursor:pointer;font-family:inherit}button.btn.btn-ghost{bord
 
 /* サイト名（ロゴは一旦なし。2026-12-24） */
 .logo .words b{letter-spacing:.02em;font-family:"Be Vietnam Pro",sans-serif;font-size:21px;color:#1E3F3A}
+
+/* ===== 新法令速報 ===== */
+.b-upd{background:#E8F0FB;color:#2F5EA8}
+.b-soon{background:#FDECE6;color:#B3402A}
+.upd-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.upd-card{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1.5px solid #E3ECEA;border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.upd-card:hover{border-color:#279F9F;transform:translateY(-2px)}
+.upd-card .ticon{flex:none;border-radius:16px}
+.upd-card .bd{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.upd-card .t{font-weight:700;font-size:15.5px;line-height:1.5}
+.upd-card .m{font-size:12.5px;color:var(--mute);margin-top:6px}
+.cnt-n{display:inline-block;margin-left:8px;font-size:13px;background:#E4F4F1;color:#1E6B5E;border-radius:999px;padding:1px 10px;vertical-align:middle}
+.upd-key{width:100%;margin:6px 0 18px}
+.upd-key th{width:30%;text-align:left;background:#F6FAF9}
+.post.upd .facts li{margin:6px 0}
+@media(max-width:760px){.upd-list{grid-template-columns:1fr}}

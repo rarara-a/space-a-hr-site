@@ -1,0 +1,50 @@
+{
+  "id": "U-L-010",
+  "kind": "update",
+  "law_id": "L-010",
+  "law_no": "50/2024/QH15",
+  "issued": "2024-11-27",
+  "effective": "2025-07-01",
+  "deadline": "2025-07-01",
+  "impact": "要確認",
+  "hub": "trade-union（労働組合・組合費）",
+  "hub_slug": "trade-union",
+  "title_ja": "労働組合法2024が施行、外国人も組合に加入できるように（法50/2024）",
+  "title_vi": "Luật Công đoàn 2024 có hiệu lực: NLĐ nước ngoài được gia nhập công đoàn (Luật 50/2024)",
+  "lead_ja": "2025年7月1日から労働組合法2024（法50/2024）が施行されています。12か月以上の契約の外国人も組合に加入できるようになり、組合費の免除・減額・一時停止も決まりました。",
+  "lead_vi": "Từ ngày 01/7/2025, Luật Công đoàn 2024 (Luật 50/2024) có hiệu lực. Người nước ngoài có hợp đồng từ 12 tháng được gia nhập công đoàn; quy định miễn, giảm, tạm dừng đóng kinh phí.",
+  "facts_ja": [
+    "12か月以上の契約の外国人も加入できる",
+    "組合費の免除・減額・一時停止を規定",
+    "組合費は社会保険の算定給与総額の2%"
+  ],
+  "facts_vi": [
+    "Người nước ngoài có HĐ từ 12 tháng được gia nhập",
+    "Quy định miễn, giảm, tạm dừng đóng kinh phí công đoàn",
+    "Kinh phí công đoàn là 2% quỹ lương đóng BHXH"
+  ],
+  "todo_ja": [
+    "組合費（社会保険の算定給与総額の2%）の納付を続ける",
+    "外国人の従業員も加入できることを周知する"
+  ],
+  "todo_vi": [
+    "Tiếp tục đóng kinh phí công đoàn (2% quỹ lương đóng BHXH)",
+    "Thông báo cho NLĐ nước ngoài biết họ được gia nhập công đoàn"
+  ],
+  "replaces_ja": "労働組合法2012を置き換え",
+  "replaces_vi": "Thay thế Luật Công đoàn 2012",
+  "sources": [
+    "https://thuvienphapluat.vn/van-ban/Doanh-nghiep/Luat-Cong-doan-445264.aspx",
+    "https://ketoanthienung.net/luat-cong-doan-so-50-2024-qh15.htm"
+  ],
+  "check_points": [
+    "外国人の加入の条件（12か月以上の契約）を原文で確認"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": false,
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
+  "data_checked": "2026-12-24"
+}

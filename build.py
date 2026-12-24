@@ -48,6 +48,9 @@ TOOL_TITLES = {  # 手で作ったツールページの <title>（日, 越）
 }
 
 
+TODAY = __import__('datetime').date.today().isoformat()
+
+
 def A():
     """言語のルートから、共通ファイル（/assets/）までの差。日本語版は1つ深い"""
     return "../" if LANG == "ja" else ""
@@ -109,7 +112,7 @@ def page(title_ja, title_vi, body, path, desc_ja="", desc_vi=""):
              ("入力した内容はブラウザの中だけで処理", "Dữ liệu nhập chỉ xử lý trong trình duyệt")]
     titems = "".join(f'<span>{ic("check", 15, "#9FD3D3", 2.4)}{t(a, b)}</span>' for a, b in trust)
     nav = [("topics/index.html", "法令を調べる", "Tra cứu pháp luật"),
-           ("index.html#new", "最新の法令", "Pháp luật mới"),
+           ("updates/index.html", "最新の法令", "Pháp luật mới"),
            ("tools/reports/index.html", "HRカレンダー", "Lịch HR"),
            ("index.html#tools", "ツール・書式", "Công cụ · Biểu mẫu"),
            ("index.html#learn", "学ぶ・つながる", "Học · Kết nối")]
@@ -327,8 +330,9 @@ def index_page(items, topics=None):
 </div></section>
 
 <section class="pad" id="new"><div class="wrap">
-<div class="sec-head"><div>{t("今週、確認しておきたいこと", "Những điều cần nắm tuần này", "h2")}</div><a href="articles/index.html" style="font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;gap:6px;align-items:center">{t("すべての解説", "Tất cả bài viết")}{ic("arrow", 16, "#336666", 2.2)}</a></div>
-<div class="posts">{posts}</div>
+<div class="sec-head"><div>{t("最新の法令", "Pháp luật mới", "h2")}{t("これから施行されるものから順に。担当者が原文と照らして確認しています。", "Ưu tiên văn bản sắp có hiệu lực. Đã được người phụ trách đối chiếu văn bản gốc.", "p", ' class="sec-sub"')}</div><a href="updates/index.html" style="font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;gap:6px;align-items:center">{t("すべての速報", "Tất cả tin nhanh")}{ic("arrow", 16, "#336666", 2.2)}</a></div>
+<div class="upd-list">{"".join(update_card(d) for d in sorted([u for u in UPDATES if u.get("effective", "") > TODAY], key=lambda u: u["effective"])[:3] + [u for u in UPDATES if u.get("effective", "") <= TODAY][:3])}</div>
+{('<div class="sec-head" style="margin-top:30px"><div>' + t("図解つきの解説", "Bài giải thích có hình minh họa", "h3") + '</div></div><div class="posts">' + posts + '</div>') if items else ""}
 </div></section>
 
 <section style="padding:8px 0 56px" id="tools"><div class="wrap two">
@@ -408,6 +412,7 @@ HUBS = [
     ("penalties", "罰則（労働・社会保険）", "Xử phạt (lao động · BHXH)", 2, "safety", "違反するとどうなるか知りたい", "Muốn biết vi phạm sẽ bị xử lý thế nào"),
 ]
 HUB = {h[0]: h for h in HUBS}
+UPDATES = []
 
 
 def topic_icon(slug, up="", size=64):
@@ -511,6 +516,7 @@ def topic_page(d, items, all_topics=()):
 <div><h3>{t("根拠の文書", "Văn bản căn cứ")}</h3><ul>{laws}</ul></div>
 </div>
 {(f'<h2>{t("同じグループのテーマ", "Chủ đề cùng nhóm")}</h2><div class="tiles minis">{sib_html}</div>') if sib_html else ""}
+{(f'<h2>{t("このテーマの最新の法令", "Văn bản mới của chủ đề")}</h2><div class="upd-list">' + "".join(update_card(u, "../") for u in UPDATES if u.get("hub_slug") == d["id"]) + '</div>') if any(u.get("hub_slug") == d["id"] for u in UPDATES) else ""}
 <p class="back"><a href="index.html">{t("← テーマの一覧に戻る", "← Quay lại danh sách chủ đề")}</a></p>
 <details class="src-box"><summary>{t("出典を見る", "Xem nguồn")}<span class="cnt">{len(d.get("sources", []))}</span></summary><ul class="srcs">{srcs}</ul></details>
 <p class="note">{t("このページは公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は、利用する会社にあります。個別の判断は専門家にご確認ください。", "Trang này là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng hỏi chuyên gia cho từng trường hợp cụ thể.")}<br>
@@ -682,6 +688,108 @@ def sitemap(paths):
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
             + "\n".join(rows) + "\n</urlset>\n")
+
+
+# ---------- 新法令速報（/updates/） ----------
+# 法令DBの「確定」データから作り、人が承認したもの（approved: true）だけを載せる。図解・SNSは作らない。
+UPD = ROOT / "content" / "updates"
+
+
+CLS_T = ' class="t"'
+CLS_SUB = ' class="sub"'
+
+
+def load_updates():
+    out = []
+    for f in sorted(UPD.glob("*.json")) if UPD.exists() else []:
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if d.get("approved") is True or INCLUDE_DRAFTS:
+            out.append(d)
+    return sorted(out, key=lambda d: d.get("effective", ""), reverse=True)
+
+
+def dfmt(s):
+    """2027-01-01 → 日本語 2027/1/1、ベトナム語 01/01/2027"""
+    if not s or len(s) != 10 or s[4] != "-":
+        return s or "—"
+    y, m, d = s.split("-")
+    return f"{y}/{int(m)}/{int(d)}" if LANG == "ja" else f"{d}/{m}/{y}"
+
+
+def upd_badges(d):
+    out = f'<span class="badge b-upd">{t("新法令速報", "Tin nhanh luật mới")}</span>'
+    imp = {"対応必須": ("対応必須", "Bắt buộc thực hiện", "warn"), "要確認": ("要確認", "Cần kiểm tra", "mute"), "参考": ("参考", "Tham khảo", "mute")}.get(d.get("impact"), ("要確認", "Cần kiểm tra", "mute"))
+    out += badge(*imp)
+    if d.get("effective", "") > TODAY:
+        out += f'<span class="badge b-soon">{t("これから施行", "Sắp có hiệu lực")}</span>'
+    if d.get("approved") is not True:
+        out += badge("下書き（確認中）", "Bản nháp (đang kiểm tra)", "warn")
+    return out
+
+
+def update_card(d, up=""):
+    slug = d.get("hub_slug", "")
+    return (f'<a class="upd-card" href="{up}updates/{E(d["id"])}.html">'
+            f'<img class="ticon" src="{up}{A()}assets/icons/topic-{slug}.svg" width="52" height="52" alt="">'
+            f'<div class="b"><div class="bd">{upd_badges(d)}</div>{t(d["title_ja"], d["title_vi"], "div", CLS_T)}'
+            f'<div class="m">{t("施行 ", "Hiệu lực ")}{dfmt(d.get("effective"))}　{E(d.get("law_no", ""))}</div></div></a>')
+
+
+def update_page(d, topics):
+    slug = d.get("hub_slug", "")
+    hub = topics.get(slug)
+    fj, fv = as_list(d.get("facts_ja")), as_list(d.get("facts_vi"))
+    tj, tv = as_list(d.get("todo_ja")), as_list(d.get("todo_vi"))
+    facts = "".join(t(a, fv[i] if i < len(fv) else a, "li") for i, a in enumerate(fj))
+    todos = "".join(t(a, tv[i] if i < len(tv) else a, "li") for i, a in enumerate(tj))
+    srcs = "".join(f'<li><a href="{E(u)}" rel="noopener">{E(u)}</a></li>' for u in as_list(d.get("sources")))
+    hub_html = ""
+    if hub:
+        hub_html = (f'<h2>{t("このテーマのいまのルール", "Quy định hiện hành của chủ đề")}</h2>'
+                    f'<a class="tile g-{HUB.get(slug, (0,) * 5)[4]}" href="../topics/{slug}.html">{topic_icon(slug, "../", 56)}'
+                    f'<span class="tx">{t(hub["title_ja"], hub["title_vi"], "b")}{t("いまの結論・会社がやること・改正の履歴", "Kết luận hiện tại · việc cần làm · lịch sử sửa đổi", "small")}</span><span class="go">›</span></a>')
+    body = f"""<div class="page-head"><div class="wrap">
+<div class="crumbs"><a href="../index.html">{t("トップ", "Trang chủ")}</a> › <a href="index.html">{t("最新の法令", "Pháp luật mới")}</a></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">{upd_badges(d)}</div>
+{t(d["title_ja"], d["title_vi"], "h1")}
+</div></div>
+<div class="wrap"><article class="post upd">
+<table class="upd-key"><tbody>
+<tr><th>{t("文書番号", "Số hiệu")}</th><td>{E(d.get("law_no", ""))}</td></tr>
+<tr><th>{t("公布日", "Ngày ban hành")}</th><td>{dfmt(d.get("issued"))}</td></tr>
+<tr><th>{t("施行日", "Ngày hiệu lực")}</th><td><b>{dfmt(d.get("effective"))}</b></td></tr>
+<tr><th>{t("置き換え・関係", "Thay thế / liên quan")}</th><td>{t(d.get("replaces_ja", "—"), d.get("replaces_vi", "—"))}</td></tr>
+</tbody></table>
+{t(d["lead_ja"], d["lead_vi"], "p", ' class="lead"')}
+<h2>{t("変更の要点", "Điểm thay đổi")}</h2>
+<ul class="facts">{facts}</ul>
+<h2>{t("会社がやること", "Doanh nghiệp cần làm")}</h2>
+<ul class="todo">{todos}</ul>
+{hub_html}
+<details class="src-box"><summary>{t("出典を見る", "Xem nguồn")}<span class="cnt">{len(as_list(d.get("sources")))}</span></summary><ul class="srcs">{srcs}</ul></details>
+<p class="note">{t(d.get("disclaimer_ja", ""), d.get("disclaimer_vi", ""))}<br>
+{t("データの確認日 ", "Ngày kiểm tra dữ liệu ")}{dfmt(d.get("data_checked"))} ／ {t("担当者の確認 ", "Người phụ trách kiểm tra ")}{dfmt(d.get("reviewed_at"))}</p>
+</article></div>"""
+    return page(d["title_ja"], d["title_vi"], body, f'updates/{d["id"]}.html', d["lead_ja"], d["lead_vi"])
+
+
+def updates_index_page(ups):
+    soon = [d for d in ups if d.get("effective", "") > TODAY]
+    done = [d for d in ups if d.get("effective", "") <= TODAY]
+    soon.sort(key=lambda d: d.get("effective", ""))
+    sec = lambda ja, vi, lst: (f'<h2>{t(ja, vi)}<span class="cnt-n">{len(lst)}</span></h2><div class="upd-list">' + "".join(update_card(d, "../") for d in lst) + '</div>') if lst else ""
+    body = (f'<div class="page-head"><div class="wrap"><div class="ph-row"><div><div class="kicker">UPDATES</div>{t("最新の法令（新法令速報）", "Pháp luật mới (tin nhanh)", "h1")}'
+            f'{t("2025年7月1日以降に施行された、またはこれから施行される、会社の人事に関係する法令です。担当者が原文と照らして確認したものだけを載せています。", "Các văn bản liên quan đến nhân sự doanh nghiệp có hiệu lực từ 01/7/2025 hoặc sắp có hiệu lực. Chỉ đăng những văn bản đã được người phụ trách đối chiếu với văn bản gốc.", "p", CLS_SUB)}</div>'
+            f'<img class="ph-ill" src="../{A()}assets/illust/hub-now.svg" alt=""></div></div></div>'
+            f'<section class="pad"><div class="wrap">'
+            + sec("これから施行される法令", "Sắp có hiệu lực", soon)
+            + sec("施行済みの法令（新しい順）", "Đã có hiệu lực (mới nhất trước)", done)
+            + f'<p class="back"><a href="../articles/index.html">{t("図解つきの解説はこちら →", "Bài giải thích có hình minh họa →")}</a></p>'
+            f'<p class="note">{t("公開されている法令をもとにした一般的な案内で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。", "Hướng dẫn chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng.")}<br>{t("最終更新 " + UPDATED, "Cập nhật " + UPDATED)}</p>'
+            f'</div></section>')
+    return page("最新の法令（新法令速報）", "Pháp luật mới (tin nhanh)", body, "updates/index.html",
+                "ベトナムの人事に関係する新しい法令の速報。施行日・変更の要点・会社がやることを日越でまとめています。",
+                "Tin nhanh văn bản pháp luật mới liên quan đến nhân sự tại Việt Nam: ngày hiệu lực, điểm thay đổi, việc doanh nghiệp cần làm.")
 
 
 # ---------- 自社チェック（ヒアリングシート）と結果 ----------
@@ -866,13 +974,18 @@ def main():
     global LANG
     items = load_articles()
     topics = load_topics()
+    global UPDATES
+    UPDATES = load_updates()
     pages = {"index.html": lambda: index_page(items, topics),
              "topics/index.html": lambda: topics_index_page(topics),
              "articles/index.html": lambda: list_page(items),
              "legal/index.html": legal_page,
              "tools/minwage/index.html": minwage_page,
              "tools/check/index.html": check_page,
-             "tools/check/result.html": lambda: check_result_page(topics)}
+             "tools/check/result.html": lambda: check_result_page(topics),
+             "updates/index.html": lambda: updates_index_page(UPDATES)}
+    for d in UPDATES:
+        pages[f'updates/{d["id"]}.html'] = (lambda d=d: update_page(d, topics))
     for d in items:
         pages[f'articles/{d["id"]}.html'] = (lambda d=d: article_page(d))
     for d in topics.values():
@@ -880,7 +993,7 @@ def main():
     # 前回の日本語版を消してから作り直す（消した記事が残らないように）
     if (SITE / "ja").exists():
         shutil.rmtree(SITE / "ja")
-    for sub in ("articles", "topics"):
+    for sub in ("articles", "topics", "updates"):
         for f in (SITE / sub).glob("*.html"):
             f.unlink()
     for LANG in LANGS:

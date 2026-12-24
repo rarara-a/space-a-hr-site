@@ -1,0 +1,49 @@
+{
+  "id": "U-L-033",
+  "kind": "update",
+  "law_id": "L-033",
+  "law_no": "28/2026/QH16",
+  "issued": "—",
+  "effective": "2026-11-24",
+  "deadline": "2026-11-24",
+  "impact": "参考",
+  "hub": "leave（休日・休暇）",
+  "hub_slug": "leave",
+  "title_ja": "2026年は11月24日（ベトナム文化の日）も有給の休日に（決議28/2026）",
+  "title_vi": "Năm 2026, ngày 24/11 (Ngày Văn hóa Việt Nam) là ngày nghỉ hưởng lương (Nghị quyết 28/2026)",
+  "lead_ja": "決議28/2026で、ベトナム文化の日（11月24日）が2026年から有給の休日になりました。2026年の祝日・テトは年12日です。2027年3月からは法律（法52/2026）に引き継がれます。",
+  "lead_vi": "Theo Nghị quyết 28/2026, Ngày Văn hóa Việt Nam (24/11) là ngày nghỉ hưởng lương từ năm 2026. Năm 2026 nghỉ lễ, Tết là 12 ngày. Từ 3/2027 được đưa vào luật (Luật 52/2026).",
+  "facts_ja": [
+    "11月24日を2026年から有給の休日にした",
+    "2026年の祝日・テトは12日",
+    "2027年3月1日からは法52/2026に引き継ぐ"
+  ],
+  "facts_vi": [
+    "Ngày 24/11 là ngày nghỉ hưởng lương từ năm 2026",
+    "Năm 2026 nghỉ lễ, Tết 12 ngày",
+    "Từ 01/3/2027 được đưa vào Luật 52/2026"
+  ],
+  "todo_ja": [
+    "2026年は11月24日も有給の休日として扱う（働いた場合の賃金を確認する）"
+  ],
+  "todo_vi": [
+    "Năm 2026 coi ngày 24/11 là ngày nghỉ hưởng lương (kiểm tra cách trả lương nếu làm việc)"
+  ],
+  "replaces_ja": "2027年3月1日から法52/2026に引き継ぐ",
+  "replaces_vi": "Từ 01/3/2027 chuyển vào Luật 52/2026",
+  "sources": [
+    "https://special.nhandan.vn/mot-so-chinh-sach-an-sinh-xa-hoi/index.html",
+    "https://luatminhkhue.vn/nghi-le-tet-bao-nhieu-ngay-quy-dinh-ve-tien-thuong-tet.aspx"
+  ],
+  "check_points": [
+    "決議の公布日が法令データにないので原文で確認して足す",
+    "すでに過ぎた日の話なので、公開するか（参考として残すか）を判断する"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": false,
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
+  "data_checked": "2026-12-24"
+}

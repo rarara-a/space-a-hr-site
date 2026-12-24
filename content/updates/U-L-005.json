@@ -1,0 +1,49 @@
+{
+  "id": "U-L-005",
+  "kind": "update",
+  "law_id": "L-005",
+  "law_no": "219/2025/NĐ-CP",
+  "issued": "2025-08-07",
+  "effective": "2025-08-07",
+  "deadline": "2025-08-07",
+  "impact": "対応必須",
+  "hub": "foreign-workers（外国人の雇用）",
+  "hub_slug": "foreign-workers",
+  "title_ja": "外国人の労働許可の手続きが変わりました（政令219/2025）",
+  "title_vi": "Thay đổi thủ tục giấy phép lao động cho người nước ngoài (Nghị định 219/2025)",
+  "lead_ja": "2025年8月7日から、外国人の就労は政令219/2025で決まっています。需要説明の手続きは労働許可の申請に統合され、審査は10営業日です。",
+  "lead_vi": "Từ ngày 07/8/2025, việc làm của người nước ngoài được quy định tại Nghị định 219/2025. Thủ tục giải trình nhu cầu được gộp vào hồ sơ cấp giấy phép lao động, thời gian xét là 10 ngày làm việc.",
+  "facts_ja": [
+    "需要説明の手続きを労働許可の申請に統合（審査10営業日）",
+    "専門家の要件を緩和",
+    "勤務地変更の届出が不要に"
+  ],
+  "facts_vi": [
+    "Gộp thủ tục giải trình nhu cầu vào hồ sơ cấp giấy phép (xét trong 10 ngày làm việc)",
+    "Nới lỏng điều kiện đối với chuyên gia",
+    "Không cần thông báo khi thay đổi nơi làm việc"
+  ],
+  "todo_ja": [
+    "労働許可の申請・延長の手順を新しいルールに合わせ、社内の手続きマニュアルを更新する"
+  ],
+  "todo_vi": [
+    "Cập nhật quy trình nội bộ về xin cấp, gia hạn giấy phép lao động theo quy định mới"
+  ],
+  "replaces_ja": "政令152/2020・70/2023を置き換え",
+  "replaces_vi": "Thay thế Nghị định 152/2020 và 70/2023",
+  "sources": [
+    "https://kpmg.com/vn/vi/home/phan-tich-chuyen-sau/2025/08/decree-219-regulating-foreign-workers-working-in-vietnam.html",
+    "https://www.allenandgledhill.com/publication/articles/31261/reforms-regulations-on-employing-foreigners"
+  ],
+  "check_points": [
+    "「10営業日」と「勤務地変更の届出が不要」の条件を原文で確認",
+    "専門家の要件の具体的な中身は法令データにないため、本文に書いていないことを確認"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": true,
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
+  "data_checked": "2026-12-24"
+}

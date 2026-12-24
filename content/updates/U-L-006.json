@@ -1,0 +1,49 @@
+{
+  "id": "U-L-006",
+  "kind": "update",
+  "law_id": "L-006",
+  "law_no": "41/2024/QH15",
+  "issued": "2024-06-29",
+  "effective": "2025-07-01",
+  "deadline": "2025-07-01",
+  "impact": "要確認",
+  "hub": "social-insurance（社会保険・失業保険）",
+  "hub_slug": "social-insurance",
+  "title_ja": "社会保険法2024が施行、加入対象と給付のルールを全面改正（法41/2024）",
+  "title_vi": "Luật BHXH 2024 có hiệu lực: sửa toàn diện đối tượng và chế độ (Luật 41/2024)",
+  "lead_ja": "2025年7月1日から社会保険法2024（法41/2024）が施行され、強制社会保険の対象と給付のルールが全面的に改正されました。",
+  "lead_vi": "Từ ngày 01/7/2025, Luật Bảo hiểm xã hội 2024 (Luật 41/2024) có hiệu lực, sửa đổi toàn diện đối tượng và chế độ BHXH bắt buộc.",
+  "facts_ja": [
+    "強制社会保険の対象と給付のルールを全面改正",
+    "全企業が対象",
+    "細則は政令158/2025"
+  ],
+  "facts_vi": [
+    "Sửa đổi toàn diện đối tượng và chế độ BHXH bắt buộc",
+    "Áp dụng cho mọi doanh nghiệp",
+    "Hướng dẫn chi tiết tại Nghị định 158/2025"
+  ],
+  "todo_ja": [
+    "新しい法律に合わせて、加入対象・給付の社内規程を見直す"
+  ],
+  "todo_vi": [
+    "Rà soát quy chế nội bộ về đối tượng tham gia và chế độ theo luật mới"
+  ],
+  "replaces_ja": "社会保険法2014を置き換え",
+  "replaces_vi": "Thay thế Luật BHXH 2014",
+  "sources": [
+    "https://thuvienphapluat.vn/van-ban/Bao-hiem/Luat-Bao-hiem-xa-hoi-557190.aspx",
+    "https://luatvietnam.vn/tin-van-ban-moi/da-co-toan-van-luat-bao-hiem-xa-hoi-sua-doi-so-41-2024-qh15-186-98531-article.html"
+  ],
+  "check_points": [
+    "出典が2つとも細則（政令）の資料なので、法律41/2024そのものの出典（官報・法令データベース）を1つ足す",
+    "公布日2024-06-29・施行日2025-07-01を原文で確認"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": false,
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
+  "data_checked": "2026-12-24"
+}

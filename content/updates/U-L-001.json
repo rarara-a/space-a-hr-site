@@ -1,0 +1,51 @@
+{
+  "id": "U-L-001",
+  "kind": "update",
+  "law_id": "L-001",
+  "law_no": "399/2026/NĐ-CP",
+  "issued": "2026-11-02",
+  "effective": "2027-01-01",
+  "deadline": "2027-01-01",
+  "impact": "対応必須",
+  "hub": "minimum-wage（最低賃金）",
+  "hub_slug": "minimum-wage",
+  "title_ja": "最低賃金が2027年1月1日から上がります（政令399/2026）",
+  "title_vi": "Lương tối thiểu vùng tăng từ ngày 01/01/2027 (Nghị định 399/2026)",
+  "lead_ja": "2027年1月1日から、地域別の最低賃金（月額）が上がります。地域Iは月5,700,000ドンで、前回より31万〜39万ドンの増額です。労働契約で働く全従業員が対象です。",
+  "lead_vi": "Từ ngày 01/01/2027, lương tối thiểu vùng (theo tháng) tăng. Vùng I là 5.700.000 đồng/tháng, tăng 310.000–390.000 đồng so với trước. Áp dụng cho mọi người làm việc theo hợp đồng lao động.",
+  "facts_ja": [
+    "月額：地域I 5,700,000／地域II 5,080,000／地域III 4,450,000／地域IV 4,040,000ドン",
+    "前回（政令293/2025）は地域I 5,310,000／II 4,730,000／III 4,140,000／IV 3,700,000ドン。2026年12月分までの給与はこの額で計算する",
+    "対象は労働契約で働く全従業員"
+  ],
+  "facts_vi": [
+    "Mức tháng: Vùng I 5.700.000 / Vùng II 5.080.000 / Vùng III 4.450.000 / Vùng IV 4.040.000 đồng",
+    "Mức trước (NĐ 293/2025): Vùng I 5.310.000 / II 4.730.000 / III 4.140.000 / IV 3.700.000 đồng. Lương đến hết tháng 12/2026 vẫn tính theo mức này",
+    "Đối tượng: mọi người làm việc theo hợp đồng lao động"
+  ],
+  "todo_ja": [
+    "全従業員の給与が、勤務地の地域の最低額を下回らないか確認する",
+    "下回る人がいれば、労働契約・賃金表・社内規程を見直す"
+  ],
+  "todo_vi": [
+    "Kiểm tra lương của toàn bộ NLĐ không thấp hơn mức tối thiểu của vùng nơi làm việc",
+    "Nếu có người thấp hơn, điều chỉnh hợp đồng lao động, thang bảng lương và quy chế nội bộ"
+  ],
+  "replaces_ja": "政令293/2025を置き換え",
+  "replaces_vi": "Thay thế Nghị định 293/2025",
+  "sources": [
+    "https://baophapluat.vn/tang-luong-toi-thieu-tu-1-1-2027-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong.html",
+    "https://www.vietnamplus.vn/luong-toi-thieu-chinh-thuc-tang-tu-dau-nam-2027-muc-thap-nhat-la-404-trieu-dong-post1145853.vnp"
+  ],
+  "check_points": [
+    "地域ごとの4つの額と、前回の額を原文で確認",
+    "地域の区分（どの省・市がどの地域か）は別表のため、本文に書いていないことを確認"
+  ],
+  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+  "needs_lawyer": false,
+  "approved": true,
+  "reviewed_by": "代表（チャットで確認OK）",
+  "reviewed_at": "2026-12-25",
+  "data_checked": "2026-12-24"
+}
