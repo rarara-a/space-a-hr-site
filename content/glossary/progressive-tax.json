@@ -30,7 +30,8 @@
         "s": [
           "高い税率",
           "Thuế suất cao"
-        ]
+        ],
+        "i": "percent"
       },
       {
         "t": [
@@ -40,7 +41,8 @@
         "s": [
           "中くらいの税率",
           "Thuế suất trung bình"
-        ]
+        ],
+        "i": "percent"
       },
       {
         "t": [
@@ -50,7 +52,8 @@
         "s": [
           "低い税率",
           "Thuế suất thấp"
-        ]
+        ],
+        "i": "percent"
       }
     ],
     "note": [
