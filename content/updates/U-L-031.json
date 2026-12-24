@@ -24,10 +24,16 @@
     "Áp dụng cho mọi doanh nghiệp"
   ],
   "todo_ja": [
-    "2027年の休日カレンダーと就業規則に、7月27日と11月24日の祝日を入れる"
+    "2027年の休日カレンダーに、7月27日と11月24日の祝日を入れる",
+    "就業規則・労働契約にある祝日の書き方を直す",
+    "7月27日・11月24日に働く人がいる場合、祝日の賃金（300%以上）で計算する",
+    "新しい休日カレンダーを従業員に知らせる"
   ],
   "todo_vi": [
-    "Đưa ngày nghỉ lễ 27/7 và 24/11 vào lịch nghỉ năm 2027 và nội quy lao động"
+    "Đưa ngày lễ 27/7 và 24/11 vào lịch nghỉ năm 2027",
+    "Sửa phần ngày nghỉ lễ trong nội quy lao động, hợp đồng lao động",
+    "Nếu có người làm việc vào 27/7, 24/11, trả lương ngày lễ (từ 300%)",
+    "Thông báo lịch nghỉ mới cho người lao động"
   ],
   "replaces_ja": "労働法典2019などを改正",
   "replaces_vi": "Sửa đổi Bộ luật Lao động 2019 và một số luật",
@@ -45,5 +51,57 @@
   "approved": true,
   "reviewed_by": "代表（チャットで確認OK）",
   "reviewed_at": "2026-12-25",
-  "data_checked": "2026-12-24"
+  "data_checked": "2026-12-24",
+  "figure": {
+    "type": "比較",
+    "rows": [
+      [
+        "項目",
+        "2026年",
+        "2027年3月1日から"
+      ],
+      [
+        "祝日・テトの日数",
+        "12日",
+        "13日"
+      ],
+      [
+        "11月24日（文化の日）",
+        "休日（決議28/2026）",
+        "祝日（法52/2026）"
+      ],
+      [
+        "7月27日（傷病兵・烈士の日）",
+        "—",
+        "祝日（法52/2026）"
+      ]
+    ]
+  },
+  "thumb": "wage",
+  "visual": true,
+  "figure_vi": {
+    "type": "比較",
+    "rows": [
+      [
+        "Nội dung",
+        "Năm 2026",
+        "Từ 01/3/2027"
+      ],
+      [
+        "Số ngày lễ, Tết",
+        "12 ngày",
+        "13 ngày"
+      ],
+      [
+        "24/11 (Ngày Văn hóa)",
+        "Nghỉ (NQ 28/2026)",
+        "Ngày lễ (Luật 52/2026)"
+      ],
+      [
+        "27/7 (Thương binh – Liệt sĩ)",
+        "—",
+        "Ngày lễ (Luật 52/2026)"
+      ]
+    ]
+  }
 }

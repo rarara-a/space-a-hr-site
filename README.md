@@ -90,3 +90,8 @@ cd site && python3 -m http.server 8000   # http://localhost:8000 で確認
 ## 図解記事の画像
 - 承認した図解記事は `python3 pipeline/visuals/figures.py --draft content/articles/ID.json --social content/social/ID.json --out site/assets/figures` で画像を作り、`site/assets/figures/` に置く（記事ページの上に横長の図解が出る。正方形はSNS用）。
 - 記事の数字を直したら、画像も必ず作り直す。
+
+## 1法令1ページ（2026-12-25 決定）
+- 新しい法令は `content/updates/U-<法令ID>.json` の1ページだけにする。影響の大きい法令は、同じページに図解を足す（`figure`・`figure_vi`・`visual: true`、SNS素材は `content/social/U-<ID>.json`、画像は `site/assets/figures/U-<ID>-<言語>-wide.png`）。
+- `content/articles/` の「実務の解説」は、いくつもの法令にまたがる人事の仕事（1月の行政報告の準備、テト賞与、駐在員の受け入れなど）だけに使う。1つの法令の解説はここに書かない（同じ話題のページが検索で順位を取り合うのを防ぐ）。
+- 統合で移した旧URL（articles/L-001・L-031・L-021）は `build.py` の `MOVED` で速報のページへ転送する（`site/_redirects` と転送用の小さなページ）。

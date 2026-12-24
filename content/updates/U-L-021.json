@@ -24,12 +24,16 @@
     "Trách nhiệm điều tra tai nạn theo 3 cấp: doanh nghiệp, tỉnh, trung ương"
   ],
   "todo_ja": [
-    "安全衛生研修の実施と記録を見直す",
-    "労働災害の通報先と手順を決めておく"
+    "安全衛生研修を自社で行うか、研修機関に頼むかを決める",
+    "研修の実施記録を残す仕組みを見直す",
+    "事故の通報先（省の専門機関・地元〈社〉の公安）と連絡の手順を決め、現場に掲示する",
+    "半期の労働衛生・労災の報告（7月5日・1月10日より前）を続ける"
   ],
   "todo_vi": [
-    "Rà soát việc tổ chức và lưu hồ sơ huấn luyện ATVSLĐ",
-    "Xác định nơi báo và quy trình báo tai nạn lao động"
+    "Quyết định tự huấn luyện ATVSLĐ hay thuê tổ chức huấn luyện",
+    "Rà soát cách lưu hồ sơ huấn luyện",
+    "Xác định nơi báo tai nạn (cơ quan chuyên môn cấp tỉnh, công an cấp xã) và quy trình liên lạc, niêm yết tại nơi làm việc",
+    "Tiếp tục báo cáo y tế lao động, tai nạn lao động 6 tháng (trước 5/7 và 10/1)"
   ],
   "replaces_ja": "労働安全衛生法2015（84/2015/QH13）を改正",
   "replaces_vi": "Sửa đổi Luật ATVSLĐ 2015 (84/2015/QH13)",
@@ -47,5 +51,57 @@
   "approved": true,
   "reviewed_by": "代表（チャットで確認OK）",
   "reviewed_at": "2026-12-25",
-  "data_checked": "2026-12-24"
+  "data_checked": "2026-12-24",
+  "figure": {
+    "type": "ポイント",
+    "rows": [
+      [
+        "項目",
+        "2027年3月1日から変わること"
+      ],
+      [
+        "安全衛生研修",
+        "自社で行うか研修機関に委託。質は会社の責任"
+      ],
+      [
+        "2人以上の死亡・重傷の事故",
+        "省の専門機関へすぐ通報"
+      ],
+      [
+        "死亡事故",
+        "地元（社）の公安にも通報"
+      ],
+      [
+        "事故調査の責任",
+        "会社・省・中央の3段階"
+      ]
+    ]
+  },
+  "thumb": "penalty",
+  "visual": true,
+  "figure_vi": {
+    "type": "ポイント",
+    "rows": [
+      [
+        "Nội dung",
+        "Thay đổi từ 01/3/2027"
+      ],
+      [
+        "Huấn luyện ATVSLĐ",
+        "Tự tổ chức hoặc thuê đơn vị; DN chịu trách nhiệm chất lượng"
+      ],
+      [
+        "Tai nạn chết/thương nặng từ 2 người",
+        "Báo ngay cơ quan chuyên môn cấp tỉnh"
+      ],
+      [
+        "Tai nạn chết người",
+        "Báo thêm công an cấp xã"
+      ],
+      [
+        "Trách nhiệm điều tra",
+        "3 cấp: DN, tỉnh, trung ương"
+      ]
+    ]
+  }
 }

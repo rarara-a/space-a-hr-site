@@ -212,8 +212,9 @@ def article_card(d, up=""):
 
 def empty_card(up=""):
     return (f'<div class="empty-card"><img src="{up}{A()}assets/illust/wage.svg" alt=""><div>'
-            f'{t("最初の解説を準備しています", "Bài giải thích đầu tiên đang được chuẩn bị", "b")}'
-            f'{t("AIの下書きを担当者と専門家が確認し、承認したものから掲載します。", "Bản nháp của AI được người phụ trách và chuyên gia kiểm tra; chỉ đăng các bài đã được duyệt.", "p")}'
+            f'{t("最初の実務解説を準備しています", "Bài hướng dẫn thực hành đầu tiên đang được chuẩn bị", "b")}'
+            f'{t("例：1月の行政報告の準備、テト賞与の決め方、駐在員を受け入れるときの手続き一式。担当者と専門家が確認したものから載せます。新しい法令は「最新の法令」で図解つきで紹介しています。", "Ví dụ: chuẩn bị báo cáo tháng 1, cách quyết định thưởng Tết, thủ tục khi nhận chuyên gia nước ngoài. Chỉ đăng bài đã được người phụ trách và chuyên gia kiểm tra. Văn bản mới được giới thiệu (có hình minh họa) tại “Pháp luật mới”.", "p")}'
+            f'<a href="{up}updates/index.html" style="font-weight:700;font-size:14px">{t("最新の法令を見る →", "Xem pháp luật mới →")}</a>'
             f'</div></div>')
 
 
@@ -345,7 +346,7 @@ def index_page(items, topics=None):
 <section class="pad" id="new"><div class="wrap">
 <div class="sec-head"><div>{t("最新の法令", "Pháp luật mới", "h2")}{t("これから施行されるものから順に。担当者が原文と照らして確認しています。", "Ưu tiên văn bản sắp có hiệu lực. Đã được người phụ trách đối chiếu văn bản gốc.", "p", ' class="sec-sub"')}</div><a href="updates/index.html" style="font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;gap:6px;align-items:center">{t("すべての速報", "Tất cả tin nhanh")}{ic("arrow", 16, "#336666", 2.2)}</a></div>
 <div class="upd-list">{"".join(update_card(d) for d in sorted([u for u in UPDATES if u.get("effective", "") > TODAY], key=lambda u: u["effective"])[:3] + [u for u in UPDATES if u.get("effective", "") <= TODAY][:3])}</div>
-{('<div class="sec-head" style="margin-top:30px"><div>' + t("図解つきの解説", "Bài giải thích có hình minh họa", "h3") + '</div></div><div class="posts">' + posts + '</div>') if items else ""}
+{('<div class="sec-head" style="margin-top:30px"><div>' + t("実務の解説", "Hướng dẫn thực hành", "h3") + '</div></div><div class="posts">' + posts + '</div>') if items else ""}
 </div></section>
 
 <section style="padding:8px 0 56px" id="tools"><div class="wrap two">
@@ -391,13 +392,13 @@ def index_page(items, topics=None):
 
 def list_page(items):
     cards = "".join(article_card(d, "../") for d in items) or empty_card("../")
-    body = (f'<div class="page-head"><div class="wrap"><div class="ph-row"><div><div class="kicker">ARTICLES</div>{t("法令の解説", "Bài giải thích pháp luật", "h1")}'
-            f'{t("新しい法令を、図解でかみくだいて解説します。担当者が確認した解説だけを載せています。", "Giải thích luật mới bằng hình minh họa dễ hiểu. Chỉ đăng các bài đã được người phụ trách kiểm tra.", "p", " class=\"sub\"")}</div>'
+    body = (f'<div class="page-head"><div class="wrap"><div class="ph-row"><div><div class="kicker">ARTICLES</div>{t("実務の解説", "Hướng dẫn thực hành", "h1")}'
+            f'{t("いくつもの法令にまたがる人事の仕事を、手順と図解でまとめます。1つの法令の変更は「最新の法令」で紹介しています。", "Tổng hợp các công việc nhân sự liên quan đến nhiều văn bản, kèm các bước và hình minh họa. Thay đổi của từng văn bản được giới thiệu tại “Pháp luật mới”.", "p", CLS_SUB)}</div>'
             f'<img class="ph-ill" src="../{A()}assets/illust/wage.svg" alt=""></div></div></div>'
             f'<section class="pad"><div class="wrap"><div class="posts">{cards}</div></div></section>')
-    return page("法令の解説", "Bài giải thích pháp luật", body, "articles/index.html",
-                "承認済みのベトナム労働法令の解説一覧。根拠・出典・確認日つき。",
-                "Danh sách bài giải thích pháp luật lao động Việt Nam đã được duyệt, có căn cứ, nguồn và ngày kiểm tra.")
+    return page("実務の解説", "Hướng dẫn thực hành", body, "articles/index.html",
+                "ベトナムの人事の実務（行政報告・テト賞与・駐在員の受け入れなど）を、根拠の法令と手順でまとめた解説。",
+                "Hướng dẫn thực hành nhân sự tại Việt Nam (báo cáo, thưởng Tết, tiếp nhận chuyên gia…) kèm căn cứ pháp lý và các bước.")
 
 
 # ---------- トピック・ハブ（基本の法令） ----------
@@ -426,6 +427,8 @@ HUBS = [
 ]
 HUB = {h[0]: h for h in HUBS}
 UPDATES = []
+# 統合して移った旧ページ → 新しいページ
+MOVED = {f"articles/{x}.html": f"updates/U-{x}.html" for x in ("L-001", "L-031", "L-021")}
 ARTICLES = []
 
 
@@ -734,6 +737,8 @@ def upd_badges(d):
     out = f'<span class="badge b-upd">{t("新法令速報", "Tin nhanh luật mới")}</span>'
     imp = {"対応必須": ("対応必須", "Bắt buộc thực hiện", "warn"), "要確認": ("要確認", "Cần kiểm tra", "mute"), "参考": ("参考", "Tham khảo", "mute")}.get(d.get("impact"), ("要確認", "Cần kiểm tra", "mute"))
     out += badge(*imp)
+    if d.get("visual"):
+        out += f'<span class="badge b-fig">{t("図解つき", "Có hình minh họa")}</span>'
     if d.get("effective", "") > TODAY:
         out += f'<span class="badge b-soon">{t("これから施行", "Sắp có hiệu lực")}</span>'
     if d.get("approved") is not True:
@@ -757,6 +762,16 @@ def update_page(d, topics):
     facts = "".join(t(a, fv[i] if i < len(fv) else a, "li") for i, a in enumerate(fj))
     todos = "".join(t(a, tv[i] if i < len(tv) else a, "li") for i, a in enumerate(tj))
     srcs = "".join(f'<li><a href="{E(u)}" rel="noopener">{E(u)}</a></li>' for u in as_list(d.get("sources")))
+    # 図解（影響の大きい法令だけ）。画像は pipeline/visuals/figures.py で作って site/assets/figures に置く
+    fig_html = ""
+    fig = d.get("figure_vi") if LANG == "vi" else d.get("figure")
+    if fig and fig.get("rows"):
+        fname = f'{d["id"]}-{LANG}-wide.png'
+        if (SITE / "assets" / "figures" / fname).exists():
+            fig_html += f'<figure class="fig-img"><img src="../{A()}assets/figures/{fname}" alt="{E(d.get("title_" + LANG, ""))}" width="1200" height="630" loading="lazy"></figure>'
+        rows = fig["rows"]
+        fig_html += ("<table><thead><tr>" + "".join(f"<th>{E(c)}</th>" for c in rows[0]) + "</tr></thead><tbody>"
+                     + "".join("<tr>" + "".join(f"<td>{E(c)}</td>" for c in r) + "</tr>" for r in rows[1:]) + "</tbody></table>")
     art = next((x for x in ARTICLES if x.get("id") == d.get("law_id")), None)
     art_html = (f'<h2>{t("図解でくわしく", "Xem giải thích bằng hình")}</h2><div class="upd-list">{article_card(art, "../")}</div>' if art else "")
     hub_html = ""
@@ -777,6 +792,7 @@ def update_page(d, topics):
 <tr><th>{t("置き換え・関係", "Thay thế / liên quan")}</th><td>{t(d.get("replaces_ja", "—"), d.get("replaces_vi", "—"))}</td></tr>
 </tbody></table>
 {t(d["lead_ja"], d["lead_vi"], "p", ' class="lead"')}
+{fig_html}
 <h2>{t("変更の要点", "Điểm thay đổi")}</h2>
 <ul class="facts">{facts}</ul>
 <h2>{t("会社がやること", "Doanh nghiệp cần làm")}</h2>
@@ -801,7 +817,7 @@ def updates_index_page(ups):
             f'<section class="pad"><div class="wrap">'
             + sec("これから施行される法令", "Sắp có hiệu lực", soon)
             + sec("施行済みの法令（新しい順）", "Đã có hiệu lực (mới nhất trước)", done)
-            + f'<p class="back"><a href="../articles/index.html">{t("図解つきの解説はこちら →", "Bài giải thích có hình minh họa →")}</a></p>'
+            + f'<p class="back"><a href="../articles/index.html">{t("実務の解説はこちら →", "Hướng dẫn thực hành →")}</a></p>'
             f'<p class="note">{t("公開されている法令をもとにした一般的な案内で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。", "Hướng dẫn chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng.")}<br>{t("最終更新 " + UPDATED, "Cập nhật " + UPDATED)}</p>'
             f'</div></section>')
     return page("最新の法令（新法令速報）", "Pháp luật mới (tin nhanh)", body, "updates/index.html",
@@ -1020,6 +1036,18 @@ def main():
             dest = root / path
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(make(), encoding="utf-8")
+    # 1法令1ページに統合した旧URL（図解記事）を、速報のページへ転送する（2026-12-25）
+    lines = []
+    for old, new in MOVED.items():
+        for LANG in LANGS:
+            root = SITE / "ja" if LANG == "ja" else SITE
+            pre = "/ja/" if LANG == "ja" else "/"
+            (root / old).parent.mkdir(parents=True, exist_ok=True)
+            (root / old).write_text(f'<!DOCTYPE html><html lang="{LANG}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+                                    f'<link rel="canonical" href="{abs_url(LANG, new)}"><meta http-equiv="refresh" content="0; url={abs_url(LANG, new)}">'
+                                    f'<title>HR insight</title></head><body><a href="{abs_url(LANG, new)}">{abs_url(LANG, new)}</a></body></html>', encoding="utf-8")
+            lines.append(f"{pre}{old} {pre}{new} 301")
+    (SITE / "_redirects").write_text("\n".join(lines) + "\n", encoding="utf-8")
     LANG = LANGS[0]
     for name in HAND_TOOLS:
         hand_tool(name)
