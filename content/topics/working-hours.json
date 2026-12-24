@@ -1,0 +1,136 @@
+{
+ "id": "working-hours",
+ "approved": false,
+ "status": "draft",
+ "category": "time",
+ "order": 8,
+ "data_ready": true,
+ "title_ja": "労働時間・残業・深夜",
+ "title_vi": "Thời giờ làm việc · làm thêm · ban đêm",
+ "lead_ja": "残業の上限・同意・届出など、労働時間について会社が守るルールをまとめたページです。",
+ "lead_vi": "Trang tổng hợp các quy định doanh nghiệp phải tuân thủ về thời giờ làm việc: giới hạn làm thêm, sự đồng ý, thông báo.",
+ "conclusion_ja": "残業は、1日12時間・月40時間・年200時間が上限です（繊維・電子などの特例業種は年300時間）。残業のたびに本人の同意を取ります（様式01/PLIV）。年200時間を超える残業をするときは、超える残業を始めてから15日以内に届け出ます（様式02/PLIV）。根拠は労働法典2019 第107条と政令145/2020 第59〜62条です。",
+ "conclusion_vi": "Giới hạn làm thêm giờ: 12 giờ/ngày, 40 giờ/tháng, 200 giờ/năm (một số ngành như dệt may, điện tử: 300 giờ/năm). Mỗi lần làm thêm phải có sự đồng ý của người lao động (Mẫu 01/PLIV). Khi tổ chức làm thêm trên 200 giờ/năm, phải thông báo trong 15 ngày kể từ khi bắt đầu (Mẫu 02/PLIV). Căn cứ: Bộ luật Lao động 2019 Điều 107 và Nghị định 145/2020 Điều 59–62.",
+ "table": {
+  "head_ja": [
+   "項目",
+   "上限・ルール",
+   "根拠"
+  ],
+  "head_vi": [
+   "Nội dung",
+   "Giới hạn · quy định",
+   "Căn cứ"
+  ],
+  "rows_ja": [
+   [
+    "残業の上限",
+    "1日12時間・月40時間・年200時間",
+    "労働法典2019 第107条"
+   ],
+   [
+    "特例業種",
+    "年300時間まで",
+    "政令145/2020"
+   ],
+   [
+    "本人の同意",
+    "残業のたびに（様式01/PLIV）",
+    "政令145/2020 第59〜60条"
+   ],
+   [
+    "年200時間を超えるとき",
+    "始めてから15日以内に届出（様式02/PLIV）",
+    "政令145/2020 第61・62条"
+   ]
+  ],
+  "rows_vi": [
+   [
+    "Giới hạn làm thêm",
+    "12 giờ/ngày, 40 giờ/tháng, 200 giờ/năm",
+    "BLLĐ 2019, Điều 107"
+   ],
+   [
+    "Ngành đặc thù",
+    "Tối đa 300 giờ/năm",
+    "NĐ 145/2020"
+   ],
+   [
+    "Sự đồng ý",
+    "Mỗi lần làm thêm (Mẫu 01/PLIV)",
+    "NĐ 145/2020, Điều 59–60"
+   ],
+   [
+    "Trên 200 giờ/năm",
+    "Thông báo trong 15 ngày (Mẫu 02/PLIV)",
+    "NĐ 145/2020, Điều 61–62"
+   ]
+  ],
+  "note_ja": "",
+  "note_vi": ""
+ },
+ "todo_ja": [
+  "月末に残業時間を集計し、上限を超えそうな人を止める",
+  "残業のたびに同意書（様式01/PLIV）を取る",
+  "年200時間を超える見込みが出たら届出書（様式02/PLIV）を出す",
+  "夜勤手当の計算方法が細則どおりか確認する"
+ ],
+ "todo_vi": [
+  "Tổng hợp giờ làm thêm cuối tháng, dừng người sắp vượt giới hạn",
+  "Lấy giấy đồng ý (Mẫu 01/PLIV) mỗi lần làm thêm",
+  "Khi dự kiến vượt 200 giờ/năm, nộp thông báo (Mẫu 02/PLIV)",
+  "Kiểm tra cách tính phụ cấp làm đêm đúng hướng dẫn"
+ ],
+ "history": [],
+ "laws": [
+  {
+   "law_no": "45/2019/QH14",
+   "status_ja": "労働法典2019 第107条",
+   "status_vi": "Bộ luật Lao động 2019, Điều 107"
+  },
+  {
+   "law_no": "145/2020/NĐ-CP",
+   "status_ja": "第59〜62条（残業の同意・届出）",
+   "status_vi": "Điều 59–62 (đồng ý, thông báo làm thêm)"
+  }
+ ],
+ "law_ids": [
+  "L-017",
+  "L-018",
+  "O-12",
+  "O-13"
+ ],
+ "tools": [
+  {
+   "href": "tools/calc/index.html",
+   "ja": "計算ツール（手取り・残業代・社会保険・退職手当）",
+   "vi": "Công cụ tính (thực nhận, làm thêm, BHXH, trợ cấp thôi việc)"
+  },
+  {
+   "href": "tools/docs/index.html",
+   "ja": "書類のかんたん作成（日越の書式）",
+   "vi": "Lập văn bản nhanh (biểu mẫu Nhật–Việt)"
+  }
+ ],
+ "sources": [
+  "https://thuvienphapluat.vn/hoi-dap-phap-luat/bo-luat-lao-dong-2019-138075990.html",
+  "https://luatminhkhue.vn/van-ban/nghi-dinh-145-2020-nd-cp.aspx",
+  "https://lsvn.vn/04-truong-hop-nghi-viec-phai-bao-truoc-120-ngay-theo-quy-dinh-moi-a93924.html",
+  "https://luatvietnam.vn/lao-dong/cong-van-5784-snv-vlatld-ha-noi-2025-huong-dan-to-chuc-lam-them-gio-tu-200-den-300-gio-nam-415017-d2.html",
+  "https://luatvietnam.vn/tin-van-ban-moi/tp-hcm-thong-tin-quy-dinh-to-chuc-lam-them-tu-tren-200-gio-den-300-gio-nam-186-103747-article.html"
+ ],
+ "data_checked": "2026-12-15",
+ "pending_ja": [
+  "法定労働時間（1日・1週）の上限",
+  "深夜の時間帯と割増率",
+  "特例業種の一覧"
+ ],
+ "history_log": [
+  {
+   "at": "2026-12-24",
+   "who": "Claude",
+   "action": "created",
+   "note": "法令データベース「法令サンプル」「義務・期限一覧」の確定分（2026-12-15確認）から作成。"
+  }
+ ]
+}

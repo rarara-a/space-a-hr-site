@@ -1,0 +1,115 @@
+{
+ "id": "work-rules",
+ "approved": false,
+ "status": "draft",
+ "category": "rules",
+ "order": 11,
+ "data_ready": true,
+ "title_ja": "就業規則・懲戒",
+ "title_vi": "Nội quy · kỷ luật",
+ "lead_ja": "就業規則の作成・登録と、規則に入れる内容についてまとめたページです。",
+ "lead_vi": "Trang tổng hợp việc lập, đăng ký nội quy lao động và nội dung cần có.",
+ "conclusion_ja": "従業員10人以上の会社は、就業規則を書面で作り、作成・変更から10日以内に登録します（労働法典2019 第118・119条）。書面がない・登録しない場合は罰則の対象です（政令283/2026）。細則の政令145/2020には、セクシャルハラスメントの防止なども定められています。",
+ "conclusion_vi": "Doanh nghiệp từ 10 lao động trở lên phải lập nội quy lao động bằng văn bản và đăng ký trong 10 ngày kể từ khi ban hành, sửa đổi (Bộ luật Lao động 2019, Điều 118–119). Không có văn bản hoặc không đăng ký có thể bị xử phạt (Nghị định 283/2026). Nghị định 145/2020 cũng quy định về phòng chống quấy rối tình dục…",
+ "table": {
+  "head_ja": [
+   "項目",
+   "ルール",
+   "根拠"
+  ],
+  "head_vi": [
+   "Nội dung",
+   "Quy định",
+   "Căn cứ"
+  ],
+  "rows_ja": [
+   [
+    "対象",
+    "従業員10人以上の会社",
+    "労働法典2019 第118条"
+   ],
+   [
+    "登録",
+    "作成・変更から10日以内",
+    "労働法典2019 第119条"
+   ],
+   [
+    "入れる内容の例",
+    "セクシャルハラスメントの防止など",
+    "政令145/2020"
+   ]
+  ],
+  "rows_vi": [
+   [
+    "Đối tượng",
+    "Doanh nghiệp từ 10 lao động",
+    "BLLĐ 2019, Điều 118"
+   ],
+   [
+    "Đăng ký",
+    "Trong 10 ngày kể từ khi ban hành, sửa đổi",
+    "BLLĐ 2019, Điều 119"
+   ],
+   [
+    "Ví dụ nội dung",
+    "Phòng chống quấy rối tình dục…",
+    "NĐ 145/2020"
+   ]
+  ],
+  "note_ja": "",
+  "note_vi": ""
+ },
+ "todo_ja": [
+  "いまの就業規則が登録済みか確認する",
+  "最後の登録の後に、人数・残業・懲戒のルールが変わっていないか確認する",
+  "法改正に合わせて年1回見直す"
+ ],
+ "todo_vi": [
+  "Kiểm tra nội quy hiện tại đã đăng ký chưa",
+  "Kiểm tra số lao động, quy định làm thêm, kỷ luật có thay đổi từ lần đăng ký trước không",
+  "Rà soát mỗi năm một lần theo thay đổi pháp luật"
+ ],
+ "history": [],
+ "laws": [
+  {
+   "law_no": "45/2019/QH14",
+   "status_ja": "労働法典2019 第118・119条",
+   "status_vi": "Bộ luật Lao động 2019, Điều 118–119"
+  },
+  {
+   "law_no": "145/2020/NĐ-CP",
+   "status_ja": "細則",
+   "status_vi": "Nghị định hướng dẫn"
+  }
+ ],
+ "law_ids": [
+  "L-017",
+  "L-018",
+  "O-11"
+ ],
+ "tools": [
+  {
+   "href": "tools/docs/index.html",
+   "ja": "書類のかんたん作成（日越の書式）",
+   "vi": "Lập văn bản nhanh (biểu mẫu Nhật–Việt)"
+  }
+ ],
+ "sources": [
+  "https://thuvienphapluat.vn/hoi-dap-phap-luat/bo-luat-lao-dong-2019-138075990.html",
+  "https://luatminhkhue.vn/van-ban/nghi-dinh-145-2020-nd-cp.aspx",
+  "https://lsvn.vn/04-truong-hop-nghi-viec-phai-bao-truoc-120-ngay-theo-quy-dinh-moi-a93924.html",
+  "https://thuvienphapluat.vn/lao-dong-tien-luong/don-vi-phu-thuoc-co-bat-buoc-phai-dang-ky-noi-quy-lao-dong-hay-khong-5898.html"
+ ],
+ "data_checked": "2026-12-15",
+ "pending_ja": [
+  "懲戒の種類と手続き"
+ ],
+ "history_log": [
+  {
+   "at": "2026-12-24",
+   "who": "Claude",
+   "action": "created",
+   "note": "法令データベース「法令サンプル」「義務・期限一覧」の確定分（2026-12-15確認）から作成。"
+  }
+ ]
+}

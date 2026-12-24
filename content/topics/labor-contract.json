@@ -1,0 +1,78 @@
+{
+ "id": "labor-contract",
+ "approved": false,
+ "status": "draft",
+ "category": "contract",
+ "order": 7,
+ "data_ready": false,
+ "title_ja": "労働契約",
+ "title_vi": "Hợp đồng lao động",
+ "lead_ja": "労働契約と労働者名簿について、土台になる法令と会社がやることをまとめたページです。",
+ "lead_vi": "Trang tổng hợp văn bản nền tảng về hợp đồng lao động, sổ quản lý lao động và việc doanh nghiệp cần làm.",
+ "conclusion_ja": "労働契約の土台は労働法典2019（法45/2019、2021年1月1日施行）と、細則の政令145/2020です。会社は労働者名簿を作り、採用・退職・変更のたびに更新します。名簿の不備は罰則の対象です（政令283/2026）。契約の種類や試用期間などの詳しい内容は、原文の確認が済んでからこのページに足します。",
+ "conclusion_vi": "Nền tảng về hợp đồng lao động là Bộ luật Lao động 2019 (Luật 45/2019, hiệu lực từ 01/01/2021) và Nghị định 145/2020 hướng dẫn. Doanh nghiệp phải lập sổ quản lý lao động và cập nhật mỗi khi tuyển dụng, nghỉ việc, thay đổi. Sổ không đầy đủ có thể bị xử phạt (Nghị định 283/2026). Chi tiết về loại hợp đồng, thử việc… sẽ được bổ sung sau khi đối chiếu văn bản gốc.",
+ "todo_ja": [
+  "労働者名簿を作り、入退社・変更のたびに更新する",
+  "全員分の契約・社会保険番号・職種がそろっているか確認する",
+  "賃金を変えるときは、労働契約の付録（変更の合意）を作る"
+ ],
+ "todo_vi": [
+  "Lập sổ quản lý lao động và cập nhật mỗi khi vào, nghỉ việc hoặc thay đổi",
+  "Kiểm tra đủ hợp đồng, số sổ BHXH, chức danh của toàn bộ người lao động",
+  "Khi thay đổi tiền lương, lập phụ lục hợp đồng lao động (thỏa thuận thay đổi)"
+ ],
+ "history": [
+  {
+   "from": "2021-01-01",
+   "law_no": "45/2019/QH14",
+   "ja": "労働法典2019が施行（労働法典2012を置き換え）",
+   "vi": "Bộ luật Lao động 2019 có hiệu lực (thay thế Bộ luật Lao động 2012)",
+   "law_id": "L-017",
+   "current": true
+  }
+ ],
+ "laws": [
+  {
+   "law_no": "45/2019/QH14",
+   "status_ja": "労働法典2019（労働関係の基本法・17章220条）",
+   "status_vi": "Bộ luật Lao động 2019 (luật cơ bản, 17 chương 220 điều)"
+  },
+  {
+   "law_no": "145/2020/NĐ-CP",
+   "status_ja": "労働法典の細則（労働条件・労使関係）",
+   "status_vi": "Nghị định hướng dẫn Bộ luật Lao động (điều kiện lao động, quan hệ lao động)"
+  }
+ ],
+ "law_ids": [
+  "L-017",
+  "L-018",
+  "L-008"
+ ],
+ "tools": [
+  {
+   "href": "tools/docs/index.html",
+   "ja": "書類のかんたん作成（日越の書式）",
+   "vi": "Lập văn bản nhanh (biểu mẫu Nhật–Việt)"
+  }
+ ],
+ "sources": [
+  "https://thuvienphapluat.vn/hoi-dap-phap-luat/bo-luat-lao-dong-2019-138075990.html",
+  "https://luatminhkhue.vn/van-ban/nghi-dinh-145-2020-nd-cp.aspx",
+  "https://lsvn.vn/04-truong-hop-nghi-viec-phai-bao-truoc-120-ngay-theo-quy-dinh-moi-a93924.html",
+  "https://www.crowe.com/vn/news/decree-283-2026-on-administrative-penalties-in-the-fields-of-labour-and-si",
+  "https://moj.gov.vn/portal/tin-tuc/infographic/khong-thuc-hien-nghia-vu-qua-san-giao-dich-viec-lam-quoc-gia-bi-phat-en-3-trieu-ong-tlc07xb963.html"
+ ],
+ "data_checked": "2026-12-15",
+ "pending_ja": [
+  "契約の種類・期間・試用期間の決まり",
+  "労働法典の改正の動き"
+ ],
+ "history_log": [
+  {
+   "at": "2026-12-24",
+   "who": "Claude",
+   "action": "created",
+   "note": "法令データベース「法令サンプル」「義務・期限一覧」の確定分（2026-12-15確認）から作成。確定データが足りないため骨組みのみ。"
+  }
+ ]
+}

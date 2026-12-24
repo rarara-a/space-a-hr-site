@@ -1,0 +1,55 @@
+{
+ "id": "leave",
+ "approved": false,
+ "status": "draft",
+ "category": "time",
+ "order": 10,
+ "data_ready": false,
+ "title_ja": "休日・休暇",
+ "title_vi": "Nghỉ lễ · nghỉ phép",
+ "lead_ja": "祝日・年次有給休暇・テト休暇について、いまのルールをまとめるページです（準備中）。",
+ "lead_vi": "Trang tổng hợp quy định về ngày lễ, nghỉ phép năm, nghỉ Tết (đang chuẩn bị).",
+ "conclusion_ja": "このテーマは、法令データベースで確定したデータがまだありません。祝日・年次有給休暇の日数などは、原文の確認が済んでからこのページに載せます。",
+ "conclusion_vi": "Chủ đề này chưa có dữ liệu đã xác nhận trong cơ sở dữ liệu pháp luật. Số ngày nghỉ lễ, nghỉ phép năm… sẽ được đăng sau khi đối chiếu văn bản gốc.",
+ "todo_ja": [
+  "休暇の規程が労働法典2019に合っているか確認する"
+ ],
+ "todo_vi": [
+  "Kiểm tra quy chế nghỉ phép phù hợp Bộ luật Lao động 2019"
+ ],
+ "history": [],
+ "laws": [
+  {
+   "law_no": "45/2019/QH14",
+   "status_ja": "労働法典2019",
+   "status_vi": "Bộ luật Lao động 2019"
+  }
+ ],
+ "law_ids": [
+  "L-017"
+ ],
+ "tools": [
+  {
+   "href": "tools/reports/index.html",
+   "ja": "年次報告の提出準備（期限と準備）",
+   "vi": "Chuẩn bị báo cáo định kỳ (hạn và chuẩn bị)"
+  }
+ ],
+ "sources": [
+  "https://thuvienphapluat.vn/hoi-dap-phap-luat/bo-luat-lao-dong-2019-138075990.html"
+ ],
+ "data_checked": "2026-12-15",
+ "pending_ja": [
+  "祝日の日数と2027年の日程",
+  "年次有給休暇の日数",
+  "テト休暇の通知（O-10）は「候補」"
+ ],
+ "history_log": [
+  {
+   "at": "2026-12-24",
+   "who": "Claude",
+   "action": "created",
+   "note": "法令データベース「法令サンプル」「義務・期限一覧」の確定分（2026-12-15確認）から作成。確定データが足りないため骨組みのみ。"
+  }
+ ]
+}

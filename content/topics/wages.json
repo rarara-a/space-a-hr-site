@@ -1,0 +1,80 @@
+{
+ "id": "wages",
+ "approved": false,
+ "status": "draft",
+ "category": "wage",
+ "order": 9,
+ "data_ready": false,
+ "title_ja": "賃金・手当・賞与",
+ "title_vi": "Tiền lương · phụ cấp · thưởng",
+ "lead_ja": "給与の支払い方・手当などについて、土台になる法令と会社がやることをまとめたページです。",
+ "lead_vi": "Trang tổng hợp văn bản nền tảng về cách trả lương, phụ cấp và việc doanh nghiệp cần làm.",
+ "conclusion_ja": "給与の支払形態や夜勤手当などは、労働法典2019と細則の政令145/2020で決まっています。基本給は地域別の最低賃金を下回ってはいけません（2027年1月1日から政令399/2026の額）。給与の遅配は罰則の対象です（政令283/2026）。割増率などの詳しい内容は、原文の確認が済んでからこのページに足します。",
+ "conclusion_vi": "Hình thức trả lương, phụ cấp làm đêm… được quy định trong Bộ luật Lao động 2019 và Nghị định 145/2020. Lương cơ bản không được thấp hơn lương tối thiểu vùng (từ 01/01/2027 theo Nghị định 399/2026). Trả lương chậm có thể bị xử phạt (Nghị định 283/2026). Chi tiết về tỷ lệ trả thêm… sẽ được bổ sung sau khi đối chiếu văn bản gốc.",
+ "todo_ja": [
+  "基本給が地域の最低賃金を下回らないか確認する",
+  "給与の支払いが遅れた月がないか確認する",
+  "夜勤手当の計算方法が細則どおりか確認する"
+ ],
+ "todo_vi": [
+  "Kiểm tra lương cơ bản không thấp hơn lương tối thiểu vùng",
+  "Kiểm tra có tháng nào trả lương chậm không",
+  "Kiểm tra cách tính phụ cấp làm đêm đúng hướng dẫn"
+ ],
+ "history": [],
+ "laws": [
+  {
+   "law_no": "45/2019/QH14",
+   "status_ja": "労働法典2019",
+   "status_vi": "Bộ luật Lao động 2019"
+  },
+  {
+   "law_no": "145/2020/NĐ-CP",
+   "status_ja": "細則（給与の支払形態・夜勤手当など）",
+   "status_vi": "Hướng dẫn (hình thức trả lương, phụ cấp làm đêm…)"
+  },
+  {
+   "law_no": "399/2026/NĐ-CP",
+   "status_ja": "最低賃金（2027年1月1日から）",
+   "status_vi": "Lương tối thiểu (từ 01/01/2027)"
+  }
+ ],
+ "law_ids": [
+  "L-017",
+  "L-018",
+  "L-001",
+  "L-008"
+ ],
+ "tools": [
+  {
+   "href": "tools/minwage/index.html",
+   "ja": "最低賃金チェック",
+   "vi": "Kiểm tra lương tối thiểu"
+  },
+  {
+   "href": "tools/calc/index.html",
+   "ja": "計算ツール（手取り・残業代・社会保険・退職手当）",
+   "vi": "Công cụ tính (thực nhận, làm thêm, BHXH, trợ cấp thôi việc)"
+  }
+ ],
+ "sources": [
+  "https://thuvienphapluat.vn/hoi-dap-phap-luat/bo-luat-lao-dong-2019-138075990.html",
+  "https://luatminhkhue.vn/van-ban/nghi-dinh-145-2020-nd-cp.aspx",
+  "https://lsvn.vn/04-truong-hop-nghi-viec-phai-bao-truoc-120-ngay-theo-quy-dinh-moi-a93924.html",
+  "https://www.crowe.com/vn/news/decree-283-2026-on-administrative-penalties-in-the-fields-of-labour-and-si",
+  "https://moj.gov.vn/portal/tin-tuc/infographic/khong-thuc-hien-nghia-vu-qua-san-giao-dich-viec-lam-quoc-gia-bi-phat-en-3-trieu-ong-tlc07xb963.html"
+ ],
+ "data_checked": "2026-12-15",
+ "pending_ja": [
+  "残業・休日・深夜の割増率",
+  "テト賞与の扱い"
+ ],
+ "history_log": [
+  {
+   "at": "2026-12-24",
+   "who": "Claude",
+   "action": "created",
+   "note": "法令データベース「法令サンプル」「義務・期限一覧」の確定分（2026-12-15確認）から作成。確定データが足りないため骨組みのみ。"
+  }
+ ]
+}

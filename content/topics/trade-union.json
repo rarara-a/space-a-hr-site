@@ -1,0 +1,147 @@
+{
+ "id": "trade-union",
+ "approved": false,
+ "status": "draft",
+ "category": "union",
+ "order": 14,
+ "data_ready": true,
+ "title_ja": "労働組合・組合費",
+ "title_vi": "Công đoàn · kinh phí công đoàn",
+ "lead_ja": "労働組合費の納付と、労働組合法の改正についてまとめたページです。",
+ "lead_vi": "Trang tổng hợp việc đóng kinh phí công đoàn và sửa đổi Luật Công đoàn.",
+ "conclusion_ja": "労働組合費は、社会保険の算定給与総額の2%を、組合がなくても納めます。2025年7月1日から労働組合法2024（法50/2024）、2026年5月16日から細則の政令105/2026で運用されています。政令105/2026で納付期限が初めて明記され、免除・最大20%の減額・最長12か月の一時停止の条件が決まりました。12か月以上の契約の外国人も組合に加入できます。",
+ "conclusion_vi": "Kinh phí công đoàn bằng 2% quỹ tiền lương làm căn cứ đóng BHXH, phải đóng kể cả khi chưa có công đoàn. Từ 01/07/2025 áp dụng Luật Công đoàn 2024 (Luật 50/2024), từ 16/05/2026 áp dụng Nghị định 105/2026 hướng dẫn. Nghị định 105/2026 lần đầu quy định rõ hạn đóng, điều kiện miễn, giảm tối đa 20%, tạm dừng tối đa 12 tháng. Người nước ngoài có hợp đồng từ 12 tháng được gia nhập công đoàn.",
+ "table": {
+  "head_ja": [
+   "項目",
+   "いまのルール",
+   "根拠"
+  ],
+  "head_vi": [
+   "Nội dung",
+   "Quy định hiện hành",
+   "Căn cứ"
+  ],
+  "rows_ja": [
+   [
+    "組合費",
+    "社会保険の算定給与総額の2%（組合がなくても）",
+    "労働組合法2024"
+   ],
+   [
+    "納付期限",
+    "翌月の末日まで",
+    "政令105/2026"
+   ],
+   [
+    "免除・減額・一時停止",
+    "免除／最大20%の減額／最長12か月の一時停止",
+    "政令105/2026"
+   ],
+   [
+    "外国人の加入",
+    "12か月以上の契約なら加入できる",
+    "労働組合法2024"
+   ]
+  ],
+  "rows_vi": [
+   [
+    "Kinh phí công đoàn",
+    "2% quỹ lương đóng BHXH (kể cả chưa có công đoàn)",
+    "Luật Công đoàn 2024"
+   ],
+   [
+    "Hạn đóng",
+    "Ngày cuối của tháng tiếp theo",
+    "NĐ 105/2026"
+   ],
+   [
+    "Miễn, giảm, tạm dừng",
+    "Miễn / giảm tối đa 20% / tạm dừng tối đa 12 tháng",
+    "NĐ 105/2026"
+   ],
+   [
+    "Người nước ngoài",
+    "Được gia nhập nếu HĐLĐ từ 12 tháng",
+    "Luật Công đoàn 2024"
+   ]
+  ],
+  "note_ja": "",
+  "note_vi": ""
+ },
+ "todo_ja": [
+  "組合費を社会保険料と同じ日に納める",
+  "減額・一時停止の条件に当たるか年1回確認する",
+  "外国人従業員も加入できることを周知する"
+ ],
+ "todo_vi": [
+  "Đóng kinh phí công đoàn cùng ngày với BHXH",
+  "Mỗi năm kiểm tra một lần có thuộc diện giảm, tạm dừng không",
+  "Thông báo người lao động nước ngoài cũng được gia nhập"
+ ],
+ "history": [
+  {
+   "from": "2025-07-01",
+   "law_no": "50/2024/QH15",
+   "ja": "労働組合法2024が施行（労働組合法2012を置き換え）",
+   "vi": "Luật Công đoàn 2024 có hiệu lực (thay thế Luật Công đoàn 2012)",
+   "law_id": "L-010"
+  },
+  {
+   "from": "2026-05-16",
+   "law_no": "105/2026/NĐ-CP",
+   "ja": "組合費の細則（政令191/2013を置き換え）。納付期限を明記",
+   "vi": "Nghị định hướng dẫn kinh phí công đoàn (thay thế NĐ 191/2013). Quy định rõ hạn đóng",
+   "law_id": "L-011",
+   "current": true
+  }
+ ],
+ "laws": [
+  {
+   "law_no": "50/2024/QH15",
+   "status_ja": "労働組合法2024（2025年7月1日から）",
+   "status_vi": "Luật Công đoàn 2024 (từ 01/07/2025)"
+  },
+  {
+   "law_no": "105/2026/NĐ-CP",
+   "status_ja": "組合費の細則（2026年5月16日から）",
+   "status_vi": "Hướng dẫn kinh phí công đoàn (từ 16/05/2026)"
+  },
+  {
+   "law_no": "191/2013/NĐ-CP",
+   "status_ja": "旧規定（2026年5月16日に失効）",
+   "status_vi": "Quy định cũ (hết hiệu lực từ 16/05/2026)"
+  }
+ ],
+ "law_ids": [
+  "L-010",
+  "L-011",
+  "O-03"
+ ],
+ "tools": [
+  {
+   "href": "tools/calc/index.html",
+   "ja": "計算ツール（手取り・残業代・社会保険・退職手当）",
+   "vi": "Công cụ tính (thực nhận, làm thêm, BHXH, trợ cấp thôi việc)"
+  }
+ ],
+ "sources": [
+  "https://thuvienphapluat.vn/van-ban/Doanh-nghiep/Luat-Cong-doan-445264.aspx",
+  "https://ketoanthienung.net/luat-cong-doan-so-50-2024-qh15.htm",
+  "https://thuvienphapluat.vn/lao-dong-tien-luong/chi-tiet-7-thay-doi-ve-dong-kinh-phi-cong-doan-tu-1652026-ra-sao-60112.html",
+  "https://luatvietnam.vn/lao-dong-tien-luong/thay-doi-ve-dong-kinh-phi-cong-doan-tu-16-5-doanh-nghiep-can-chu-y-562-109046-article.html",
+  "https://thuvienphapluat.vn/lao-dong-tien-luong/dong-kinh-phi-cong-doan-cham-nhat-vao-ngay-nao-58478.html"
+ ],
+ "data_checked": "2026-12-15",
+ "pending_ja": [
+  "組合費を納める主体の範囲の変更（L-023）は「候補」のため載せていない"
+ ],
+ "history_log": [
+  {
+   "at": "2026-12-24",
+   "who": "Claude",
+   "action": "created",
+   "note": "法令データベース「法令サンプル」「義務・期限一覧」の確定分（2026-12-15確認）から作成。"
+  }
+ ]
+}

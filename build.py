@@ -432,7 +432,7 @@ def topic_page(d, items):
 <h2>{t("会社がやること", "Doanh nghiệp cần làm")}</h2>
 <ul class="todo">{todos}</ul>
 <h2>{t("改正の履歴", "Lịch sử sửa đổi")}</h2>
-<ol class="hist">{hist}</ol>
+{f'<ol class="hist">{hist}</ol>' if hist else t("このテーマの改正の履歴は、法令データベースで確認が済んだものから足していきます。", "Lịch sử sửa đổi của chủ đề này sẽ được bổ sung khi đã xác nhận trong cơ sở dữ liệu pháp luật.", "p", ' class="tnote"')}
 <div class="hub-links">
 <div><h3>{t("使ってみる", "Dùng thử")}</h3><ul>{tools}</ul></div>
 <div><h3>{t("関係する解説", "Bài giải thích liên quan")}</h3><ul>{rel_html or t("承認済みの解説ができたら、ここに並びます。", "Bài giải thích đã duyệt sẽ hiện ở đây.", "li")}</ul></div>
@@ -453,7 +453,8 @@ def topics_index_page(topics):
     for slug, ja, vi, pr in HUBS:
         if slug in topics:
             d = topics[slug]
-            cards += (f'<a class="hub-card on" href="{slug}.html">{t(ja, vi, "b")}'
+            draft = "" if d.get("approved") is True else t("下書き（確認中）", "Bản nháp (đang kiểm tra)", "small")
+            cards += (f'<a class="hub-card on" href="{slug}.html">{t(ja, vi, "b")}{draft}'
                       f'{t(d["conclusion_ja"][:60] + "…", d["conclusion_vi"][:80] + "…", "span")}</a>')
         else:
             cards += f'<div class="hub-card">{t(ja, vi, "b")}{t(PRI[pr][0], PRI[pr][1], "small")}</div>'
