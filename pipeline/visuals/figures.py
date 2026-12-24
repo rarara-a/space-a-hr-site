@@ -17,7 +17,8 @@
 
 テンプレート（figure.type で選ぶ）
   金額表 … いちばん上の行を大きく見せ、全体を小さな表で
-  比較   … 変更前 → 変更後 を行ごとに並べる
+  比較   … 変更前 → 変更後 を行ごとに並べる（列は 項目・変更前・変更後 の3つ）
+  ポイント … 変更点を「項目：中身」で並べる（列は 項目・中身 の2つ。変更前の値がないとき用）
   その他 … 会社がやること（チェックリスト）
   ※ 期限カード・手順の流れ・ひとことで言うと は次の版で足す
 
@@ -70,6 +71,10 @@ td.hl{color:#B3402A;font-weight:900}
 .ci .a{background:#EEF2F2;color:#5A6B6B}
 .ci .b{background:#FFF1EC;color:#8A3A22;font-weight:900;border:3px solid #E9B3A2}
 .ci .ar{align-self:center;font-size:34px;color:#B3402A;font-weight:900}
+.pts{display:flex;flex-direction:column;gap:12px}
+.pi{display:grid;grid-template-columns:38%% 1fr;gap:14px;align-items:stretch}
+.pi .k{font-size:%(ck)dpx;font-weight:900;color:#1E3F3A;align-self:center;line-height:1.3}
+.pi .v{background:#FFF1EC;color:#8A3A22;font-weight:900;border:3px solid #E9B3A2;border-radius:18px;padding:12px 18px;font-size:%(cv)dpx;line-height:1.35}
 .cap{font-size:%(ct)dpx;font-weight:900;color:#1E3F3A}
 ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:12px}
 li{background:#fff;border:3px solid #DDE6E6;border-radius:18px;padding:14px 18px 14px 70px;position:relative;font-size:%(li)dpx;line-height:1.35}
@@ -131,6 +136,13 @@ def body_compare(art, soc, lang, size):
     return f'<div class="cmp">{heads}{items}</div>'
 
 
+def body_points(art, soc, lang, size):
+    _, rows = fig_rows(art, soc, lang)
+    hdr, data = rows[0], rows[1:]
+    items = "".join(f'<div class="pi"><div class="k">{E(r[0])}</div><div class="v">{E(r[1])}</div></div>' for r in data)
+    return f'<div class="cap" style="color:#B3402A">{E(hdr[1])}</div><div class="pts">{items}</div>'
+
+
 def body_todo(art, soc, lang, n):
     # 図解用に短くした「やること」（figure_todo_ja/vi）があればそれを、なければ記事の「やること」を使う
     items = soc.get(f"figure_todo_{lang}") or art.get(f"todo_{lang}") or []
@@ -149,6 +161,8 @@ def page(art, soc, lang, size):
         main = body_amount(art, soc, lang, size)
     elif typ == "比較" and len(rows) >= 2 and len(rows[0]) >= 3:
         main = body_compare(art, soc, lang, size)
+    elif typ == "ポイント" and len(rows) >= 2 and len(rows[0]) >= 2:
+        main = body_points(art, soc, lang, size)
     else:
         main = ""
     todo_n = 2 if size == "square" else (0 if main else 3)
