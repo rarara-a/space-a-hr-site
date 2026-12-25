@@ -278,6 +278,7 @@ def article_page(d):
 {t(d["lead_ja"], d["lead_vi"], "p", ' class="lead"')}
 {fig_img}
 {table}
+{wr_cta("../topics/minimum-wage.html#region-check") if d["id"] == "A-001" else ""}
 {secs}
 <h2>{t("会社がやること", "Doanh nghiệp cần làm")}</h2>
 <ul class="todo">{todos}</ul>
@@ -493,6 +494,16 @@ def load_topics():
     return out
 
 
+def wr_cta(href):
+    """「地域確認表」への目立つ入口（最低賃金のテーマ・用語集・解説記事に置く）"""
+    if not any(x.get("id") == "A-001" for x in ARTICLES):
+        return ""
+    return (f'<a class="wr-cta" href="{href}"><img src="../{A()}assets/icons/act-search.svg" width="56" height="56" alt="">'
+            f'<span>{t("うちの会社は地域いくつ？", "Doanh nghiệp tôi thuộc vùng mấy?", "small")}'
+            f'{t("地域確認表で、省・市を選んで調べる", "Tra cứu nhanh: chọn tỉnh, thành trong Bảng tra cứu vùng", "b")}</span>'
+            f'<span class="go">{t("調べる", "Tra cứu")} ›</span></a>')
+
+
 def wage_region_box(up="../"):
     """テーマ「最低賃金」の地域確認表：省・市を選ぶと、ある地域・額・主な場所・残りの地域が出る（入力はブラウザの中だけ）"""
     a = next((x for x in ARTICLES if x.get("id") == "A-001"), None)
@@ -591,6 +602,7 @@ def topic_page(d, items, all_topics=()):
 </div>{topic_icon(d["id"], "../", 112)}</div>
 </div></div>
 <div class="wrap"><article class="post hub">
+{wr_cta("#region-check") if d["id"] == "minimum-wage" else ""}
 {now_html}
 {tbl}
 <h2>{t("会社がやること", "Doanh nghiệp cần làm")}</h2>
@@ -1192,6 +1204,7 @@ def glossary_page(d, topics):
 <div class="wrap"><article class="post gl-post">
 {draft}
 <div class="gl-def"><div class="lb">{t("ひとことで言うと", "Nói ngắn gọn")}</div>{t(d["short_ja"], d["short_vi"], "p")}</div>
+{wr_cta("../topics/minimum-wage.html#region-check") if d["id"] in ("wage-regions", "minimum-wage") else ""}
 {('<h2>' + t("図で見る", "Xem bằng hình") + '</h2><figure class="gl-figbox">' + glossary_fig.render(d["figure"], LANG) + glossary_fig.render(d["figure"], LANG, narrow=True) + '</figure>') if d.get("figure") else ""}
 {hub_html}
 {ups_html}
