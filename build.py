@@ -198,7 +198,9 @@ def badges(d):
 
 
 def thumb(d, up=""):
-    name = THUMBS.get(d.get("thumb", ""), "penalty")
+    # 記事ごとの絵（guide-*.svg、pipeline/visuals/article_thumbs.py で作る）があればそれを使う
+    th = d.get("thumb", "")
+    name = th if th.startswith("guide-") and (SITE / "assets" / "illust" / f"{th}.svg").exists() else THUMBS.get(th, "penalty")
     return f'<img src="{up}{A()}assets/illust/{name}.svg" alt="">'
 
 

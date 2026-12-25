@@ -1,745 +1,746 @@
 {
-  "id": "A-001",
-  "kind": "guide",
-  "title_ja": "最低賃金の「地域I〜IV」、うちの会社はどれ？ 34の省・市の分け方（2027年1月〜）",
-  "title_vi": "Vùng lương tối thiểu I–IV: doanh nghiệp tôi thuộc vùng nào? Cách chia tại 34 tỉnh, thành (từ 01/2027)",
-  "lead_ja": "最低賃金は、地域I〜IVの4つに分けて決まっています。どの地域になるかは、省や市の名前ではなく、職場がある「坊（phường）・社（xã）」で決まります。2027年1月1日からは、政令399/2026の付録の一覧で決まります。この記事では、34の省・市それぞれにどの地域があるかと、自社の地域の調べ方をまとめました。",
-  "lead_vi": "Lương tối thiểu được chia theo 4 vùng I–IV. Vùng không xác định theo tên tỉnh, thành mà theo phường, xã nơi đặt nơi làm việc. Từ ngày 01/01/2027, danh mục địa bàn theo Phụ lục Nghị định 399/2026. Bài viết tóm tắt các vùng có ở từng tỉnh, thành trong 34 tỉnh, thành và cách tra cứu vùng của doanh nghiệp.",
-  "fig": {
-    "type": "levels",
-    "items": [
-      {
-        "t": [
-          "地域I",
-          "Vùng I"
-        ],
-        "s": [
-          "月5,700,000ドン",
-          "5.700.000 đ/tháng"
-        ],
-        "i": "money"
-      },
-      {
-        "t": [
-          "地域II",
-          "Vùng II"
-        ],
-        "s": [
-          "月5,080,000ドン",
-          "5.080.000 đ/tháng"
-        ],
-        "i": "money"
-      },
-      {
-        "t": [
-          "地域III",
-          "Vùng III"
-        ],
-        "s": [
-          "月4,450,000ドン",
-          "4.450.000 đ/tháng"
-        ],
-        "i": "money"
-      },
-      {
-        "t": [
-          "地域IV",
-          "Vùng IV"
-        ],
-        "s": [
-          "月4,040,000ドン",
-          "4.040.000 đ/tháng"
-        ],
-        "i": "money"
-      }
+ "id": "A-001",
+ "kind": "guide",
+ "title_ja": "最低賃金の「地域I〜IV」、うちの会社はどれ？ 34の省・市の分け方（2027年1月〜）",
+ "title_vi": "Vùng lương tối thiểu I–IV: doanh nghiệp tôi thuộc vùng nào? Cách chia tại 34 tỉnh, thành (từ 01/2027)",
+ "lead_ja": "最低賃金は、地域I〜IVの4つに分けて決まっています。どの地域になるかは、省や市の名前ではなく、職場がある「坊（phường）・社（xã）」で決まります。2027年1月1日からは、政令399/2026の付録の一覧で決まります。この記事では、34の省・市それぞれにどの地域があるかと、自社の地域の調べ方をまとめました。",
+ "lead_vi": "Lương tối thiểu được chia theo 4 vùng I–IV. Vùng không xác định theo tên tỉnh, thành mà theo phường, xã nơi đặt nơi làm việc. Từ ngày 01/01/2027, danh mục địa bàn theo Phụ lục Nghị định 399/2026. Bài viết tóm tắt các vùng có ở từng tỉnh, thành trong 34 tỉnh, thành và cách tra cứu vùng của doanh nghiệp.",
+ "fig": {
+  "type": "levels",
+  "items": [
+   {
+    "t": [
+     "地域I",
+     "Vùng I"
     ],
-    "note": [
-      "2027年1月1日からの月額（政令399/2026）",
-      "Mức theo tháng từ 01/01/2027 (Nghị định 399/2026)"
+    "s": [
+     "月5,700,000ドン",
+     "5.700.000 đ/tháng"
+    ],
+    "i": "money"
+   },
+   {
+    "t": [
+     "地域II",
+     "Vùng II"
+    ],
+    "s": [
+     "月5,080,000ドン",
+     "5.080.000 đ/tháng"
+    ],
+    "i": "money"
+   },
+   {
+    "t": [
+     "地域III",
+     "Vùng III"
+    ],
+    "s": [
+     "月4,450,000ドン",
+     "4.450.000 đ/tháng"
+    ],
+    "i": "money"
+   },
+   {
+    "t": [
+     "地域IV",
+     "Vùng IV"
+    ],
+    "s": [
+     "月4,040,000ドン",
+     "4.040.000 đ/tháng"
+    ],
+    "i": "money"
+   }
+  ],
+  "note": [
+   "2027年1月1日からの月額（政令399/2026）",
+   "Mức theo tháng từ 01/01/2027 (Nghị định 399/2026)"
+  ],
+  "alt": [
+   "地域ごとの最低賃金",
+   "Lương tối thiểu theo vùng"
+  ]
+ },
+ "sections": [
+  {
+   "h_ja": "地域ごとの最低賃金（月額）",
+   "h_vi": "Lương tối thiểu theo vùng (theo tháng)",
+   "table_ja": [
+    [
+     "地域",
+     "2026年",
+     "2027年1月〜",
+     "増えた額"
+    ],
+    [
+     "地域I",
+     "5,310,000",
+     "5,700,000",
+     "+390,000"
+    ],
+    [
+     "地域II",
+     "4,730,000",
+     "5,080,000",
+     "+350,000"
+    ],
+    [
+     "地域III",
+     "4,140,000",
+     "4,450,000",
+     "+310,000"
+    ],
+    [
+     "地域IV",
+     "3,700,000",
+     "4,040,000",
+     "+340,000"
+    ]
+   ],
+   "table_vi": [
+    [
+     "Vùng",
+     "Năm 2026",
+     "Từ 01/2027",
+     "Mức tăng"
+    ],
+    [
+     "Vùng I",
+     "5.310.000",
+     "5.700.000",
+     "+390.000"
+    ],
+    [
+     "Vùng II",
+     "4.730.000",
+     "5.080.000",
+     "+350.000"
+    ],
+    [
+     "Vùng III",
+     "4.140.000",
+     "4.450.000",
+     "+310.000"
+    ],
+    [
+     "Vùng IV",
+     "3.700.000",
+     "4.040.000",
+     "+340.000"
+    ]
+   ],
+   "p_ja": "単位はドン。2026年は政令293/2025、2027年1月からは政令399/2026の額です。",
+   "p_vi": "Đơn vị: đồng. Năm 2026 theo Nghị định 293/2025, từ 01/2027 theo Nghị định 399/2026."
+  },
+  {
+   "h_ja": "地域はどうやって決まる？",
+   "h_vi": "Vùng được xác định thế nào?",
+   "list_ja": [
+    "2025年7月から、省・市は34になり、その下の「区・県」がなくなりました。地域は、その下の「坊（phường）・社（xã）・特区」ごとに決められています。",
+    "そのため、同じ省・市の中でも、場所によって地域が違います。たとえばクアンニン省には、地域I・II・IIIがあります。",
+    "政令の一覧には、高い地域の坊・社の名前が書かれ、最後に「残りの坊・社」がまとめて低い地域になっています。"
+   ],
+   "list_vi": [
+    "Từ 7/2025, cả nước còn 34 tỉnh, thành và không còn cấp huyện. Vùng được quy định theo từng phường, xã, đặc khu.",
+    "Vì vậy, trong cùng một tỉnh, thành, mỗi nơi có thể thuộc vùng khác nhau. Ví dụ, tỉnh Quảng Ninh có vùng I, II và III.",
+    "Danh mục ghi tên các phường, xã thuộc vùng cao; cuối cùng là “các xã, phường còn lại” thuộc vùng thấp hơn."
+   ]
+  },
+  {
+   "h_ja": "34の省・市にある地域（2027年1月〜）",
+   "h_vi": "Các vùng tại 34 tỉnh, thành (từ 01/2027)",
+   "table_ja": [
+    [
+     "省・市",
+     "ある地域",
+     "いちばん高い地域",
+     "その主な場所（坊・社）",
+     "残りの場所"
+    ],
+    [
+     "ハノイ（Hà Nội）",
+     "I・II",
+     "地域I",
+     "Hoàn Kiếm, Ba Đình, Cầu Giấy など多数",
+     "地域II"
+    ],
+    [
+     "ホーチミン市（TP. Hồ Chí Minh）",
+     "I・II",
+     "地域I",
+     "Sài Gòn, Bến Thành, Tân Định など多数",
+     "地域II"
+    ],
+    [
+     "ハイフォン（Hải Phòng）",
+     "I・II",
+     "地域I",
+     "Hồng Bàng, Ngô Quyền, Lê Chân, Thủy Nguyên など",
+     "地域II"
+    ],
+    [
+     "クアンニン（Quảng Ninh）",
+     "I・II・III",
+     "地域I",
+     "Hạ Long, Cẩm Phả, Uông Bí, Móng Cái など",
+     "地域III"
+    ],
+    [
+     "ドンナイ（Đồng Nai）",
+     "I・II・III・IV",
+     "地域I",
+     "Biên Hòa, Long Bình, Long Khánh など",
+     "地域IV"
+    ],
+    [
+     "タイニン（Tây Ninh）",
+     "I・II・III・IV",
+     "地域I",
+     "Long An, Tân An, Khánh Hậu の3坊と20社",
+     "地域IV"
+    ],
+    [
+     "バクニン（Bắc Ninh）",
+     "II・III・IV",
+     "地域II",
+     "Kinh Bắc, Từ Sơn, Việt Yên など",
+     "地域IV"
+    ],
+    [
+     "フンイエン（Hưng Yên）",
+     "II・III",
+     "地域II",
+     "Phố Hiến, Sơn Nam, Mỹ Hào など",
+     "地域III"
+    ],
+    [
+     "フート（Phú Thọ）",
+     "II・III・IV",
+     "地域II",
+     "Việt Trì, Vĩnh Yên, Phúc Yên など",
+     "地域IV"
+    ],
+    [
+     "ニンビン（Ninh Bình）",
+     "II・III・IV",
+     "地域II",
+     "Nam Định, Hoa Lư, Mỹ Lộc など",
+     "地域IV"
+    ],
+    [
+     "タイグエン（Thái Nguyên）",
+     "II・III・IV",
+     "地域II",
+     "Gia Sàng, Phổ Yên, Sông Công など",
+     "地域IV"
+    ],
+    [
+     "ダナン（Đà Nẵng）",
+     "II・III・IV",
+     "地域II",
+     "Hải Châu, Thanh Khê, Sơn Trà, Hội An など",
+     "地域IV"
+    ],
+    [
+     "フエ（Huế）",
+     "II・III・IV",
+     "地域II",
+     "Thuận Hóa, Phú Xuân, Thuận An など",
+     "地域IV"
+    ],
+    [
+     "カインホア（Khánh Hòa）",
+     "II・III・IV",
+     "地域II",
+     "Nha Trang, Cam Ranh, Ninh Hòa など",
+     "地域IV"
+    ],
+    [
+     "カントー（Cần Thơ）",
+     "II・III・IV",
+     "地域II",
+     "Ninh Kiều, Bình Thủy, Cái Răng など",
+     "地域IV"
+    ],
+    [
+     "タインホア（Thanh Hóa）＊",
+     "II・III・IV",
+     "地域II",
+     "Hạc Thành, Sầm Sơn, Bỉm Sơn など",
+     "地域IV"
+    ],
+    [
+     "ゲアン（Nghệ An）＊",
+     "II・III・IV",
+     "地域II",
+     "Trường Vinh, Thành Vinh, Cửa Lò など8坊と11社",
+     "地域IV"
+    ],
+    [
+     "クアンチ（Quảng Trị）＊",
+     "II・III・IV",
+     "地域II",
+     "Đồng Hới, Đông Hà など5坊",
+     "地域IV"
+    ],
+    [
+     "ザライ（Gia Lai）＊",
+     "II・III・IV",
+     "地域II",
+     "Quy Nhơn, Pleiku の6坊",
+     "地域IV"
+    ],
+    [
+     "ラムドン（Lâm Đồng）＊",
+     "II・III・IV",
+     "地域II",
+     "Đà Lạt, Bảo Lộc, Phan Thiết など",
+     "地域IV"
+    ],
+    [
+     "ドンタップ（Đồng Tháp）＊",
+     "II・III・IV",
+     "地域II",
+     "Mỹ Tho など5坊と7社",
+     "地域IV"
+    ],
+    [
+     "ヴィンロン（Vĩnh Long）＊",
+     "II・III・IV",
+     "地域II",
+     "Thanh Đức, Long Châu, Bình Minh など",
+     "地域IV"
+    ],
+    [
+     "アンザン（An Giang）＊",
+     "II・III・IV",
+     "地域II",
+     "Long Xuyên, Châu Đốc, Rạch Giá, Phú Quốc など",
+     "地域IV"
+    ],
+    [
+     "カマウ（Cà Mau）＊",
+     "II・III・IV",
+     "地域II",
+     "An Xuyên, Bạc Liêu など7坊",
+     "地域IV"
+    ],
+    [
+     "ラオカイ（Lào Cai）＊",
+     "II・III・IV",
+     "地域II",
+     "Cam Đường, Lào Cai の2坊と3社",
+     "地域IV"
+    ],
+    [
+     "ハティン（Hà Tĩnh）＊",
+     "III・IV",
+     "地域III",
+     "Sông Trí, Vũng Áng など7坊と5社",
+     "地域IV"
+    ],
+    [
+     "クアンガイ（Quảng Ngãi）＊",
+     "III・IV",
+     "地域III",
+     "Cẩm Thành, Nghĩa Lộ など6坊と24社",
+     "地域IV"
+    ],
+    [
+     "ダクラク（Đắk Lắk）＊",
+     "III・IV",
+     "地域III",
+     "Buôn Ma Thuột, Tuy Hòa など",
+     "地域IV"
+    ],
+    [
+     "カオバン（Cao Bằng）＊",
+     "III・IV",
+     "地域III",
+     "Thục Phán, Nùng Trí Cao, Tân Giang の3坊",
+     "地域IV"
+    ],
+    [
+     "トゥエンクアン（Tuyên Quang）＊",
+     "III・IV",
+     "地域III",
+     "Minh Xuân, Hà Giang 1 など8坊と1社",
+     "地域IV"
+    ],
+    [
+     "ディエンビエン（Điện Biên）＊",
+     "III・IV",
+     "地域III",
+     "Điện Biên Phủ, Mường Thanh の2坊と2社",
+     "地域IV"
+    ],
+    [
+     "ライチャウ（Lai Châu）＊",
+     "III・IV",
+     "地域III",
+     "Tân Phong, Đoàn Kết の2坊",
+     "地域IV"
+    ],
+    [
+     "ソンラ（Sơn La）＊",
+     "III・IV",
+     "地域III",
+     "Tô Hiệu, Chiềng An など4坊",
+     "地域IV"
+    ],
+    [
+     "ランソン（Lạng Sơn）＊",
+     "III・IV",
+     "地域III",
+     "Tam Thanh, Lương Văn Tri など4坊",
+     "地域IV"
+    ]
+   ],
+   "table_vi": [
+    [
+     "Tỉnh, thành phố",
+     "Các vùng",
+     "Vùng cao nhất",
+     "Một số nơi tiêu biểu",
+     "Phần còn lại"
+    ],
+    [
+     "Hà Nội",
+     "I, II",
+     "Vùng I",
+     "Hoàn Kiếm, Ba Đình, Cầu Giấy và nhiều nơi khác",
+     "Vùng II"
+    ],
+    [
+     "TP. Hồ Chí Minh",
+     "I, II",
+     "Vùng I",
+     "Sài Gòn, Bến Thành, Tân Định và nhiều nơi khác",
+     "Vùng II"
+    ],
+    [
+     "Hải Phòng",
+     "I, II",
+     "Vùng I",
+     "Hồng Bàng, Ngô Quyền, Lê Chân, Thủy Nguyên …",
+     "Vùng II"
+    ],
+    [
+     "Quảng Ninh",
+     "I, II, III",
+     "Vùng I",
+     "Hạ Long, Cẩm Phả, Uông Bí, Móng Cái …",
+     "Vùng III"
+    ],
+    [
+     "Đồng Nai",
+     "I, II, III, IV",
+     "Vùng I",
+     "Biên Hòa, Long Bình, Long Khánh …",
+     "Vùng IV"
+    ],
+    [
+     "Tây Ninh",
+     "I, II, III, IV",
+     "Vùng I",
+     "Long An, Tân An, Khánh Hậu  (3 phường, 20 xã)",
+     "Vùng IV"
+    ],
+    [
+     "Bắc Ninh",
+     "II, III, IV",
+     "Vùng II",
+     "Kinh Bắc, Từ Sơn, Việt Yên …",
+     "Vùng IV"
+    ],
+    [
+     "Hưng Yên",
+     "II, III",
+     "Vùng II",
+     "Phố Hiến, Sơn Nam, Mỹ Hào …",
+     "Vùng III"
+    ],
+    [
+     "Phú Thọ",
+     "II, III, IV",
+     "Vùng II",
+     "Việt Trì, Vĩnh Yên, Phúc Yên …",
+     "Vùng IV"
+    ],
+    [
+     "Ninh Bình",
+     "II, III, IV",
+     "Vùng II",
+     "Nam Định, Hoa Lư, Mỹ Lộc …",
+     "Vùng IV"
+    ],
+    [
+     "Thái Nguyên",
+     "II, III, IV",
+     "Vùng II",
+     "Gia Sàng, Phổ Yên, Sông Công …",
+     "Vùng IV"
+    ],
+    [
+     "Đà Nẵng",
+     "II, III, IV",
+     "Vùng II",
+     "Hải Châu, Thanh Khê, Sơn Trà, Hội An …",
+     "Vùng IV"
+    ],
+    [
+     "Huế",
+     "II, III, IV",
+     "Vùng II",
+     "Thuận Hóa, Phú Xuân, Thuận An …",
+     "Vùng IV"
+    ],
+    [
+     "Khánh Hòa",
+     "II, III, IV",
+     "Vùng II",
+     "Nha Trang, Cam Ranh, Ninh Hòa …",
+     "Vùng IV"
+    ],
+    [
+     "Cần Thơ",
+     "II, III, IV",
+     "Vùng II",
+     "Ninh Kiều, Bình Thủy, Cái Răng …",
+     "Vùng IV"
+    ],
+    [
+     "Thanh Hóa*",
+     "II, III, IV",
+     "Vùng II",
+     "Hạc Thành, Sầm Sơn, Bỉm Sơn …",
+     "Vùng IV"
+    ],
+    [
+     "Nghệ An*",
+     "II, III, IV",
+     "Vùng II",
+     "Trường Vinh, Thành Vinh, Cửa Lò … (8 phường, 11 xã)",
+     "Vùng IV"
+    ],
+    [
+     "Quảng Trị*",
+     "II, III, IV",
+     "Vùng II",
+     "Đồng Hới, Đông Hà … (5 phường)",
+     "Vùng IV"
+    ],
+    [
+     "Gia Lai*",
+     "II, III, IV",
+     "Vùng II",
+     "Quy Nhơn, Pleiku  (6 phường)",
+     "Vùng IV"
+    ],
+    [
+     "Lâm Đồng*",
+     "II, III, IV",
+     "Vùng II",
+     "Đà Lạt, Bảo Lộc, Phan Thiết …",
+     "Vùng IV"
+    ],
+    [
+     "Đồng Tháp*",
+     "II, III, IV",
+     "Vùng II",
+     "Mỹ Tho … (5 phường, 7 xã)",
+     "Vùng IV"
+    ],
+    [
+     "Vĩnh Long*",
+     "II, III, IV",
+     "Vùng II",
+     "Thanh Đức, Long Châu, Bình Minh …",
+     "Vùng IV"
+    ],
+    [
+     "An Giang*",
+     "II, III, IV",
+     "Vùng II",
+     "Long Xuyên, Châu Đốc, Rạch Giá, Phú Quốc …",
+     "Vùng IV"
+    ],
+    [
+     "Cà Mau*",
+     "II, III, IV",
+     "Vùng II",
+     "An Xuyên, Bạc Liêu … (7 phường)",
+     "Vùng IV"
+    ],
+    [
+     "Lào Cai*",
+     "II, III, IV",
+     "Vùng II",
+     "Cam Đường, Lào Cai  (2 phường, 3 xã)",
+     "Vùng IV"
+    ],
+    [
+     "Hà Tĩnh*",
+     "III, IV",
+     "Vùng III",
+     "Sông Trí, Vũng Áng … (7 phường, 5 xã)",
+     "Vùng IV"
+    ],
+    [
+     "Quảng Ngãi*",
+     "III, IV",
+     "Vùng III",
+     "Cẩm Thành, Nghĩa Lộ … (6 phường, 24 xã)",
+     "Vùng IV"
+    ],
+    [
+     "Đắk Lắk*",
+     "III, IV",
+     "Vùng III",
+     "Buôn Ma Thuột, Tuy Hòa …",
+     "Vùng IV"
+    ],
+    [
+     "Cao Bằng*",
+     "III, IV",
+     "Vùng III",
+     "Thục Phán, Nùng Trí Cao, Tân Giang  (3 phường)",
+     "Vùng IV"
+    ],
+    [
+     "Tuyên Quang*",
+     "III, IV",
+     "Vùng III",
+     "Minh Xuân, Hà Giang 1 … (8 phường, 1 xã)",
+     "Vùng IV"
+    ],
+    [
+     "Điện Biên*",
+     "III, IV",
+     "Vùng III",
+     "Điện Biên Phủ, Mường Thanh  (2 phường, 2 xã)",
+     "Vùng IV"
+    ],
+    [
+     "Lai Châu*",
+     "III, IV",
+     "Vùng III",
+     "Tân Phong, Đoàn Kết  (2 phường)",
+     "Vùng IV"
+    ],
+    [
+     "Sơn La*",
+     "III, IV",
+     "Vùng III",
+     "Tô Hiệu, Chiềng An … (4 phường)",
+     "Vùng IV"
+    ],
+    [
+     "Lạng Sơn*",
+     "III, IV",
+     "Vùng III",
+     "Tam Thanh, Lương Văn Tri … (4 phường)",
+     "Vùng IV"
+    ]
+   ],
+   "p_ja": "地名は政令の一覧どおりベトナム語で書いています。「主な場所」は一部だけです。すべての坊・社は政令399/2026の付録で確認してください。＊の省は、確認に使った資料が1つだけです。",
+   "p_vi": "Tên địa danh giữ nguyên theo danh mục. “Một số nơi tiêu biểu” chỉ là một phần; vui lòng xem đầy đủ tại Phụ lục Nghị định 399/2026. Các tỉnh có dấu * mới được đối chiếu với một nguồn."
+  },
+  {
+   "h_ja": "自社の地域の調べ方（4ステップ）",
+   "h_vi": "Cách tra cứu vùng của doanh nghiệp (4 bước)",
+   "fig": {
+    "type": "flow",
+    "items": [
+     {
+      "t": [
+       "職場の住所を見る",
+       "Xem địa chỉ nơi làm việc"
+      ],
+      "s": [
+       "2025年7月以降の新しい坊・社の名前",
+       "Tên phường, xã mới từ 7/2025"
+      ],
+      "i": "search"
+     },
+     {
+      "t": [
+       "省・市の一覧を開く",
+       "Mở danh mục của tỉnh"
+      ],
+      "s": [
+       "政令399/2026の付録",
+       "Phụ lục Nghị định 399/2026"
+      ],
+      "i": "doc"
+     },
+     {
+      "t": [
+       "坊・社の名前を探す",
+       "Tìm tên phường, xã"
+      ],
+      "s": [
+       "なければ「残り」の地域",
+       "Không có tên: thuộc “phần còn lại”"
+      ],
+      "i": "list"
+     },
+     {
+      "t": [
+       "地域が決まる",
+       "Xác định được vùng"
+      ],
+      "s": [
+       "支店ごとに確認",
+       "Kiểm tra từng chi nhánh"
+      ],
+      "i": "person-check"
+     }
     ],
     "alt": [
-      "地域ごとの最低賃金",
-      "Lương tối thiểu theo vùng"
+     "地域の調べ方",
+     "Cách tra cứu vùng"
     ]
-  },
-  "sections": [
-    {
-      "h_ja": "地域ごとの最低賃金（月額）",
-      "h_vi": "Lương tối thiểu theo vùng (theo tháng)",
-      "table_ja": [
-        [
-          "地域",
-          "2026年",
-          "2027年1月〜",
-          "増えた額"
-        ],
-        [
-          "地域I",
-          "5,310,000",
-          "5,700,000",
-          "+390,000"
-        ],
-        [
-          "地域II",
-          "4,730,000",
-          "5,080,000",
-          "+350,000"
-        ],
-        [
-          "地域III",
-          "4,140,000",
-          "4,450,000",
-          "+310,000"
-        ],
-        [
-          "地域IV",
-          "3,700,000",
-          "4,040,000",
-          "+340,000"
-        ]
-      ],
-      "table_vi": [
-        [
-          "Vùng",
-          "Năm 2026",
-          "Từ 01/2027",
-          "Mức tăng"
-        ],
-        [
-          "Vùng I",
-          "5.310.000",
-          "5.700.000",
-          "+390.000"
-        ],
-        [
-          "Vùng II",
-          "4.730.000",
-          "5.080.000",
-          "+350.000"
-        ],
-        [
-          "Vùng III",
-          "4.140.000",
-          "4.450.000",
-          "+310.000"
-        ],
-        [
-          "Vùng IV",
-          "3.700.000",
-          "4.040.000",
-          "+340.000"
-        ]
-      ],
-      "p_ja": "単位はドン。2026年は政令293/2025、2027年1月からは政令399/2026の額です。",
-      "p_vi": "Đơn vị: đồng. Năm 2026 theo Nghị định 293/2025, từ 01/2027 theo Nghị định 399/2026."
-    },
-    {
-      "h_ja": "地域はどうやって決まる？",
-      "h_vi": "Vùng được xác định thế nào?",
-      "list_ja": [
-        "2025年7月から、省・市は34になり、その下の「区・県」がなくなりました。地域は、その下の「坊（phường）・社（xã）・特区」ごとに決められています。",
-        "そのため、同じ省・市の中でも、場所によって地域が違います。たとえばクアンニン省には、地域I・II・IIIがあります。",
-        "政令の一覧には、高い地域の坊・社の名前が書かれ、最後に「残りの坊・社」がまとめて低い地域になっています。"
-      ],
-      "list_vi": [
-        "Từ 7/2025, cả nước còn 34 tỉnh, thành và không còn cấp huyện. Vùng được quy định theo từng phường, xã, đặc khu.",
-        "Vì vậy, trong cùng một tỉnh, thành, mỗi nơi có thể thuộc vùng khác nhau. Ví dụ, tỉnh Quảng Ninh có vùng I, II và III.",
-        "Danh mục ghi tên các phường, xã thuộc vùng cao; cuối cùng là “các xã, phường còn lại” thuộc vùng thấp hơn."
-      ]
-    },
-    {
-      "h_ja": "34の省・市にある地域（2027年1月〜）",
-      "h_vi": "Các vùng tại 34 tỉnh, thành (từ 01/2027)",
-      "table_ja": [
-        [
-          "省・市",
-          "ある地域",
-          "いちばん高い地域",
-          "その主な場所（坊・社）",
-          "残りの場所"
-        ],
-        [
-          "ハノイ（Hà Nội）",
-          "I・II",
-          "地域I",
-          "Hoàn Kiếm, Ba Đình, Cầu Giấy など多数",
-          "地域II"
-        ],
-        [
-          "ホーチミン市（TP. Hồ Chí Minh）",
-          "I・II",
-          "地域I",
-          "Sài Gòn, Bến Thành, Tân Định など多数",
-          "地域II"
-        ],
-        [
-          "ハイフォン（Hải Phòng）",
-          "I・II",
-          "地域I",
-          "Hồng Bàng, Ngô Quyền, Lê Chân, Thủy Nguyên など",
-          "地域II"
-        ],
-        [
-          "クアンニン（Quảng Ninh）",
-          "I・II・III",
-          "地域I",
-          "Hạ Long, Cẩm Phả, Uông Bí, Móng Cái など",
-          "地域III"
-        ],
-        [
-          "ドンナイ（Đồng Nai）",
-          "I・II・III・IV",
-          "地域I",
-          "Biên Hòa, Long Bình, Long Khánh など",
-          "地域IV"
-        ],
-        [
-          "タイニン（Tây Ninh）",
-          "I・II・III・IV",
-          "地域I",
-          "Long An, Tân An, Khánh Hậu の3坊と20社",
-          "地域IV"
-        ],
-        [
-          "バクニン（Bắc Ninh）",
-          "II・III・IV",
-          "地域II",
-          "Kinh Bắc, Từ Sơn, Việt Yên など",
-          "地域IV"
-        ],
-        [
-          "フンイエン（Hưng Yên）",
-          "II・III",
-          "地域II",
-          "Phố Hiến, Sơn Nam, Mỹ Hào など",
-          "地域III"
-        ],
-        [
-          "フート（Phú Thọ）",
-          "II・III・IV",
-          "地域II",
-          "Việt Trì, Vĩnh Yên, Phúc Yên など",
-          "地域IV"
-        ],
-        [
-          "ニンビン（Ninh Bình）",
-          "II・III・IV",
-          "地域II",
-          "Nam Định, Hoa Lư, Mỹ Lộc など",
-          "地域IV"
-        ],
-        [
-          "タイグエン（Thái Nguyên）",
-          "II・III・IV",
-          "地域II",
-          "Gia Sàng, Phổ Yên, Sông Công など",
-          "地域IV"
-        ],
-        [
-          "ダナン（Đà Nẵng）",
-          "II・III・IV",
-          "地域II",
-          "Hải Châu, Thanh Khê, Sơn Trà, Hội An など",
-          "地域IV"
-        ],
-        [
-          "フエ（Huế）",
-          "II・III・IV",
-          "地域II",
-          "Thuận Hóa, Phú Xuân, Thuận An など",
-          "地域IV"
-        ],
-        [
-          "カインホア（Khánh Hòa）",
-          "II・III・IV",
-          "地域II",
-          "Nha Trang, Cam Ranh, Ninh Hòa など",
-          "地域IV"
-        ],
-        [
-          "カントー（Cần Thơ）",
-          "II・III・IV",
-          "地域II",
-          "Ninh Kiều, Bình Thủy, Cái Răng など",
-          "地域IV"
-        ],
-        [
-          "タインホア（Thanh Hóa）＊",
-          "II・III・IV",
-          "地域II",
-          "Hạc Thành, Sầm Sơn, Bỉm Sơn など",
-          "地域IV"
-        ],
-        [
-          "ゲアン（Nghệ An）＊",
-          "II・III・IV",
-          "地域II",
-          "Trường Vinh, Thành Vinh, Cửa Lò など8坊と11社",
-          "地域IV"
-        ],
-        [
-          "クアンチ（Quảng Trị）＊",
-          "II・III・IV",
-          "地域II",
-          "Đồng Hới, Đông Hà など5坊",
-          "地域IV"
-        ],
-        [
-          "ザライ（Gia Lai）＊",
-          "II・III・IV",
-          "地域II",
-          "Quy Nhơn, Pleiku の6坊",
-          "地域IV"
-        ],
-        [
-          "ラムドン（Lâm Đồng）＊",
-          "II・III・IV",
-          "地域II",
-          "Đà Lạt, Bảo Lộc, Phan Thiết など",
-          "地域IV"
-        ],
-        [
-          "ドンタップ（Đồng Tháp）＊",
-          "II・III・IV",
-          "地域II",
-          "Mỹ Tho など5坊と7社",
-          "地域IV"
-        ],
-        [
-          "ヴィンロン（Vĩnh Long）＊",
-          "II・III・IV",
-          "地域II",
-          "Thanh Đức, Long Châu, Bình Minh など",
-          "地域IV"
-        ],
-        [
-          "アンザン（An Giang）＊",
-          "II・III・IV",
-          "地域II",
-          "Long Xuyên, Châu Đốc, Rạch Giá, Phú Quốc など",
-          "地域IV"
-        ],
-        [
-          "カマウ（Cà Mau）＊",
-          "II・III・IV",
-          "地域II",
-          "An Xuyên, Bạc Liêu など7坊",
-          "地域IV"
-        ],
-        [
-          "ラオカイ（Lào Cai）＊",
-          "II・III・IV",
-          "地域II",
-          "Cam Đường, Lào Cai の2坊と3社",
-          "地域IV"
-        ],
-        [
-          "ハティン（Hà Tĩnh）＊",
-          "III・IV",
-          "地域III",
-          "Sông Trí, Vũng Áng など7坊と5社",
-          "地域IV"
-        ],
-        [
-          "クアンガイ（Quảng Ngãi）＊",
-          "III・IV",
-          "地域III",
-          "Cẩm Thành, Nghĩa Lộ など6坊と24社",
-          "地域IV"
-        ],
-        [
-          "ダクラク（Đắk Lắk）＊",
-          "III・IV",
-          "地域III",
-          "Buôn Ma Thuột, Tuy Hòa など",
-          "地域IV"
-        ],
-        [
-          "カオバン（Cao Bằng）＊",
-          "III・IV",
-          "地域III",
-          "Thục Phán, Nùng Trí Cao, Tân Giang の3坊",
-          "地域IV"
-        ],
-        [
-          "トゥエンクアン（Tuyên Quang）＊",
-          "III・IV",
-          "地域III",
-          "Minh Xuân, Hà Giang 1 など8坊と1社",
-          "地域IV"
-        ],
-        [
-          "ディエンビエン（Điện Biên）＊",
-          "III・IV",
-          "地域III",
-          "Điện Biên Phủ, Mường Thanh の2坊と2社",
-          "地域IV"
-        ],
-        [
-          "ライチャウ（Lai Châu）＊",
-          "III・IV",
-          "地域III",
-          "Tân Phong, Đoàn Kết の2坊",
-          "地域IV"
-        ],
-        [
-          "ソンラ（Sơn La）＊",
-          "III・IV",
-          "地域III",
-          "Tô Hiệu, Chiềng An など4坊",
-          "地域IV"
-        ],
-        [
-          "ランソン（Lạng Sơn）＊",
-          "III・IV",
-          "地域III",
-          "Tam Thanh, Lương Văn Tri など4坊",
-          "地域IV"
-        ]
-      ],
-      "table_vi": [
-        [
-          "Tỉnh, thành phố",
-          "Các vùng",
-          "Vùng cao nhất",
-          "Một số nơi tiêu biểu",
-          "Phần còn lại"
-        ],
-        [
-          "Hà Nội",
-          "I, II",
-          "Vùng I",
-          "Hoàn Kiếm, Ba Đình, Cầu Giấy và nhiều nơi khác",
-          "Vùng II"
-        ],
-        [
-          "TP. Hồ Chí Minh",
-          "I, II",
-          "Vùng I",
-          "Sài Gòn, Bến Thành, Tân Định và nhiều nơi khác",
-          "Vùng II"
-        ],
-        [
-          "Hải Phòng",
-          "I, II",
-          "Vùng I",
-          "Hồng Bàng, Ngô Quyền, Lê Chân, Thủy Nguyên …",
-          "Vùng II"
-        ],
-        [
-          "Quảng Ninh",
-          "I, II, III",
-          "Vùng I",
-          "Hạ Long, Cẩm Phả, Uông Bí, Móng Cái …",
-          "Vùng III"
-        ],
-        [
-          "Đồng Nai",
-          "I, II, III, IV",
-          "Vùng I",
-          "Biên Hòa, Long Bình, Long Khánh …",
-          "Vùng IV"
-        ],
-        [
-          "Tây Ninh",
-          "I, II, III, IV",
-          "Vùng I",
-          "Long An, Tân An, Khánh Hậu  (3 phường, 20 xã)",
-          "Vùng IV"
-        ],
-        [
-          "Bắc Ninh",
-          "II, III, IV",
-          "Vùng II",
-          "Kinh Bắc, Từ Sơn, Việt Yên …",
-          "Vùng IV"
-        ],
-        [
-          "Hưng Yên",
-          "II, III",
-          "Vùng II",
-          "Phố Hiến, Sơn Nam, Mỹ Hào …",
-          "Vùng III"
-        ],
-        [
-          "Phú Thọ",
-          "II, III, IV",
-          "Vùng II",
-          "Việt Trì, Vĩnh Yên, Phúc Yên …",
-          "Vùng IV"
-        ],
-        [
-          "Ninh Bình",
-          "II, III, IV",
-          "Vùng II",
-          "Nam Định, Hoa Lư, Mỹ Lộc …",
-          "Vùng IV"
-        ],
-        [
-          "Thái Nguyên",
-          "II, III, IV",
-          "Vùng II",
-          "Gia Sàng, Phổ Yên, Sông Công …",
-          "Vùng IV"
-        ],
-        [
-          "Đà Nẵng",
-          "II, III, IV",
-          "Vùng II",
-          "Hải Châu, Thanh Khê, Sơn Trà, Hội An …",
-          "Vùng IV"
-        ],
-        [
-          "Huế",
-          "II, III, IV",
-          "Vùng II",
-          "Thuận Hóa, Phú Xuân, Thuận An …",
-          "Vùng IV"
-        ],
-        [
-          "Khánh Hòa",
-          "II, III, IV",
-          "Vùng II",
-          "Nha Trang, Cam Ranh, Ninh Hòa …",
-          "Vùng IV"
-        ],
-        [
-          "Cần Thơ",
-          "II, III, IV",
-          "Vùng II",
-          "Ninh Kiều, Bình Thủy, Cái Răng …",
-          "Vùng IV"
-        ],
-        [
-          "Thanh Hóa*",
-          "II, III, IV",
-          "Vùng II",
-          "Hạc Thành, Sầm Sơn, Bỉm Sơn …",
-          "Vùng IV"
-        ],
-        [
-          "Nghệ An*",
-          "II, III, IV",
-          "Vùng II",
-          "Trường Vinh, Thành Vinh, Cửa Lò … (8 phường, 11 xã)",
-          "Vùng IV"
-        ],
-        [
-          "Quảng Trị*",
-          "II, III, IV",
-          "Vùng II",
-          "Đồng Hới, Đông Hà … (5 phường)",
-          "Vùng IV"
-        ],
-        [
-          "Gia Lai*",
-          "II, III, IV",
-          "Vùng II",
-          "Quy Nhơn, Pleiku  (6 phường)",
-          "Vùng IV"
-        ],
-        [
-          "Lâm Đồng*",
-          "II, III, IV",
-          "Vùng II",
-          "Đà Lạt, Bảo Lộc, Phan Thiết …",
-          "Vùng IV"
-        ],
-        [
-          "Đồng Tháp*",
-          "II, III, IV",
-          "Vùng II",
-          "Mỹ Tho … (5 phường, 7 xã)",
-          "Vùng IV"
-        ],
-        [
-          "Vĩnh Long*",
-          "II, III, IV",
-          "Vùng II",
-          "Thanh Đức, Long Châu, Bình Minh …",
-          "Vùng IV"
-        ],
-        [
-          "An Giang*",
-          "II, III, IV",
-          "Vùng II",
-          "Long Xuyên, Châu Đốc, Rạch Giá, Phú Quốc …",
-          "Vùng IV"
-        ],
-        [
-          "Cà Mau*",
-          "II, III, IV",
-          "Vùng II",
-          "An Xuyên, Bạc Liêu … (7 phường)",
-          "Vùng IV"
-        ],
-        [
-          "Lào Cai*",
-          "II, III, IV",
-          "Vùng II",
-          "Cam Đường, Lào Cai  (2 phường, 3 xã)",
-          "Vùng IV"
-        ],
-        [
-          "Hà Tĩnh*",
-          "III, IV",
-          "Vùng III",
-          "Sông Trí, Vũng Áng … (7 phường, 5 xã)",
-          "Vùng IV"
-        ],
-        [
-          "Quảng Ngãi*",
-          "III, IV",
-          "Vùng III",
-          "Cẩm Thành, Nghĩa Lộ … (6 phường, 24 xã)",
-          "Vùng IV"
-        ],
-        [
-          "Đắk Lắk*",
-          "III, IV",
-          "Vùng III",
-          "Buôn Ma Thuột, Tuy Hòa …",
-          "Vùng IV"
-        ],
-        [
-          "Cao Bằng*",
-          "III, IV",
-          "Vùng III",
-          "Thục Phán, Nùng Trí Cao, Tân Giang  (3 phường)",
-          "Vùng IV"
-        ],
-        [
-          "Tuyên Quang*",
-          "III, IV",
-          "Vùng III",
-          "Minh Xuân, Hà Giang 1 … (8 phường, 1 xã)",
-          "Vùng IV"
-        ],
-        [
-          "Điện Biên*",
-          "III, IV",
-          "Vùng III",
-          "Điện Biên Phủ, Mường Thanh  (2 phường, 2 xã)",
-          "Vùng IV"
-        ],
-        [
-          "Lai Châu*",
-          "III, IV",
-          "Vùng III",
-          "Tân Phong, Đoàn Kết  (2 phường)",
-          "Vùng IV"
-        ],
-        [
-          "Sơn La*",
-          "III, IV",
-          "Vùng III",
-          "Tô Hiệu, Chiềng An … (4 phường)",
-          "Vùng IV"
-        ],
-        [
-          "Lạng Sơn*",
-          "III, IV",
-          "Vùng III",
-          "Tam Thanh, Lương Văn Tri … (4 phường)",
-          "Vùng IV"
-        ]
-      ],
-      "p_ja": "地名は政令の一覧どおりベトナム語で書いています。「主な場所」は一部だけです。すべての坊・社は政令399/2026の付録で確認してください。＊の省は、確認に使った資料が1つだけです。",
-      "p_vi": "Tên địa danh giữ nguyên theo danh mục. “Một số nơi tiêu biểu” chỉ là một phần; vui lòng xem đầy đủ tại Phụ lục Nghị định 399/2026. Các tỉnh có dấu * mới được đối chiếu với một nguồn."
-    },
-    {
-      "h_ja": "自社の地域の調べ方（4ステップ）",
-      "h_vi": "Cách tra cứu vùng của doanh nghiệp (4 bước)",
-      "fig": {
-        "type": "flow",
-        "items": [
-          {
-            "t": [
-              "職場の住所を見る",
-              "Xem địa chỉ nơi làm việc"
-            ],
-            "s": [
-              "2025年7月以降の新しい坊・社の名前",
-              "Tên phường, xã mới từ 7/2025"
-            ],
-            "i": "search"
-          },
-          {
-            "t": [
-              "省・市の一覧を開く",
-              "Mở danh mục của tỉnh"
-            ],
-            "s": [
-              "政令399/2026の付録",
-              "Phụ lục Nghị định 399/2026"
-            ],
-            "i": "doc"
-          },
-          {
-            "t": [
-              "坊・社の名前を探す",
-              "Tìm tên phường, xã"
-            ],
-            "s": [
-              "なければ「残り」の地域",
-              "Không có tên: thuộc “phần còn lại”"
-            ],
-            "i": "list"
-          },
-          {
-            "t": [
-              "地域が決まる",
-              "Xác định được vùng"
-            ],
-            "s": [
-              "支店ごとに確認",
-              "Kiểm tra từng chi nhánh"
-            ],
-            "i": "person-check"
-          }
-        ],
-        "alt": [
-          "地域の調べ方",
-          "Cách tra cứu vùng"
-        ]
-      }
-    }
-  ],
-  "todo_ja": [
-    "本社・工場・支店など、職場ごとに坊・社の名前と地域を確認する",
-    "2027年1月1日から、地域ごとの新しい額を下回る給与がないか賃金表を見直す",
-    "住所の書き方が古い（区・県が入っている）書類は、新しい坊・社の名前に直す"
-  ],
-  "todo_vi": [
-    "Kiểm tra tên phường, xã và vùng của từng nơi làm việc (trụ sở, nhà máy, chi nhánh)",
-    "Rà soát thang bảng lương để không thấp hơn mức mới của vùng từ 01/01/2027",
-    "Cập nhật địa chỉ cũ (còn cấp huyện) trên hồ sơ theo tên phường, xã mới"
-  ],
-  "deadline": "2027-01-01",
-  "impact": "対応必須",
-  "related_updates": [
-    "U-L-001"
-  ],
-  "hub_slug": "minimum-wage",
-  "check_points": [
-    "＊の19省は、地域の分け方を1つの資料（lsvn.vn）でしか確認していない。政令399/2026の付録の原文で確認する",
-    "「主な場所」の例が原文の一覧にあるか確認する",
-    "職場が複数の地域にある場合の扱い（支店ごと）を書く場合は、政令399/2026の第3条で確認する",
-    "15の省・市（＊なし）は lsvn.vn と ketoanthienung.net の2つで一致を確認済み"
-  ],
-  "sources": [
-    "https://lsvn.vn/nguoi-lao-dong-can-luu-y-dia-ban-ap-dung-muc-luong-toi-thieu-moi-tai-34-tinh-thanh-pho-tu-2027-a182059.html",
-    "https://ketoanthienung.net/muc-luong-toi-thieu-vung-nam-2027.htm",
-    "https://www.vietnamplus.vn/tang-luong-toi-thieu-tu-112027-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-post1145923.vnp",
-    "https://www.crowe.com/vn/vi-vn/news/regional-minimum-wages-applicable-from-1-january-2027"
-  ],
-  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
-  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
-  "approved": true,
-  "needs_lawyer": false,
-  "data_checked": "2026-12-25",
-  "written_at": "2026-12-25",
-  "law_no": "399/2026/NĐ-CP（付録の地域一覧）",
-  "reviewed_by": "代表（チャットで確認OK）",
-  "reviewed_at": "2026-12-25"
+   }
+  }
+ ],
+ "todo_ja": [
+  "本社・工場・支店など、職場ごとに坊・社の名前と地域を確認する",
+  "2027年1月1日から、地域ごとの新しい額を下回る給与がないか賃金表を見直す",
+  "住所の書き方が古い（区・県が入っている）書類は、新しい坊・社の名前に直す"
+ ],
+ "todo_vi": [
+  "Kiểm tra tên phường, xã và vùng của từng nơi làm việc (trụ sở, nhà máy, chi nhánh)",
+  "Rà soát thang bảng lương để không thấp hơn mức mới của vùng từ 01/01/2027",
+  "Cập nhật địa chỉ cũ (còn cấp huyện) trên hồ sơ theo tên phường, xã mới"
+ ],
+ "deadline": "2027-01-01",
+ "impact": "対応必須",
+ "related_updates": [
+  "U-L-001"
+ ],
+ "hub_slug": "minimum-wage",
+ "check_points": [
+  "＊の19省は、地域の分け方を1つの資料（lsvn.vn）でしか確認していない。政令399/2026の付録の原文で確認する",
+  "「主な場所」の例が原文の一覧にあるか確認する",
+  "職場が複数の地域にある場合の扱い（支店ごと）を書く場合は、政令399/2026の第3条で確認する",
+  "15の省・市（＊なし）は lsvn.vn と ketoanthienung.net の2つで一致を確認済み"
+ ],
+ "sources": [
+  "https://lsvn.vn/nguoi-lao-dong-can-luu-y-dia-ban-ap-dung-muc-luong-toi-thieu-moi-tai-34-tinh-thanh-pho-tu-2027-a182059.html",
+  "https://ketoanthienung.net/muc-luong-toi-thieu-vung-nam-2027.htm",
+  "https://www.vietnamplus.vn/tang-luong-toi-thieu-tu-112027-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-post1145923.vnp",
+  "https://www.crowe.com/vn/vi-vn/news/regional-minimum-wages-applicable-from-1-january-2027"
+ ],
+ "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+ "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+ "approved": true,
+ "needs_lawyer": false,
+ "data_checked": "2026-12-25",
+ "written_at": "2026-12-25",
+ "law_no": "399/2026/NĐ-CP（付録の地域一覧）",
+ "reviewed_by": "代表（チャットで確認OK）",
+ "reviewed_at": "2026-12-25",
+ "thumb": "guide-region"
 }
