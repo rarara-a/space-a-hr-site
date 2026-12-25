@@ -553,6 +553,7 @@ def topic_page(d, items, all_topics=()):
 </div>
 {(f'<h2>{t("同じグループのテーマ", "Chủ đề cùng nhóm")}</h2><div class="tiles minis">{sib_html}</div>') if sib_html else ""}
 {(f'<h2>{t("このテーマの最新の法令", "Văn bản mới của chủ đề")}</h2><div class="upd-list">' + "".join(update_card(u, "../") for u in UPDATES if u.get("hub_slug") == d["id"]) + '</div>') if any(u.get("hub_slug") == d["id"] for u in UPDATES) else ""}
+{(f'<h2>{t("実務の解説", "Hướng dẫn thực hành")}</h2><div class="posts">' + "".join(article_card(a, "../") for a in ARTICLES if a.get("hub_slug") == d["id"]) + '</div>') if any(a.get("hub_slug") == d["id"] for a in ARTICLES) else ""}
 <p class="back"><a href="index.html">{t("← テーマの一覧に戻る", "← Quay lại danh sách chủ đề")}</a></p>
 <details class="src-box"><summary>{t("出典を見る", "Xem nguồn")}<span class="cnt">{len(d.get("sources", []))}</span></summary><ul class="srcs">{srcs}</ul></details>
 <p class="note">{t("このページは公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は、利用する会社にあります。個別の判断は専門家にご確認ください。", "Trang này là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng hỏi chuyên gia cho từng trường hợp cụ thể.")}<br>
@@ -1157,7 +1158,9 @@ def glossary_index_page(terms):
         groups.setdefault(d["category_ja"], []).append(d)
     secs = ""
     for cat, lst in groups.items():
-        items = "".join(f'<a class="gl-item" href="{d["id"]}.html"><b>{E(gl_name(d))}</b><span>{E(d["short_" + LANG])}</span></a>' for d in lst)
+        items = "".join(f'<a class="gl-item" href="{d["id"]}.html">'
+                        + (f'<span class="gl-thumb"><img src="../{A()}assets/glossary/{d["id"]}-{LANG}.svg" alt="" loading="lazy" width="680" height="286"></span>' if d.get("figure") else "")
+                        + f'<b>{E(gl_name(d))}</b><span class="gl-short">{E(d["short_" + LANG])}</span></a>' for d in lst)
         secs += f'<h2>{t(cat, GL_CAT_VI.get(cat, cat))}<span class="cnt-n">{len(lst)}</span></h2><div class="gl-grid">{items}</div>'
     body = (f'<div class="page-head"><div class="wrap"><div class="kicker">GLOSSARY</div>{t("用語集", "Thuật ngữ", "h1")}'
             f'{t("人事や法令の言葉を、初めての人にもわかるように一言で説明しています。サイトの中で点線のついた言葉にマウスを乗せると説明が出て、クリックするとここに来られます。", "Giải thích ngắn gọn các thuật ngữ nhân sự, pháp luật cho người mới. Di chuột vào từ có gạch chấm để xem giải thích, bấm để đến trang này.", "p", CLS_SUB)}'
@@ -1206,6 +1209,14 @@ def main():
             for d in GLOSSARY:
                 p = f'glossary/{d["id"]}.html'
                 built[p] = gl_link(glossary_page(d, topics), p, exclude=d["id"])
+        if GLOSSARY:  # 用語集の一覧のサムネイル（図解をSVGファイルに書き出す）
+            gdir = SITE / "assets" / "glossary"
+            gdir.mkdir(parents=True, exist_ok=True)
+            for d in GLOSSARY:
+                if d.get("figure"):
+                    svg = glossary_fig.render(d["figure"], LANG).replace('class="gl-fig desk" ', '', 1)
+                    svg = svg.replace('<svg ', '<svg style="background:#fff" ', 1) if 'style="' not in svg[:200] else svg
+                    (gdir / f'{d["id"]}-{LANG}.svg').write_text(svg, encoding="utf-8")
         for path, html_text in built.items():
             dest = root / path
             dest.parent.mkdir(parents=True, exist_ok=True)
