@@ -436,9 +436,10 @@ def list_page(items, topics=None):
         ja, vi = tname(h)
         dl = d.get("deadline", "")
         rows += (f'<a class="gd-row" data-hub="{E(h)}" href="{E(d["id"])}.html">'
-                 + (topic_icon(h, "../", 44) if h else "")
-                 + f'<div class="gd-main"><div class="gd-meta">{badges(d)}<span class="gd-theme">{t(ja, vi)}</span></div>'
+                 + f'<div class="gd-thumb">{thumb(d, "../")}</div>'
+                 + f'<div class="gd-main"><div class="gd-meta">{badges(d)}<span class="gd-theme">{topic_icon(h, "../", 18) if h else ""}{t(ja, vi)}</span></div>'
                  + t(d["title_ja"], d["title_vi"], "div", ' class="gd-title"')
+                 + t(d["lead_ja"], d["lead_vi"], "div", ' class="gd-lead"')
                  + '</div>'
                  + (f'<div class="gd-date">{t("施行", "Hiệu lực")}<br><b>{E(dl)}</b></div>' if dl else "")
                  + f'<span class="gd-arrow">{ic("arrow", 18, "#336666", 2.2)}</span></a>')
