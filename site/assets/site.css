@@ -358,3 +358,6 @@ a.gl:hover::after,a.gl:focus::after{content:attr(data-tip);position:absolute;lef
 .gl-fig.mob{display:none}
 @media (max-width:600px){.gl-fig.desk{display:none}.gl-fig.mob{display:block}}
 .gl-banner{margin-top:18px}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 6px}
+.tbl-scroll table{min-width:560px}
+.small-note{font-size:13px;color:#5B6E6A;line-height:1.7}

@@ -246,10 +246,26 @@ def article_page(d):
     fname = f'{d["id"]}-{LANG}-wide.png'
     fig_img = (f'<figure class="fig-img"><img src="../{A()}assets/figures/{fname}" alt="{E(d.get("title_" + LANG, ""))}" width="1200" height="630" loading="lazy"></figure>'
                if (SITE / "assets" / "figures" / fname).exists() else "")
-    upd = next((u for u in UPDATES if u.get("law_id") == d["id"]), None)
+    # 実務の解説（kind: guide）：図（用語集と同じSVG）・見出しごとの本文・表・箇条書き（日越）
+    def svgfig(f):
+        return ('<figure class="gl-figbox">' + glossary_fig.render(f, LANG) + glossary_fig.render(f, LANG, narrow=True) + '</figure>') if f else ""
+    secs = svgfig(d.get("fig"))
+    for sc in d.get("sections", []):
+        secs += f'<h2>{t(sc.get("h_ja", ""), sc.get("h_vi", ""))}</h2>'
+        rowsx = sc.get("table_" + LANG) or sc.get("table_ja")
+        if rowsx:
+            secs += ('<div class="tbl-scroll"><table><thead><tr>' + "".join(f"<th>{E(c)}</th>" for c in rowsx[0]) + "</tr></thead><tbody>"
+                     + "".join("<tr>" + "".join(f"<td>{E(c)}</td>" for c in r) + "</tr>" for r in rowsx[1:]) + "</tbody></table></div>")
+        lj, lv = as_list(sc.get("list_ja")), as_list(sc.get("list_vi"))
+        if lj:
+            secs += '<ul class="facts">' + "".join(t(a, lv[i] if i < len(lv) else a, "li") for i, a in enumerate(lj)) + "</ul>"
+        secs += svgfig(sc.get("fig"))
+        if sc.get("p_ja"):
+            secs += t(sc["p_ja"], sc.get("p_vi", sc["p_ja"]), "p", ' class="small-note"')
+    upd = next((u for u in UPDATES if u.get("law_id") == d["id"] or u.get("id") in d.get("related_updates", [])), None)
     rel = ""
     if upd:
-        slug = upd.get("hub_slug", "")
+        slug = d.get("hub_slug") or upd.get("hub_slug", "")
         rel = (f'<h2>{t("あわせて見る", "Xem thêm")}</h2><div class="upd-list">{update_card(upd, "../")}'
                + (f'<a class="upd-card" href="../topics/{slug}.html">{topic_icon(slug, "../", 52)}<div class="b">{t("このテーマのいまのルール", "Quy định hiện hành của chủ đề", "div", CLS_T)}<div class="m">{t("いまの結論・会社がやること・改正の履歴", "Kết luận · việc cần làm · lịch sử sửa đổi")}</div></div></a>' if slug else "")
                + '</div>')
@@ -262,6 +278,7 @@ def article_page(d):
 {t(d["lead_ja"], d["lead_vi"], "p", ' class="lead"')}
 {fig_img}
 {table}
+{secs}
 <h2>{t("会社がやること", "Doanh nghiệp cần làm")}</h2>
 <ul class="todo">{todos}</ul>
 {rel}
