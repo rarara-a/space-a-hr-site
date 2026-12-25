@@ -113,6 +113,7 @@ def page(title_ja, title_vi, body, path, desc_ja="", desc_vi=""):
     titems = "".join(f'<span>{ic("check", 15, "#9FD3D3", 2.4)}{t(a, b)}</span>' for a, b in trust)
     nav = [("topics/index.html", "法令を調べる", "Tra cứu pháp luật"),
            ("updates/index.html", "最新の法令", "Pháp luật mới"),
+           ("articles/index.html", "実務の解説", "Hướng dẫn"),
            ("glossary/index.html", "用語集", "Thuật ngữ"),
            ("tools/reports/index.html", "HRカレンダー", "Lịch HR"),
            ("index.html#tools", "ツール・書式", "Công cụ · Biểu mẫu"),
@@ -367,7 +368,7 @@ def index_page(items, topics=None):
 <section class="pad" id="new"><div class="wrap">
 <div class="sec-head"><div>{t("最新の法令", "Pháp luật mới", "h2")}{t("これから施行されるものから順に。担当者が原文と照らして確認しています。", "Ưu tiên văn bản sắp có hiệu lực. Đã được người phụ trách đối chiếu văn bản gốc.", "p", ' class="sec-sub"')}</div><a href="updates/index.html" style="font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;gap:6px;align-items:center">{t("すべての速報", "Tất cả tin nhanh")}{ic("arrow", 16, "#336666", 2.2)}</a></div>
 <div class="upd-list">{"".join(update_card(d) for d in sorted([u for u in UPDATES if u.get("effective", "") > TODAY], key=lambda u: u["effective"])[:3] + [u for u in UPDATES if u.get("effective", "") <= TODAY][:3])}</div>
-{('<div class="sec-head" style="margin-top:30px"><div>' + t("実務の解説", "Hướng dẫn thực hành", "h3") + '</div></div><div class="posts">' + posts + '</div>') if items else ""}
+{('<div class="sec-head" style="margin-top:30px"><div>' + t("実務の解説", "Hướng dẫn thực hành", "h3") + '</div><a href="articles/index.html" style="font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;gap:6px;align-items:center">' + t(f"すべての解説（{len(items)}本）", f"Tất cả hướng dẫn ({len(items)} bài)") + ic("arrow", 16, "#336666", 2.2) + '</a></div><div class="posts">' + posts + '</div>') if items else ""}
 </div></section>
 
 <section style="padding:8px 0 56px" id="tools"><div class="wrap two">
@@ -411,15 +412,50 @@ def index_page(items, topics=None):
                 "Giải thích luật mới cho người làm HR tại Việt Nam, kèm công cụ tính toán, lịch báo cáo và lập văn bản miễn phí.")
 
 
-def list_page(items):
-    cards = "".join(article_card(d, "../") for d in items) or empty_card("../")
+def list_page(items, topics=None):
+    """実務の解説の一覧。テーマで絞り込める1行ずつのリスト（JSがなくても全件見える）"""
+    topics = topics or {}
+    rank = {"対応必須": 0, "要確認": 1, "参考": 2}
+    guides = sorted(items, key=lambda d: d.get("deadline", ""), reverse=True)   # 新しい施行日から
+    guides = sorted(guides, key=lambda d: rank.get(d.get("impact"), 3))          # 対応必須を先に（安定ソート）
+    hubs = []
+    for d in guides:
+        h = d.get("hub_slug", "")
+        if h and h not in hubs:
+            hubs.append(h)
+    def tname(h):
+        tp = topics.get(h, {})
+        return tp.get("title_ja", h), tp.get("title_vi", h)
+    chips = (f'<button type="button" class="gd-chip on" data-f="">{t("すべて", "Tất cả")}<b>{len(guides)}</b></button>'
+             + "".join(f'<button type="button" class="gd-chip" data-f="{E(h)}">{t(*tname(h))}<b>{sum(1 for d in guides if d.get("hub_slug") == h)}</b></button>' for h in hubs))
+    rows = ""
+    for d in guides:
+        h = d.get("hub_slug", "")
+        ja, vi = tname(h)
+        dl = d.get("deadline", "")
+        rows += (f'<a class="gd-row" data-hub="{E(h)}" href="{E(d["id"])}.html">'
+                 + (topic_icon(h, "../", 44) if h else "")
+                 + f'<div class="gd-main"><div class="gd-meta">{badges(d)}<span class="gd-theme">{t(ja, vi)}</span></div>'
+                 + t(d["title_ja"], d["title_vi"], "div", ' class="gd-title"')
+                 + '</div>'
+                 + (f'<div class="gd-date">{t("施行", "Hiệu lực")}<br><b>{E(dl)}</b></div>' if dl else "")
+                 + f'<span class="gd-arrow">{ic("arrow", 18, "#336666", 2.2)}</span></a>')
+    js = """<script>
+document.querySelectorAll('.gd-chip').forEach(function(b){b.addEventListener('click',function(){
+var f=b.getAttribute('data-f');document.querySelectorAll('.gd-chip').forEach(function(x){x.classList.toggle('on',x===b)});
+document.querySelectorAll('.gd-row').forEach(function(r){r.style.display=(!f||r.getAttribute('data-hub')===f)?'':'none'});});});
+</script>"""
     body = (f'<div class="page-head"><div class="wrap"><div class="ph-row"><div><div class="kicker">ARTICLES</div>{t("実務の解説", "Hướng dẫn thực hành", "h1")}'
             f'{t("いくつもの法令にまたがる人事の仕事を、手順と図解でまとめます。1つの法令の変更は「最新の法令」で紹介しています。", "Tổng hợp các công việc nhân sự liên quan đến nhiều văn bản, kèm các bước và hình minh họa. Thay đổi của từng văn bản được giới thiệu tại “Pháp luật mới”.", "p", CLS_SUB)}</div>'
             f'<img class="ph-ill" src="../{A()}assets/illust/wage.svg" alt=""></div></div></div>'
-            f'<section class="pad"><div class="wrap"><div class="posts">{cards}</div></div></section>')
+            f'<section class="pad"><div class="wrap">'
+            f'<div class="gd-chips" aria-label="filter">{chips}</div>'
+            f'<div class="gd-list">{rows or empty_card("../")}</div>'
+            f'{t("対応必須の記事から順に並べています。施行は、記事が扱う法令の施行日です。", "Sắp xếp từ bài “Bắt buộc xử lý”. Ngày hiệu lực là ngày có hiệu lực của văn bản được đề cập.", "p", ' class="small-note"')}'
+            f'</div></section>{js}')
     return page("実務の解説", "Hướng dẫn thực hành", body, "articles/index.html",
-                "ベトナムの人事の実務（行政報告・テト賞与・駐在員の受け入れなど）を、根拠の法令と手順でまとめた解説。",
-                "Hướng dẫn thực hành nhân sự tại Việt Nam (báo cáo, thưởng Tết, tiếp nhận chuyên gia…) kèm căn cứ pháp lý và các bước.")
+                "ベトナムの人事の実務（休日カレンダー・個人所得税・社会保険・残業代・労働契約・退職・個人データなど）を、根拠の法令と手順でまとめた解説の一覧。",
+                "Danh sách hướng dẫn thực hành nhân sự tại Việt Nam (lịch nghỉ, thuế TNCN, BHXH, làm thêm giờ, hợp đồng, nghỉ việc, dữ liệu cá nhân…) kèm căn cứ pháp lý.")
 
 
 # ---------- トピック・ハブ（基本の法令） ----------
@@ -1249,7 +1285,7 @@ def main():
     GLOSSARY = load_glossary()
     pages = {"index.html": lambda: index_page(items, topics),
              "topics/index.html": lambda: topics_index_page(topics),
-             "articles/index.html": lambda: list_page(items),
+             "articles/index.html": lambda: list_page(items, topics),
              "legal/index.html": legal_page,
              "tools/minwage/index.html": minwage_page,
              "tools/check/index.html": check_page,
