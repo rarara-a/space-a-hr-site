@@ -1,0 +1,231 @@
+{
+ "kind": "guide",
+ "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+ "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+ "approved": false,
+ "needs_lawyer": false,
+ "data_checked": "2026-12-25",
+ "written_at": "2026-12-25",
+ "id": "A-003",
+ "thumb": "wage",
+ "hub_slug": "pit",
+ "impact": "対応必須",
+ "deadline": "2027-03-31",
+ "law_no": "109/2025/QH15・110/2025/UBTVQH15・253/2026/NĐ-CP・87/2026/TT-BTC・89/2026/TT-BTC・254/2026/NĐ-CP",
+ "title_ja": "給与計算の個人所得税チェック：2026年の改正を1ページで（控除・扶養・四半期申告・電子証明書）",
+ "title_vi": "Kiểm tra thuế TNCN khi tính lương: các thay đổi năm 2026 trong một trang (giảm trừ, người phụ thuộc, khai quý, chứng từ điện tử)",
+ "lead_ja": "2026年は、個人所得税のルールが大きく変わりました。家族控除の引き上げ、税率表の5段階化、扶養家族と認められる所得の上限、源泉徴収分の四半期申告、電子の源泉徴収証明書です。2026年分の年末調整（2027年3月31日まで）の前に、給与計算と経理で確認することを1か所にまとめました。",
+ "lead_vi": "Năm 2026, quy định thuế thu nhập cá nhân thay đổi lớn: tăng mức giảm trừ gia cảnh, biểu thuế còn 5 bậc, ngưỡng thu nhập của người phụ thuộc, khai thuế khấu trừ theo quý và chứng từ khấu trừ thuế điện tử. Bài viết tóm tắt những điểm bộ phận tính lương và kế toán cần kiểm tra trước khi quyết toán thuế năm 2026 (hạn 31/3/2027).",
+ "fig": {
+  "type": "equation",
+  "ops": [
+   "−",
+   "−",
+   "="
+  ],
+  "items": [
+   {
+    "t": [
+     "給与などの所得",
+     "Thu nhập (lương…)"
+    ]
+   },
+   {
+    "t": [
+     "基礎控除",
+     "Giảm trừ bản thân"
+    ],
+    "s": [
+     "月15.5百万ドン",
+     "15,5 triệu đ/tháng"
+    ]
+   },
+   {
+    "t": [
+     "扶養控除",
+     "Giảm trừ người phụ thuộc"
+    ],
+    "s": [
+     "1人 月6.2百万ドン",
+     "6,2 triệu đ/người/tháng"
+    ]
+   },
+   {
+    "t": [
+     "税金を計算する所得",
+     "Thu nhập tính thuế"
+    ]
+   }
+  ],
+  "note": [
+   "2026年の課税期間からの額（決議110/2025）",
+   "Mức áp dụng từ kỳ tính thuế 2026 (Nghị quyết 110/2025)"
+  ],
+  "alt": [
+   "控除の計算",
+   "Cách tính giảm trừ"
+  ]
+ },
+ "sections": [
+  {
+   "h_ja": "2026年に変わったこと",
+   "h_vi": "Những thay đổi trong năm 2026",
+   "table_ja": [
+    [
+     "項目",
+     "変わる前",
+     "変わった後",
+     "根拠"
+    ],
+    [
+     "本人の基礎控除",
+     "月11百万ドン",
+     "月15.5百万ドン",
+     "決議110/2025"
+    ],
+    [
+     "扶養控除（1人あたり）",
+     "月4.4百万ドン",
+     "月6.2百万ドン",
+     "決議110/2025"
+    ],
+    [
+     "扶養家族と認められる所得の上限",
+     "月1百万ドン",
+     "月3百万ドン",
+     "通達87/2026"
+    ],
+    [
+     "給与所得の税率表",
+     "7段階",
+     "5段階（最高35%）",
+     "法109/2025"
+    ],
+    [
+     "医療・教育の費用",
+     "—",
+     "控除の対象に加わる",
+     "政令253/2026"
+    ],
+    [
+     "源泉徴収分の申告",
+     "月次または四半期",
+     "四半期ごと（月次は廃止）",
+     "通達89/2026"
+    ],
+    [
+     "源泉徴収証明書",
+     "—",
+     "電子証憑で発行（電子署名が必要）",
+     "政令254/2026"
+    ]
+   ],
+   "table_vi": [
+    [
+     "Nội dung",
+     "Trước",
+     "Sau",
+     "Căn cứ"
+    ],
+    [
+     "Giảm trừ bản thân",
+     "11 triệu đ/tháng",
+     "15,5 triệu đ/tháng",
+     "NQ 110/2025"
+    ],
+    [
+     "Giảm trừ người phụ thuộc (mỗi người)",
+     "4,4 triệu đ/tháng",
+     "6,2 triệu đ/tháng",
+     "NQ 110/2025"
+    ],
+    [
+     "Ngưỡng thu nhập của người phụ thuộc",
+     "1 triệu đ/tháng",
+     "3 triệu đ/tháng",
+     "TT 87/2026"
+    ],
+    [
+     "Biểu thuế thu nhập từ tiền lương",
+     "7 bậc",
+     "5 bậc (cao nhất 35%)",
+     "Luật 109/2025"
+    ],
+    [
+     "Chi phí y tế, giáo dục",
+     "—",
+     "Được bổ sung vào giảm trừ",
+     "NĐ 253/2026"
+    ],
+    [
+     "Khai thuế khấu trừ",
+     "Theo tháng hoặc quý",
+     "Theo quý (bỏ khai tháng)",
+     "TT 89/2026"
+    ],
+    [
+     "Chứng từ khấu trừ thuế",
+     "—",
+     "Chứng từ điện tử (cần chữ ký số)",
+     "NĐ 254/2026"
+    ]
+   ]
+  },
+  {
+   "h_ja": "いつの分から使うか",
+   "h_vi": "Áp dụng từ khi nào",
+   "list_ja": [
+    "控除額（15.5百万・6.2百万ドン）は、2026年の課税期間から使う。法律そのものの施行日（2026年7月1日）とは違う",
+    "2025年分の年末調整は、前の額（基礎控除 月11百万・扶養控除 月4.4百万ドン）で計算する",
+    "源泉徴収分の申告の四半期化と、電子の源泉徴収証明書は、2026年7月1日から",
+    "会社が代行する年末調整は、翌年3月31日まで（2026年分は2027年3月31日まで）",
+    "年次の確定申告と、従業員に代わる確定申告は引き続き必要"
+   ],
+   "list_vi": [
+    "Mức giảm trừ (15,5 triệu và 6,2 triệu đồng) áp dụng từ kỳ tính thuế 2026, khác với ngày luật có hiệu lực (01/7/2026)",
+    "Quyết toán năm 2025 vẫn tính theo mức cũ (bản thân 11 triệu, người phụ thuộc 4,4 triệu đồng/tháng)",
+    "Khai thuế khấu trừ theo quý và chứng từ khấu trừ điện tử áp dụng từ 01/7/2026",
+    "Doanh nghiệp quyết toán thay cho người lao động trước ngày 31/3 năm sau (năm 2026: trước 31/3/2027)",
+    "Vẫn phải quyết toán năm và quyết toán thay cho người lao động như trước"
+   ],
+   "p_ja": "5段階それぞれの税率と所得の区切り、医療・教育費の控除の上限、四半期申告の期限日は、この記事の元にした法令データにないため書いていません。給与システムに入れる前に、原文か税務の専門家で確認してください。",
+   "p_vi": "Thuế suất và mức thu nhập của từng bậc trong 5 bậc, mức trần giảm trừ chi phí y tế – giáo dục và hạn nộp tờ khai quý không có trong dữ liệu pháp luật dùng cho bài viết nên không được nêu. Vui lòng kiểm tra văn bản gốc hoặc chuyên gia thuế trước khi cài vào hệ thống tính lương."
+  }
+ ],
+ "todo_ja": [
+  "給与計算の控除額を、基礎控除 月15.5百万・扶養控除 月6.2百万ドンにする（2026年1月分から）",
+  "給与計算の税率表を5段階に更新する",
+  "従業員の扶養登録を、新しい所得の上限（月3百万ドン）と証明書類で見直す",
+  "経理の申告スケジュールを、月次から四半期ごとに切り替える",
+  "源泉徴収証明書を電子で発行できるよう、電子署名を用意する",
+  "2026年分の年末調整を2027年3月31日までに終える"
+ ],
+ "todo_vi": [
+  "Cập nhật mức giảm trừ: bản thân 15,5 triệu, người phụ thuộc 6,2 triệu đồng/tháng (từ lương tháng 01/2026)",
+  "Cập nhật biểu thuế 5 bậc trong hệ thống tính lương",
+  "Rà soát đăng ký người phụ thuộc theo ngưỡng thu nhập mới (3 triệu đồng/tháng) và hồ sơ chứng minh",
+  "Chuyển lịch khai thuế của kế toán từ tháng sang quý",
+  "Chuẩn bị chữ ký số để phát hành chứng từ khấu trừ thuế điện tử",
+  "Hoàn thành quyết toán thuế năm 2026 trước 31/3/2027"
+ ],
+ "related_updates": [
+  "U-L-020",
+  "U-L-009",
+  "U-L-045",
+  "U-L-046",
+  "U-L-047",
+  "U-L-022"
+ ],
+ "sources": [
+  "https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-nang-muc-giam-tru-gia-canh-len-155-trieu-thang-ap-dung-tu-ky-tinh-thue-2026-186-104778-article.html",
+  "https://www.ey.com/content/dam/ey-unified-site/ey-com/vi-vn/technical/tax/documents/ey-people-advisory-services-tax-alert-december-2025-new-personal-income-tax-law-1092025qh15-vi.pdf",
+  "https://www.pwc.com/vn/vn/publications/news-brief/260717-circular-87-personal-income-tax-law.html",
+  "https://luatvietnam.vn/tin-van-ban-moi/thong-tu-89-2026-tt-btc-chinh-thuc-khai-thue-tncn-theo-quy-doi-voi-tien-luong-tien-cong-186-110493-article.html",
+  "https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/nghi-dinh-254-2026-nd-cp-ve-hoa-don-dien-tu-va-chung-tu-dien-tu"
+ ],
+ "check_points": [
+  "「変わる前」の申告を「月次または四半期」と書いた。旧通達80/2021の区分を原文で確認する",
+  "源泉徴収証明書の「変わる前」は空欄（—）にした。旧政令123/2020の扱いを書くか判断する",
+  "年末調整の期限（翌年3月31日）はテーマのページの記載から。税務管理法の条文で確認する"
+ ]
+}

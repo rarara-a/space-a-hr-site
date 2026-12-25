@@ -1,0 +1,186 @@
+{
+ "kind": "guide",
+ "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+ "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+ "approved": false,
+ "needs_lawyer": false,
+ "data_checked": "2026-12-25",
+ "written_at": "2026-12-25",
+ "id": "A-008",
+ "thumb": "data",
+ "hub_slug": "personal-data",
+ "impact": "対応必須",
+ "deadline": "2026-01-01",
+ "law_no": "91/2025/QH15・356/2025/NĐ-CP・330/2026/NĐ-CP",
+ "title_ja": "従業員・応募者の個人データ、会社が点検すること：同意・担当者（DPO）・罰則",
+ "title_vi": "Dữ liệu cá nhân của người lao động, ứng viên: doanh nghiệp cần rà soát gì (đồng ý, DPO, chế tài)",
+ "lead_ja": "人事の仕事では、従業員や応募者の名前・住所・身分証・家族・健康などの個人データを毎日扱います。2026年1月1日から個人データ保護法と細則が施行され、2026年8月からは違反に罰金が科されます。人事部門で点検することをまとめました。",
+ "lead_vi": "Công việc nhân sự hằng ngày xử lý dữ liệu cá nhân của người lao động và ứng viên như họ tên, địa chỉ, giấy tờ tùy thân, gia đình, sức khỏe. Từ 01/01/2026, Luật Bảo vệ dữ liệu cá nhân và nghị định hướng dẫn có hiệu lực; từ tháng 8/2026, vi phạm bị xử phạt. Bài viết tóm tắt những điểm bộ phận nhân sự cần rà soát.",
+ "fig": {
+  "type": "flow",
+  "items": [
+   {
+    "t": [
+     "集める前に同意を取る",
+     "Lấy sự đồng ý trước khi thu thập"
+    ],
+    "s": [
+     "録音・メール・サイト上でも可",
+     "Có thể bằng ghi âm, email, trên web"
+    ]
+   },
+   {
+    "t": [
+     "目的どおりに使う",
+     "Sử dụng đúng mục đích"
+    ],
+    "s": [
+     "売買は禁止",
+     "Cấm mua bán"
+    ]
+   },
+   {
+    "t": [
+     "本人の求めに応じる",
+     "Đáp ứng yêu cầu của chủ thể"
+    ],
+    "s": [
+     "閲覧・訂正・削除・同意の撤回",
+     "Xem, sửa, xóa, rút lại đồng ý"
+    ]
+   }
+  ],
+  "alt": [
+   "個人データの扱いの流れ",
+   "Quy trình xử lý dữ liệu cá nhân"
+  ]
+ },
+ "sections": [
+  {
+   "h_ja": "点検すること一覧",
+   "h_vi": "Danh sách điểm cần rà soát",
+   "table_ja": [
+    [
+     "項目",
+     "ルール",
+     "根拠"
+    ],
+    [
+     "同意を取って記録する",
+     "収集・利用を始める前に（従業員・応募者）",
+     "法91/2025・政令356/2025"
+    ],
+    [
+     "同意の形",
+     "録音・メール・サイト上などでも取れる",
+     "政令356/2025"
+    ],
+    [
+     "データ保護の担当（DPO）",
+     "中小企業・スタートアップ以外は必要（中小企業は2031年1月まで猶予）",
+     "政令356/2025 第41条"
+    ],
+    [
+     "本人の権利への対応",
+     "閲覧・訂正・削除・同意の撤回など",
+     "法91/2025"
+    ],
+    [
+     "個人データの売買",
+     "禁止",
+     "法91/2025"
+    ],
+    [
+     "違反したとき",
+     "無断の収集・処理は最大7,000万ドン（2026年8月19日から、移行期間なし）",
+     "政令330/2026"
+    ]
+   ],
+   "table_vi": [
+    [
+     "Nội dung",
+     "Quy định",
+     "Căn cứ"
+    ],
+    [
+     "Lấy và lưu sự đồng ý",
+     "Trước khi thu thập, sử dụng (NLĐ, ứng viên)",
+     "Luật 91/2025, NĐ 356/2025"
+    ],
+    [
+     "Hình thức đồng ý",
+     "Có thể bằng ghi âm, email, trên trang web…",
+     "NĐ 356/2025"
+    ],
+    [
+     "Người phụ trách bảo vệ dữ liệu (DPO)",
+     "Bắt buộc trừ DN nhỏ, khởi nghiệp (DN nhỏ được lùi đến 01/2031)",
+     "NĐ 356/2025, Điều 41"
+    ],
+    [
+     "Đáp ứng quyền của chủ thể",
+     "Xem, chỉnh sửa, xóa, rút lại sự đồng ý…",
+     "Luật 91/2025"
+    ],
+    [
+     "Mua bán dữ liệu cá nhân",
+     "Bị cấm",
+     "Luật 91/2025"
+    ],
+    [
+     "Khi vi phạm",
+     "Tự ý thu thập, xử lý: tối đa 70 triệu đồng (từ 19/8/2026, không có thời gian chuyển tiếp)",
+     "NĐ 330/2026"
+    ]
+   ]
+  },
+  {
+   "h_ja": "人事の場面ごとの点検",
+   "h_vi": "Rà soát theo từng tình huống nhân sự",
+   "list_ja": [
+    "採用：応募書類を受け取る前に、利用目的と保管期間を示して同意を取る",
+    "入社：労働契約・社会保険・税の手続きに使うデータの範囲を決め、同意を記録する",
+    "在職中：健康診断の結果など、センシティブなデータの保管場所と見られる人を限る",
+    "退職：保管を続けるデータと消すデータを決める",
+    "漏えいしたとき：通知の手順と連絡先を決めておく"
+   ],
+   "list_vi": [
+    "Tuyển dụng: trước khi nhận hồ sơ, nêu mục đích sử dụng, thời gian lưu trữ và lấy sự đồng ý",
+    "Khi vào làm: xác định phạm vi dữ liệu dùng cho hợp đồng lao động, BHXH, thuế và lưu sự đồng ý",
+    "Trong thời gian làm việc: giới hạn nơi lưu và người được xem dữ liệu nhạy cảm như kết quả khám sức khỏe",
+    "Khi nghỉ việc: quyết định dữ liệu tiếp tục lưu và dữ liệu cần xóa",
+    "Khi bị lộ lọt: quy định sẵn quy trình thông báo và đầu mối liên hệ"
+   ],
+   "p_ja": "日本の本社など、国外へデータを移すときの手続きの詳細は、この記事では扱っていません。",
+   "p_vi": "Thủ tục chi tiết khi chuyển dữ liệu ra nước ngoài (như về trụ sở chính tại Nhật Bản) chưa được đề cập trong bài này."
+  }
+ ],
+ "todo_ja": [
+  "従業員・応募者のデータについて、同意の取り方・利用目的・保管方法を見直す",
+  "データ保護の担当（DPO）を社内で決めるか、外部に委託するかを決める（中小企業は猶予の有無を確認）",
+  "本人から閲覧・訂正・削除・同意の撤回を求められたときの受付と対応の手順を作る",
+  "同意の記録、センシティブなデータの扱い、漏えい時の通知手順を点検する"
+ ],
+ "todo_vi": [
+  "Rà soát cách lấy sự đồng ý, mục đích sử dụng và cách lưu trữ dữ liệu của người lao động, ứng viên",
+  "Quyết định chỉ định DPO nội bộ hay thuê ngoài (DN nhỏ kiểm tra việc được lùi thời hạn)",
+  "Xây dựng quy trình tiếp nhận, xử lý yêu cầu xem, sửa, xóa, rút lại đồng ý của chủ thể dữ liệu",
+  "Rà soát việc lưu sự đồng ý, xử lý dữ liệu nhạy cảm và quy trình thông báo khi lộ lọt"
+ ],
+ "related_updates": [
+  "U-L-012",
+  "U-L-013",
+  "U-L-014"
+ ],
+ "sources": [
+  "https://luatvietnam.vn/tin-van-ban-moi/da-co-luat-bao-ve-du-lieu-ca-nhan-2025-so-91-2025-qh15-186-102925-article.html",
+  "https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/nghi-dinh-so-356-2025-nd-cp-quy-dinh-chi-tiet-mot-so-dieu-va-bien-phap-thi-hanh-luat-bao-ve-du-lieu-ca-nhan",
+  "https://www.ey.com/content/dam/ey-unified-site/ey-com/vi-vn/technical/tax/documents/ey-vn-decree-330-providing-sanctions-for-personal-data-protection.pdf",
+  "https://vov.vn/chinh-tri/tu-1982026-tu-y-thu-thap-xu-ly-du-lieu-ca-nhan-bi-phat-toi-70-trieu-dong-post1326424.vov"
+ ],
+ "check_points": [
+  "「人事の場面ごとの点検」の5項目は、法令の一般的な義務（同意・目的・本人の権利・漏えい通知）を人事の場面に当てはめた説明。条文そのままではないので、表現を確認する",
+  "7,000万ドンが個人の額か組織の額かを原文で確認する",
+  "中小企業の猶予（2031年1月まで）を政令356/2025の条文で確認する"
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "kind": "guide",
+ "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+ "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+ "approved": false,
+ "needs_lawyer": false,
+ "data_checked": "2026-12-25",
+ "written_at": "2026-12-25",
+ "id": "A-007",
+ "thumb": "insurance",
+ "hub_slug": "termination",
+ "impact": "要確認",
+ "deadline": "2021-01-01",
+ "law_no": "45/2019/QH14（第35・36・46条）・145/2020/NĐ-CP・318/2025/NĐ-CP",
+ "title_ja": "従業員が辞めるときの実務：予告期間・退職手当・届出",
+ "title_vi": "Thực tế khi người lao động nghỉ việc: thời hạn báo trước, trợ cấp thôi việc, khai báo",
+ "lead_ja": "従業員が辞めるとき、会社は予告期間を守り、条件に当てはまる人には退職手当を払い、社会保険の届出と労働者名簿を更新します。予告期間は契約の種類で変わり、労働者・会社のどちらから辞める場合も同じ日数です。確認することをまとめました。",
+ "lead_vi": "Khi người lao động nghỉ việc, doanh nghiệp phải tuân thủ thời hạn báo trước, trả trợ cấp thôi việc cho người đủ điều kiện, khai báo BHXH và cập nhật sổ quản lý lao động. Thời hạn báo trước khác nhau theo loại hợp đồng và giống nhau dù người lao động hay doanh nghiệp chấm dứt. Bài viết tóm tắt những điểm cần kiểm tra.",
+ "fig": {
+  "type": "levels",
+  "items": [
+   {
+    "t": [
+     "特定の職種",
+     "Một số ngành nghề đặc thù"
+    ],
+    "s": [
+     "最長120日",
+     "Tối đa 120 ngày"
+    ],
+    "i": "calendar"
+   },
+   {
+    "t": [
+     "期間の定めのない契約",
+     "HĐ không xác định thời hạn"
+    ],
+    "s": [
+     "45日",
+     "45 ngày"
+    ],
+    "i": "calendar"
+   },
+   {
+    "t": [
+     "12〜36か月の契約",
+     "HĐ 12–36 tháng"
+    ],
+    "s": [
+     "30日",
+     "30 ngày"
+    ],
+    "i": "calendar"
+   },
+   {
+    "t": [
+     "12か月未満の契約",
+     "HĐ dưới 12 tháng"
+    ],
+    "s": [
+     "3営業日",
+     "3 ngày làm việc"
+    ],
+    "i": "calendar"
+   }
+  ],
+  "note": [
+   "労働者・会社とも同じ日数（労働法典 第35・36条）",
+   "Áp dụng như nhau cho NLĐ và DN (Điều 35, 36 BLLĐ)"
+  ],
+  "alt": [
+   "退職の予告期間",
+   "Thời hạn báo trước"
+  ]
+ },
+ "sections": [
+  {
+   "h_ja": "予告期間",
+   "h_vi": "Thời hạn báo trước",
+   "table_ja": [
+    [
+     "契約の種類",
+     "予告期間",
+     "根拠"
+    ],
+    [
+     "期間の定めのない契約",
+     "45日",
+     "労働法典2019 第35・36条"
+    ],
+    [
+     "12〜36か月の有期契約",
+     "30日",
+     "第35・36条"
+    ],
+    [
+     "12か月未満の契約",
+     "3営業日",
+     "第35・36条"
+    ],
+    [
+     "特定の職種",
+     "最長120日",
+     "政令145/2020"
+    ]
+   ],
+   "table_vi": [
+    [
+     "Loại hợp đồng",
+     "Thời hạn báo trước",
+     "Căn cứ"
+    ],
+    [
+     "Không xác định thời hạn",
+     "45 ngày",
+     "BLLĐ 2019, Điều 35, 36"
+    ],
+    [
+     "Xác định thời hạn 12–36 tháng",
+     "30 ngày",
+     "Điều 35, 36"
+    ],
+    [
+     "Dưới 12 tháng",
+     "3 ngày làm việc",
+     "Điều 35, 36"
+    ],
+    [
+     "Một số ngành nghề đặc thù",
+     "Tối đa 120 ngày",
+     "NĐ 145/2020"
+    ]
+   ]
+  },
+  {
+   "h_ja": "退職手当",
+   "h_vi": "Trợ cấp thôi việc",
+   "fig": {
+    "type": "equation",
+    "ops": [
+     "×",
+     "×",
+     "="
+    ],
+    "items": [
+     {
+      "t": [
+       "退職前6か月の平均賃金",
+       "Lương bình quân 6 tháng trước khi nghỉ"
+      ]
+     },
+     {
+      "t": [
+       "半月分",
+       "Nửa tháng"
+      ],
+      "s": [
+       "1年につき",
+       "Mỗi năm"
+      ]
+     },
+     {
+      "t": [
+       "働いた年数",
+       "Số năm làm việc"
+      ]
+     },
+     {
+      "t": [
+       "退職手当",
+       "Trợ cấp thôi việc"
+      ]
+     }
+    ],
+    "alt": [
+     "退職手当の式",
+     "Công thức trợ cấp thôi việc"
+    ]
+   },
+   "list_ja": [
+    "12か月以上続けて働いた人が対象（第46条）",
+    "懲戒解雇の場合は対象外"
+   ],
+   "list_vi": [
+    "Áp dụng cho người đã làm việc thường xuyên từ đủ 12 tháng trở lên (Điều 46)",
+    "Không áp dụng khi bị sa thải"
+   ],
+   "p_ja": "働いた年数からは、除く期間（失業保険に入っていた期間など）があります。この記事では詳しく扱っていないので、計算の前に原文か専門家で確認してください。",
+   "p_vi": "Số năm làm việc để tính trợ cấp có trừ một số khoảng thời gian (như thời gian đã tham gia BHTN). Bài viết chưa đi vào chi tiết, vui lòng kiểm tra văn bản gốc hoặc chuyên gia trước khi tính."
+  },
+  {
+   "h_ja": "辞めたあとの手続き",
+   "h_vi": "Thủ tục sau khi nghỉ việc",
+   "list_ja": [
+    "社会保険の届出に退職を入れる（職務・契約の種類・勤務地とあわせて）",
+    "労働者名簿を更新する"
+   ],
+   "list_vi": [
+    "Khai báo nghỉ việc trong hồ sơ BHXH (cùng chức danh, loại hợp đồng, nơi làm việc)",
+    "Cập nhật sổ quản lý lao động"
+   ]
+  }
+ ],
+ "todo_ja": [
+  "契約の種類ごとの予告期間を、就業規則と退職の手続きの案内に入れる",
+  "自社に予告期間が長い特定の職種があるか確認する",
+  "退職手当の対象者と計算方法（平均賃金・年数・除く期間）を確認する",
+  "退職の届出と労働者名簿の更新を、退職の手続きのチェックリストに入れる"
+ ],
+ "todo_vi": [
+  "Đưa thời hạn báo trước theo từng loại hợp đồng vào nội quy và hướng dẫn thủ tục nghỉ việc",
+  "Kiểm tra doanh nghiệp có ngành nghề đặc thù phải báo trước dài hơn không",
+  "Kiểm tra đối tượng và cách tính trợ cấp thôi việc (lương bình quân, số năm, thời gian được trừ)",
+  "Đưa khai báo nghỉ việc và cập nhật sổ quản lý lao động vào danh sách kiểm tra thủ tục nghỉ việc"
+ ],
+ "related_updates": [
+  "U-L-042"
+ ],
+ "sources": [
+  "https://www.careerlink.vn/cam-nang-viec-lam/luat-lao-dong/thong-bao-cham-dut-hop-dong-lao-dong-truoc-bao-nhieu-ngay",
+  "https://thuvienphapluat.vn/lao-dong-tien-luong/tro-cap-thoi-viec-quy-dinh-cach-tinh-va-cac-van-de-lien-quan-579708-59116.html",
+  "https://lsvn.vn/04-truong-hop-nghi-viec-phai-bao-truoc-120-ngay-theo-quy-dinh-moi-a93924.html"
+ ],
+ "check_points": [
+  "予告期間がいらない場合（第35条2項など）と、会社が一方的に解約できる事由（第36条）は書いていない。足すか判断する",
+  "退職手当から除く期間（失業保険の加入期間など）を第46条2項の原文で確認する",
+  "退職手当の「12か月以上」の対象から、定年などの例外があるかを第46条1項で確認する"
+ ]
+}

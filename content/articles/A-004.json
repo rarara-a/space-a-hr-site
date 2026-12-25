@@ -1,0 +1,235 @@
+{
+ "kind": "guide",
+ "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+ "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+ "approved": false,
+ "needs_lawyer": false,
+ "data_checked": "2026-12-25",
+ "written_at": "2026-12-25",
+ "id": "A-004",
+ "thumb": "insurance",
+ "hub_slug": "social-insurance",
+ "impact": "要確認",
+ "deadline": "2026-07-01",
+ "law_no": "41/2024/QH15・158/2025/NĐ-CP・161/2026/NĐ-CP・188/2025/NĐ-CP・74/2025/QH15・283/2026/NĐ-CP",
+ "title_ja": "社会保険料の計算と納付で間違えやすい点：算定上限・試用期間・期限・届出",
+ "title_vi": "Những điểm dễ sai khi tính và nộp BHXH: mức trần, thời gian thử việc, thời hạn, khai báo",
+ "lead_ja": "社会保険料は、毎月の給与計算でいちばん間違えやすい項目のひとつです。2026年7月から基礎給与が上がり、保険料を計算する月給の上限も上がりました。上限・加入の対象・納付の期限・遅れたときの罰則・届出の項目を、法令の根拠つきでまとめました。",
+ "lead_vi": "BHXH là một trong những khoản dễ sai nhất khi tính lương hằng tháng. Từ tháng 7/2026, lương cơ sở tăng nên mức trần tiền lương đóng BHXH cũng tăng. Bài viết tóm tắt mức trần, đối tượng tham gia, thời hạn nộp, mức phạt khi chậm nộp và nội dung khai báo, kèm căn cứ pháp luật.",
+ "fig": {
+  "type": "equation",
+  "ops": [
+   "×",
+   "="
+  ],
+  "items": [
+   {
+    "t": [
+     "基礎給与",
+     "Lương cơ sở"
+    ],
+    "s": [
+     "月2,530,000ドン",
+     "2.530.000 đ/tháng"
+    ]
+   },
+   {
+    "t": [
+     "20倍",
+     "20 lần"
+    ]
+   },
+   {
+    "t": [
+     "社会保険料の算定上限",
+     "Mức trần tiền lương đóng BHXH"
+    ],
+    "s": [
+     "月50,600,000ドン",
+     "50.600.000 đ/tháng"
+    ]
+   }
+  ],
+  "note": [
+   "2026年7月1日から（政令161/2026）。前は月46,800,000ドン",
+   "Từ 01/7/2026 (NĐ 161/2026). Trước đây 46.800.000 đ/tháng"
+  ],
+  "alt": [
+   "社会保険料の算定上限",
+   "Mức trần đóng BHXH"
+  ]
+ },
+ "sections": [
+  {
+   "h_ja": "確認すること一覧",
+   "h_vi": "Danh sách điểm cần kiểm tra",
+   "table_ja": [
+    [
+     "項目",
+     "ルール",
+     "根拠"
+    ],
+    [
+     "算定上限",
+     "月50.6百万ドン（基礎給与の20倍、2026年7月分から）",
+     "政令161/2026"
+    ],
+    [
+     "健康保険料",
+     "算定基礎の月給の4.5%（会社3.0%・従業員1.5%）",
+     "政令188/2025"
+    ],
+    [
+     "失業保険の従業員負担",
+     "月給の最大1%",
+     "雇用法2025（法74/2025）"
+    ],
+    [
+     "試用期間",
+     "加入対象外",
+     "政令158/2025"
+    ],
+    [
+     "納付の期限",
+     "月ごとに納める場合、翌月の末日まで",
+     "社会保険法2024 第34条4項"
+    ],
+    [
+     "遅れたとき",
+     "遅納額の12〜15%の罰金＋1日0.03%の延滞金",
+     "政令283/2026"
+    ],
+    [
+     "保険料の一時停止",
+     "条件を満たせば最長12か月",
+     "政令158/2025"
+    ]
+   ],
+   "table_vi": [
+    [
+     "Nội dung",
+     "Quy định",
+     "Căn cứ"
+    ],
+    [
+     "Mức trần",
+     "50,6 triệu đ/tháng (20 lần lương cơ sở, từ tháng 7/2026)",
+     "NĐ 161/2026"
+    ],
+    [
+     "BHYT",
+     "4,5% tiền lương làm căn cứ đóng (DN 3,0%, NLĐ 1,5%)",
+     "NĐ 188/2025"
+    ],
+    [
+     "BHTN phần người lao động",
+     "Tối đa 1% tiền lương tháng",
+     "Luật Việc làm 2025 (Luật 74/2025)"
+    ],
+    [
+     "Thời gian thử việc",
+     "Không thuộc đối tượng tham gia",
+     "NĐ 158/2025"
+    ],
+    [
+     "Thời hạn nộp",
+     "Đóng hằng tháng: chậm nhất ngày cuối tháng sau",
+     "Luật BHXH 2024, Điều 34 khoản 4"
+    ],
+    [
+     "Chậm nộp",
+     "Phạt 12–15% số tiền chậm đóng + lãi 0,03%/ngày",
+     "NĐ 283/2026"
+    ],
+    [
+     "Tạm dừng đóng",
+     "Tối đa 12 tháng nếu đủ điều kiện",
+     "NĐ 158/2025"
+    ]
+   ],
+   "fig": {
+    "type": "bar",
+    "title": [
+     "健康保険料＝算定基礎の月給の4.5%",
+     "BHYT = 4,5% tiền lương làm căn cứ đóng"
+    ],
+    "items": [
+     {
+      "t": [
+       "会社 3.0%",
+       "DN 3,0%"
+      ],
+      "v": 3,
+      "s": [
+       "3分の2",
+       "2/3"
+      ]
+     },
+     {
+      "t": [
+       "従業員 1.5%",
+       "NLĐ 1,5%"
+      ],
+      "v": 1.5,
+      "s": [
+       "3分の1",
+       "1/3"
+      ]
+     }
+    ],
+    "alt": [
+     "健康保険料の分け方",
+     "Phân chia mức đóng BHYT"
+    ]
+   }
+  },
+  {
+   "h_ja": "採用・変更・退職のときの届出",
+   "h_vi": "Khai báo khi tuyển dụng, thay đổi, nghỉ việc",
+   "list_ja": [
+    "強制社会保険の従業員は、社会保険の加入申告書で「労働登録」もする（政令318/2025）",
+    "申告書には、職務・契約の種類・勤務地・会社の情報を入れる（2026年7月1日からの手続き）",
+    "採用・変更・退職のたびに、届出の内容が労働者名簿と合っているか確認する"
+   ],
+   "list_vi": [
+    "Người lao động thuộc diện BHXH bắt buộc được đăng ký lao động qua tờ khai tham gia BHXH (NĐ 318/2025)",
+    "Tờ khai ghi thêm chức danh công việc, loại hợp đồng, nơi làm việc và thông tin doanh nghiệp (thủ tục từ 01/7/2026)",
+    "Mỗi lần tuyển dụng, thay đổi, nghỉ việc, kiểm tra nội dung khai báo khớp với sổ quản lý lao động"
+   ],
+   "p_ja": "会社・従業員それぞれの社会保険料率の一覧と、算定上限（20倍）がどの保険に当てはまるかの細かい区分は、法令データベースでまだ確認中のため書いていません。失業保険の上限は別の決まりです。",
+   "p_vi": "Bảng tỷ lệ đóng BHXH của doanh nghiệp và người lao động, cũng như việc mức trần 20 lần áp dụng cho loại bảo hiểm nào, đang được kiểm tra trong cơ sở dữ liệu nên chưa nêu. Mức trần của BHTN theo quy định riêng."
+  }
+ ],
+ "todo_ja": [
+  "給与の高い従業員の社会保険料を、2026年7月分から新しい上限（月50.6百万ドン）で計算しているか確認する",
+  "試用期間中の従業員を加入対象から外しているか、試用期間が終わったら加入しているか確認する",
+  "保険料を翌月の末日までに納める支払予定を経理に入れる",
+  "採用・変更・退職の届出に、職務・契約の種類・勤務地を正しく入れる"
+ ],
+ "todo_vi": [
+  "Kiểm tra đã tính BHXH của người lương cao theo mức trần mới (50,6 triệu đ/tháng) từ tháng 7/2026",
+  "Kiểm tra không đóng cho người đang thử việc và đăng ký tham gia khi hết thử việc",
+  "Đưa lịch nộp BHXH chậm nhất ngày cuối tháng sau vào kế hoạch chi của kế toán",
+  "Ghi đúng chức danh, loại hợp đồng, nơi làm việc khi khai báo tuyển dụng, thay đổi, nghỉ việc"
+ ],
+ "related_updates": [
+  "U-L-044",
+  "U-L-037",
+  "U-L-003",
+  "U-L-007",
+  "U-L-042",
+  "U-L-008"
+ ],
+ "sources": [
+  "https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/nghi-dinh-161-2026-nd-cp-tang-muc-luong-co-so-tu-ngay-1-thang-7-nam-2026",
+  "https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-tang-luong-co-so-len-2530000-dong-thang-tu-01-7-2026-186-109005-article.html",
+  "https://vneconomy.vn/chinh-phu-quyet-dinh-giu-nguyen-muc-dong-bao-hiem-y-te-4-5-luong-co-so.htm",
+  "https://www.vcci.com.vn/tin-tuc/nghi-dinh-158-2025-nd-cp-quy-dinh-moi-ve-bao-hiem-xa-hoi-bat-buoc",
+  "https://www.crowe.com/vn/news/decree-283-2026-on-administrative-penalties-in-the-fields-of-labour-and-si"
+ ],
+ "check_points": [
+  "算定上限（20倍）が社会保険・健康保険のどちらに当てはまるかを社会保険法2024の条文で確認する",
+  "健康保険の分け方（会社3.0%・従業員1.5%）は用語集の図解と同じ。原文の条文番号を足すか判断する",
+  "試用期間は加入対象外、の条文番号を政令158/2025の原文で確認する"
+ ]
+}

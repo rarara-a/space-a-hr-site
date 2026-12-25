@@ -1,0 +1,231 @@
+{
+ "kind": "guide",
+ "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+ "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+ "approved": false,
+ "needs_lawyer": false,
+ "data_checked": "2026-12-25",
+ "written_at": "2026-12-25",
+ "id": "A-002",
+ "thumb": "penalty",
+ "hub_slug": "leave",
+ "impact": "対応必須",
+ "deadline": "2027-03-01",
+ "law_no": "52/2026/QH16・45/2019/QH14（第112・113条）",
+ "title_ja": "2027年の休日カレンダーの作り方：祝日・テトは3月1日から年13日に",
+ "title_vi": "Lập lịch nghỉ năm 2027: ngày lễ, Tết tăng lên 13 ngày/năm từ 01/3",
+ "lead_ja": "2027年3月1日から、労働法典などの改正（法52/2026）で、有給の祝日に7月27日（傷病兵・烈士の日）と11月24日（ベトナム文化の日）が加わり、祝日・テトは年13日になります。年間の休日カレンダーと就業規則を作り直すときに確認することをまとめました。",
+ "lead_vi": "Từ ngày 01/3/2027, theo Luật sửa đổi Bộ luật Lao động (Luật 52/2026), ngày 27/7 (Ngày Thương binh – Liệt sĩ) và 24/11 (Ngày Văn hóa Việt Nam) được bổ sung vào ngày nghỉ lễ hưởng lương, nâng tổng số ngày nghỉ lễ, Tết lên 13 ngày/năm. Bài viết tóm tắt những điểm cần kiểm tra khi lập lại lịch nghỉ năm và nội quy lao động.",
+ "fig": {
+  "type": "compare",
+  "items": [
+   {
+    "h": [
+     "2026年",
+     "Năm 2026"
+    ],
+    "t": [
+     "年12日",
+     "12 ngày/năm"
+    ],
+    "s": [
+     "11月24日は決議28/2026で休日",
+     "24/11 nghỉ theo NQ 28/2026"
+    ]
+   },
+   {
+    "h": [
+     "2027年3月1日〜",
+     "Từ 01/3/2027"
+    ],
+    "t": [
+     "年13日",
+     "13 ngày/năm"
+    ],
+    "s": [
+     "7月27日・11月24日が法律に",
+     "27/7 và 24/11 vào luật"
+    ]
+   }
+  ],
+  "alt": [
+   "祝日・テトの日数の変化",
+   "Thay đổi số ngày nghỉ lễ, Tết"
+  ]
+ },
+ "sections": [
+  {
+   "h_ja": "有給の祝日・テトの一覧",
+   "h_vi": "Danh sách ngày nghỉ lễ, Tết hưởng lương",
+   "table_ja": [
+    [
+     "休日",
+     "日数",
+     "2026年",
+     "2027年3月1日〜"
+    ],
+    [
+     "元日（1月1日）",
+     "1",
+     "○",
+     "○"
+    ],
+    [
+     "テト（旧正月）",
+     "5",
+     "○",
+     "○"
+    ],
+    [
+     "フンヴォン王の命日（旧暦3月10日）",
+     "1",
+     "○",
+     "○"
+    ],
+    [
+     "南部解放記念日（4月30日）",
+     "1",
+     "○",
+     "○"
+    ],
+    [
+     "メーデー（5月1日）",
+     "1",
+     "○",
+     "○"
+    ],
+    [
+     "国慶節（9月2日と前後1日）",
+     "2",
+     "○",
+     "○"
+    ],
+    [
+     "傷病兵・烈士の日（7月27日）",
+     "1",
+     "—",
+     "○"
+    ],
+    [
+     "ベトナム文化の日（11月24日）",
+     "1",
+     "○（決議28/2026）",
+     "○"
+    ],
+    [
+     "合計",
+     "",
+     "12日",
+     "13日"
+    ]
+   ],
+   "table_vi": [
+    [
+     "Ngày nghỉ",
+     "Số ngày",
+     "Năm 2026",
+     "Từ 01/3/2027"
+    ],
+    [
+     "Tết Dương lịch (01/01)",
+     "1",
+     "○",
+     "○"
+    ],
+    [
+     "Tết Âm lịch",
+     "5",
+     "○",
+     "○"
+    ],
+    [
+     "Giỗ Tổ Hùng Vương (10/3 âm lịch)",
+     "1",
+     "○",
+     "○"
+    ],
+    [
+     "Ngày Chiến thắng (30/4)",
+     "1",
+     "○",
+     "○"
+    ],
+    [
+     "Quốc tế Lao động (01/5)",
+     "1",
+     "○",
+     "○"
+    ],
+    [
+     "Quốc khánh (02/9 và 1 ngày liền kề)",
+     "2",
+     "○",
+     "○"
+    ],
+    [
+     "Ngày Thương binh – Liệt sĩ (27/7)",
+     "1",
+     "—",
+     "○"
+    ],
+    [
+     "Ngày Văn hóa Việt Nam (24/11)",
+     "1",
+     "○ (NQ 28/2026)",
+     "○"
+    ],
+    [
+     "Tổng",
+     "",
+     "12 ngày",
+     "13 ngày"
+    ]
+   ],
+   "p_ja": "2027年は、7月27日が火曜日、11月24日が水曜日です。テトと国慶節の具体的な日程は、政府の発表を待って決めます。",
+   "p_vi": "Năm 2027, ngày 27/7 là thứ Ba, ngày 24/11 là thứ Tư. Lịch nghỉ cụ thể dịp Tết Âm lịch và Quốc khánh sẽ xác định theo thông báo của Chính phủ."
+  },
+  {
+   "h_ja": "カレンダーを作るときのルール",
+   "h_vi": "Quy tắc khi lập lịch nghỉ",
+   "list_ja": [
+    "祝日・テトが週休日と重なった場合は、振替の休日を取る（労働法典 第112条）",
+    "外国人の従業員は、自国の正月1日と建国記念日1日も休める（第112条）",
+    "祝日・テトに働いた場合の賃金は300%以上（第98条）。深夜（22時〜翌6時）の分は、さらに30%以上を上乗せする",
+    "年次有給休暇は、同じ会社で12か月働くと12日（未成年・障害者・重労働などは14日）（第113条）"
+   ],
+   "list_vi": [
+    "Nếu ngày lễ, Tết trùng ngày nghỉ hằng tuần thì được nghỉ bù (Điều 112 BLLĐ)",
+    "Người lao động nước ngoài được nghỉ thêm 1 ngày Tết cổ truyền và 1 ngày Quốc khánh của nước mình (Điều 112)",
+    "Làm việc vào ngày lễ, Tết được trả ít nhất 300% (Điều 98). Làm vào ban đêm (22h–6h) được cộng thêm ít nhất 30%",
+    "Nghỉ hằng năm: làm đủ 12 tháng cho một người sử dụng lao động được 12 ngày (người chưa thành niên, người khuyết tật, công việc nặng nhọc… được 14 ngày) (Điều 113)"
+   ]
+  }
+ ],
+ "todo_ja": [
+  "2027年の休日カレンダーに、7月27日と11月24日の祝日を入れる",
+  "就業規則・労働契約にある祝日の書き方（日数・日付）を直す",
+  "7月27日・11月24日に働く人がいる場合、祝日の賃金（300%以上）で計算するよう給与計算を設定する",
+  "新しい休日カレンダーを従業員に知らせる（外国人従業員の自国の休日も含める）"
+ ],
+ "todo_vi": [
+  "Bổ sung ngày lễ 27/7 và 24/11 vào lịch nghỉ năm 2027",
+  "Sửa cách ghi ngày lễ (số ngày, ngày cụ thể) trong nội quy lao động, hợp đồng lao động",
+  "Cài đặt hệ thống tính lương trả ít nhất 300% cho người làm việc vào ngày 27/7, 24/11",
+  "Thông báo lịch nghỉ mới cho người lao động (kể cả ngày nghỉ của nước mình đối với người nước ngoài)"
+ ],
+ "related_updates": [
+  "U-L-031",
+  "U-L-033"
+ ],
+ "sources": [
+  "https://special.nhandan.vn/mot-so-chinh-sach-an-sinh-xa-hoi/index.html",
+  "https://daibieunhandan.vn/quoc-hoi-thong-qua-3-luat-bo-sung-quyen-loi-cho-nguoi-lao-dong-10444433.html",
+  "https://tuoitre.vn/chi-tiet-so-ngay-nghi-trong-cac-dip-le-nam-2026-20251231230420433.htm",
+  "https://luatvietnam.vn/linh-vuc-khac/tong-hop-cac-ngay-nghi-le-tet-883-104127-article.html"
+ ],
+ "check_points": [
+  "法52/2026の公布日（2026-11-21）は可決日の可能性があるので原文で確認する",
+  "振替休日は「振替の休日を取る」とだけ書いた。振替の日の決め方まで書く場合は第112条3項で確認する",
+  "2027年3月1日より前（1〜2月）は祝日12日の扱いでよいか（11月24日は2026年限りの決議）を確認する"
+ ]
+}

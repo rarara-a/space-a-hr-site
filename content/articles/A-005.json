@@ -1,0 +1,253 @@
+{
+ "kind": "guide",
+ "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
+ "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
+ "approved": false,
+ "needs_lawyer": false,
+ "data_checked": "2026-12-25",
+ "written_at": "2026-12-25",
+ "id": "A-005",
+ "thumb": "wage",
+ "hub_slug": "working-hours",
+ "impact": "要確認",
+ "deadline": "2021-01-01",
+ "law_no": "45/2019/QH14（第98・106・107条）・145/2020/NĐ-CP（第59〜62条）",
+ "title_ja": "残業代・深夜手当の計算：割増率と上限時間のチェックリスト",
+ "title_vi": "Tính tiền làm thêm giờ, làm đêm: danh sách kiểm tra tỷ lệ và giới hạn giờ",
+ "lead_ja": "残業代は、平日・週休日・祝日で割増率が違い、深夜に働く分はさらに上乗せがあります。残業できる時間にも上限があり、本人の同意と、場合によっては届出が要ります。給与計算と勤怠管理で確認することをまとめました。",
+ "lead_vi": "Tiền làm thêm giờ có tỷ lệ khác nhau cho ngày thường, ngày nghỉ hằng tuần và ngày lễ, làm vào ban đêm còn được cộng thêm. Số giờ làm thêm cũng có giới hạn, cần sự đồng ý của người lao động và trong một số trường hợp phải thông báo. Bài viết tóm tắt những điểm cần kiểm tra trong tính lương và quản lý chấm công.",
+ "fig": {
+  "type": "levels",
+  "items": [
+   {
+    "t": [
+     "祝日・テト・有給休暇日",
+     "Ngày lễ, Tết, ngày nghỉ có hưởng lương"
+    ],
+    "s": [
+     "300%以上",
+     "Ít nhất 300%"
+    ],
+    "i": "percent"
+   },
+   {
+    "t": [
+     "週休日",
+     "Ngày nghỉ hằng tuần"
+    ],
+    "s": [
+     "200%以上",
+     "Ít nhất 200%"
+    ],
+    "i": "percent"
+   },
+   {
+    "t": [
+     "平日",
+     "Ngày thường"
+    ],
+    "s": [
+     "150%以上",
+     "Ít nhất 150%"
+    ],
+    "i": "percent"
+   }
+  ],
+  "note": [
+   "深夜（22時〜翌6時）に働く分は、さらに30%以上を上乗せ",
+   "Làm vào ban đêm (22h–6h) được cộng thêm ít nhất 30%"
+  ],
+  "alt": [
+   "残業代の割増率",
+   "Tỷ lệ tiền làm thêm giờ"
+  ]
+ },
+ "sections": [
+  {
+   "h_ja": "割増率",
+   "h_vi": "Tỷ lệ trả lương",
+   "table_ja": [
+    [
+     "働いた日",
+     "割増率",
+     "根拠"
+    ],
+    [
+     "平日の残業",
+     "150%以上",
+     "労働法典2019 第98条"
+    ],
+    [
+     "週休日の残業",
+     "200%以上",
+     "第98条"
+    ],
+    [
+     "祝日・テト・有給休暇日の残業",
+     "300%以上",
+     "第98条"
+    ],
+    [
+     "深夜（22時〜翌6時）の勤務",
+     "通常の賃金＋30%以上",
+     "第98条・第106条"
+    ]
+   ],
+   "table_vi": [
+    [
+     "Thời điểm làm việc",
+     "Tỷ lệ",
+     "Căn cứ"
+    ],
+    [
+     "Làm thêm ngày thường",
+     "Ít nhất 150%",
+     "BLLĐ 2019, Điều 98"
+    ],
+    [
+     "Làm thêm ngày nghỉ hằng tuần",
+     "Ít nhất 200%",
+     "Điều 98"
+    ],
+    [
+     "Làm thêm ngày lễ, Tết, ngày nghỉ có hưởng lương",
+     "Ít nhất 300%",
+     "Điều 98"
+    ],
+    [
+     "Làm việc ban đêm (22h–6h)",
+     "Lương bình thường + ít nhất 30%",
+     "Điều 98, Điều 106"
+    ]
+   ],
+   "fig": {
+    "type": "equation",
+    "ops": [
+     "×",
+     "×",
+     "="
+    ],
+    "items": [
+     {
+      "t": [
+       "通常の時間あたり賃金",
+       "Đơn giá tiền lương giờ bình thường"
+      ]
+     },
+     {
+      "t": [
+       "割増率",
+       "Tỷ lệ"
+      ],
+      "s": [
+       "150・200・300%",
+       "150 · 200 · 300%"
+      ]
+     },
+     {
+      "t": [
+       "残業した時間",
+       "Số giờ làm thêm"
+      ]
+     },
+     {
+      "t": [
+       "残業代",
+       "Tiền làm thêm giờ"
+      ]
+     }
+    ],
+    "alt": [
+     "残業代の式",
+     "Công thức tiền làm thêm giờ"
+    ]
+   },
+   "p_ja": "深夜の残業の詳しい計算（政令145/2020 第57条）と、手当を時間あたり賃金に含めるかどうかは、この記事では扱っていません。2027年3月1日からは、7月27日と11月24日も祝日（300%以上）になります。",
+   "p_vi": "Cách tính chi tiết khi làm thêm vào ban đêm (Điều 57 NĐ 145/2020) và việc có tính phụ cấp vào đơn giá giờ hay không chưa được đề cập trong bài này. Từ 01/3/2027, ngày 27/7 và 24/11 cũng là ngày lễ (ít nhất 300%)."
+  },
+  {
+   "h_ja": "残業の上限と手続き",
+   "h_vi": "Giới hạn và thủ tục làm thêm giờ",
+   "table_ja": [
+    [
+     "項目",
+     "上限・ルール",
+     "根拠"
+    ],
+    [
+     "残業の上限",
+     "1日12時間・月40時間・年200時間",
+     "労働法典2019 第107条"
+    ],
+    [
+     "特例業種（繊維・電子など）",
+     "年300時間まで",
+     "政令145/2020"
+    ],
+    [
+     "本人の同意",
+     "残業のたびに（様式01/PLIV）",
+     "政令145/2020 第59〜60条"
+    ],
+    [
+     "年200時間を超えるとき",
+     "始めてから15日以内に届出（様式02/PLIV）",
+     "政令145/2020 第61・62条"
+    ]
+   ],
+   "table_vi": [
+    [
+     "Nội dung",
+     "Giới hạn · quy định",
+     "Căn cứ"
+    ],
+    [
+     "Giới hạn làm thêm",
+     "12 giờ/ngày, 40 giờ/tháng, 200 giờ/năm",
+     "BLLĐ 2019, Điều 107"
+    ],
+    [
+     "Ngành đặc thù (dệt may, điện tử…)",
+     "Tối đa 300 giờ/năm",
+     "NĐ 145/2020"
+    ],
+    [
+     "Sự đồng ý của NLĐ",
+     "Mỗi lần làm thêm (Mẫu 01/PLIV)",
+     "NĐ 145/2020, Điều 59–60"
+    ],
+    [
+     "Làm thêm trên 200 giờ/năm",
+     "Thông báo trong 15 ngày kể từ khi bắt đầu (Mẫu 02/PLIV)",
+     "NĐ 145/2020, Điều 61, 62"
+    ]
+   ]
+  }
+ ],
+ "todo_ja": [
+  "給与システムの割増率（150%・200%・300%）と、深夜の時間帯（22時〜翌6時）の設定を確認する",
+  "勤怠データで、1日12時間・月40時間・年200時間を超えている人がいないか毎月確認する",
+  "残業のたびに本人の同意（様式01/PLIV）を取って保管する",
+  "年200時間を超える残業をする場合は、始めてから15日以内に届け出る（様式02/PLIV）",
+  "2027年3月1日から、7月27日・11月24日の勤務を祝日の割増で計算する"
+ ],
+ "todo_vi": [
+  "Kiểm tra cài đặt tỷ lệ (150%, 200%, 300%) và khung giờ ban đêm (22h–6h) trong hệ thống tính lương",
+  "Hằng tháng kiểm tra dữ liệu chấm công, không ai vượt 12 giờ/ngày, 40 giờ/tháng, 200 giờ/năm",
+  "Lấy và lưu sự đồng ý của người lao động mỗi lần làm thêm (Mẫu 01/PLIV)",
+  "Khi làm thêm trên 200 giờ/năm, thông báo trong 15 ngày kể từ khi bắt đầu (Mẫu 02/PLIV)",
+  "Từ 01/3/2027, tính làm việc ngày 27/7 và 24/11 theo tỷ lệ ngày lễ"
+ ],
+ "related_updates": [
+  "U-L-031"
+ ],
+ "sources": [
+  "https://thuvienphapluat.vn/lao-dong-tien-luong/phu-cap-luong-co-tinh-vao-tien-lam-them-gio-khong-59260.html",
+  "https://thuvienphapluat.vn/lao-dong-tien-luong/khi-nao-nguoi-su-dung-lao-dong-phai-tra-luong-lam-them-gio-14090.html",
+  "https://luatminhkhue.vn/van-ban/nghi-dinh-145-2020-nd-cp.aspx"
+ ],
+ "check_points": [
+  "式の「通常の時間あたり賃金」は第98条の「賃金単価」の言い換え。原文の言葉に合わせるか判断する",
+  "特例業種の例（繊維・電子など）はテーマのページの記載から。政令145/2020の該当条で確認する"
+ ]
+}
