@@ -2,7 +2,7 @@
  "kind": "guide",
  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
- "approved": false,
+ "approved": true,
  "needs_lawyer": false,
  "data_checked": "2026-12-25",
  "written_at": "2026-12-25",
@@ -170,5 +170,7 @@
   "通達08/2026の施行日を2026-07-20とする記事もある。原文の最終条で確認する",
   "試用期間は社会保険の加入対象外、の条文番号を政令158/2025で確認する",
   "「6営業日」の書き方（営業日か労働日か）を第25条の原文で確認する"
- ]
+ ],
+ "reviewed_by": "代表（チャットで確認OK）",
+ "reviewed_at": "2026-12-25"
 }

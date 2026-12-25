@@ -2,7 +2,7 @@
  "kind": "guide",
  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
- "approved": false,
+ "approved": true,
  "needs_lawyer": false,
  "data_checked": "2026-12-25",
  "written_at": "2026-12-25",
@@ -227,5 +227,7 @@
   "法52/2026の公布日（2026-11-21）は可決日の可能性があるので原文で確認する",
   "振替休日は「振替の休日を取る」とだけ書いた。振替の日の決め方まで書く場合は第112条3項で確認する",
   "2027年3月1日より前（1〜2月）は祝日12日の扱いでよいか（11月24日は2026年限りの決議）を確認する"
- ]
+ ],
+ "reviewed_by": "代表（チャットで確認OK）",
+ "reviewed_at": "2026-12-25"
 }

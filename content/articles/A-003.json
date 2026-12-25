@@ -2,7 +2,7 @@
  "kind": "guide",
  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
- "approved": false,
+ "approved": true,
  "needs_lawyer": false,
  "data_checked": "2026-12-25",
  "written_at": "2026-12-25",
@@ -10,7 +10,7 @@
  "thumb": "wage",
  "hub_slug": "pit",
  "impact": "対応必須",
- "deadline": "2027-03-31",
+ "deadline": "2026-07-01",
  "law_no": "109/2025/QH15・110/2025/UBTVQH15・253/2026/NĐ-CP・87/2026/TT-BTC・89/2026/TT-BTC・254/2026/NĐ-CP",
  "title_ja": "給与計算の個人所得税チェック：2026年の改正を1ページで（控除・扶養・四半期申告・電子証明書）",
  "title_vi": "Kiểm tra thuế TNCN khi tính lương: các thay đổi năm 2026 trong một trang (giảm trừ, người phụ thuộc, khai quý, chứng từ điện tử)",
@@ -227,5 +227,7 @@
   "「変わる前」の申告を「月次または四半期」と書いた。旧通達80/2021の区分を原文で確認する",
   "源泉徴収証明書の「変わる前」は空欄（—）にした。旧政令123/2020の扱いを書くか判断する",
   "年末調整の期限（翌年3月31日）はテーマのページの記載から。税務管理法の条文で確認する"
- ]
+ ],
+ "reviewed_by": "代表（チャットで確認OK）",
+ "reviewed_at": "2026-12-25"
 }

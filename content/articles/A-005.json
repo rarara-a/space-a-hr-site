@@ -2,7 +2,7 @@
  "kind": "guide",
  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
- "approved": false,
+ "approved": true,
  "needs_lawyer": false,
  "data_checked": "2026-12-25",
  "written_at": "2026-12-25",
@@ -249,5 +249,7 @@
  "check_points": [
   "式の「通常の時間あたり賃金」は第98条の「賃金単価」の言い換え。原文の言葉に合わせるか判断する",
   "特例業種の例（繊維・電子など）はテーマのページの記載から。政令145/2020の該当条で確認する"
- ]
+ ],
+ "reviewed_by": "代表（チャットで確認OK）",
+ "reviewed_at": "2026-12-25"
 }

@@ -2,7 +2,7 @@
  "kind": "guide",
  "disclaimer_ja": "本記事は公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。個別の判断は専門家にご確認ください。",
  "disclaimer_vi": "Bài viết là giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng. Vui lòng tham khảo chuyên gia cho từng trường hợp cụ thể.",
- "approved": false,
+ "approved": true,
  "needs_lawyer": false,
  "data_checked": "2026-12-25",
  "written_at": "2026-12-25",
@@ -182,5 +182,7 @@
   "「人事の場面ごとの点検」の5項目は、法令の一般的な義務（同意・目的・本人の権利・漏えい通知）を人事の場面に当てはめた説明。条文そのままではないので、表現を確認する",
   "7,000万ドンが個人の額か組織の額かを原文で確認する",
   "中小企業の猶予（2031年1月まで）を政令356/2025の条文で確認する"
- ]
+ ],
+ "reviewed_by": "代表（チャットで確認OK）",
+ "reviewed_at": "2026-12-25"
 }
