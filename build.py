@@ -34,7 +34,7 @@ SITE = ROOT / "site"
 CONTENT = ROOT / "content" / "articles"
 TOPICS = ROOT / "content" / "topics"
 INCLUDE_DRAFTS = "--include-drafts" in sys.argv
-UPDATED = "2026-12-23"  # トップの「最終更新」。記事を公開したら更新する
+UPDATED = "2026-12-25"  # トップの「最終更新」。記事を公開したら更新する
 E = html.escape
 # 公開するURLの先頭。独自ドメインが決まったらここ（または環境変数 SITE_URL）を変える
 SITE_URL = os.environ.get("SITE_URL", "https://space-a-hr.pages.dev").rstrip("/")
@@ -113,6 +113,7 @@ def page(title_ja, title_vi, body, path, desc_ja="", desc_vi=""):
     titems = "".join(f'<span>{ic("check", 15, "#9FD3D3", 2.4)}{t(a, b)}</span>' for a, b in trust)
     nav = [("topics/index.html", "法令を調べる", "Tra cứu pháp luật"),
            ("updates/index.html", "最新の法令", "Pháp luật mới"),
+           ("glossary/index.html", "用語集", "Thuật ngữ"),
            ("tools/reports/index.html", "HRカレンダー", "Lịch HR"),
            ("index.html#tools", "ツール・書式", "Công cụ · Biểu mẫu"),
            ("index.html#learn", "学ぶ・つながる", "Học · Kết nối")]
@@ -341,6 +342,7 @@ def index_page(items, topics=None):
 <section class="pad topics-home" id="topics"><div class="wrap">
 <div class="sec-head"><div>{t("テーマから探す", "Tìm theo chủ đề", "h2")}{t("知りたいことの絵を押すと、いまのルールと会社がやることが分かります。", "Bấm vào hình điều bạn muốn biết để xem quy định hiện hành và việc cần làm.", "p", ' class="sec-sub"')}</div><a href="topics/index.html" style="font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;gap:6px;align-items:center">{t("テーマの一覧", "Danh sách chủ đề")}{ic("arrow", 16, "#336666", 2.2)}</a></div>
 {topic_tiles(topics, "", True)}
+{gl_banner("")}
 </div></section>
 
 <section class="pad" id="new"><div class="wrap">
@@ -543,11 +545,20 @@ def topic_page(d, items, all_topics=()):
     return page(d["title_ja"], d["title_vi"], body, f'topics/{d["id"]}.html', d["lead_ja"], d["lead_vi"])
 
 
+def gl_banner(up=""):
+    """用語集への入口（トップとテーマ一覧に置く）"""
+    if not GLOSSARY:
+        return ""
+    return (f'<a class="ck-banner gl-banner" href="{up}glossary/index.html"><img src="{up}{A()}assets/icons/act-search.svg" width="56" height="56" alt="">'
+            f'<span>{t("言葉の意味がわからないときは", "Không hiểu một thuật ngữ?", "small")}'
+            f'{t(f"用語集（{len(GLOSSARY)}語・図解つき）で、やさしく調べる", f"Tra cứu dễ hiểu trong Thuật ngữ ({len(GLOSSARY)} từ, có hình minh họa)", "b")}</span><span class="go">›</span></a>')
+
+
 def topics_index_page(topics):
     body = (f'<div class="page-head"><div class="wrap"><div class="ph-row"><div><div class="kicker">TOPICS</div>{t("法令を調べる（テーマ別）", "Tra cứu pháp luật (theo chủ đề)", "h1")}'
             f'{t("知りたいことに近い絵を選んでください。テーマごとに「いまの結論」と「会社がやること」をまとめています。", "Hãy chọn hình gần với điều bạn muốn biết. Mỗi chủ đề có “kết luận hiện tại” và “việc doanh nghiệp cần làm”.", "p", " class=\"sub\"")}</div>'
             f'<img class="ph-ill" src="../{A()}assets/illust/hero.svg" alt=""></div></div></div>'
-            f'<section class="pad"><div class="wrap"><a class="ck-banner" href="../tools/check/index.html"><img src="../{A()}assets/icons/act-list.svg" width="56" height="56" alt=""><span>{t("どれを見ればいいかわからないときは", "Không biết nên xem chủ đề nào?", "small")}{t("自社チェック（10問・3分）で、見るべきテーマを調べる", "Tự kiểm tra (10 câu · 3 phút) để biết chủ đề cần xem", "b")}</span><span class="go">›</span></a>{topic_tiles(topics, "../")}'
+            f'<section class="pad"><div class="wrap"><a class="ck-banner" href="../tools/check/index.html"><img src="../{A()}assets/icons/act-list.svg" width="56" height="56" alt=""><span>{t("どれを見ればいいかわからないときは", "Không biết nên xem chủ đề nào?", "small")}{t("自社チェック（10問・3分）で、見るべきテーマを調べる", "Tự kiểm tra (10 câu · 3 phút) để biết chủ đề cần xem", "b")}</span><span class="go">›</span></a>{topic_tiles(topics, "../")}{gl_banner("../")}'
             f'<p class="note">{t("公開されている法令をもとにした一般的な解説で、法的助言ではありません。最終的な判断と責任は利用する会社にあります。", "Giải thích chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng.")}<br>{t("最終更新 " + UPDATED, "Cập nhật " + UPDATED)}</p></div></section>')
     return page("法令を調べる（テーマ別）", "Tra cứu pháp luật (theo chủ đề)", body, "topics/index.html",
                 "ベトナムのHR担当者向けに、最低賃金・社会保険・所得税などのテーマごとに、いまの結論と改正の履歴をまとめています。",

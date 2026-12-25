@@ -357,3 +357,4 @@ a.gl:hover::after,a.gl:focus::after{content:attr(data-tip);position:absolute;lef
 .gl-fig{display:block;width:100%;height:auto}
 .gl-fig.mob{display:none}
 @media (max-width:600px){.gl-fig.desk{display:none}.gl-fig.mob{display:block}}
+.gl-banner{margin-top:18px}
