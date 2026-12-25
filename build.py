@@ -201,13 +201,14 @@ def thumb(d, up=""):
     return f'<img src="{up}{A()}assets/illust/{name}.svg" alt="">'
 
 
-def article_card(d, up=""):
+def article_card(d, up="", excerpt=True):
+    """excerpt=False：トップページ用。抜粋（リード文）を出さず、題名だけの短いカードにする"""
     dl = d.get("deadline", "")
     return (f'<a class="post-card" href="{up}articles/{E(d["id"])}.html"><div class="th">{thumb(d, up)}</div><div class="body">'
             f'<div style="display:flex;gap:6px;flex-wrap:wrap">{badges(d)}</div>'
             f'{t(d["title_ja"], d["title_vi"], "div", " class=\"t\"")}'
-            f'{t(d["lead_ja"], d["lead_vi"], "div", " class=\"s\"")}'
-            f'<div class="meta">{t("施行 " + dl, "Hiệu lực " + dl)}{t("出典 政府の公式発表", "Nguồn: văn bản chính thức")}</div>'
+            + (f'{t(d["lead_ja"], d["lead_vi"], "div", " class=\"s\"")}' if excerpt else "")
+            + f'<div class="meta">{t("施行 " + dl, "Hiệu lực " + dl)}{t("出典 政府の公式発表", "Nguồn: văn bản chính thức")}</div>'
             f'</div></a>')
 
 
@@ -293,7 +294,7 @@ def article_page(d):
 # ---------- トップページ ----------
 def index_page(items, topics=None):
     topics = topics or {}
-    posts = "".join(article_card(d) for d in items[:4]) or empty_card()
+    posts = "".join(article_card(d, "", excerpt=False) for d in items[:4]) or empty_card()
     steps = [("doc", "政府の公式発表を集める", "Thu thập văn bản chính thức", "官報・政府ポータル・法令データベースの公式発表をもとにする", "Dựa trên Công báo, Cổng thông tin Chính phủ và cơ sở dữ liệu pháp luật"),
              ("spark", "AIが下書きする", "AI viết bản nháp", "要点と「会社がやること」をわかる言葉に", "Tóm tắt ý chính và “việc công ty cần làm” bằng lời dễ hiểu"),
              ("check", "2つの出典で確かめる", "Đối chiếu 2 nguồn", "担当者が原文と照らし合わせて承認", "Người phụ trách đối chiếu với văn bản gốc rồi duyệt"),
