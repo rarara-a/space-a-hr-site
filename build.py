@@ -493,6 +493,57 @@ def load_topics():
     return out
 
 
+def wage_region_box(up="../"):
+    """テーマ「最低賃金」の地域確認表：省・市を選ぶと、ある地域・額・主な場所・残りの地域が出る（入力はブラウザの中だけ）"""
+    a = next((x for x in ARTICLES if x.get("id") == "A-001"), None)
+    if not a:
+        return ""
+    sec = next((sc for sc in a.get("sections", []) if sc.get("table_ja") and len(sc["table_ja"][0]) == 5), None)
+    amt = next((sc for sc in a.get("sections", []) if (sc.get("table_ja") or [[""]])[0][0] == "地域"), None)
+    if not sec or not amt:
+        return ""
+    rows = (sec.get("table_" + LANG) or sec["table_ja"])[1:]
+    rows_ja = sec["table_ja"][1:]
+    am = (amt.get("table_" + LANG) or amt["table_ja"])[1:]
+    money = {rj[0].replace("地域", ""): (r[2], r[1]) for r, rj in zip(am, amt["table_ja"][1:])}  # I: (2027, 2026)
+    data = []
+    for r, rj in zip(rows, rows_ja):
+        regs = [x.strip() for x in rj[1].split("・")]
+        data.append({"n": r[0].rstrip("*＊"), "star": r[0].endswith(("*", "＊")), "regs": regs,
+                     "top": rj[2].replace("地域", ""), "ex": r[3], "rest": rj[4].replace("地域", "")})
+    opts = "".join(f'<option value="{i}">{E(d["n"])}</option>' for i, d in enumerate(data))
+    P = (lambda j, v: j if LANG == "ja" else v)  # JSの中は素の文字列
+    lab = P("地域", "Vùng ")
+    full = "".join("<tr>" + "".join(f"<td>{E(c)}</td>" for c in r) + "</tr>" for r in rows)
+    head = "".join(f"<th>{E(c)}</th>" for c in (sec.get("table_" + LANG) or sec["table_ja"])[0])
+    js_data = json.dumps({"rows": data, "money": money}, ensure_ascii=False)
+    T = {
+        "pick": P("職場がある省・市を選んでください", "Chọn tỉnh, thành nơi đặt nơi làm việc"),
+        "has": P("この省・市にある地域", "Các vùng tại tỉnh, thành này"),
+        "top": P("いちばん高い地域の主な場所", "Một số nơi thuộc vùng cao nhất"),
+        "rest": P("一覧に名前がない坊・社", "Phường, xã không có tên trong danh mục"),
+        "m1": P("月", ""), "m2": P("ドン", " đ/tháng"), "y26": P("2026年", "Năm 2026"), "o": P("（", " ("), "c": P("）", ")"),
+        "star": P("この省は、確認に使った資料が1つだけです。政令399/2026の付録で確かめてください。", "Tỉnh này mới được đối chiếu với một nguồn. Vui lòng kiểm tra lại tại Phụ lục Nghị định 399/2026."),
+    }
+    return f"""<section class="wr-box" id="region-check">
+<h2>{t("地域確認表（2027年1月〜）", "Bảng tra cứu vùng (từ 01/2027)")}</h2>
+<p class="wr-lead">{t("職場がある省・市を選ぶと、その省・市にある地域と最低賃金の額がわかります。最後に、職場の坊（phường）・社（xã）が「主な場所」や政令の一覧にあるかを確かめてください。名前がなければ「残り」の地域です。", "Chọn tỉnh, thành nơi đặt nơi làm việc để xem các vùng và mức lương tối thiểu. Sau đó kiểm tra phường, xã của nơi làm việc có trong danh mục không; nếu không có thì thuộc vùng của “phần còn lại”.")}</p>
+<label class="wr-sel"><span>{T["pick"]}</span><select id="wr-sel"><option value="">—</option>{opts}</select></label>
+<div id="wr-out" class="wr-out" aria-live="polite"></div>
+<details class="src-box wr-all"><summary>{t("34の省・市の一覧を見る", "Xem bảng 34 tỉnh, thành")}<span class="cnt">{len(rows)}</span></summary>
+<div class="tbl-scroll"><table><thead><tr>{head}</tr></thead><tbody>{full}</tbody></table></div></details>
+<p class="small-note">{t("地名は政令の一覧どおりベトナム語です。「主な場所」は一部だけです。くわしくは", "Tên địa danh giữ nguyên theo danh mục; “một số nơi” chỉ là một phần. Xem chi tiết tại")} <a href="{up}articles/A-001.html">{E(a["title_" + LANG])}</a>{t("。入力した内容はこの画面の中だけで使い、送信も保存もしません。", ". Lựa chọn chỉ dùng trong trang này, không gửi đi và không lưu lại.")}</p>
+<script>(function(){{var D={js_data},T={json.dumps(T, ensure_ascii=False)},L="{lab}";
+var sel=document.getElementById("wr-sel"),out=document.getElementById("wr-out");
+function esc(s){{return String(s).replace(/[&<>"]/g,function(c){{return{{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}}[c]}})}}
+sel.addEventListener("change",function(){{var i=sel.value;if(i===""){{out.innerHTML="";return}}var r=D.rows[+i];
+var chips=r.regs.map(function(g){{var m=D.money[g]||["",""];return '<div class="wr-chip wr-'+g.length+(g===r.top?' top':'')+'"><b>'+L+esc(g)+'</b><span>'+T.m1+esc(m[0])+T.m2+'</span><small>'+T.y26+': '+esc(m[1])+'</small></div>'}}).join("");
+out.innerHTML='<h3>'+esc(r.n)+'</h3><div class="wr-lb">'+T.has+'</div><div class="wr-chips">'+chips+'</div>'
++'<dl class="wr-dl"><dt>'+T.top+T.o+L+esc(r.top)+T.c+'</dt><dd>'+esc(r.ex)+'</dd><dt>'+T.rest+'</dt><dd><b>'+L+esc(r.rest)+'</b></dd></dl>'
++(r.star?'<p class="wr-star">＊ '+T.star+'</p>':'');}});}})();</script>
+</section>"""
+
+
 def topic_page(d, items, all_topics=()):
     """1テーマ1ページ。いまの結論・表・会社がやること・改正の履歴・関係する記事・ツール・根拠の文書"""
     tb = d.get("table") or {}
@@ -552,6 +603,7 @@ def topic_page(d, items, all_topics=()):
 <div><h3>{t("根拠の文書", "Văn bản căn cứ")}</h3><ul>{laws}</ul></div>
 </div>
 {(f'<h2>{t("同じグループのテーマ", "Chủ đề cùng nhóm")}</h2><div class="tiles minis">{sib_html}</div>') if sib_html else ""}
+{wage_region_box("../") if d["id"] == "minimum-wage" else ""}
 {(f'<h2>{t("このテーマの最新の法令", "Văn bản mới của chủ đề")}</h2><div class="upd-list">' + "".join(update_card(u, "../") for u in UPDATES if u.get("hub_slug") == d["id"]) + '</div>') if any(u.get("hub_slug") == d["id"] for u in UPDATES) else ""}
 {(f'<h2>{t("実務の解説", "Hướng dẫn thực hành")}</h2><div class="posts">' + "".join(article_card(a, "../") for a in ARTICLES if a.get("hub_slug") == d["id"]) + '</div>') if any(a.get("hub_slug") == d["id"] for a in ARTICLES) else ""}
 <p class="back"><a href="index.html">{t("← テーマの一覧に戻る", "← Quay lại danh sách chủ đề")}</a></p>

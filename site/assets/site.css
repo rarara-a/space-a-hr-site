@@ -375,3 +375,21 @@ a.gl:hover::after,a.gl:focus::after{content:attr(data-tip);position:absolute;lef
   .gl-item:hover .gl-thumb,.gl-item:focus-visible .gl-thumb{transform:scale(2.1);z-index:40;box-shadow:0 14px 36px rgba(30,63,58,.25);background:#fff}
   .gl-item:hover{z-index:40}
 }
+/* 地域確認表（テーマ「最低賃金」） */
+.wr-box{background:#F6FAF9;border:1px solid #E3ECEA;border-radius:16px;padding:20px 22px;margin:28px 0}
+.wr-box h2{margin-top:0}
+.wr-lead{font-size:14.5px;line-height:1.75;color:#3E4A4A}
+.wr-sel{display:flex;flex-direction:column;gap:6px;margin:12px 0 14px;font-weight:700;color:#1E3F3A;font-size:14px}
+.wr-sel select{font:inherit;font-weight:500;padding:11px 12px;border:1.5px solid #9FD3D3;border-radius:10px;background:#fff;max-width:420px}
+.wr-out:empty{display:none}
+.wr-out{background:#fff;border:1px solid #E3ECEA;border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.wr-out h3{margin:0 0 8px;color:#1E3F3A}
+.wr-lb{font-size:12.5px;color:#5B6E6A;font-weight:700;margin-bottom:6px}
+.wr-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.wr-chip{border:1.5px solid #E3ECEA;border-radius:12px;padding:8px 12px;flex:0 1 150px;min-width:128px;display:flex;flex-direction:column;background:#fff}
+.wr-chip b{color:#336666;font-size:15px}.wr-chip span{font-weight:700;color:#1E3F3A}.wr-chip small{color:#5B6E6A;font-size:11.5px}
+.wr-chip.top{border-color:#E08A2E;background:#FFF6EC}.wr-chip.top b{color:#A8641B}
+.wr-dl{margin:0;display:grid;grid-template-columns:1fr;gap:4px}
+.wr-dl dt{font-size:12.5px;color:#5B6E6A;font-weight:700;margin-top:6px}.wr-dl dd{margin:0;font-size:14.5px}
+.wr-star{font-size:12.5px;color:#A8641B;margin:10px 0 0}
+.wr-all{margin-top:8px}
