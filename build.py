@@ -204,8 +204,8 @@ def thumb(d, up=""):
     return f'<img src="{up}{A()}assets/illust/{name}.svg" alt="">'
 
 
-def article_card(d, up="", excerpt=True):
-    """excerpt=False：トップページ用。抜粋（リード文）を出さず、題名だけの短いカードにする"""
+def article_card(d, up="", excerpt=False):
+    """抜粋（リード文）は出さない（代表の指示 2026-12-26）。excerpt=True のときだけ出す"""
     dl = d.get("deadline", "")
     return (f'<a class="post-card" href="{up}articles/{E(d["id"])}.html"><div class="th">{thumb(d, up)}</div><div class="body">'
             f'<div style="display:flex;gap:6px;flex-wrap:wrap">{badges(d)}</div>'
@@ -439,7 +439,6 @@ def list_page(items, topics=None):
                  + f'<div class="gd-thumb">{thumb(d, "../")}</div>'
                  + f'<div class="gd-main"><div class="gd-meta">{badges(d)}<span class="gd-theme">{topic_icon(h, "../", 18) if h else ""}{t(ja, vi)}</span></div>'
                  + t(d["title_ja"], d["title_vi"], "div", ' class="gd-title"')
-                 + t(d["lead_ja"], d["lead_vi"], "div", ' class="gd-lead"')
                  + '</div>'
                  + (f'<div class="gd-date">{t("施行", "Hiệu lực")}<br><b>{E(dl)}</b></div>' if dl else "")
                  + f'<span class="gd-arrow">{ic("arrow", 18, "#336666", 2.2)}</span></a>')
