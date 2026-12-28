@@ -71,8 +71,13 @@
     ],
     [
      "算定上限",
-     "月50.6百万ドン（基礎給与の20倍、2026年7月分から）",
-     "政令161/2026"
+     "社会保険・健康保険とも月50.6百万ドン（基礎給与の20倍、2026年7月分から）",
+     "社会保険法2024 第31条・政令161/2026"
+    ],
+    [
+     "失業保険の算定上限",
+     "地域別最低賃金の20倍",
+     "雇用法2025（法74/2025）"
     ],
     [
      "健康保険料",
@@ -113,8 +118,13 @@
     ],
     [
      "Mức trần",
-     "50,6 triệu đ/tháng (20 lần lương cơ sở, từ tháng 7/2026)",
-     "NĐ 161/2026"
+     "BHXH và BHYT: 50,6 triệu đ/tháng (20 lần lương cơ sở, từ tháng 7/2026)",
+     "Luật BHXH 2024, Điều 31; NĐ 161/2026"
+    ],
+    [
+     "Mức trần đóng BHTN",
+     "20 lần lương tối thiểu vùng",
+     "Luật Việc làm 2025 (Luật 74/2025)"
     ],
     [
      "BHYT",
@@ -196,8 +206,8 @@
     "Tờ khai ghi thêm chức danh công việc, loại hợp đồng, nơi làm việc và thông tin doanh nghiệp (thủ tục từ 01/7/2026)",
     "Mỗi lần tuyển dụng, thay đổi, nghỉ việc, kiểm tra nội dung khai báo khớp với sổ quản lý lao động"
    ],
-   "p_ja": "会社・従業員それぞれの社会保険料率の一覧と、算定上限（20倍）がどの保険に当てはまるかの細かい区分は、法令データベースでまだ確認中のため書いていません。失業保険の上限は別の決まりです。",
-   "p_vi": "Bảng tỷ lệ đóng BHXH của doanh nghiệp và người lao động, cũng như việc mức trần 20 lần áp dụng cho loại bảo hiểm nào, đang được kiểm tra trong cơ sở dữ liệu nên chưa nêu. Mức trần của BHTN theo quy định riêng."
+   "p_ja": "算定上限（基礎給与の20倍）は、社会保険と健康保険の両方に当てはまります。基礎給与がある間は、社会保険法2024の「参照額」は基礎給与と同じ額です。会社・従業員それぞれの保険料率の一覧は、この記事では扱っていません。",
+   "p_vi": "Mức trần (20 lần lương cơ sở) áp dụng cho cả BHXH và BHYT. Khi lương cơ sở chưa bị bãi bỏ, “mức tham chiếu” theo Luật BHXH 2024 bằng mức lương cơ sở. Bảng tỷ lệ đóng của doanh nghiệp và người lao động chưa được đề cập trong bài này."
   }
  ],
  "todo_ja": [
@@ -225,13 +235,14 @@
   "https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-tang-luong-co-so-len-2530000-dong-thang-tu-01-7-2026-186-109005-article.html",
   "https://vneconomy.vn/chinh-phu-quyet-dinh-giu-nguyen-muc-dong-bao-hiem-y-te-4-5-luong-co-so.htm",
   "https://www.vcci.com.vn/tin-tuc/nghi-dinh-158-2025-nd-cp-quy-dinh-moi-ve-bao-hiem-xa-hoi-bat-buoc",
-  "https://www.crowe.com/vn/news/decree-283-2026-on-administrative-penalties-in-the-fields-of-labour-and-si"
+  "https://www.crowe.com/vn/news/decree-283-2026-on-administrative-penalties-in-the-fields-of-labour-and-si",
+  "https://thuvienphapluat.vn/hoi-dap-phap-luat/muc-dong-bhxh-toi-da-tu-ngay-0172026-la-bao-nhieu-138091227.html"
  ],
  "check_points": [
-  "算定上限（20倍）が社会保険・健康保険のどちらに当てはまるかを社会保険法2024の条文で確認する",
   "健康保険の分け方（会社3.0%・従業員1.5%）は用語集の図解と同じ。原文の条文番号を足すか判断する",
-  "試用期間は加入対象外、の条文番号を政令158/2025の原文で確認する"
+  "試用期間は加入対象外、の条文番号を政令158/2025の原文で確認する",
+  "（確認済み 2026-12-28）上限20倍は社会保険・健康保険の両方。参照額＝基礎給与（社会保険法2024 第7・31条・第141条13項）。失業保険は地域別最低賃金の20倍"
  ],
  "reviewed_by": "代表（チャットで確認OK）",
- "reviewed_at": "2026-12-25"
+ "reviewed_at": "2026-12-28"
 }

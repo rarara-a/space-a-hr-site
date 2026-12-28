@@ -9,8 +9,8 @@
   "title_vi": "Xử phạt (lao động · BHXH)",
   "lead_ja": "労働・社会保険・個人データの分野で、会社が受ける行政罰の決まりと改正の履歴をまとめたページです。",
   "lead_vi": "Trang tổng hợp quy định xử phạt hành chính đối với doanh nghiệp trong lĩnh vực lao động, BHXH và dữ liệu cá nhân, cùng lịch sử sửa đổi.",
-  "conclusion_ja": "労働・社会保険分野の罰則は、2026年9月10日から政令283/2026で決まっています（政令12/2022を置き換え）。政令に書いてある罰金は個人の額で、会社（組織）はその2倍です。社会保険の遅納は遅納額の12〜15%です。個人データの分野は2026年8月19日から政令330/2026で、無断の収集・処理は最大7,000万ドンです。",
-  "conclusion_vi": "Từ ngày 10/09/2026, xử phạt trong lĩnh vực lao động, BHXH theo Nghị định 283/2026 (thay thế Nghị định 12/2022). Mức phạt ghi trong Nghị định là mức cho cá nhân, tổ chức bị phạt gấp 2 lần. Chậm đóng BHXH bị phạt 12–15% số tiền chậm đóng. Trong lĩnh vực dữ liệu cá nhân, từ ngày 19/08/2026 áp dụng Nghị định 330/2026; tự ý thu thập, xử lý dữ liệu có thể bị phạt đến 70 triệu đồng.",
+  "conclusion_ja": "労働・社会保険分野の罰則は、2026年9月10日から政令283/2026で決まっています（政令12/2022を置き換え）。政令に書いてある罰金は個人の額で、会社（組織）はその2倍です。社会保険の遅納は遅納額の12〜15%です。個人データの分野は2026年8月19日から政令330/2026で、無断の収集・処理は最大7,000万ドン（会社の額。個人は半分）です。",
+  "conclusion_vi": "Từ ngày 10/09/2026, xử phạt trong lĩnh vực lao động, BHXH theo Nghị định 283/2026 (thay thế Nghị định 12/2022). Mức phạt ghi trong Nghị định là mức cho cá nhân, tổ chức bị phạt gấp 2 lần. Chậm đóng BHXH bị phạt 12–15% số tiền chậm đóng. Trong lĩnh vực dữ liệu cá nhân, từ ngày 19/08/2026 áp dụng Nghị định 330/2026; tự ý thu thập, xử lý dữ liệu có thể bị phạt đến 70 triệu đồng (mức cho tổ chức; cá nhân bằng 1/2).",
   "table": {
     "head_ja": [
       "違反",
@@ -35,7 +35,7 @@
       ],
       [
         "個人データの無断の収集・処理",
-        "最大7,000万ドン",
+        "最大7,000万ドン（会社の額。個人は半分）",
         "政令330/2026"
       ],
       [
@@ -57,7 +57,7 @@
       ],
       [
         "Tự ý thu thập, xử lý dữ liệu cá nhân",
-        "Đến 70 triệu đồng",
+        "Đến 70 triệu đồng (mức cho tổ chức; cá nhân bằng 1/2)",
         "NĐ 330/2026"
       ],
       [
@@ -149,8 +149,8 @@
       "note": "下書きプレビューで全テーマを確認しOK"
     }
   ],
-  "reviewed_at": "2026-12-24",
-  "reviewed_by": "代表（下書きプレビューで絵つきの内容を確認）",
+  "reviewed_at": "2026-12-28",
+  "reviewed_by": "代表（チャットで確認OK）",
   "points": [
     {
       "icon": "people",
@@ -168,9 +168,9 @@
     },
     {
       "icon": "lock",
-      "value_ja": "最大7,000万ドン",
+      "value_ja": "最大7,000万ドン（会社の額。個人は半分）",
       "label_ja": "個人データの無断の収集・処理",
-      "value_vi": "Tối đa 70 triệu đồng",
+      "value_vi": "Tối đa 70 triệu đồng (mức cho tổ chức; cá nhân bằng 1/2)",
       "label_vi": "Thu thập, xử lý dữ liệu cá nhân trái phép"
     }
   ],
@@ -179,5 +179,5 @@
     "calendar",
     "lock"
   ],
-  "visual_for": "028b558d888a1896"
+  "visual_for": "cc90809c6482e775"
 }

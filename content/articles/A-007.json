@@ -178,15 +178,15 @@
     ]
    },
    "list_ja": [
-    "12か月以上続けて働いた人が対象（第46条）",
-    "懲戒解雇の場合は対象外"
+    "12か月以上続けて働いた人が対象（第46条1項）",
+    "対象外：年金を受け取る条件を満たす人、正当な理由なく5営業日以上続けて無断欠勤した人（第36条1項e）、懲戒解雇された人"
    ],
    "list_vi": [
-    "Áp dụng cho người đã làm việc thường xuyên từ đủ 12 tháng trở lên (Điều 46)",
-    "Không áp dụng khi bị sa thải"
+    "Áp dụng cho người đã làm việc thường xuyên từ đủ 12 tháng trở lên (Điều 46 khoản 1)",
+    "Không áp dụng: người đủ điều kiện hưởng lương hưu, người tự ý bỏ việc không có lý do chính đáng từ 05 ngày làm việc liên tục trở lên (điểm e khoản 1 Điều 36), người bị sa thải"
    ],
-   "p_ja": "働いた年数からは、除く期間（失業保険に入っていた期間など）があります。この記事では詳しく扱っていないので、計算の前に原文か専門家で確認してください。",
-   "p_vi": "Số năm làm việc để tính trợ cấp có trừ một số khoảng thời gian (như thời gian đã tham gia BHTN). Bài viết chưa đi vào chi tiết, vui lòng kiểm tra văn bản gốc hoặc chuyên gia trước khi tính."
+   "p_ja": "働いた年数は「実際に働いた期間」から、失業保険に入っていた期間と、すでに退職手当・失業手当（会社が払うもの）を払った期間を引いて数えます（第46条2項）。退職手当の金額は、退職前6か月の平均賃金で計算します（第46条3項）。",
+   "p_vi": "Thời gian làm việc để tính trợ cấp là tổng thời gian làm việc thực tế trừ thời gian đã tham gia BHTN và thời gian đã được trả trợ cấp thôi việc, trợ cấp mất việc làm (Điều 46 khoản 2). Tiền lương tính trợ cấp là tiền lương bình quân 06 tháng liền kề trước khi nghỉ việc (Điều 46 khoản 3)."
   },
   {
    "h_ja": "辞めたあとの手続き",
@@ -219,13 +219,13 @@
  "sources": [
   "https://www.careerlink.vn/cam-nang-viec-lam/luat-lao-dong/thong-bao-cham-dut-hop-dong-lao-dong-truoc-bao-nhieu-ngay",
   "https://thuvienphapluat.vn/lao-dong-tien-luong/tro-cap-thoi-viec-quy-dinh-cach-tinh-va-cac-van-de-lien-quan-579708-59116.html",
-  "https://lsvn.vn/04-truong-hop-nghi-viec-phai-bao-truoc-120-ngay-theo-quy-dinh-moi-a93924.html"
+  "https://lsvn.vn/04-truong-hop-nghi-viec-phai-bao-truoc-120-ngay-theo-quy-dinh-moi-a93924.html",
+  "https://thuvienphapluat.vn/lao-dong-tien-luong/tro-cap-thoi-viec-tinh-nhu-the-nao-cho-nguoi-lao-dong-49850.html"
  ],
  "check_points": [
   "予告期間がいらない場合（第35条2項など）と、会社が一方的に解約できる事由（第36条）は書いていない。足すか判断する",
-  "退職手当から除く期間（失業保険の加入期間など）を第46条2項の原文で確認する",
-  "退職手当の「12か月以上」の対象から、定年などの例外があるかを第46条1項で確認する"
+  "（確認済み 2026-12-28）年数から除く期間と対象外の3つを第46条・政令145/2020 第8条で確認"
  ],
  "reviewed_by": "代表（チャットで確認OK）",
- "reviewed_at": "2026-12-25"
+ "reviewed_at": "2026-12-28"
 }
