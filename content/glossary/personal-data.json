@@ -45,5 +45,23 @@
       "個人データの例",
       "Ví dụ dữ liệu cá nhân"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-012",
+      "art_ja": "",
+      "art_vi": ""
+    },
+    {
+      "law": "L-013",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [
+    "O-17",
+    "O-18"
+  ],
+  "tools": [],
+  "misconceptions": []
 }

@@ -47,5 +47,19 @@
       "労働災害のときの流れ",
       "Các bước khi có tai nạn lao động"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-021",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [
+    "O-09"
+  ],
+  "tools": [
+    "reports"
+  ],
+  "misconceptions": []
 }

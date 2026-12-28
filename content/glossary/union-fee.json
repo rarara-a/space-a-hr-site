@@ -47,5 +47,31 @@
       "組合費の計算",
       "Cách tính kinh phí công đoàn"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-010",
+      "art_ja": "",
+      "art_vi": ""
+    },
+    {
+      "law": "L-011",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [
+    "O-03"
+  ],
+  "tools": [],
+  "jp_diff_ja": {
+    "points": [
+      "ベトナム：組合がなくても、社会保険の算定給与総額の2%を会社が納める。",
+      "日本：会社がこのような費用を納める義務はない（組合費は組合員が払う）。"
+    ],
+    "takeaway": "日本にない費用なので、本社の予算に入っていないことがある。",
+    "basis": "日本：該当する制度なし"
+  },
+  "jp_diff_approved": false,
+  "misconceptions": []
 }

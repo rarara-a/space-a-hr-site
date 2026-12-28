@@ -41,5 +41,17 @@
       "雇用ニーズの承認の流れ",
       "Quy trình chấp thuận nhu cầu"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-005",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [
+    "O-15"
+  ],
+  "tools": [],
+  "misconceptions": []
 }

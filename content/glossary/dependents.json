@@ -49,5 +49,43 @@
       "扶養家族とは",
       "Người phụ thuộc là ai"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-046",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [
+    "O-05"
+  ],
+  "tools": [],
+  "history": {
+    "unit_ja": "月額（ドン）",
+    "unit_vi": "Mức tháng (đồng)",
+    "cols": [
+      {
+        "from_ja": "前",
+        "from_vi": "Trước",
+        "vals": [
+          "1,000,000"
+        ]
+      },
+      {
+        "from": "2026-07-01",
+        "law": "L-046",
+        "vals": [
+          "3,000,000"
+        ]
+      }
+    ],
+    "rows": [
+      [
+        "扶養家族と認められる所得の上限",
+        "Ngưỡng thu nhập của người phụ thuộc"
+      ]
+    ]
+  },
+  "misconceptions": []
 }

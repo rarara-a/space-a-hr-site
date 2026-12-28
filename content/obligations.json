@@ -1,0 +1,107 @@
+{
+ "O-01": {
+  "name_ja": "最低賃金を守る（地域別の月額）",
+  "name_vi": "Tuân thủ lương tối thiểu vùng (theo tháng)",
+  "due_ja": "改定のたび（2027年1月1日から新しい額）",
+  "due_vi": "Mỗi lần điều chỉnh (mức mới từ 01/01/2027)",
+  "basis_ja": "政令399/2026"
+ },
+ "O-02": {
+  "name_ja": "社会保険・健康保険・失業保険を毎月納める",
+  "name_vi": "Đóng BHXH, BHYT, BHTN hằng tháng",
+  "due_ja": "翌月の末日まで（月ごとに納める場合）",
+  "due_vi": "Chậm nhất ngày cuối tháng sau (nếu đóng hằng tháng)",
+  "basis_ja": "社会保険法2024 第34条4項"
+ },
+ "O-03": {
+  "name_ja": "労働組合費（社会保険の算定給与総額の2%）を納める",
+  "name_vi": "Đóng kinh phí công đoàn (2% quỹ lương làm căn cứ đóng BHXH)",
+  "due_ja": "翌月の末日まで",
+  "due_vi": "Chậm nhất ngày cuối tháng sau",
+  "basis_ja": "政令105/2026"
+ },
+ "O-05": {
+  "name_ja": "個人所得税の年末調整（会社が代行）を出す",
+  "name_vi": "Quyết toán thuế TNCN thay cho NLĐ",
+  "due_ja": "翌年3月31日",
+  "due_vi": "31/3 năm sau",
+  "basis_ja": "個人所得税法2025・税務管理法"
+ },
+ "O-06": {
+  "name_ja": "源泉徴収証明書を電子で発行する",
+  "name_vi": "Phát hành chứng từ khấu trừ thuế điện tử",
+  "due_ja": "従業員の求め・退職時",
+  "due_vi": "Khi NLĐ yêu cầu, khi nghỉ việc",
+  "basis_ja": "政令254/2026"
+ },
+ "O-07": {
+  "name_ja": "労働者の使用状況を報告する",
+  "name_vi": "Báo cáo tình hình sử dụng lao động",
+  "due_ja": "6月5日より前・12月5日より前",
+  "due_vi": "Trước 05/6 và trước 05/12",
+  "basis_ja": "政令145/2020 第4条"
+ },
+ "O-08": {
+  "name_ja": "労働衛生（医療）報告を出す",
+  "name_vi": "Báo cáo y tế lao động",
+  "due_ja": "7月5日より前・1月10日より前",
+  "due_vi": "Trước 05/7 và trước 10/01",
+  "basis_ja": "保健省 通達19/2016"
+ },
+ "O-09": {
+  "name_ja": "労働災害の統計報告を出す",
+  "name_vi": "Báo cáo thống kê tai nạn lao động",
+  "due_ja": "7月5日より前・1月10日より前",
+  "due_vi": "Trước 05/7 và trước 10/01",
+  "basis_ja": "政令39/2016 第24条"
+ },
+ "O-11": {
+  "name_ja": "就業規則を書面で作り、登録する（従業員10人以上）",
+  "name_vi": "Ban hành nội quy bằng văn bản và đăng ký (từ 10 NLĐ)",
+  "due_ja": "作成（変更）から10日以内に登録",
+  "due_vi": "Đăng ký trong 10 ngày kể từ khi ban hành (sửa đổi)",
+  "basis_ja": "労働法典2019 第118・119条"
+ },
+ "O-12": {
+  "name_ja": "残業の上限を守り、本人の同意を取る",
+  "name_vi": "Tuân thủ giới hạn làm thêm giờ, lấy sự đồng ý của NLĐ",
+  "due_ja": "月40時間・年200時間（特例300時間）",
+  "due_vi": "40 giờ/tháng, 200 giờ/năm (đặc thù 300 giờ)",
+  "basis_ja": "労働法典2019 第107条・政令145/2020 第59〜60条"
+ },
+ "O-13": {
+  "name_ja": "年200時間を超える残業の届出",
+  "name_vi": "Thông báo làm thêm trên 200 giờ/năm",
+  "due_ja": "200時間を超える残業を始めてから15日以内",
+  "due_vi": "Trong 15 ngày kể từ khi bắt đầu làm thêm trên 200 giờ",
+  "basis_ja": "政令145/2020 第61・62条"
+ },
+ "O-14": {
+  "name_ja": "労働者名簿を作り、更新する",
+  "name_vi": "Lập và cập nhật sổ quản lý lao động",
+  "due_ja": "採用・退職・変更のたび",
+  "due_vi": "Mỗi khi tuyển dụng, nghỉ việc, thay đổi",
+  "basis_ja": "労働法典2019 第12条"
+ },
+ "O-15": {
+  "name_ja": "外国人の労働許可を取得・延長する",
+  "name_vi": "Xin cấp, gia hạn giấy phép lao động cho người nước ngoài",
+  "due_ja": "就労開始前／許可の期限が切れる前",
+  "due_vi": "Trước khi bắt đầu làm việc / trước khi giấy phép hết hạn",
+  "basis_ja": "政令219/2025"
+ },
+ "O-17": {
+  "name_ja": "個人データの同意を取り、記録する（従業員・応募者）",
+  "name_vi": "Lấy và lưu sự đồng ý về dữ liệu cá nhân (NLĐ, ứng viên)",
+  "due_ja": "収集・利用を始める前",
+  "due_vi": "Trước khi thu thập, sử dụng",
+  "basis_ja": "法91/2025・政令356/2025"
+ },
+ "O-18": {
+  "name_ja": "データ保護の担当（DPO）を決める",
+  "name_vi": "Chỉ định người phụ trách bảo vệ dữ liệu (DPO)",
+  "due_ja": "法律の施行（2026年1月）から（中小企業は2031年1月まで猶予）",
+  "due_vi": "Từ khi luật có hiệu lực (01/2026); DN nhỏ được lùi đến 01/2031",
+  "basis_ja": "政令356/2025 第41条"
+ }
+}

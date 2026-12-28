@@ -64,5 +64,17 @@
       "累進税率のしくみ",
       "Biểu thuế lũy tiến"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-009",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [],
+  "tools": [
+    "calc"
+  ],
+  "misconceptions": []
 }

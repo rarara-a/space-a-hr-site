@@ -43,5 +43,15 @@
       "安全衛生研修の流れ",
       "Quy trình huấn luyện"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-021",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [],
+  "tools": [],
+  "misconceptions": []
 }

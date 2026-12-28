@@ -34,6 +34,10 @@ SITE = ROOT / "site"
 CONTENT = ROOT / "content" / "articles"
 TOPICS = ROOT / "content" / "topics"
 INCLUDE_DRAFTS = "--include-drafts" in sys.argv
+# 正式公開まではサイト全体を検索に出さない（noindex）。SITE_PUBLIC=1 で公開モード。
+# 公開モードでも、NOINDEX に入れたページ（独自の情報がまだない用語ページなど）は出さず、sitemap.xml にも載せない。
+SITE_PUBLIC = os.environ.get("SITE_PUBLIC") == "1"
+NOINDEX = set()   # (言語, path)
 UPDATED = "2026-12-25"  # トップの「最終更新」。記事を公開したら更新する
 E = html.escape
 # 公開するURLの先頭。独自ドメインが決まったらここ（または環境変数 SITE_URL）を変える
@@ -95,6 +99,12 @@ def badge(ja, vi, kind="ok", icon=""):
 
 
 # ---------- ページの外枠（ヘッダー・フッター） ----------
+def robots_for(path):
+    if not SITE_PUBLIC:
+        return "noindex, nofollow"
+    return "noindex, follow" if (LANG, path) in NOINDEX else "index, follow"
+
+
 def page(title_ja, title_vi, body, path, desc_ja="", desc_vi=""):
     """path：言語のルートからの場所（例 articles/L-001.html）。深さもここから決める"""
     depth = path.count("/")
@@ -124,7 +134,7 @@ def page(title_ja, title_vi, body, path, desc_ja="", desc_vi=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="{robots_for(path)}">
 <title>{E(title)} | HR insight</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{abs_url(LANG, path)}">
@@ -831,8 +841,9 @@ def sitemap(paths):
     """検索エンジン向けの一覧。各ページに日越の対応（hreflang）を付ける"""
     rows = []
     for path in paths:
-        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{abs_url(l, path)}"/>' for l in LANGS)
-        for lang in LANGS:
+        ok = [l for l in LANGS if (l, path) not in NOINDEX]   # 検索に出さないページは載せない
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{abs_url(l, path)}"/>' for l in ok) if len(ok) > 1 else ""
+        for lang in ok:
             rows.append(f"<url><loc>{abs_url(lang, path)}</loc>{alts}</url>")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
@@ -1152,6 +1163,73 @@ GL_VOID = {"br", "img", "input", "meta", "link", "hr", "source", "path", "circle
 GL_MENTIONS = {}  # (lang, slug) -> {path: title}
 
 
+LAWS = json.loads((ROOT / "content" / "laws.json").read_text(encoding="utf-8"))
+OBLIGATIONS = json.loads((ROOT / "content" / "obligations.json").read_text(encoding="utf-8"))
+GL_TOOLS = {
+    "minwage": ("tools/minwage/index.html", "最低賃金チェック", "Kiểm tra lương tối thiểu"),
+    "calc": ("tools/calc/index.html", "計算ツール（手取り・残業代・社会保険・退職手当など）", "Công cụ tính (lương thực nhận, làm thêm, BHXH, trợ cấp thôi việc…)"),
+    "reports": ("tools/reports/index.html", "HRカレンダー（年次報告の予定と提出準備）", "Lịch HR (lịch báo cáo và chuẩn bị nộp)"),
+    "docs": ("tools/docs/index.html", "書式・テンプレート", "Biểu mẫu"),
+    "check": ("tools/check/index.html", "自社チェック", "Tự kiểm tra doanh nghiệp"),
+}
+
+
+def gl_jp_shown(d):
+    """日本との違い：日本語ページだけ。代表の確認後（下書きの確認用ビルドでは確認前も）"""
+    return LANG == "ja" and d.get("jp_diff_ja") and (d.get("jp_diff_approved") or INCLUDE_DRAFTS)
+
+
+def gl_original(d):
+    """検索に出すだけの独自の情報があるか（数字の移り変わり・よくある誤解・日本との違い〈確認済み・日本語〉）"""
+    return bool(d.get("history") or d.get("misconceptions") or (LANG == "ja" and d.get("jp_diff_ja") and d.get("jp_diff_approved")))
+
+
+def gl_sections(d):
+    """用語ページの独自の欄（日本との違い・数字の移り変わり・手続きと期限・よくある誤解・根拠の法令）"""
+    out = ""
+    if gl_jp_shown(d):
+        j = d["jp_diff_ja"]
+        dr = "" if d.get("jp_diff_approved") else '<span class="gl-tag-draft">下書き（代表の確認前）</span>'
+        out += (f'<h2>日本の制度とのちがい{dr}</h2><div class="gl-jp">'
+                + "".join(f'<p class="gl-jp-row"><b>{E(x.split("：", 1)[0])}</b>{E(x.split("：", 1)[1])}</p>' for x in j["points"])
+                + f'<p class="gl-jp-take">{E(j["takeaway"])}</p><p class="gl-jp-basis">{E(j["basis"])}</p></div>')
+    h = d.get("history")
+    if h:
+        def head(c):
+            if c.get("from"):
+                y, m, dd = c["from"].split("-")
+                return t(f"{int(y)}年{int(m)}月{int(dd)}日〜", f"Từ {int(dd):02d}/{int(m):02d}/{y}")
+            return t(c["from_ja"], c["from_vi"])
+        cols = h["cols"]
+        th = "".join(f"<th>{head(c)}</th>" for c in cols)
+        trs = "".join(f'<tr><th scope="row">{t(r[0], r[1])}</th>' + "".join(f"<td>{E(c['vals'][i])}</td>" for c in cols) + "</tr>"
+                      for i, r in enumerate(h["rows"]))
+        basis = "・".join(dict.fromkeys(LAWS[c["law"]]["no"] for c in cols if c.get("law")))
+        out += (f'<h2>{t("数字の移り変わり", "Thay đổi của các con số")}</h2>'
+                f'<div class="tbl-scroll"><table class="gl-hist"><thead><tr><th>{t(h["unit_ja"], h["unit_vi"])}</th>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
+                f'<p class="small-note">{t("根拠：", "Căn cứ: ")}{E(basis)}{t("。法令データベースの確定データから自動で作っています。改正があると更新されます。", ". Tạo tự động từ dữ liệu đã xác nhận trong cơ sở dữ liệu pháp luật; cập nhật khi có thay đổi.")}</p>')
+    obl = [OBLIGATIONS[o] for o in d.get("procedures", []) if o in OBLIGATIONS]
+    tools = [GL_TOOLS[x] for x in d.get("tools", []) if x in GL_TOOLS]
+    if obl or tools:
+        rows = "".join(f'<li><b>{t(o["name_ja"], o["name_vi"])}</b><span class="due">{ic("cal", 15, "#A8641B", 2)}{t(o["due_ja"], o["due_vi"])}</span></li>' for o in obl)
+        tl = "".join(f'<a class="gl-tool" href="../{p}">{ic("calc", 16, "#336666", 2)}{t(a, b)}</a>' for p, a, b in tools)
+        out += (f'<h2>{t("この言葉が関係する手続きと期限", "Thủ tục và thời hạn liên quan")}</h2>'
+                + (f'<ul class="gl-obl">{rows}</ul>' if rows else "")
+                + (f'<div class="gl-tools">{tl}</div>' if tl else ""))
+    mis = d.get("misconceptions") or []
+    if mis:
+        out += (f'<h2>{t("よくある誤解", "Hiểu lầm thường gặp")}</h2><ul class="gl-mis">'
+                + "".join(f'<li><b>{t(m["wrong_ja"], m["wrong_vi"])}</b>{t(m["right_ja"], m["right_vi"], "span")}</li>' for m in mis)
+                + f'</ul><p class="small-note">{t("実際の相談で出た誤解を、会社が分からない形にして載せています。", "Các hiểu lầm từ tư vấn thực tế, đã ẩn thông tin doanh nghiệp.")}</p>')
+    refs = [(LAWS[r["law"]], r) for r in d.get("law_refs", []) if r["law"] in LAWS]
+    if refs:
+        li = "".join(f'<li><b>{t(L["name_ja"], L["name_vi"])}</b>（{E(L["no"])}{("・" + t(r["art_ja"], r["art_vi"])) if r.get("art_ja") else ""}）'
+                     f'<span class="meta">{t("最終確認 ", "Kiểm tra lần cuối ")}{dfmt(L["checked"])} ・ <a href="{E(L["url"])}" target="_blank" rel="noopener">{t("出典を見る", "Xem nguồn")}</a></span></li>'
+                     for L, r in refs)
+        out += f'<h2>{t("根拠の法令と条文", "Văn bản và điều khoản căn cứ")}</h2><ul class="gl-laws">{li}</ul>'
+    return out
+
+
 def load_glossary():
     out = []
     for f in sorted(GLOSS.glob("*.json")):
@@ -1245,6 +1323,7 @@ def glossary_page(d, topics):
 <div class="gl-def"><div class="lb">{t("ひとことで言うと", "Nói ngắn gọn")}</div>{t(d["short_ja"], d["short_vi"], "p")}</div>
 {wr_cta("../topics/minimum-wage.html#region-check") if d["id"] in ("wage-regions", "minimum-wage") else ""}
 {('<h2>' + t("図で見る", "Xem bằng hình") + '</h2><figure class="gl-figbox">' + glossary_fig.render(d["figure"], LANG) + glossary_fig.render(d["figure"], LANG, narrow=True) + '</figure>') if d.get("figure") else ""}
+{gl_sections(d)}
 {hub_html}
 {ups_html}
 {rest_html}
@@ -1252,6 +1331,8 @@ def glossary_page(d, topics):
 <p class="note">{t("初めての人向けに、言葉の意味をやさしく説明したものです。正確な定義や数字は、関係する法令の原文と各ページの出典をご確認ください。法的助言ではありません。最終的な判断と責任は利用する会社にあります。", "Giải thích dễ hiểu cho người mới. Định nghĩa và con số chính xác xin xem văn bản gốc và nguồn ở từng trang. Không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng.")}<br>
 {t("作成 ", "Soạn ")}{dfmt(d.get("written_at"))}{(" ／ " + t("担当者の確認 ", "Người phụ trách kiểm tra ") + dfmt(rev)) if rev else ""}</p>
 </article></div>"""
+    if not gl_original(d):
+        NOINDEX.add((LANG, f'glossary/{d["id"]}.html'))
     return page(d["term_ja"] + "とは（用語集）", d["term_vi"] + " là gì? (Thuật ngữ)", body, f'glossary/{d["id"]}.html',
                 d["short_ja"], d["short_vi"])
 

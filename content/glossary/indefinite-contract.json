@@ -54,5 +54,17 @@
       "労働契約の2つの種類",
       "Hai loại hợp đồng lao động"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-017",
+      "art_ja": "第20条",
+      "art_vi": "Điều 20"
+    }
+  ],
+  "procedures": [],
+  "tools": [
+    "docs"
+  ],
+  "misconceptions": []
 }

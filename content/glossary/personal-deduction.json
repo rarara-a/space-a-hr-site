@@ -66,5 +66,46 @@
       "控除の計算",
       "Cách tính giảm trừ"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-020",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [
+    "O-05"
+  ],
+  "tools": [
+    "calc"
+  ],
+  "history": {
+    "unit_ja": "月額（ドン）",
+    "unit_vi": "Mức tháng (đồng)",
+    "cols": [
+      {
+        "from_ja": "2025年の課税期間まで",
+        "from_vi": "Đến kỳ tính thuế 2025",
+        "vals": [
+          "11,000,000"
+        ]
+      },
+      {
+        "from_ja": "2026年の課税期間から",
+        "from_vi": "Từ kỳ tính thuế 2026",
+        "law": "L-020",
+        "vals": [
+          "15,500,000"
+        ]
+      }
+    ],
+    "rows": [
+      [
+        "基礎控除（本人）",
+        "Giảm trừ bản thân"
+      ]
+    ]
+  },
+  "misconceptions": []
 }

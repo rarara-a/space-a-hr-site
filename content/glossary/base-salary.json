@@ -49,5 +49,45 @@
       "基礎給与の変化",
       "Thay đổi lương cơ sở"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-044",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [
+    "O-02"
+  ],
+  "tools": [
+    "calc"
+  ],
+  "history": {
+    "unit_ja": "月額（ドン）",
+    "unit_vi": "Mức tháng (đồng)",
+    "cols": [
+      {
+        "from_ja": "2026年6月まで",
+        "from_vi": "Đến 6/2026",
+        "vals": [
+          "2,340,000"
+        ]
+      },
+      {
+        "from": "2026-07-01",
+        "law": "L-044",
+        "vals": [
+          "2,530,000"
+        ]
+      }
+    ],
+    "rows": [
+      [
+        "基礎給与",
+        "Lương cơ sở"
+      ]
+    ]
+  },
+  "misconceptions": []
 }

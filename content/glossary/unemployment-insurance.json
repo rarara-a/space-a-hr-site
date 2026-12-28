@@ -48,5 +48,24 @@
       "失業保険料の分け方",
       "Phân chia mức đóng BHTN"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-003",
+      "art_ja": "",
+      "art_vi": ""
+    },
+    {
+      "law": "L-043",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [
+    "O-02"
+  ],
+  "tools": [
+    "calc"
+  ],
+  "misconceptions": []
 }

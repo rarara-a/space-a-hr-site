@@ -54,5 +54,22 @@
       "個人データの種類",
       "Các loại dữ liệu cá nhân"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-012",
+      "art_ja": "",
+      "art_vi": ""
+    },
+    {
+      "law": "L-013",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [
+    "O-17"
+  ],
+  "tools": [],
+  "misconceptions": []
 }

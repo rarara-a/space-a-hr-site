@@ -54,5 +54,26 @@
       "労働契約の2つの種類",
       "Hai loại hợp đồng lao động"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-017",
+      "art_ja": "第20条",
+      "art_vi": "Điều 20"
+    }
+  ],
+  "procedures": [],
+  "tools": [
+    "docs"
+  ],
+  "jp_diff_ja": {
+    "points": [
+      "ベトナム：期間の定めのある労働契約は最長36か月。",
+      "日本：1回の契約期間の上限は原則3年（高度の専門職・60歳以上は5年）。"
+    ],
+    "takeaway": "上限も更新の扱いもちがうので、日本の契約書のひな形をそのまま使わない。",
+    "basis": "日本：労働基準法 第14条"
+  },
+  "jp_diff_approved": false,
+  "misconceptions": []
 }

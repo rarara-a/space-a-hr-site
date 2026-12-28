@@ -38,5 +38,21 @@
       "定期報告の流れ",
       "Quy trình báo cáo định kỳ"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-018",
+      "art_ja": "第4条",
+      "art_vi": "Điều 4"
+    }
+  ],
+  "procedures": [
+    "O-07",
+    "O-08",
+    "O-09"
+  ],
+  "tools": [
+    "reports"
+  ],
+  "misconceptions": []
 }

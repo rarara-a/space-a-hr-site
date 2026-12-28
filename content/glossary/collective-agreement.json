@@ -41,5 +41,15 @@
       "労働協約ができるまで",
       "Quá trình ký thỏa ước"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-017",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [],
+  "tools": [],
+  "misconceptions": []
 }

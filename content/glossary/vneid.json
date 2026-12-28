@@ -37,5 +37,15 @@
       "VNeIDの使い方",
       "Cách dùng VNeID"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-041",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [],
+  "tools": [],
+  "misconceptions": []
 }

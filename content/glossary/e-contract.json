@@ -51,5 +51,20 @@
       "電子労働契約の流れ",
       "Quy trình HĐLĐ điện tử"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-040",
+      "art_ja": "",
+      "art_vi": ""
+    },
+    {
+      "law": "L-041",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [],
+  "tools": [],
+  "misconceptions": []
 }

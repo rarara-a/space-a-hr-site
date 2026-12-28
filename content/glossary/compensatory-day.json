@@ -33,5 +33,15 @@
       "振替休日とは",
       "Nghỉ bù là gì"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-017",
+      "art_ja": "第112条",
+      "art_vi": "Điều 112"
+    }
+  ],
+  "procedures": [],
+  "tools": [],
+  "misconceptions": []
 }

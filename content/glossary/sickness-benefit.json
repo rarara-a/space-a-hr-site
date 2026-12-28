@@ -42,5 +42,20 @@
       "病気休暇の手当の流れ",
       "Các bước hưởng chế độ ốm đau"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-006",
+      "art_ja": "",
+      "art_vi": ""
+    },
+    {
+      "law": "L-038",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [],
+  "tools": [],
+  "misconceptions": []
 }

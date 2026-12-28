@@ -55,5 +55,20 @@
       "行政罰と刑事罰",
       "Xử phạt hành chính và hình sự"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-008",
+      "art_ja": "",
+      "art_vi": ""
+    },
+    {
+      "law": "L-014",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [],
+  "tools": [],
+  "misconceptions": []
 }

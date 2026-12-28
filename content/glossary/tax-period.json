@@ -38,5 +38,15 @@
       "課税期間",
       "Kỳ tính thuế"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-020",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [],
+  "tools": [],
+  "misconceptions": []
 }

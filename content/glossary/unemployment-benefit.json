@@ -44,5 +44,20 @@
       "失業手当を受けるまで",
       "Các bước nhận trợ cấp thất nghiệp"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-003",
+      "art_ja": "",
+      "art_vi": ""
+    },
+    {
+      "law": "L-043",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [],
+  "tools": [],
+  "misconceptions": []
 }

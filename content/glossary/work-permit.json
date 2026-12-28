@@ -46,5 +46,17 @@
       "労働許可の流れ",
       "Quy trình cấp GPLĐ"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-005",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [
+    "O-15"
+  ],
+  "tools": [],
+  "misconceptions": []
 }

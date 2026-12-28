@@ -37,5 +37,17 @@
       "労働組合の役割",
       "Vai trò của công đoàn"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-010",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [
+    "O-03"
+  ],
+  "tools": [],
+  "misconceptions": []
 }

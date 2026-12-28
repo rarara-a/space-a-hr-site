@@ -47,5 +47,17 @@
       "労働登録の流れ",
       "Quy trình đăng ký lao động"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-042",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [
+    "O-14"
+  ],
+  "tools": [],
+  "misconceptions": []
 }

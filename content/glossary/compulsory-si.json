@@ -52,5 +52,25 @@
       "強制社会保険の中身",
       "Nội dung BHXH bắt buộc"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-006",
+      "art_ja": "",
+      "art_vi": ""
+    },
+    {
+      "law": "L-007",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [
+    "O-02",
+    "O-14"
+  ],
+  "tools": [
+    "calc"
+  ],
+  "misconceptions": []
 }

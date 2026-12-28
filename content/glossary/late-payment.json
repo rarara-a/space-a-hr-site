@@ -43,5 +43,23 @@
       "遅納とは",
       "Chậm đóng là gì"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-006",
+      "art_ja": "第34条4項",
+      "art_vi": "Khoản 4 Điều 34"
+    },
+    {
+      "law": "L-008",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [
+    "O-02",
+    "O-03"
+  ],
+  "tools": [],
+  "misconceptions": []
 }

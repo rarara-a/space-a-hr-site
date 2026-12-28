@@ -43,5 +43,50 @@
       "算定上限のしくみ",
       "Cách áp dụng mức trần"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-006",
+      "art_ja": "第7・31条",
+      "art_vi": "Điều 7, 31"
+    },
+    {
+      "law": "L-044",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [
+    "O-02"
+  ],
+  "tools": [
+    "calc"
+  ],
+  "history": {
+    "unit_ja": "月額（ドン）",
+    "unit_vi": "Mức tháng (đồng)",
+    "cols": [
+      {
+        "from_ja": "2026年6月まで",
+        "from_vi": "Đến 6/2026",
+        "vals": [
+          "46,800,000"
+        ]
+      },
+      {
+        "from": "2026-07-01",
+        "law": "L-044",
+        "vals": [
+          "50,600,000"
+        ]
+      }
+    ],
+    "rows": [
+      [
+        "社会保険・健康保険の算定上限（基礎給与の20倍）",
+        "Mức trần BHXH, BHYT (20 lần lương cơ sở)"
+      ]
+    ]
+  },
+  "misconceptions": []
 }

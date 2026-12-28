@@ -54,5 +54,15 @@
       "契約の終わり方",
       "Các cách chấm dứt hợp đồng"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-017",
+      "art_ja": "第35・36条",
+      "art_vi": "Điều 35, 36"
+    }
+  ],
+  "procedures": [],
+  "tools": [],
+  "misconceptions": []
 }

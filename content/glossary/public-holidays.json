@@ -53,5 +53,59 @@
       "祝日・テトの日数",
       "Số ngày nghỉ lễ, Tết"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-017",
+      "art_ja": "第112条",
+      "art_vi": "Điều 112"
+    },
+    {
+      "law": "L-031",
+      "art_ja": "",
+      "art_vi": ""
+    },
+    {
+      "law": "L-033",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [],
+  "tools": [],
+  "history": {
+    "unit_ja": "日数",
+    "unit_vi": "Số ngày",
+    "cols": [
+      {
+        "from": "2021-01-01",
+        "law": "L-017",
+        "vals": [
+          "11"
+        ]
+      },
+      {
+        "from_ja": "2026年",
+        "from_vi": "Năm 2026",
+        "law": "L-033",
+        "vals": [
+          "12"
+        ]
+      },
+      {
+        "from": "2027-03-01",
+        "law": "L-031",
+        "vals": [
+          "13"
+        ]
+      }
+    ],
+    "rows": [
+      [
+        "有給の祝日・テト（年）",
+        "Nghỉ lễ, Tết hưởng lương (năm)"
+      ]
+    ]
+  },
+  "misconceptions": []
 }

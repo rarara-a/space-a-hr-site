@@ -66,5 +66,26 @@
       "深夜労働の時間帯",
       "Khung giờ làm việc ban đêm"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-017",
+      "art_ja": "第98・106条",
+      "art_vi": "Điều 98, 106"
+    }
+  ],
+  "procedures": [],
+  "tools": [
+    "calc"
+  ],
+  "jp_diff_ja": {
+    "points": [
+      "ベトナム：深夜は22時〜翌6時。通常の賃金に30%以上を上乗せ。",
+      "日本：深夜は22時〜翌5時。25%以上の割増。"
+    ],
+    "takeaway": "時間帯（翌6時まで）と率（30%）の両方がちがう。",
+    "basis": "日本：労働基準法 第37条4項"
+  },
+  "jp_diff_approved": false,
+  "misconceptions": []
 }

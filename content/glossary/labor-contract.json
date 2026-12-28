@@ -46,5 +46,19 @@
       "労働契約の中身",
       "Nội dung hợp đồng lao động"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-017",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [
+    "O-14"
+  ],
+  "tools": [
+    "docs"
+  ],
+  "misconceptions": []
 }

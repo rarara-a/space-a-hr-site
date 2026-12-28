@@ -42,5 +42,25 @@
       "個人所得税の計算の流れ",
       "Cách tính thuế TNCN"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-009",
+      "art_ja": "",
+      "art_vi": ""
+    },
+    {
+      "law": "L-045",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [
+    "O-05",
+    "O-06"
+  ],
+  "tools": [
+    "calc"
+  ],
+  "misconceptions": []
 }

@@ -43,5 +43,23 @@
       "源泉徴収のしくみ",
       "Cách khấu trừ thuế"
     ]
-  }
+  },
+  "law_refs": [
+    {
+      "law": "L-009",
+      "art_ja": "",
+      "art_vi": ""
+    },
+    {
+      "law": "L-047",
+      "art_ja": "",
+      "art_vi": ""
+    }
+  ],
+  "procedures": [
+    "O-05",
+    "O-06"
+  ],
+  "tools": [],
+  "misconceptions": []
 }
