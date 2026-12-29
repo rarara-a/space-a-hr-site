@@ -311,7 +311,7 @@ def index_page(items, topics=None):
         f'<a class="row" href="tools/reports/index.html"><span class="d"><b>{t(d, "Tỉnh" if d == "各省" else "/".join(d.split("/")[::-1]))}</b>'
         f'{t(f"（{w}）", f"({wv})", "small") if w else ""}</span><span class="x">{t(a, b, "b")}{t(c, e, "small")}</span>{ic("arrow", 18, "#336666", 2.2)}</a>'
         for d, w, wv, a, b, c, e in deadlines)
-    tools = [("check", "tools/impact/index.html", "改正の影響チェック", "Kiểm tra ảnh hưởng của thay đổi", "自社に必要な対応と本社向けの報告", "Việc cần làm và báo cáo cho trụ sở", "無料", "Miễn phí", "ok"),
+    tools = [("check", "tools/impact/index.html", "改正の影響チェック", "Kiểm tra ảnh hưởng của thay đổi", "自社に必要な対応と報告書", "Việc cần làm và báo cáo nội bộ", "無料", "Miễn phí", "ok"),
              ("calc", "tools/minwage/index.html", "最低賃金チェック", "Kiểm tra lương tối thiểu", "地域別・月給／時給", "Theo vùng · lương tháng/giờ", "無料", "Miễn phí", "ok"),
              ("calc", "tools/calc/index.html", "手取り・残業代・退職手当", "Thực nhận · làm thêm · trợ cấp thôi việc", "社会保険・深夜労働も", "Kèm BHXH, làm đêm", "無料", "Miễn phí", "ok"),
              ("cal", "tools/reports/index.html", "年次報告の提出準備", "Chuẩn bị báo cáo định kỳ", "期限・提出先・写す数字", "Hạn, nơi nộp, số liệu cần nhập", "無料", "Miễn phí", "ok"),
@@ -1277,9 +1277,10 @@ def glossary_index_page(terms):
                 "Thuật ngữ nhân sự, pháp luật Việt Nam giải thích ngắn gọn bằng tiếng Việt và tiếng Nhật.")
 
 
-# ---------- 改正の影響チェック＋本社向けの報告（2026-12-29） ----------
+# ---------- 改正の影響チェック＋報告書（2026-12-29） ----------
+# 利用者は日系企業だけでなく現地（地場）企業も。報告書は「経営者・社内向け」が基本で、「日本の本社向け」はオプション。
 # 自社の条件（自社チェックと同じ10問）から、新法令速報ごとに「対応する／確認／対象外／参考」を出し、
-# 対応状況・選んだ対応案・メモを記録して、本社向けの報告文（日本語・ベトナム語）を作る。
+# 対応状況・選んだ対応案・メモを記録して、報告書（日本語・ベトナム語）を作る。
 # 答えと記録はこのブラウザの中（localStorage）だけに置き、サーバーには送らない。ファイルに保存して持ち帰れる。
 IMPACT = json.loads((ROOT / "content" / "tools" / "impact.json").read_text(encoding="utf-8"))
 
@@ -1308,7 +1309,7 @@ def impact_page(updates):
                    for k, qja, qvi, _, opts in CHECK_Q)
     body = f"""<div class="page-head"><div class="wrap"><div class="ph-row"><div><div class="kicker">IMPACT CHECK</div>
 {t("改正の影響チェック：うちの会社は何をする？", "Kiểm tra ảnh hưởng: công ty tôi cần làm gì?", "h1")}
-{t("自社の条件を入れると、新しい法令ごとに「対応する／確認する／対象外」がわかります。対応状況を記録すると、本社向けの報告文がそのまま作れます。", "Nhập điều kiện của DN để biết với từng văn bản mới: cần xử lý / cần kiểm tra / không áp dụng. Ghi tình trạng xử lý để tạo ngay báo cáo gửi trụ sở chính.", "p", ' class="sub"')}
+{t("自社の条件を入れると、新しい法令ごとに「対応する／確認する／対象外」がわかります。対応状況を記録すると、経営者・社内向けの報告書がそのまま作れます（日本の本社向けにも切り替えられます）。", "Nhập điều kiện của DN để biết với từng văn bản mới: cần xử lý / cần kiểm tra / không áp dụng. Ghi tình trạng xử lý để tạo ngay báo cáo cho ban lãnh đạo, nội bộ (có thể chuyển sang báo cáo gửi trụ sở chính tại Nhật).", "p", ' class="sub"')}
 </div><img class="ph-ill" src="../../{A()}assets/illust/hub-todo.svg" alt=""></div></div></div>
 <section class="pad"><div class="wrap">
 <div class="safe">{t("会社名や個人の名前は送りません。答えと記録はこのブラウザの中だけに保存されます。別のパソコンで続けるときは「記録をファイルに保存」を使ってください。", "Không gửi tên công ty hay tên cá nhân. Câu trả lời và ghi chép chỉ lưu trong trình duyệt này. Muốn tiếp tục trên máy khác, hãy dùng “Lưu ghi chép ra tệp”.")}</div>
@@ -1332,10 +1333,11 @@ def impact_page(updates):
 <div class="im-prog-box" id="imProg"></div>
 <div id="imList"></div>
 
-<h2 class="im-h"><span class="im-n">3</span>{t("本社向けの報告", "Báo cáo gửi trụ sở chính")}</h2>
+<h2 class="im-h"><span class="im-n">3</span>{t("報告書（経営者・社内向け）", "Báo cáo (cho ban lãnh đạo, nội bộ)")}</h2>
 <div class="im-rep">
 <div class="im-rep-ctl">
 <label>{t("会社名（任意・報告文にだけ入ります）", "Tên công ty (tùy chọn, chỉ đưa vào báo cáo)")}<input type="text" id="imCo" maxlength="80"></label>
+<label>{t("報告の相手", "Gửi cho")}<select id="imAud"><option value="in">{t("経営者・社内", "Ban lãnh đạo, nội bộ")}</option><option value="hq">{t("日本の本社（オプション）", "Trụ sở chính tại Nhật (tùy chọn)")}</option></select></label>
 <label>{t("報告の言語", "Ngôn ngữ báo cáo")}<select id="imRL"><option value="ja">日本語</option><option value="vi">Tiếng Việt</option></select></label>
 </div>
 <textarea id="imRep" readonly rows="18"></textarea>
@@ -1355,7 +1357,7 @@ def impact_page(updates):
 <script>
 (function(){{
 var D={data}, C=[{conds}], KEY='spacea_impact';
-var S={{a:{{}},st:{{}},co:'',range:'12',hide:true,rl:D.lang}};
+var S={{a:{{}},st:{{}},co:'',range:'12',hide:true,rl:D.lang,aud:'in'}};
 function load(){{try{{var x=JSON.parse(localStorage.getItem(KEY)||'null'); if(x) S=Object.assign(S,x);}}catch(e){{}}
   if(!Object.keys(S.a).length){{try{{var c=JSON.parse(sessionStorage.getItem('spacea_check')||'null'); if(c) S.a=c;}}catch(e){{}}}}}}
 function save(){{try{{localStorage.setItem(KEY,JSON.stringify(S));}}catch(e){{}}}}
@@ -1391,7 +1393,7 @@ var list=document.getElementById('imList'), OPEN={{}}, prog={{}};
 function render(){{
   Array.prototype.forEach.call(qs.querySelectorAll('select'),function(s){{s.value=S.a[s.name]||'';}}); condSum();
   document.getElementById('imRange').value=S.range; document.getElementById('imHideNa').checked=S.hide;
-  document.getElementById('imCo').value=S.co||''; document.getElementById('imRL').value=S.rl||D.lang;
+  document.getElementById('imCo').value=S.co||''; document.getElementById('imRL').value=S.rl||D.lang; document.getElementById('imAud').value=S.aud||'in';
   list.textContent=''; prog={{}}; var n=0,nd=0,nc=0, today=new Date(); today.setHours(0,0,0,0);
   if(!Object.keys(S.a).length) list.appendChild(el('p','im-need',TX.need));
   D.ups.forEach(function(u,i){{ if(!inRange(u)) return; var j=judge(u,i); var s=j[0];
@@ -1436,7 +1438,8 @@ function report(){{
   var ym=JA?(today.getFullYear()+'年'+(today.getMonth()+1)+'月'):('Tháng '+(today.getMonth()+1)+'/'+today.getFullYear());
   var P={{todo:JA?'未対応':'Chưa xử lý',doing:JA?'対応中':'Đang xử lý',done:JA?'対応済み':'Đã xử lý',skip:JA?'当てはまらなかった':'Không áp dụng'}};
   var L=[]; var co=(S.co||'').trim();
-  L.push(JA?('【ベトナム法人 人事・労務の法令対応報告】'+ym):('【Báo cáo tuân thủ pháp luật lao động – nhân sự】'+ym));
+  var HQ=S.aud==='hq';
+  L.push(HQ?(JA?('【ベトナム法人 人事・労務の法令対応報告（本社向け）】'+ym):('【Báo cáo tuân thủ pháp luật lao động – nhân sự (gửi trụ sở chính)】'+ym)):(JA?('【人事・労務の法令対応報告】'+ym):('【Báo cáo tuân thủ pháp luật lao động – nhân sự】'+ym)));
   if(co) L.push((JA?'会社：':'Công ty: ')+co);
   var tds=today.getFullYear()+'-'+('0'+(today.getMonth()+1)).slice(-2)+'-'+('0'+today.getDate()).slice(-2); L.push((JA?'作成日：':'Ngày lập: ')+fmt(tds,R));
   L.push('');
@@ -1461,6 +1464,7 @@ document.getElementById('imRange').addEventListener('change',function(e){{S.rang
 document.getElementById('imHideNa').addEventListener('change',function(e){{S.hide=e.target.checked; save(); render();}});
 document.getElementById('imCo').addEventListener('input',function(e){{S.co=e.target.value; save(); report();}});
 document.getElementById('imRL').addEventListener('change',function(e){{S.rl=e.target.value; save(); report();}});
+document.getElementById('imAud').addEventListener('change',function(e){{S.aud=e.target.value; if(S.aud==='hq'){{S.rl='ja'; document.getElementById('imRL').value='ja';}} save(); report();}});
 function msg(t){{var m=document.getElementById('imMsg'); m.textContent=t; setTimeout(function(){{m.textContent='';}},2500);}}
 document.getElementById('imCopy').addEventListener('click',function(){{var t=report(); var ta=document.getElementById('imRep');
   if(navigator.clipboard&&navigator.clipboard.writeText){{navigator.clipboard.writeText(t).then(function(){{msg(TX.copied);}},function(){{ta.select(); document.execCommand('copy'); msg(TX.copied);}});}}
@@ -1473,9 +1477,9 @@ document.getElementById('imLoad').addEventListener('change',function(e){{var f=e
 load(); render();
 }})();
 </script>"""
-    return page("改正の影響チェック（本社向けの報告つき）", "Kiểm tra ảnh hưởng của thay đổi pháp luật (kèm báo cáo cho trụ sở)", body, "tools/impact/index.html",
-                "自社の条件を入れると、ベトナムの新しい労働法令ごとに対応が必要かがわかり、対応状況から本社向けの報告文を作れます。",
-                "Nhập điều kiện DN để biết từng văn bản lao động mới có cần xử lý không, và tạo báo cáo gửi trụ sở từ tình trạng xử lý.")
+    return page("改正の影響チェック（報告書つき）", "Kiểm tra ảnh hưởng của thay đổi pháp luật (kèm báo cáo)", body, "tools/impact/index.html",
+                "自社の条件を入れると、ベトナムの新しい労働法令ごとに対応が必要かがわかり、対応状況から経営者・社内向けの報告書を作れます。",
+                "Nhập điều kiện DN để biết từng văn bản lao động mới có cần xử lý không, và tạo báo cáo cho ban lãnh đạo, nội bộ từ tình trạng xử lý.")
 
 
 def main():
