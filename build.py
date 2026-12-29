@@ -150,7 +150,7 @@ def page(title_ja, title_vi, body, path, desc_ja="", desc_vi=""):
 <div><div class="brand">HR insight</div><div class="lines" style="margin-top:10px">{t("運営：", "Vận hành: ")}SPACE A Co.,Ltd<br>132 Le Quang Dao, Ngu Hanh Son, Da Nang</div></div>
 <div><b>{t("信頼への取り組み", "Cam kết tin cậy")}</b><div class="lines"><a href="{up}index.html#team">{t("つくっている人", "Đội ngũ")}</a><br><a href="{up}legal/index.html">{t("ご利用について", "Điều khoản sử dụng")}</a>{('<br><a href="' + up + 'glossary/index.html">' + t("用語集", "Thuật ngữ") + '</a>') if GLOSSARY else ""}</div></div>
 <div><b>{t("データの扱い", "Xử lý dữ liệu")}</b><div class="lines">{t("個人情報は集めていません", "Không thu thập thông tin cá nhân")}<br>{t("入力はブラウザの中だけで処理", "Dữ liệu nhập chỉ xử lý trong trình duyệt")}</div></div>
-<div><b>{t("無料の道具", "Công cụ miễn phí")}</b><div class="lines"><a href="{up}tools/minwage/index.html">{t("最低賃金チェック", "Kiểm tra lương tối thiểu")}</a><br><a href="{up}tools/calc/index.html">{t("計算ツール", "Công cụ tính toán")}</a><br><a href="{up}tools/reports/index.html">{t("年次報告の提出準備", "Chuẩn bị báo cáo định kỳ")}</a><br><a href="{up}tools/docs/index.html">{t("書類のかんたん作成", "Lập văn bản nhanh")}</a></div></div>
+<div><b>{t("無料の道具", "Công cụ miễn phí")}</b><div class="lines"><a href="{up}tools/impact/index.html">{t("改正の影響チェック", "Kiểm tra ảnh hưởng")}</a><br><a href="{up}tools/minwage/index.html">{t("最低賃金チェック", "Kiểm tra lương tối thiểu")}</a><br><a href="{up}tools/calc/index.html">{t("計算ツール", "Công cụ tính toán")}</a><br><a href="{up}tools/reports/index.html">{t("年次報告の提出準備", "Chuẩn bị báo cáo định kỳ")}</a><br><a href="{up}tools/docs/index.html">{t("書類のかんたん作成", "Lập văn bản nhanh")}</a></div></div>
 </div>
 <div class="legal">{t("掲載内容は公開されている法令にもとづく一般的な情報と、書類作成の補助です。法的助言ではありません。最終的な判断と提出の責任はご利用の会社にあります。重要な判断は社内の担当者や専門家にご確認ください。", "Nội dung là thông tin chung dựa trên văn bản pháp luật đã công bố và công cụ hỗ trợ soạn hồ sơ, không phải tư vấn pháp lý. Quyết định cuối cùng và trách nhiệm nộp hồ sơ thuộc về doanh nghiệp sử dụng. Vui lòng xác nhận với người phụ trách nội bộ hoặc chuyên gia trước khi quyết định.")}<br>{t("写真：Unsplash（TRAN NHU TUAN、BaljkanN4、Mimi Thian）。写真はイメージです。", "Ảnh: Unsplash (TRAN NHU TUAN, BaljkanN4, Mimi Thian). Ảnh minh họa.")}</div>
 </div></footer>
@@ -311,7 +311,8 @@ def index_page(items, topics=None):
         f'<a class="row" href="tools/reports/index.html"><span class="d"><b>{t(d, "Tỉnh" if d == "各省" else "/".join(d.split("/")[::-1]))}</b>'
         f'{t(f"（{w}）", f"({wv})", "small") if w else ""}</span><span class="x">{t(a, b, "b")}{t(c, e, "small")}</span>{ic("arrow", 18, "#336666", 2.2)}</a>'
         for d, w, wv, a, b, c, e in deadlines)
-    tools = [("calc", "tools/minwage/index.html", "最低賃金チェック", "Kiểm tra lương tối thiểu", "地域別・月給／時給", "Theo vùng · lương tháng/giờ", "無料", "Miễn phí", "ok"),
+    tools = [("check", "tools/impact/index.html", "改正の影響チェック", "Kiểm tra ảnh hưởng của thay đổi", "自社に必要な対応と本社向けの報告", "Việc cần làm và báo cáo cho trụ sở", "無料", "Miễn phí", "ok"),
+             ("calc", "tools/minwage/index.html", "最低賃金チェック", "Kiểm tra lương tối thiểu", "地域別・月給／時給", "Theo vùng · lương tháng/giờ", "無料", "Miễn phí", "ok"),
              ("calc", "tools/calc/index.html", "手取り・残業代・退職手当", "Thực nhận · làm thêm · trợ cấp thôi việc", "社会保険・深夜労働も", "Kèm BHXH, làm đêm", "無料", "Miễn phí", "ok"),
              ("cal", "tools/reports/index.html", "年次報告の提出準備", "Chuẩn bị báo cáo định kỳ", "期限・提出先・写す数字", "Hạn, nơi nộp, số liệu cần nhập", "無料", "Miễn phí", "ok"),
              ("doc", "tools/docs/index.html", "書類のかんたん作成", "Lập văn bản nhanh", "日越・ベトナム書式・Word/PDF", "Song ngữ · thể thức VN · Word/PDF", "試用中", "Đang dùng thử", "deep")]
@@ -1276,6 +1277,207 @@ def glossary_index_page(terms):
                 "Thuật ngữ nhân sự, pháp luật Việt Nam giải thích ngắn gọn bằng tiếng Việt và tiếng Nhật.")
 
 
+# ---------- 改正の影響チェック＋本社向けの報告（2026-12-29） ----------
+# 自社の条件（自社チェックと同じ10問）から、新法令速報ごとに「対応する／確認／対象外／参考」を出し、
+# 対応状況・選んだ対応案・メモを記録して、本社向けの報告文（日本語・ベトナム語）を作る。
+# 答えと記録はこのブラウザの中（localStorage）だけに置き、サーバーには送らない。ファイルに保存して持ち帰れる。
+IMPACT = json.loads((ROOT / "content" / "tools" / "impact.json").read_text(encoding="utf-8"))
+
+
+def impact_page(updates):
+    L = lambda ja, vi: ja if LANG == "ja" else vi
+    ups = []
+    for d in sorted(updates, key=lambda x: x["effective"], reverse=True):
+        r = IMPACT["rules"].get(d["id"])
+        if not r or d.get("approved") is not True:
+            continue
+        opt = IMPACT["options"].get(r.get("opt", ""), None)
+        ups.append({"id": d["id"], "eff": d["effective"], "imp": d["impact"], "hub": d["hub_slug"], "no": d["law_no"],
+                    "tja": d["title_ja"], "tvi": d["title_vi"], "todo": [L(a, (d.get("todo_vi") or [a])[i] if i < len(d.get("todo_vi") or []) else a) for i, a in enumerate(d["todo_ja"])],
+                    "rules": [[x[1], x[2], x[3]] for x in r["r"]], "opt": opt, "checked": d.get("data_checked", "")})
+    conds = ",".join("[" + ",".join(f"function(a){{return {x[0]};}}" for x in IMPACT["rules"][u["id"]]["r"]) + "]" for u in ups)
+    labels = {k: {"q": [qja, qvi], "o": {v: [a, b] for v, a, b in opts}} for k, qja, qvi, _, opts in CHECK_Q}
+    dl = [["2027-01-01", "新しい最低賃金の開始", "Áp dụng lương tối thiểu mới"],
+          ["2027-01-10", "労働衛生・労災の報告（この日より前に）", "Báo cáo y tế lao động, tai nạn (trước ngày này)"],
+          ["2027-03-01", "祝日・テトが年13日に／労働安全衛生法の改正", "Nghỉ lễ 13 ngày/năm · Luật ATVSLĐ sửa đổi"],
+          ["2027-03-31", "個人所得税の年末調整（会社が代行）", "Quyết toán thuế TNCN (DN làm thay)"],
+          ["2027-06-05", "労働者の使用状況の報告（この日より前に）", "Báo cáo tình hình sử dụng lao động (trước ngày này)"]]
+    data = json.dumps({"ups": ups, "labels": labels, "dl": dl, "sample": CHECK_SAMPLE, "lang": LANG, "up": "../../" + A()}, ensure_ascii=False)
+    qsel = "".join(f'<label class="im-q"><span>{t(qja, qvi)}</span><select name="{k}"><option value="">{t("選んでください", "Chọn")}</option>'
+                   + "".join(f'<option value="{v}">{L(a, b)}</option>' for v, a, b in opts) + "</select></label>"
+                   for k, qja, qvi, _, opts in CHECK_Q)
+    body = f"""<div class="page-head"><div class="wrap"><div class="ph-row"><div><div class="kicker">IMPACT CHECK</div>
+{t("改正の影響チェック：うちの会社は何をする？", "Kiểm tra ảnh hưởng: công ty tôi cần làm gì?", "h1")}
+{t("自社の条件を入れると、新しい法令ごとに「対応する／確認する／対象外」がわかります。対応状況を記録すると、本社向けの報告文がそのまま作れます。", "Nhập điều kiện của DN để biết với từng văn bản mới: cần xử lý / cần kiểm tra / không áp dụng. Ghi tình trạng xử lý để tạo ngay báo cáo gửi trụ sở chính.", "p", ' class="sub"')}
+</div><img class="ph-ill" src="../../{A()}assets/illust/hub-todo.svg" alt=""></div></div></div>
+<section class="pad"><div class="wrap">
+<div class="safe">{t("会社名や個人の名前は送りません。答えと記録はこのブラウザの中だけに保存されます。別のパソコンで続けるときは「記録をファイルに保存」を使ってください。", "Không gửi tên công ty hay tên cá nhân. Câu trả lời và ghi chép chỉ lưu trong trình duyệt này. Muốn tiếp tục trên máy khác, hãy dùng “Lưu ghi chép ra tệp”.")}</div>
+
+<h2 class="im-h"><span class="im-n">1</span>{t("自社の条件", "Điều kiện của doanh nghiệp")}</h2>
+<details class="im-cond" id="imCond"><summary><span id="imCondSum"></span><span class="im-edit">{t("条件を直す", "Sửa điều kiện")}</span></summary>
+<div class="im-qs" id="imQs">{qsel}</div>
+<p class="tnote">{t("自社チェック（10問）と同じ質問です。自社チェックに答えていれば、その答えが入ります。", "Cùng câu hỏi với Tự kiểm tra (10 câu). Nếu đã trả lời Tự kiểm tra, câu trả lời sẽ được điền sẵn.")}</p>
+</details>
+<p class="tnote"><a href="#" id="imSample">{t("サンプルの会社（第1地域・50〜199人・外国人あり・現場作業あり）で試す", "Thử với DN mẫu (vùng I, 50–199 người, có người nước ngoài, có hiện trường)")}</a></p>
+
+<h2 class="im-h"><span class="im-n">2</span>{t("新しい法令ごとの影響と対応", "Ảnh hưởng và cách xử lý theo từng văn bản mới")}</h2>
+<div class="im-bar">
+<label>{t("表示する期間", "Khoảng thời gian")} <select id="imRange">
+<option value="12">{t("これから施行＋直近12か月", "Sắp có hiệu lực + 12 tháng gần đây")}</option>
+<option value="3">{t("これから施行＋直近3か月", "Sắp có hiệu lực + 3 tháng gần đây")}</option>
+<option value="0">{t("これから施行されるものだけ", "Chỉ văn bản sắp có hiệu lực")}</option>
+<option value="all">{t("すべて（2025年7月以降）", "Tất cả (từ 07/2025)")}</option></select></label>
+<label class="im-chk"><input type="checkbox" id="imHideNa" checked> {t("対象外・参考を隠す", "Ẩn mục không áp dụng / tham khảo")}</label>
+<div class="im-cnt" id="imCnt"></div></div>
+<div class="im-prog-box" id="imProg"></div>
+<div id="imList"></div>
+
+<h2 class="im-h"><span class="im-n">3</span>{t("本社向けの報告", "Báo cáo gửi trụ sở chính")}</h2>
+<div class="im-rep">
+<div class="im-rep-ctl">
+<label>{t("会社名（任意・報告文にだけ入ります）", "Tên công ty (tùy chọn, chỉ đưa vào báo cáo)")}<input type="text" id="imCo" maxlength="80"></label>
+<label>{t("報告の言語", "Ngôn ngữ báo cáo")}<select id="imRL"><option value="ja">日本語</option><option value="vi">Tiếng Việt</option></select></label>
+</div>
+<textarea id="imRep" readonly rows="18"></textarea>
+<div class="im-rep-btn">
+<button class="btn btn-main" type="button" id="imCopy">{t("報告文をコピー", "Sao chép báo cáo")}</button>
+<button class="btn btn-ghost" type="button" id="imPrint">{t("印刷・PDFにする", "In / lưu PDF")}</button>
+<button class="btn btn-ghost" type="button" id="imSave">{t("記録をファイルに保存", "Lưu ghi chép ra tệp")}</button>
+<label class="btn btn-ghost im-load">{t("ファイルから読み込む", "Mở từ tệp")}<input type="file" id="imLoad" accept=".json,application/json" hidden></label>
+<span class="im-msg" id="imMsg" role="status"></span>
+</div>
+<pre class="im-print" id="imPrintBox"></pre>
+</div>
+
+<p class="note">{t("判定は、答えと公開されている法令をもとにした一般的な目安で、法的助言ではありません。当てはまるかどうかの最終的な判断と責任は利用する会社にあります。重要な判断の前には専門家にご確認ください。", "Kết quả là ước tính chung dựa trên câu trả lời và văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định cuối cùng và trách nhiệm thuộc về doanh nghiệp sử dụng. Vui lòng hỏi chuyên gia trước khi quyết định quan trọng.")}<br>
+{t("根拠：各法令の速報ページ（出典・データの確認日つき）。対応案は、法令データベースの「義務・期限一覧」（確定）から。", "Căn cứ: trang tin của từng văn bản (có nguồn và ngày kiểm tra). Phương án xử lý lấy từ “danh sách nghĩa vụ · thời hạn” (đã xác nhận) trong cơ sở dữ liệu pháp luật.")}<br>{t("最終更新 " + UPDATED, "Cập nhật " + UPDATED)}</p>
+</div></section>
+<script>
+(function(){{
+var D={data}, C=[{conds}], KEY='spacea_impact';
+var S={{a:{{}},st:{{}},co:'',range:'12',hide:true,rl:D.lang}};
+function load(){{try{{var x=JSON.parse(localStorage.getItem(KEY)||'null'); if(x) S=Object.assign(S,x);}}catch(e){{}}
+  if(!Object.keys(S.a).length){{try{{var c=JSON.parse(sessionStorage.getItem('spacea_check')||'null'); if(c) S.a=c;}}catch(e){{}}}}}}
+function save(){{try{{localStorage.setItem(KEY,JSON.stringify(S));}}catch(e){{}}}}
+function el(tag,cls,txt){{var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e;}}
+var J=D.lang==='ja';
+var TX={{
+ st:{{do:J?'対応する':'Cần xử lý',check:J?'当てはまるか確認':'Cần kiểm tra',na:J?'対象外':'Không áp dụng',info:J?'参考':'Tham khảo'}},
+ prog:[['todo',J?'未対応':'Chưa xử lý'],['doing',J?'対応中':'Đang xử lý'],['done',J?'対応済み':'Đã xử lý'],['skip',J?'当てはまらなかった':'Không áp dụng']],
+ eff:J?'施行':'Hiệu lực', todo:J?'会社がやること':'Việc DN cần làm', opt:J?'対応案（選ぶ）':'Phương án xử lý (chọn)',
+ lv:J?['最低限','標準','推奨']:['Tối thiểu','Tiêu chuẩn','Khuyến nghị'], memo:J?'メモ（対応内容・担当・日付など）':'Ghi chú (nội dung, người phụ trách, ngày…)',
+ more:J?'速報を読む':'Đọc tin', det:J?'やること・対応案・メモ':'Việc cần làm · phương án · ghi chú', memoK:J?'メモ':'Ghi chú', need:J?'先に自社の条件を選んでください（未回答の質問があっても、分かる範囲で判定します）。':'Hãy chọn điều kiện của DN trước (vẫn đánh giá trong phạm vi đã trả lời).',
+ cnt:function(n,d,c){{return J?('表示 '+n+'件（対応する '+d+'・確認 '+c+'）'):('Hiển thị '+n+' mục (cần xử lý '+d+' · cần kiểm tra '+c+')');}},
+ future:J?'これから':'Sắp tới', copied:J?'コピーしました':'Đã sao chép', saved:J?'ファイルに保存しました':'Đã lưu tệp', loaded:J?'読み込みました':'Đã mở tệp', bad:J?'読み込めないファイルです':'Không đọc được tệp',
+ none:J?'未回答':'Chưa trả lời', ans:J?'件に回答':' câu đã trả lời'
+}};
+function fmt(s,lang){{var p=s.split('-'); return lang==='ja'?(p[0]+'/'+(+p[1])+'/'+(+p[2])):((p[2])+'/'+p[1]+'/'+p[0]);}}
+function judge(u,i){{var a=S.a; for(var k=0;k<u.rules.length;k++){{var ok=false; try{{ok=C[i][k](a);}}catch(e){{}} if(ok) return u.rules[k];}} return u.rules[u.rules.length-1];}}
+function inRange(u){{var today=new Date(); today.setHours(0,0,0,0); var e=new Date(u.eff+'T00:00:00');
+  if(e>=today) return true; if(S.range==='all') return true; if(S.range==='0') return false;
+  var m=+S.range; var lim=new Date(today); lim.setMonth(lim.getMonth()-m); return e>=lim;}}
+// 条件
+var qs=document.getElementById('imQs');
+function condSum(){{var n=0; Object.keys(D.labels).forEach(function(k){{if(S.a[k]) n++;}});
+  var box=document.getElementById('imCondSum'); box.textContent='';
+  if(!n){{box.textContent=TX.none; return;}}
+  Object.keys(D.labels).forEach(function(k){{ if(!S.a[k]) return; var L=D.labels[k];
+    box.appendChild(el('span','tag',(J?L.q[0]:L.q[1])+'：'+(J?L.o[S.a[k]][0]:L.o[S.a[k]][1]))); }});}}
+Array.prototype.forEach.call(qs.querySelectorAll('select'),function(s){{ s.addEventListener('change',function(){{ if(s.value) S.a[s.name]=s.value; else delete S.a[s.name];
+  try{{sessionStorage.setItem('spacea_check',JSON.stringify(S.a));}}catch(e){{}} save(); render(); }}); }});
+document.getElementById('imSample').addEventListener('click',function(e){{e.preventDefault(); S.a=Object.assign({{}},D.sample); save(); render();}});
+// 一覧
+var list=document.getElementById('imList'), OPEN={{}}, prog={{}};
+function render(){{
+  Array.prototype.forEach.call(qs.querySelectorAll('select'),function(s){{s.value=S.a[s.name]||'';}}); condSum();
+  document.getElementById('imRange').value=S.range; document.getElementById('imHideNa').checked=S.hide;
+  document.getElementById('imCo').value=S.co||''; document.getElementById('imRL').value=S.rl||D.lang;
+  list.textContent=''; prog={{}}; var n=0,nd=0,nc=0, today=new Date(); today.setHours(0,0,0,0);
+  if(!Object.keys(S.a).length) list.appendChild(el('p','im-need',TX.need));
+  D.ups.forEach(function(u,i){{ if(!inRange(u)) return; var j=judge(u,i); var s=j[0];
+    if(S.hide&&(s==='na'||s==='info')) return; n++; if(s==='do')nd++; if(s==='check')nc++;
+    var st=S.st[u.id]||{{}}; var c=el('article','im-card s-'+s);
+    var hd=el('div','im-hd'); hd.appendChild(el('span','im-st st-'+s,TX.st[s]));
+    var fut=new Date(u.eff+'T00:00:00')>=today; hd.appendChild(el('span','im-eff'+(fut?' fut':''),TX.eff+' '+fmt(u.eff,D.lang)+(fut?'（'+TX.future+'）':'')));
+    hd.appendChild(el('span','im-imp',(J?'影響度：':'Mức ảnh hưởng: ')+(u.imp==='対応必須'?(J?'対応必須':'Bắt buộc'):u.imp==='要確認'?(J?'要確認':'Cần kiểm tra'):(J?'参考':'Tham khảo'))));
+    c.appendChild(hd); var h=el('h3',null,J?u.tja:u.tvi); c.appendChild(h);
+    c.appendChild(el('p','im-why',J?j[1]:j[2]));
+    if(s==='do'||s==='check'){{
+      var row=el('div','im-row'); var sel=document.createElement('select'); sel.className='im-prog';
+      TX.prog.forEach(function(p){{var o=document.createElement('option'); o.value=p[0]; o.textContent=p[1]; sel.appendChild(o);}}); sel.value=st.s||'todo';
+      sel.addEventListener('change',function(){{set(u.id,'s',sel.value); render();}}); row.appendChild(sel);
+      if(u.opt&&st.o!=null) row.appendChild(el('span','im-chosen',TX.lv[st.o]+'：'+(J?u.opt.ja:u.opt.vi)[st.o]));
+      c.appendChild(row);
+      var dt=document.createElement('details'); dt.className='im-det'; if(OPEN[u.id]) dt.open=true;
+      dt.addEventListener('toggle',function(){{OPEN[u.id]=dt.open;}});
+      dt.appendChild(el('summary',null,TX.det));
+      var ul=el('ul','im-todo'); u.todo.forEach(function(x){{ul.appendChild(el('li',null,x));}}); dt.appendChild(el('div','im-k',TX.todo)); dt.appendChild(ul);
+      if(u.opt){{ dt.appendChild(el('div','im-k',TX.opt)); var og=el('div','im-opts');
+        (J?u.opt.ja:u.opt.vi).forEach(function(x,k){{ var lb=el('label','im-opt'+(st.o===k?' on':'')); var r=document.createElement('input'); r.type='radio'; r.name='o_'+u.id; r.checked=st.o===k;
+          r.addEventListener('change',function(){{set(u.id,'o',k); render();}}); lb.appendChild(r); lb.appendChild(el('b',null,TX.lv[k])); lb.appendChild(el('span',null,x)); og.appendChild(lb); }});
+        dt.appendChild(og); }}
+      var m=document.createElement('input'); m.type='text'; m.className='im-memo'; m.placeholder=TX.memo; m.value=st.m||''; m.maxLength=200;
+      m.addEventListener('input',function(){{set(u.id,'m',m.value); report();}}); dt.appendChild(el('div','im-k',TX.memoK)); dt.appendChild(m);
+      var more=el('a','im-more',TX.more+' →'); more.href='../../updates/'+u.id+'.html'; dt.appendChild(more);
+      c.appendChild(dt);
+      if(st.s==='done') c.classList.add('done'); var ps=st.s||'todo'; prog[ps]=(prog[ps]||0)+1;
+    }} else {{ var more=el('a','im-more',TX.more+' →'); more.href='../../updates/'+u.id+'.html'; c.appendChild(more); }}
+    list.appendChild(c); }});
+  document.getElementById('imCnt').textContent=TX.cnt(n,nd,nc);
+  var pb=document.getElementById('imProg'); pb.textContent=''; var tot=(prog.todo||0)+(prog.doing||0)+(prog.done||0);
+  if(tot){{ var bar=el('div','im-pbar'); [['done','#5BA88F'],['doing','#E8A65D'],['todo','#E3EAEA']].forEach(function(x){{ if(prog[x[0]]){{var i=el('i'); i.style.width=(prog[x[0]]/tot*100)+'%'; i.style.background=x[1]; bar.appendChild(i);}} }});
+    pb.appendChild(bar); var lg=el('div','im-plg'); TX.prog.slice(0,3).forEach(function(p){{lg.appendChild(el('span','pl-'+p[0],p[1]+' '+(prog[p[0]]||0)));}}); pb.appendChild(lg); }}
+  if(!Object.keys(S.a).length) document.getElementById('imCond').open=true;
+  report(); }}
+function set(id,k,v){{S.st[id]=S.st[id]||{{}}; S.st[id][k]=v; save();}}
+// 報告文
+function report(){{
+  var R=S.rl||'ja', JA=R==='ja', today=new Date(); today.setHours(0,0,0,0);
+  var ym=JA?(today.getFullYear()+'年'+(today.getMonth()+1)+'月'):('Tháng '+(today.getMonth()+1)+'/'+today.getFullYear());
+  var P={{todo:JA?'未対応':'Chưa xử lý',doing:JA?'対応中':'Đang xử lý',done:JA?'対応済み':'Đã xử lý',skip:JA?'当てはまらなかった':'Không áp dụng'}};
+  var L=[]; var co=(S.co||'').trim();
+  L.push(JA?('【ベトナム法人 人事・労務の法令対応報告】'+ym):('【Báo cáo tuân thủ pháp luật lao động – nhân sự】'+ym));
+  if(co) L.push((JA?'会社：':'Công ty: ')+co);
+  var tds=today.getFullYear()+'-'+('0'+(today.getMonth()+1)).slice(-2)+'-'+('0'+today.getDate()).slice(-2); L.push((JA?'作成日：':'Ngày lập: ')+fmt(tds,R));
+  L.push('');
+  var cond=[]; Object.keys(D.labels).forEach(function(k){{ if(S.a[k]){{var Q=D.labels[k]; cond.push((JA?Q.q[0]:Q.q[1])+'：'+(JA?Q.o[S.a[k]][0]:Q.o[S.a[k]][1]));}} }});
+  L.push(JA?'■ 会社の条件':'■ Điều kiện doanh nghiệp'); L.push(cond.length?('・'+cond.join('\\n・')):(JA?'・未回答':'・Chưa trả lời')); L.push('');
+  var items=[], open=[]; D.ups.forEach(function(u,i){{ if(!inRange(u)) return; var j=judge(u,i); if(j[0]!=='do'&&j[0]!=='check') return;
+    var st=S.st[u.id]||{{}}; var s=st.s||'todo'; if(s==='skip') return;
+    var line='・'+(JA?u.tja:u.tvi)+'\\n　'+(JA?'施行 ':'Hiệu lực ')+fmt(u.eff,R)+' ／ '+(JA?'判定：':'Đánh giá: ')+(j[0]==='do'?(JA?'対応する':'Cần xử lý'):(JA?'当てはまるか確認':'Cần kiểm tra'))+' ／ '+(JA?'状況：':'Tình trạng: ')+P[s];
+    if(u.opt&&st.o!=null) line+='\\n　'+(JA?'対応：':'Phương án: ')+['最低限','標準','推奨'].map(function(x,k){{return JA?x:['Tối thiểu','Tiêu chuẩn','Khuyến nghị'][k];}})[st.o]+'｜'+(JA?u.opt.ja:u.opt.vi)[st.o];
+    if(st.m) line+='\\n　'+(JA?'メモ：':'Ghi chú: ')+st.m;
+    items.push(line); if(s!=='done') open.push('・'+(JA?u.tja:u.tvi)+'（'+P[s]+'）'); }});
+  L.push((JA?'■ 対象期間の法令と対応状況（':'■ Văn bản trong kỳ và tình trạng xử lý (')+items.length+(JA?'件）':' mục)'));
+  L.push(items.length?items.join('\\n'):(JA?'・該当なし':'・Không có')); L.push('');
+  L.push(JA?'■ 未完了の件（要注意）':'■ Mục chưa hoàn thành (cần lưu ý)'); L.push(open.length?open.join('\\n'):(JA?'・なし':'・Không có')); L.push('');
+  var lim=new Date(today); lim.setDate(lim.getDate()+90); var nx=[];
+  D.dl.forEach(function(d){{var dt=new Date(d[0]+'T00:00:00'); if(dt>=today&&dt<=lim) nx.push('・'+fmt(d[0],R)+'　'+(JA?d[1]:d[2]));}});
+  L.push(JA?'■ これからの期限（90日以内）':'■ Các mốc sắp tới (trong 90 ngày)'); L.push(nx.length?nx.join('\\n'):(JA?'・なし':'・Không có')); L.push('');
+  L.push(JA?'※ 公開されている法令をもとにした一般的な情報で、法的助言ではありません。最終的な判断と責任は当社にあります。根拠：HR insight（SPACE A）の各法令ページ。':'※ Thông tin chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về công ty. Căn cứ: các trang văn bản trên HR insight (SPACE A).');
+  var txt=L.join('\\n'); document.getElementById('imRep').value=txt; document.getElementById('imPrintBox').textContent=txt; return txt; }}
+// 操作
+document.getElementById('imRange').addEventListener('change',function(e){{S.range=e.target.value; save(); render();}});
+document.getElementById('imHideNa').addEventListener('change',function(e){{S.hide=e.target.checked; save(); render();}});
+document.getElementById('imCo').addEventListener('input',function(e){{S.co=e.target.value; save(); report();}});
+document.getElementById('imRL').addEventListener('change',function(e){{S.rl=e.target.value; save(); report();}});
+function msg(t){{var m=document.getElementById('imMsg'); m.textContent=t; setTimeout(function(){{m.textContent='';}},2500);}}
+document.getElementById('imCopy').addEventListener('click',function(){{var t=report(); var ta=document.getElementById('imRep');
+  if(navigator.clipboard&&navigator.clipboard.writeText){{navigator.clipboard.writeText(t).then(function(){{msg(TX.copied);}},function(){{ta.select(); document.execCommand('copy'); msg(TX.copied);}});}}
+  else{{ta.select(); document.execCommand('copy'); msg(TX.copied);}} }});
+document.getElementById('imPrint').addEventListener('click',function(){{report(); document.body.classList.add('im-printing'); window.print(); setTimeout(function(){{document.body.classList.remove('im-printing');}},500);}});
+document.getElementById('imSave').addEventListener('click',function(){{var b=new Blob([JSON.stringify({{tool:'spacea-impact',v:1,saved:new Date().toISOString(),data:S}},null,1)],{{type:'application/json'}});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='hr-impact-'+new Date().toISOString().slice(0,10)+'.json'; document.body.appendChild(a); a.click(); a.remove(); msg(TX.saved);}});
+document.getElementById('imLoad').addEventListener('change',function(e){{var f=e.target.files[0]; if(!f) return; var r=new FileReader();
+  r.onload=function(){{try{{var x=JSON.parse(r.result); if(x.tool!=='spacea-impact'||!x.data) throw 0; S=Object.assign(S,x.data); save(); render(); msg(TX.loaded);}}catch(err){{msg(TX.bad);}} e.target.value='';}}; r.readAsText(f);}});
+load(); render();
+}})();
+</script>"""
+    return page("改正の影響チェック（本社向けの報告つき）", "Kiểm tra ảnh hưởng của thay đổi pháp luật (kèm báo cáo cho trụ sở)", body, "tools/impact/index.html",
+                "自社の条件を入れると、ベトナムの新しい労働法令ごとに対応が必要かがわかり、対応状況から本社向けの報告文を作れます。",
+                "Nhập điều kiện DN để biết từng văn bản lao động mới có cần xử lý không, và tạo báo cáo gửi trụ sở từ tình trạng xử lý.")
+
+
 def main():
     global LANG
     items = load_articles()
@@ -1292,6 +1494,7 @@ def main():
              "tools/minwage/index.html": minwage_page,
              "tools/check/index.html": check_page,
              "tools/check/result.html": lambda: check_result_page(topics),
+             "tools/impact/index.html": lambda: impact_page(UPDATES),
              "updates/index.html": lambda: updates_index_page(UPDATES)}
     for d in UPDATES:
         pages[f'updates/{d["id"]}.html'] = (lambda d=d: update_page(d, topics))
