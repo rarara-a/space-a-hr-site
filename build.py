@@ -45,9 +45,8 @@ TOOL_LIST = [  # ツール・書式の一覧（メニュー・フッター・ツ
     # (場所, アイコン, 名前（日・越）, 一言（日・越）, グループ)
     ("tools/check/index.html", "check", "自社チェック（10問）", "Tự kiểm tra DN (10 câu)", "自社が見るべきテーマと期限がわかる", "Biết chủ đề và thời hạn DN cần chú ý", "know"),
     ("tools/impact/index.html", "spark", "改正の影響チェック", "Kiểm tra ảnh hưởng", "新しい法令ごとの対応と報告書", "Việc cần làm và báo cáo theo văn bản mới", "know"),
-    ("tools/minwage/index.html", "scale", "最低賃金チェック", "Kiểm tra lương tối thiểu", "社員の賃金を地域の最低賃金と比べる", "So lương nhân viên với mức tối thiểu vùng", "calc"),
-    ("tools/payroll/index.html", "check", "給与の一括チェック", "Kiểm tra lương hàng loạt", "全員分の最低賃金・保険の上限・残業をまとめて", "Lương tối thiểu, trần bảo hiểm, làm thêm cho mọi người", "calc"),
-    ("tools/calc/index.html", "calc", "計算ツール", "Công cụ tính toán", "手取り・残業代・退職手当・社会保険", "Thực nhận · làm thêm · trợ cấp thôi việc · BHXH", "calc"),
+    ("tools/payroll/index.html", "check", "給与チェック", "Kiểm tra lương", "最低賃金・保険の上限・残業を、1人でも全員分でも確かめる", "Kiểm tra lương tối thiểu, trần bảo hiểm, làm thêm cho 1 người hoặc cả công ty", "calc"),
+    ("tools/calc/index.html", "calc", "計算ツール", "Công cụ tính toán", "1人分の手取り・会社負担・残業代・退職手当の金額を出す", "Tính số tiền thực nhận, chi phí DN, làm thêm, trợ cấp thôi việc cho 1 người", "calc"),
     ("tools/calendar/index.html", "cal", "HRカレンダー", "Lịch HR", "1年分の納付・報告の期限、祝日、法改正", "Hạn đóng, báo cáo, ngày lễ, văn bản mới trong 1 năm", "do"),
     ("tools/onboard/index.html", "users", "入社・退職のチェックリスト", "Danh sách kiểm tra vào làm · nghỉ việc", "人が入るとき・辞めるときにやることを順番に", "Việc cần làm theo thứ tự khi vào làm, nghỉ việc", "do"),
     ("tools/rules/index.html", "scale", "就業規則・労働契約の改正点チェック", "Rà soát nội quy, hợp đồng", "新しい法令に合わせて直すところを確かめる", "Kiểm tra chỗ cần sửa theo luật mới", "do"),
@@ -353,7 +352,7 @@ def index_page(items, topics=None):
         f'{t(f"（{w}）", f"({wv})", "small") if w else ""}</span><span class="x">{t(a, b, "b")}{t(c, e, "small")}</span>{ic("arrow", 18, "#336666", 2.2)}</a>'
         for d, w, wv, a, b, c, e in deadlines)
     tools = [("check", "tools/impact/index.html", "改正の影響チェック", "Kiểm tra ảnh hưởng của thay đổi", "自社に必要な対応と報告書", "Việc cần làm và báo cáo nội bộ", "無料", "Miễn phí", "ok"),
-             ("calc", "tools/minwage/index.html", "最低賃金チェック", "Kiểm tra lương tối thiểu", "地域別・月給／時給", "Theo vùng · lương tháng/giờ", "無料", "Miễn phí", "ok"),
+             ("check", "tools/payroll/index.html", "給与チェック", "Kiểm tra lương", "最低賃金・保険の上限・残業", "Lương tối thiểu · trần bảo hiểm · làm thêm", "無料", "Miễn phí", "ok"),
              ("calc", "tools/calc/index.html", "計算ツール", "Công cụ tính toán", "手取り・残業代・退職手当", "Thực nhận · làm thêm · trợ cấp thôi việc", "無料", "Miễn phí", "ok"),
              ("cal", "tools/calendar/index.html", "HRカレンダー", "Lịch HR", "1年分の期限・祝日・法改正", "Hạn, ngày lễ, văn bản mới trong 1 năm", "無料", "Miễn phí", "ok"),
              ("doc", "tools/docs/index.html", "書類のかんたん作成", "Lập văn bản nhanh", "日越・ベトナム書式・Word/PDF", "Song ngữ · thể thức VN · Word/PDF", "試用中", "Đang dùng thử", "deep")]
@@ -381,7 +380,7 @@ def index_page(items, topics=None):
 <div class="q-title"><span class="ai">{ic("spark", 24, "#279F9F")}</span>{t("今日は、どれから始めますか？", "Hôm nay bạn muốn bắt đầu từ đâu?")}</div>
 <div class="chips">
 <a href="tools/check/index.html">{t("うちの会社が見るべき法令は？", "Công ty tôi cần xem luật nào?")}</a>
-<a href="tools/minwage/index.html">{t("最低賃金を下回っていない？", "Lương có thấp hơn mức tối thiểu?")}</a>
+<a href="tools/payroll/index.html">{t("最低賃金を下回っていない？", "Lương có thấp hơn mức tối thiểu?")}</a>
 <a href="tools/calc/index.html">{t("残業代・退職手当を計算", "Tính làm thêm giờ, trợ cấp thôi việc")}</a>
 <a href="tools/calendar/index.html">{t("1月の行政報告の期限", "Hạn báo cáo tháng 1")}</a>
 <a href="tools/docs/index.html">{t("同意書・通知書を作る", "Soạn văn bản đồng ý, thông báo")}</a>
@@ -531,7 +530,8 @@ HUB = {h[0]: h for h in HUBS}
 UPDATES = []
 # 統合して移った旧ページ → 新しいページ
 MOVED = {f"articles/{x}.html": f"updates/U-{x}.html" for x in ("L-001", "L-031", "L-021")}
-MOVED["tools/reports/index.html"] = "tools/calendar/index.html"  # 年末〜1月の報告ツールを外した（2026-12-30）
+MOVED["tools/reports/index.html"] = "tools/calendar/index.html"
+MOVED["tools/minwage/index.html"] = "tools/payroll/index.html"  # 最低賃金チェックは給与チェックにまとめた（2026-12-30）  # 年末〜1月の報告ツールを外した（2026-12-30）
 ARTICLES = []
 
 
@@ -1649,9 +1649,8 @@ def start_page():
          "Kiểm tra lương, phí bảo hiểm, soạn hồ sơ đều phải làm thủ công mỗi lần.",
          "最低賃金・手取り・残業代・退職手当をその場で計算できます。よく使う書類は、日越で作れます。",
          "Tính ngay lương tối thiểu, thực nhận, làm thêm giờ, trợ cấp thôi việc. Soạn nhanh văn bản thường dùng bằng song ngữ.",
-         [("tools/minwage/index.html", "最低賃金チェック", "Kiểm tra lương tối thiểu", ST_OK),
-          ("tools/calc/index.html", "手取り・残業代・退職手当", "Thực nhận · làm thêm · trợ cấp thôi việc", ST_OK),
-          ("tools/payroll/index.html", "給与の一括チェック", "Kiểm tra lương hàng loạt", ST_OK)]),
+         [("tools/calc/index.html", "手取り・残業代・退職手当", "Thực nhận · làm thêm · trợ cấp thôi việc", ST_OK),
+          ("tools/payroll/index.html", "給与チェック（最低賃金・保険の上限・残業）", "Kiểm tra lương (tối thiểu, trần bảo hiểm, làm thêm)", ST_OK)]),
         ("05", "check", "手順・書式がそろっていない", "Thiếu quy trình và biểu mẫu thống nhất",
          "決まった手順や書式、やり方の説明がなく、人によってやり方が違う。",
          "Không có quy trình, biểu mẫu, hướng dẫn thống nhất nên mỗi người làm một kiểu.",
@@ -1687,7 +1686,7 @@ def start_page():
     qh = "".join(f'<a class="st-q" href="{up}{h}"><span class="qm">Q</span>{t(a, b, "b")}<span class="go">{t(c, d)}{badge(st[0], st[1], st[2])}{ic("arrow", 16, "#336666", 2.2)}</span></a>'
                  for a, b, h, c, d, st in qs)
     areas = [("採用", "Tuyển dụng", "労働契約と試用期間のルール（採用活動そのものは扱っていません）", "Quy định về hợp đồng và thử việc (chưa hỗ trợ hoạt động tuyển dụng)", ST_PART, "articles/A-006.html"),
-             ("給与・福利厚生", "Lương & phúc lợi", "賃金・残業のルール、最低賃金チェック、計算ツール", "Quy định lương, làm thêm; kiểm tra lương tối thiểu; công cụ tính", ST_OK, "topics/wages.html"),
+             ("給与・福利厚生", "Lương & phúc lợi", "賃金・残業のルール、給与チェック、計算ツール", "Quy định lương, làm thêm; kiểm tra lương; công cụ tính", ST_OK, "topics/wages.html"),
              ("社会保険", "Bảo hiểm xã hội", "保険料・届出・期限のルールと計算", "Quy định và cách tính phí, hồ sơ, thời hạn", ST_OK, "topics/social-insurance.html"),
              ("労使関係", "Quan hệ lao động", "労働契約・就業規則・懲戒・解雇と退職", "Hợp đồng, nội quy, kỷ luật, chấm dứt và nghỉ việc", ST_OK, "topics/labor-contract.html"),
              ("人事総務", "Hành chính nhân sự", "行政への報告と期限、従業員の個人データ", "Báo cáo hành chính và thời hạn; dữ liệu cá nhân người lao động", ST_OK, "topics/reports.html"),
@@ -1736,10 +1735,9 @@ def start_page():
 TOOL_MORE = {  # ツール一覧のカードに書く「できること」（日・越）
     "tools/check/index.html": [("10の質問に答えるだけ", "Chỉ cần trả lời 10 câu"), ("見るべきテーマ・期限・会社がやること", "Chủ đề, thời hạn, việc cần làm")],
     "tools/impact/index.html": [("新しい法令ごとに「対応する／確認／対象外」", "Mỗi văn bản mới: cần xử lý / kiểm tra / không áp dụng"), ("対応の記録と報告書（日越）", "Ghi tình trạng xử lý và báo cáo (song ngữ)")],
-    "tools/minwage/index.html": [("Excelから賃金の一覧を貼り付けて一度に確認", "Dán danh sách lương từ Excel để kiểm tra một lần"), ("2026年・2027年、月給・時給", "Năm 2026 · 2027, lương tháng · giờ")],
     "tools/calc/index.html": [("最低賃金・手取りと会社負担・残業代と深夜・退職手当", "Lương tối thiểu · thực nhận và chi phí DN · làm thêm, ban đêm · trợ cấp thôi việc"), ("最新の法令の数字で計算", "Tính theo số liệu pháp luật mới nhất")],
     "tools/rules/index.html": [("祝日13日・最低賃金・個人データ・安全衛生など19項目", "19 mục: 13 ngày lễ, lương tối thiểu, dữ liệu cá nhân, ATVSLĐ…"), ("直す書類ごとに絞り込み、施行日も表示", "Lọc theo văn bản cần sửa, có ngày hiệu lực")],
-    "tools/payroll/index.html": [("Excelから社員の一覧を貼り付けて一度に確認", "Dán danh sách từ Excel để kiểm tra một lần"), ("問題のある人だけを一覧に、CSVで保存", "Chỉ hiện người có vấn đề, lưu CSV")],
+    "tools/payroll/index.html": [("1人分は手入力、全員分はExcelから貼り付け", "1 người thì nhập tay, cả công ty thì dán từ Excel"), ("問題のある人だけを一覧に、CSVで保存", "Chỉ hiện người có vấn đề, lưu CSV")],
     "tools/onboard/index.html": [("試用期間・社会保険・個人データの同意・予告期間・退職手当", "Thử việc · BHXH · đồng ý dữ liệu · báo trước · trợ cấp thôi việc"), ("試用期間の終わりと予告期間の目安の日も出る", "Có ngày dự kiến hết thử việc và hết báo trước")],
     "tools/calendar/index.html": [("期限は毎年自動で計算、休日なら前倒しの日も", "Tự tính hạn mỗi năm, có ngày nộp sớm khi rơi vào ngày nghỉ"), ("自社の条件で絞り込み、.icsで自分のカレンダーへ", "Lọc theo DN, thêm vào lịch của bạn bằng .ics")],
     "tools/docs/index.html": [("同意書・通知書・付属書など10種", "10 mẫu: đồng ý, thông báo, phụ lục…"), ("日越の対訳とベトナムの書式（A4）", "Song ngữ và thể thức Việt Nam (A4)")],
@@ -2052,26 +2050,30 @@ PAYROLL = {"mw": {"2026": {"I": 5310000, "II": 4730000, "III": 4140000, "IV": 37
 
 
 def payroll_page():
+    L = lambda ja, vi: ja if LANG == "ja" else vi
     data = json.dumps({"p": PAYROLL, "lang": LANG}, ensure_ascii=False)
     cols = [("名前", "Tên"), ("月給（最低賃金と比べる賃金）", "Lương tháng (để so với lương tối thiểu)"), ("社会保険の算定給与", "Tiền lương đóng BHXH"),
             ("今月の残業時間", "Giờ làm thêm tháng này"), ("今年の残業時間（累計）", "Giờ làm thêm năm nay (lũy kế)"), ("地域（I〜IV・任意）", "Vùng (I–IV, không bắt buộc)")]
     colh = "".join(f'<li><b>{i + 1}</b>{t(a, b)}</li>' for i, (a, b) in enumerate(cols))
     body = f"""<div class="page-head"><div class="wrap"><div class="kicker">PAYROLL CHECK</div>
-{t("給与の一括チェック", "Kiểm tra lương hàng loạt", "h1")}
-{t("社員の一覧をExcelから貼り付けると、最低賃金・社会保険と失業保険の算定上限・残業時間の上限を、全員分まとめて確かめられます。問題のある人だけを一覧にできます。", "Dán danh sách nhân viên từ Excel để kiểm tra cùng lúc lương tối thiểu, mức trần đóng BHXH và BHTN, giới hạn giờ làm thêm cho mọi người. Có thể chỉ hiện người có vấn đề.", "p", ' class="sub"')}
+{t("給与チェック", "Kiểm tra lương", "h1")}
+{t("最低賃金・社会保険と失業保険の算定上限・残業時間の上限を確かめます。1人分なら手で入力、全員分ならExcelから貼り付けるだけ。問題のある人だけを一覧にできます。手取りや残業代などの金額を出すときは「計算ツール」を使ってください。", "Kiểm tra lương tối thiểu, mức trần đóng BHXH, BHTN và giới hạn làm thêm. 1 người thì nhập tay, cả công ty thì dán từ Excel. Có thể chỉ hiện người có vấn đề. Để tính số tiền thực nhận, làm thêm… hãy dùng “Công cụ tính toán”.", "p", ' class="sub"')}
 </div></div>
 <section class="pad"><div class="wrap">
 <div class="pr-grid">
-<div class="pr-in">
+<div class="pr-in"><div class="pr-l">
 <div class="pr-row"><label class="ob-l">{t("いつの最低賃金で比べますか", "So với lương tối thiểu nào")}<select id="prYear"><option value="2027">{t("2027年1月1日から", "Từ 01/01/2027")}</option><option value="2026">{t("2026年（いま）", "Năm 2026 (hiện hành)")}</option></select></label>
 <label class="ob-l">{t("勤務地の地域（列6が空のとき）", "Vùng (khi cột 6 trống)")}<select id="prReg"><option value="I">{t("第1地域", "Vùng I")}</option><option value="II">{t("第2地域", "Vùng II")}</option><option value="III">{t("第3地域", "Vùng III")}</option><option value="IV">{t("第4地域", "Vùng IV")}</option></select></label></div>
 {reg_help("../../")}
 <label class="hc-cb" style="margin-top:8px"><input type="checkbox" id="prSp"><span>{t("特例業種（繊維・電子など。年300時間まで）", "Ngành đặc thù (dệt may, điện tử… tối đa 300 giờ/năm)")}</span></label>
 <div class="pr-cols"><b>{t("貼り付ける列の順番（1行に1人）", "Thứ tự cột khi dán (mỗi dòng 1 người)")}</b><ol>{colh}</ol>
 <p class="hc-hint">{t("3〜6列目は空でもかまいません（空の列は確かめません）。社会保険の算定給与が空なら、月給と同じとして見ます。", "Cột 3–6 có thể để trống (cột trống không kiểm tra). Nếu trống tiền lương đóng BHXH thì coi bằng lương tháng.")}</p></div>
+</div><div class="pr-r"><div class="pr-quick"><b>{t("1人分を入れる", "Nhập 1 người")}</b><div class="pr-qr"><input id="prQn" placeholder="{E(L("名前（任意）", "Tên (không bắt buộc)"))}"><input id="prQw" inputmode="numeric" placeholder="{E(L("月給", "Lương tháng"))}"><input id="prQs" inputmode="numeric" placeholder="{E(L("社会保険の算定給与", "Lương đóng BHXH"))}"><input id="prQm" inputmode="decimal" placeholder="{E(L("今月の残業時間", "Giờ làm thêm tháng"))}"><input id="prQy" inputmode="decimal" placeholder="{E(L("今年の残業時間", "Giờ làm thêm năm"))}"></div><button type="button" class="btn btn-line" id="prQadd">{t("追加して確かめる", "Thêm và kiểm tra")}</button></div>
+<b class="pr-or">{t("全員分は、下にExcelから貼り付け", "Cả công ty: dán từ Excel vào ô dưới")}</b>
 <textarea id="prIn" rows="10" placeholder="Nguyen Van A	5500000	5500000	12	150&#10;Tran Thi B	52000000	52000000	42	210"></textarea>
 <div class="mw-btns"><button type="button" class="btn btn-main" id="prRun">{t("チェックする", "Kiểm tra")}</button><button type="button" class="btn btn-line" id="prSample">{t("見本を入れる", "Điền dữ liệu mẫu")}</button><button type="button" class="btn btn-line" id="prTpl">{t("入力用のCSVをダウンロード", "Tải CSV mẫu để nhập")}</button></div>
 <p class="hc-hint">{ic("lock", 14, "#4A5656")} {t("入力した内容はこのブラウザの中だけで計算し、どこにも送らず、保存もしません。", "Dữ liệu chỉ được tính trong trình duyệt này, không gửi đi và không lưu lại.")}</p>
+</div>
 </div>
 <div class="pr-out">
 <div class="pr-rules" id="prRules"></div>
@@ -2122,6 +2124,7 @@ function draw(){{rules();if(!last.length)return;
 }}
 document.getElementById('prRun').addEventListener('click',function(){{last=parse();if(!last.length){{document.getElementById('prSum').className='pr-sum ng';document.getElementById('prSum').textContent=T('読み取れる行がありませんでした。2列目に月給の数字があるか確かめてください。','Không đọc được dòng nào. Hãy kiểm tra cột 2 có số lương tháng.');document.getElementById('prRes').hidden=true;return}}draw()}});
 document.getElementById('prSample').addEventListener('click',function(){{document.getElementById('prIn').value=['Nguyen Van A\\t5800000\\t5800000\\t12\\t96','Tran Thi B\t5500000\\t5500000\\t38\\t180','Le Van C\t62000000\\t62000000\\t8\\t60','Pham Thi D\t9500000\\t9500000\\t44\\t205','Hoang Van E\t4300000\\t4300000\\t20\\t150\\tIII'].join('\\n');last=parse();draw()}});
+document.getElementById('prQadd').addEventListener('click',function(){{var g=function(i){{return document.getElementById(i).value.trim()}};if(!g('prQw')){{document.getElementById('prQw').focus();return}}var ta=document.getElementById('prIn');var line=[g('prQn')||(J?'（名前なし）':'(không tên)'),g('prQw'),g('prQs'),g('prQm'),g('prQy')].join('\\t');ta.value=(ta.value.trim()?ta.value.replace(/\\s+$/,'')+'\\n':'')+line;['prQn','prQw','prQs','prQm','prQy'].forEach(function(i){{document.getElementById(i).value=''}});last=parse();draw()}});
 ['prYear','prReg','prSp','prOnly'].forEach(function(id){{document.getElementById(id).addEventListener('change',draw)}});
 function dl(name,txt){{var b=new Blob(['\ufeff'+txt],{{type:'text/csv'}}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove()}}
 document.getElementById('prTpl').addEventListener('click',function(){{dl('payroll-check-template.csv',[T('名前,月給,社会保険の算定給与,今月の残業時間,今年の残業時間,地域','Tên,Lương tháng,Tiền lương đóng BHXH,Giờ làm thêm tháng,Giờ làm thêm năm,Vùng'),'Nguyen Van A,5800000,5800000,12,96,I'].join('\\n'))}});
@@ -2131,7 +2134,7 @@ document.getElementById('prCsv').addEventListener('click',function(){{var L=['#,
 rules();
 }})();
 </script>"""
-    return page("給与の一括チェック（最低賃金・保険の上限・残業）", "Kiểm tra lương hàng loạt (tối thiểu, trần bảo hiểm, làm thêm)", body, "tools/payroll/index.html",
+    return page("給与チェック（最低賃金・保険の上限・残業）", "Kiểm tra lương (tối thiểu, trần bảo hiểm, làm thêm)", body, "tools/payroll/index.html",
                 "社員の給与の一覧を貼り付けて、ベトナムの最低賃金・社会保険と失業保険の算定上限・残業時間の上限を全員分まとめて確かめるツール。",
                 "Dán danh sách lương để kiểm tra cùng lúc lương tối thiểu, mức trần đóng BHXH, BHTN và giới hạn giờ làm thêm tại Việt Nam.")
 
@@ -2229,7 +2232,6 @@ def main():
              "topics/index.html": lambda: topics_index_page(topics),
              "articles/index.html": lambda: list_page(items, topics),
              "legal/index.html": legal_page,
-             "tools/minwage/index.html": minwage_page,
              "tools/check/index.html": check_page,
              "tools/check/result.html": lambda: check_result_page(topics),
              "tools/impact/index.html": lambda: impact_page(UPDATES),

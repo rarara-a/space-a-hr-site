@@ -51,38 +51,15 @@ tr.sub td{color:var(--mute);font-size:13px}
 </div></header>
 <main>
 <div class="tabs">
-  <button class="on" data-t="p1" data-ja="最低賃金チェック" data-vi="Kiểm tra lương tối thiểu">最低賃金チェック</button>
-  <button data-t="p2" data-ja="手取りと会社負担" data-vi="Lương thực nhận & chi phí DN">手取りと会社負担</button>
+  <button class="on" data-t="p2" data-ja="手取りと会社負担" data-vi="Lương thực nhận & chi phí DN">手取りと会社負担</button>
   <button data-t="p3" data-ja="残業代・深夜" data-vi="Làm thêm giờ, ban đêm">残業代・深夜</button>
   <button data-t="p4" data-ja="退職手当" data-vi="Trợ cấp thôi việc">退職手当</button>
 </div>
 
-<!-- 1 最低賃金 -->
-<section id="p1" class="panel on"><div class="grid">
- <div class="card">
-  <h2 data-ja="入力" data-vi="Nhập thông tin">入力</h2>
-  <label data-ja="対象の年" data-vi="Năm áp dụng">対象の年</label>
-  <div class="seg"><label><input type="radio" name="y1" value="2027" checked><span>2027</span></label><label><input type="radio" name="y1" value="2026"><span>2026</span></label></div>
-  <label data-ja="勤務地の地域" data-vi="Vùng nơi làm việc">勤務地の地域</label>
-  <select id="r1"><option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option></select>
-  <a href="../../articles/A-001.html" style="display:inline-block;margin:6px 0 2px;font-size:13.5px;font-weight:700;color:#336666" data-ja="どの地域か分からないときは → 地域I〜IVの分け方と調べ方" data-vi="Chưa biết thuộc vùng nào? → Cách phân vùng I–IV và cách tra cứu">どの地域か分からないときは → 地域I〜IVの分け方と調べ方</a>
-  <label data-ja="給与の形" data-vi="Hình thức trả lương">給与の形</label>
-  <div class="seg"><label><input type="radio" name="k1" value="m" checked><span data-ja="月給" data-vi="Theo tháng">月給</span></label><label><input type="radio" name="k1" value="h"><span data-ja="時給" data-vi="Theo giờ">時給</span></label></div>
-  <label data-ja="支払っている額（ドン）" data-vi="Mức lương đang trả (đồng)">支払っている額（ドン）</label>
-  <input id="w1" inputmode="numeric" value="5,500,000">
- </div>
- <div class="card">
-  <h2 data-ja="結果" data-vi="Kết quả">結果</h2>
-  <table><tr><td data-ja="最低賃金（月額）" data-vi="Lương tối thiểu tháng">最低賃金（月額）</td><td class="n" id="o1m"></td></tr>
-  <tr><td data-ja="最低賃金（時給）" data-vi="Lương tối thiểu giờ">最低賃金（時給）</td><td class="n" id="o1h"></td></tr>
-  <tr><td data-ja="支払っている額" data-vi="Mức đang trả">支払っている額</td><td class="n" id="o1w"></td></tr></table>
-  <div id="o1v" class="verdict"></div>
-  <p class="note" data-ja="最低賃金は、通常の労働時間を働いた場合の給与で比べます。地域は勤務地の区分で決まります。" data-vi="So sánh trên mức lương cho thời giờ làm việc bình thường. Vùng xác định theo địa bàn nơi làm việc.">最低賃金は、通常の労働時間を働いた場合の給与で比べます。地域は勤務地の区分で決まります。</p>
- </div>
-</div></section>
+<p class="calc-x"><span data-ja="最低賃金を下回っていないか、保険の上限や残業の上限を超えていないかは「給与チェック」で、1人でも全員分でも確かめられます。" data-vi="Kiểm tra lương tối thiểu, mức trần bảo hiểm, giới hạn làm thêm cho 1 người hoặc cả công ty tại “Kiểm tra lương”.">最低賃金を下回っていないか、保険の上限や残業の上限を超えていないかは「給与チェック」で、1人でも全員分でも確かめられます。</span> <a href="../payroll/index.html" data-ja="給与チェックを開く →" data-vi="Mở Kiểm tra lương →">給与チェックを開く →</a></p>
 
 <!-- 2 手取り -->
-<section id="p2" class="panel"><div class="grid">
+<section id="p2" class="panel on"><div class="grid">
  <div class="card">
   <h2 data-ja="入力" data-vi="Nhập thông tin">入力</h2>
   <label data-ja="月給（総支給・ドン）" data-vi="Lương gộp hằng tháng (đồng)">月給（総支給・ドン）</label>
@@ -241,7 +218,7 @@ function calc4(){const s=new Date($('s4').value),e=new Date($('e4').value),w=num
  $('o4a').textContent=ym(m);$('o4b').textContent=ym(u);$('o4y').textContent=yrs+T(' 年',' năm');$('o4h').textContent=fmt(w/2);
  const ok=m>=12;$('o4t').textContent=ok?fmt(yrs*w/2):T('対象外','Không áp dụng');
  $('o4w').textContent=ok?'':T('勤続12か月未満のため、退職手当の対象外です。','Chưa đủ 12 tháng nên không được hưởng trợ cấp thôi việc.')}
-function all(){calc1();calc2();calc3();calc4()}
+function all(){calc2();calc3();calc4()}
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',all));
 document.querySelectorAll('input[inputmode=numeric]').forEach(e=>e.addEventListener('blur',()=>{if(e.value.trim()){e.value=Math.round(num(e.value)).toLocaleString('en-US')}}));
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t))}));

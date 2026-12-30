@@ -123,9 +123,9 @@
   ],
   "tools": [
     {
-      "href": "tools/minwage/index.html",
-      "ja": "最低賃金チェック（賃金一覧を貼り付けると、下回る人が分かる）",
-      "vi": "Kiểm tra lương tối thiểu (dán danh sách lương để biết ai thấp hơn mức tối thiểu)"
+      "href": "tools/payroll/index.html",
+      "ja": "給与チェック（最低賃金・保険の上限・残業）",
+      "vi": "Kiểm tra lương (tối thiểu, trần bảo hiểm, làm thêm)"
     },
     {
       "href": "tools/docs/index.html",
