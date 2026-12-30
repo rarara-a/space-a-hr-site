@@ -111,14 +111,32 @@ def page(title_ja, title_vi, body, path, desc_ja="", desc_vi=""):
              (f"最終更新 {UPDATED}", f"Cập nhật {UPDATED}"),
              ("入力した内容はブラウザの中だけで処理", "Dữ liệu nhập chỉ xử lý trong trình duyệt")]
     titems = "".join(f'<span>{ic("check", 15, "#9FD3D3", 2.4)}{t(a, b)}</span>' for a, b in trust)
-    nav = [("topics/index.html", "法令を調べる", "Tra cứu pháp luật"),
-           ("updates/index.html", "最新の法令", "Pháp luật mới"),
-           ("articles/index.html", "実務の解説", "Hướng dẫn"),
-           ("glossary/index.html", "用語集", "Thuật ngữ"),
-           ("tools/reports/index.html", "HRカレンダー", "Lịch HR"),
-           ("index.html#tools", "ツール・書式", "Công cụ · Biểu mẫu"),
-           ("index.html#learn", "学ぶ・つながる", "Học · Kết nối")]
-    navh = "".join(f'<a href="{up}{h}">{t(a, b)}</a>' for h, a, b in nav)
+    # メニュー：4つにまとめる（2026-12-30）。「法令を知る」「ツール・書式」は中に一覧を持つ
+    groups = [("start/index.html", "はじめての方へ", "Dành cho người mới", None),
+              ("", "法令を知る", "Tìm hiểu pháp luật", [
+                  ("topics/index.html", "法令を調べる（15テーマ）", "Tra cứu pháp luật (15 chủ đề)", "いまのルールと会社がやること", "Quy định hiện hành và việc cần làm"),
+                  ("updates/index.html", "最新の法令", "Pháp luật mới", "これから施行される法令の要点", "Ý chính văn bản sắp có hiệu lực"),
+                  ("articles/index.html", "実務の解説", "Hướng dẫn thực hành", "手順とチェックリスト", "Các bước và danh sách kiểm tra"),
+                  ("glossary/index.html", "用語集", "Thuật ngữ", "労働・社会保険・税の用語", "Thuật ngữ lao động, BHXH, thuế")]),
+              ("", "ツール・書式", "Công cụ · Biểu mẫu", [
+                  ("tools/check/index.html", "自社チェック（10問）", "Tự kiểm tra DN (10 câu)", "自社が見るべきテーマと期限", "Chủ đề và thời hạn DN cần chú ý"),
+                  ("tools/impact/index.html", "改正の影響チェック", "Kiểm tra ảnh hưởng", "新しい法令ごとの対応と報告書", "Việc cần làm và báo cáo theo văn bản mới"),
+                  ("tools/minwage/index.html", "最低賃金チェック", "Kiểm tra lương tối thiểu", "地域別・月給／時給", "Theo vùng · lương tháng/giờ"),
+                  ("tools/calc/index.html", "計算ツール", "Công cụ tính toán", "手取り・残業代・退職手当", "Thực nhận · làm thêm · trợ cấp thôi việc"),
+                  ("tools/reports/index.html", "HRカレンダー・報告の準備", "Lịch HR · chuẩn bị báo cáo", "期限・提出先・写す数字", "Hạn, nơi nộp, số liệu cần nhập"),
+                  ("tools/docs/index.html", "書類のかんたん作成", "Lập văn bản nhanh", "日越・ベトナムの書式", "Song ngữ · thể thức Việt Nam")]),
+              ("index.html#learn", "学ぶ・つながる", "Học · Kết nối", None)]
+    cur = path
+    def gitem(h, a, b, sub):
+        if not sub:
+            on = ' aria-current="page"' if h == cur else ""
+            return f'<a class="gn-top" href="{up}{h}"{on}>{t(a, b)}</a>'
+        on = " on" if any(x[0] == cur or cur.startswith(x[0].split("/")[0] + "/") and x[0].split("/")[0] in ("topics", "updates", "articles", "glossary") and cur.split("/")[0] == x[0].split("/")[0] for x in sub) else ""
+        links = "".join(f'<a href="{up}{x[0]}">{t(x[1], x[2], "b")}{t(x[3], x[4], "small")}</a>' for x in sub)
+        return (f'<div class="gn-dd{on}"><button type="button" class="gn-top" aria-haspopup="true">{t(a, b)}'
+                f'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
+                f'<div class="gn-menu">{links}</div></div>')
+    navh = "".join(gitem(*g) for g in groups)
     return f"""<!DOCTYPE html>
 <html lang="{LANG}">
 <head>
@@ -139,7 +157,8 @@ def page(title_ja, title_vi, body, path, desc_ja="", desc_vi=""):
 <nav class="lang" aria-label="言語 / Ngôn ngữ">{langsw}</nav></div></div>
 <header class="site-head"><div class="wrap">
 <a class="logo" href="{up}index.html"><span class="words"><b>HR insight</b></span></a>
-<nav aria-label="{"メインメニュー" if LANG == "ja" else "Menu chính"}">{navh}</nav>
+<input type="checkbox" id="gnT" class="gn-t"><label for="gnT" class="gn-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>{t("メニュー", "Menu")}</label>
+<nav class="gnav" aria-label="{"メインメニュー" if LANG == "ja" else "Menu chính"}">{navh}</nav>
 {t("試用版", "Bản dùng thử", "span", ' class="trial-pill"')}
 </div></header>
 <main>
@@ -335,6 +354,7 @@ def index_page(items, topics=None):
 {t("ベトナムで働く人事担当者のために", "Dành cho người làm nhân sự tại Việt Nam", "span", ' class="pill"')}
 <h1>{t("ベトナムの労働法、", "Luật lao động Việt Nam,")}<br>{t("ひとりで抱えこまなくて", "bạn không cần")}<br>{t("大丈夫です。", "gánh một mình.")}</h1>
 <p class="lead">{t("新しい法令を図解でかみくだいてお届けします。すべての解説に政府の出典と確認日を付けます。計算ツールや報告の準備も、無料で使えます。", "Chúng tôi giải thích luật mới bằng hình minh họa dễ hiểu. Mọi bài đều có nguồn chính thức và ngày kiểm tra. Công cụ tính toán và chuẩn bị báo cáo dùng miễn phí.")}</p>
+<a class="first-link" href="start/index.html"><span class="ib">{ic("users", 22, "#FFFFFF")}</span><span>{t("はじめての方へ", "Dành cho người mới", "b")}{t("HR担当者のよくある悩みと、このサイトでできること", "Khó khăn thường gặp của người làm HR và những gì trang này giúp được", "small")}</span>{ic("arrow", 18, "#336666", 2.2)}</a>
 <div class="quick">
 <div class="q-title"><span class="ai">{ic("spark", 24, "#279F9F")}</span>{t("今日は、どれから始めますか？", "Hôm nay bạn muốn bắt đầu từ đâu?")}</div>
 <div class="chips">
