@@ -40,7 +40,7 @@ E = html.escape
 SITE_URL = os.environ.get("SITE_URL", "https://space-a-hr.pages.dev").rstrip("/")
 LANGS = ("vi", "ja")  # 先頭がメイン（サイトのルートに置く）
 LANG = "vi"  # いま書き出している言語。main() が切り替える
-HAND_TOOLS = ("calc", "reports", "docs")  # 手で作ったツールページ（build.py は言語の設定だけ差し込む）
+HAND_TOOLS = ("calc", "docs")  # 年末〜1月の報告ツール（tools_src/reports.html）は2026-12-30に外し、HRカレンダーへ転送  # 手で作ったツールページ（build.py は言語の設定だけ差し込む）
 TOOL_LIST = [  # ツール・書式の一覧（メニュー・フッター・ツール一覧・「ほかのツール」で共通に使う）
     # (場所, アイコン, 名前（日・越）, 一言（日・越）, グループ)
     ("tools/check/index.html", "check", "自社チェック（10問）", "Tự kiểm tra DN (10 câu)", "自社が見るべきテーマと期限がわかる", "Biết chủ đề và thời hạn DN cần chú ý", "know"),
@@ -48,7 +48,6 @@ TOOL_LIST = [  # ツール・書式の一覧（メニュー・フッター・ツ
     ("tools/minwage/index.html", "scale", "最低賃金チェック", "Kiểm tra lương tối thiểu", "社員の賃金を地域の最低賃金と比べる", "So lương nhân viên với mức tối thiểu vùng", "calc"),
     ("tools/calc/index.html", "calc", "計算ツール", "Công cụ tính toán", "手取り・残業代・退職手当・社会保険", "Thực nhận · làm thêm · trợ cấp thôi việc · BHXH", "calc"),
     ("tools/calendar/index.html", "cal", "HRカレンダー", "Lịch HR", "1年分の納付・報告の期限、祝日、法改正", "Hạn đóng, báo cáo, ngày lễ, văn bản mới trong 1 năm", "do"),
-    ("tools/reports/index.html", "check", "行政報告の提出準備", "Chuẩn bị nộp báo cáo hành chính", "会社の数字を1回入れて、報告ごとに写す数字を出す", "Nhập số liệu DN một lần để có số cần ghi cho từng báo cáo", "do"),
     ("tools/docs/index.html", "doc", "書類のかんたん作成", "Lập văn bản nhanh", "日越の社内書類10種（Word・PDF）", "10 mẫu văn bản song ngữ (Word · PDF)", "do"),
 ]
 TOOL_KICKER = {"calc": "CALCULATOR", "reports": "REPORT PREP", "docs": "DOCUMENTS"}
@@ -347,7 +346,7 @@ def index_page(items, topics=None):
                  ("01/15", "金", "T6", "失業保険の加入状況報告", "Báo cáo tham gia bảo hiểm thất nghiệp", "内務局へ・2026年分", "Gửi Sở Nội vụ · năm 2026"),
                  ("各省", "", "", "賃金・テト賞与の報告", "Báo cáo tiền lương, thưởng Tết", "期限は省・市の通知を確認", "Hạn theo văn bản của tỉnh/thành phố")]
     dlh = "".join(
-        f'<a class="row" href="tools/reports/index.html"><span class="d"><b>{t(d, "Tỉnh" if d == "各省" else "/".join(d.split("/")[::-1]))}</b>'
+        f'<a class="row" href="tools/calendar/index.html"><span class="d"><b>{t(d, "Tỉnh" if d == "各省" else "/".join(d.split("/")[::-1]))}</b>'
         f'{t(f"（{w}）", f"({wv})", "small") if w else ""}</span><span class="x">{t(a, b, "b")}{t(c, e, "small")}</span>{ic("arrow", 18, "#336666", 2.2)}</a>'
         for d, w, wv, a, b, c, e in deadlines)
     tools = [("check", "tools/impact/index.html", "改正の影響チェック", "Kiểm tra ảnh hưởng của thay đổi", "自社に必要な対応と報告書", "Việc cần làm và báo cáo nội bộ", "無料", "Miễn phí", "ok"),
@@ -381,7 +380,7 @@ def index_page(items, topics=None):
 <a href="tools/check/index.html">{t("うちの会社が見るべき法令は？", "Công ty tôi cần xem luật nào?")}</a>
 <a href="tools/minwage/index.html">{t("最低賃金を下回っていない？", "Lương có thấp hơn mức tối thiểu?")}</a>
 <a href="tools/calc/index.html">{t("残業代・退職手当を計算", "Tính làm thêm giờ, trợ cấp thôi việc")}</a>
-<a href="tools/reports/index.html">{t("1月の行政報告の準備", "Chuẩn bị báo cáo tháng 1")}</a>
+<a href="tools/calendar/index.html">{t("1月の行政報告の期限", "Hạn báo cáo tháng 1")}</a>
 <a href="tools/docs/index.html">{t("同意書・通知書を作る", "Soạn văn bản đồng ý, thông báo")}</a>
 </div></div>
 </div>
@@ -395,7 +394,7 @@ def index_page(items, topics=None):
 <li><span class="d num">{t("01/15", "15/01")}</span>{t("失業保険の加入状況", "Tham gia bảo hiểm thất nghiệp")}</li>
 <li><span class="d">{t("各省", "Tỉnh")}</span>{t("賃金・テト賞与", "Tiền lương, thưởng Tết")}</li>
 </ul>
-<div class="foot">{badge("根拠の法令を表示", "Ghi rõ căn cứ pháp lý", "ok", ic("check", 13, "#1E6B4E", 2.6))}{badge("確認日 2026.12.17", "Kiểm tra 17/12/2026", "mute")}<a class="badge b-deep" href="tools/reports/index.html" style="text-decoration:none">{t("提出準備へ →", "Chuẩn bị nộp →")}</a></div>
+<div class="foot">{badge("根拠の法令を表示", "Ghi rõ căn cứ pháp lý", "ok", ic("check", 13, "#1E6B4E", 2.6))}{badge("確認日 2026.12.17", "Kiểm tra 17/12/2026", "mute")}<a class="badge b-deep" href="tools/calendar/index.html" style="text-decoration:none">{t("HRカレンダーへ →", "Xem Lịch HR →")}</a></div>
 </div>
 <img class="person" src="{A()}assets/illust/hero.svg" alt="">
 </div>
@@ -529,6 +528,7 @@ HUB = {h[0]: h for h in HUBS}
 UPDATES = []
 # 統合して移った旧ページ → 新しいページ
 MOVED = {f"articles/{x}.html": f"updates/U-{x}.html" for x in ("L-001", "L-031", "L-021")}
+MOVED["tools/reports/index.html"] = "tools/calendar/index.html"  # 年末〜1月の報告ツールを外した（2026-12-30）
 ARTICLES = []
 
 
@@ -1654,7 +1654,7 @@ def start_page():
          "Không có quy trình, biểu mẫu, hướng dẫn thống nhất nên mỗi người làm một kiểu.",
          "行政への報告の期限・提出先・写す数字をまとめ、書式はベトナムの様式に合わせています。",
          "Tổng hợp hạn, nơi nộp và số liệu cần nhập của báo cáo hành chính; biểu mẫu theo thể thức Việt Nam.",
-         [("tools/calendar/index.html", "HRカレンダー", "Lịch HR", ST_OK), ("tools/reports/index.html", "行政報告の提出準備", "Chuẩn bị nộp báo cáo hành chính", ST_OK),
+         [("tools/calendar/index.html", "HRカレンダー（期限と提出先）", "Lịch HR (hạn và nơi nộp)", ST_OK),
           ("tools/docs/index.html", "書類のかんたん作成", "Lập văn bản nhanh", ST_OK),
           ("", "入社・退職のチェックリスト", "Danh sách kiểm tra vào/nghỉ việc", ST_SOON)]),
         ("06", "users", "相談できる専門家がいない", "Thiếu hỗ trợ chuyên môn",
@@ -1735,7 +1735,6 @@ TOOL_MORE = {  # ツール一覧のカードに書く「できること」（日
     "tools/minwage/index.html": [("Excelから賃金の一覧を貼り付けて一度に確認", "Dán danh sách lương từ Excel để kiểm tra một lần"), ("2026年・2027年、月給・時給", "Năm 2026 · 2027, lương tháng · giờ")],
     "tools/calc/index.html": [("最低賃金・手取りと会社負担・残業代と深夜・退職手当", "Lương tối thiểu · thực nhận và chi phí DN · làm thêm, ban đêm · trợ cấp thôi việc"), ("最新の法令の数字で計算", "Tính theo số liệu pháp luật mới nhất")],
     "tools/calendar/index.html": [("期限は毎年自動で計算、休日なら前倒しの日も", "Tự tính hạn mỗi năm, có ngày nộp sớm khi rơi vào ngày nghỉ"), ("自社の条件で絞り込み、.icsで自分のカレンダーへ", "Lọc theo DN, thêm vào lịch của bạn bằng .ics")],
-    "tools/reports/index.html": [("年末〜1月の9つの報告に対応", "9 báo cáo cuối năm – tháng 1"), ("報告ごとに写す数字と提出の方法", "Số liệu cần nhập và cách nộp từng báo cáo")],
     "tools/docs/index.html": [("同意書・通知書・付属書など10種", "10 mẫu: đồng ý, thông báo, phụ lục…"), ("日越の対訳とベトナムの書式（A4）", "Song ngữ và thể thức Việt Nam (A4)")],
 }
 
@@ -1873,7 +1872,6 @@ function row(x,sm){{
     var ld=x.before?(function(){{var b=new Date(x.legal);return b}})():x.legal;
     if(x.before||+x.due!==+x.legal){{meta=(x.before?T(md(x.legal)+'より前','Trước '+md(x.legal)):T('期限 '+md(x.legal)+'（'+wd(x.legal)+'）','Hạn '+md(x.legal)+' ('+wd(x.legal)+')'))+(+x.due!==+(x.before?new Date(x.legal.getTime()-864e5):x.legal)?T(' → 休日のため前倒し',' → ngày nghỉ nên nộp sớm'):'')}}
     if(r.noshift&&off(x.due))meta=T('休日に当たる。扱いは税務署の案内で確認','Rơi vào ngày nghỉ, xem hướng dẫn của cơ quan thuế');
-    if(r.prep)acts+='<a class="hc-a" href="../reports/index.html">'+T('提出の準備','Chuẩn bị nộp')+' →</a>';
   }}
   if(!x.hol&&!x.law)acts='<label class="hc-done"><input type="checkbox" data-k="'+key(x)+'"'+(done?' checked':'')+'>'+T('済み','Đã xong')+'</label>'+acts;
   var date=x.nodate?'<span class="hc-d nod"><b>'+T('各省','Tỉnh')+'</b><small>'+T('通知を確認','Xem văn bản')+'</small></span>':'<span class="hc-d">'+(sm?'<small>'+(J?(x.due.getMonth()+1)+'月':'Th'+(x.due.getMonth()+1))+'</small>':'')+'<b>'+x.due.getDate()+'</b><small>'+wd(x.due)+'</small></span>';

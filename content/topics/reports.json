@@ -90,9 +90,9 @@
   ],
   "tools": [
     {
-      "href": "tools/reports/index.html",
-      "ja": "年次報告の提出準備（期限と準備）",
-      "vi": "Chuẩn bị báo cáo định kỳ (hạn và chuẩn bị)"
+      "href": "tools/calendar/index.html",
+      "ja": "HRカレンダー（報告・納付の期限）",
+      "vi": "Lịch HR (hạn báo cáo, đóng tiền)"
     }
   ],
   "sources": [
