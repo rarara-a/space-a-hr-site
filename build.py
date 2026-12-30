@@ -360,7 +360,7 @@ def index_page(items, topics=None):
             ("users", "少人数研修", "Đào tạo nhóm nhỏ", "Zoomで90分、最大4名。講師と対話しながら、自社のケースで練習します。", "90 phút qua Zoom, tối đa 4 người. Thực hành với tình huống của công ty.", "#EAF3F2"),
             ("live", "ライブ勉強会", "Hội thảo trực tuyến", "毎月テーマを決めて、変わる法令と実務を専門家・経験者と話し合います。", "Mỗi tháng một chủ đề, trao đổi với chuyên gia và người có kinh nghiệm.", "#F7F1E8"),
             ("chat", "HRコミュニティ", "Cộng đồng HR", "HR担当者どうしが聞き合える場所。運営スタッフも参加します。", "Nơi người làm HR hỏi đáp lẫn nhau, có nhân viên vận hành tham gia.", "#EAF3F2")]
-    svch = "".join(f'<div class="svc" style="background:{bg}"><span class="tp"><span class="ib">{ic(i, 26)}</span>{badge("2027年〜", "Từ 2027", "warn")}</span>{t(a, b, "b")}{t(c, d, "p")}</div>'
+    svch = "".join(f'<div class="svc soon" style="background:{bg}"><span class="tp"><span class="ib">{ic(i, 26)}</span>{badge("Coming soon・2027年〜", "Coming soon · từ 2027", "warn")}</span>{t(a, b, "b")}{t(c, d, "p")}</div>'
                    for i, a, b, c, d, bg in svcs)
     team = [("team-editor.jpg", "編集担当", "Biên tập", "法令の解説と図解の編集", "Biên tập bài giải thích và hình minh họa"),
             ("team-support.jpg", "利用者サポート", "Hỗ trợ người dùng", "ツールの使い方や質問に回答", "Trả lời câu hỏi và cách dùng công cụ"),
@@ -426,9 +426,9 @@ def index_page(items, topics=None):
 </div></section>
 
 <section style="padding:8px 0 64px" id="learn"><div class="wrap">
-<div class="sec-head"><div><div class="kicker">LEARN &amp; CONNECT</div>{t("読むだけで終わらせない。学んで、聞き合える。", "Không chỉ đọc. Cùng học và cùng hỏi đáp.", "h2")}</div>{t("2027年から、学びと相談の場を順に開きます。", "Từ năm 2027, chúng tôi lần lượt mở các hoạt động học tập và tư vấn.", "p")}</div>
+<div class="sec-head"><div><div class="kicker">LEARN &amp; CONNECT <span class="soon-pill">COMING SOON</span></div>{t("読むだけで終わらせない。学んで、聞き合える。", "Không chỉ đọc. Cùng học và cùng hỏi đáp.", "h2")}</div>{t("準備中です。2027年から、学びと相談の場を順に開きます。", "Đang chuẩn bị. Từ năm 2027, chúng tôi lần lượt mở các hoạt động học tập và tư vấn.", "p")}</div>
 <div class="svcs">{svch}</div>
-<div class="expert"><span class="ib">{ic("scale", 30, "#FFFFFF")}</span><div class="x"><div style="display:flex;gap:8px;align-items:center">{badge("2028年〜", "Từ 2028", "warn")}<span style="font-size:13px;font-weight:700;color:#9FD3D3;letter-spacing:.06em">EXPERT CONSULTATION</span></div>
+<div class="expert"><span class="ib">{ic("scale", 30, "#FFFFFF")}</span><div class="x"><div style="display:flex;gap:8px;align-items:center">{badge("Coming soon・2028年〜", "Coming soon · từ 2028", "warn")}<span style="font-size:13px;font-weight:700;color:#9FD3D3;letter-spacing:.06em">EXPERT CONSULTATION</span></div>
 {t("専門家に短時間で相談する", "Tư vấn ngắn với chuyên gia", "b")}{t("弁護士・税務の専門家に、Zoomで短時間から。細かい確認や、いまの判断へのセカンドオピニオンに。", "Trao đổi ngắn qua Zoom với luật sư, chuyên gia thuế. Phù hợp để kiểm tra chi tiết hoặc lấy ý kiến thứ hai.", "p")}</div></div>
 </div></section>
 
