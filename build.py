@@ -1482,6 +1482,129 @@ load(); render();
                 "Nhập điều kiện DN để biết từng văn bản lao động mới có cần xử lý không, và tạo báo cáo cho ban lãnh đạo, nội bộ từ tình trạng xử lý.")
 
 
+# ---------- はじめての方へ（2026-12-30 試作・まだメニューにはつながない） ----------
+# もと：SPACE AスタッフのHR担当者の業務と悩みの調査（HR - Search、2026年12月）。
+# 悩み → このサイトの解決策（サービス）の対応を1ページにまとめる。数字・事例・体験談は書かない。
+ST_OK, ST_SOON, ST_PART, ST_OUT = ("使える", "Dùng ngay", "ok"), ("準備中", "Đang chuẩn bị", "warn"), ("一部", "Một phần", "deep"), ("対象外", "Chưa hỗ trợ", "mute")
+
+
+def start_page():
+    up = "../"
+    def lk(href, ja, vi, st=ST_OK):
+        b = badge(st[0], st[1], st[2])
+        if st in (ST_SOON, ST_OUT) and not href:
+            return f'<span class="st-sol off">{t(ja, vi, "b")}{b}</span>'
+        return f'<a class="st-sol" href="{up}{href}">{t(ja, vi, "b")}{b}{ic("arrow", 16, "#336666", 2.2)}</a>'
+    probs = [
+        ("01", "doc", "情報がばらばら", "Thông tin phân tán",
+         "法令の情報が、政府のサイトやいろいろな場所に散らばっていて、信頼できるまとめがない。",
+         "Thông tin pháp luật nằm rải rác ở cổng Chính phủ và nhiều nơi khác, không có nơi tổng hợp đáng tin cậy.",
+         "労働・社会保険・税の法令を15のテーマにまとめ、すべてに政府の出典と確認日を付けています。",
+         "Tổng hợp luật lao động, BHXH, thuế thành 15 chủ đề; mọi nội dung đều ghi nguồn chính thức và ngày kiểm tra.",
+         [("topics/index.html", "法令を調べる（15テーマ）", "Tra cứu pháp luật (15 chủ đề)", ST_OK),
+          ("glossary/index.html", "用語集", "Thuật ngữ", ST_OK)]),
+        ("02", "spark", "法令が複雑で、よく変わる", "Pháp luật phức tạp, thay đổi thường xuyên",
+         "改正が多く、場合によって当てはめ方も違うので、追いつけない。",
+         "Văn bản sửa đổi nhiều, cách áp dụng khác nhau tùy trường hợp nên khó theo kịp.",
+         "新しい法令を、施行日の近い順に要点と「会社がやること」で紹介します。自社に当てはまるかも判定できます。",
+         "Giới thiệu văn bản mới theo thứ tự ngày hiệu lực, kèm ý chính và “việc công ty cần làm”. Có thể kiểm tra DN có thuộc diện áp dụng không.",
+         [("updates/index.html", "最新の法令", "Pháp luật mới", ST_OK),
+          ("tools/impact/index.html", "改正の影響チェック", "Kiểm tra ảnh hưởng của thay đổi", ST_OK),
+          ("", "自社に関係する法令のお知らせ（無料登録）", "Thông báo văn bản liên quan (đăng ký miễn phí)", ST_SOON)]),
+        ("03", "scale", "知っていても、実務に当てはめられない", "Biết quy định nhưng không biết áp dụng",
+         "規定は知っていても、自社の業務で何をすればよいかがわからない。",
+         "Biết quy định nhưng không biết công ty mình cần làm gì trong công việc thực tế.",
+         "給与・社会保険・入社・退職などの実務を、手順とチェックリストで解説します。10の質問で、自社が見るべきテーマもわかります。",
+         "Hướng dẫn thực hành về lương, BHXH, tuyển dụng, nghỉ việc bằng các bước và danh sách kiểm tra. Trả lời 10 câu hỏi để biết DN cần xem chủ đề nào.",
+         [("articles/index.html", "実務の解説", "Hướng dẫn thực hành", ST_OK),
+          ("tools/check/index.html", "自社チェック（10問）", "Tự kiểm tra DN (10 câu)", ST_OK)]),
+        ("04", "calc", "同じ手作業のくり返し", "Việc hành chính lặp lại",
+         "給与や保険料の確認、書類づくりを、毎回手作業でしている。",
+         "Kiểm tra lương, phí bảo hiểm, soạn hồ sơ đều phải làm thủ công mỗi lần.",
+         "最低賃金・手取り・残業代・退職手当をその場で計算できます。よく使う書類は、日越で作れます。",
+         "Tính ngay lương tối thiểu, thực nhận, làm thêm giờ, trợ cấp thôi việc. Soạn nhanh văn bản thường dùng bằng song ngữ.",
+         [("tools/minwage/index.html", "最低賃金チェック", "Kiểm tra lương tối thiểu", ST_OK),
+          ("tools/calc/index.html", "手取り・残業代・退職手当", "Thực nhận · làm thêm · trợ cấp thôi việc", ST_OK),
+          ("", "給与の一括チェック", "Kiểm tra lương hàng loạt", ST_SOON)]),
+        ("05", "check", "手順・書式がそろっていない", "Thiếu quy trình và biểu mẫu thống nhất",
+         "決まった手順や書式、やり方の説明がなく、人によってやり方が違う。",
+         "Không có quy trình, biểu mẫu, hướng dẫn thống nhất nên mỗi người làm một kiểu.",
+         "行政への報告の期限・提出先・写す数字をまとめ、書式はベトナムの様式に合わせています。",
+         "Tổng hợp hạn, nơi nộp và số liệu cần nhập của báo cáo hành chính; biểu mẫu theo thể thức Việt Nam.",
+         [("tools/reports/index.html", "年次報告の提出準備・HRカレンダー", "Chuẩn bị báo cáo định kỳ · Lịch HR", ST_OK),
+          ("tools/docs/index.html", "書類のかんたん作成", "Lập văn bản nhanh", ST_OK),
+          ("", "入社・退職のチェックリスト", "Danh sách kiểm tra vào/nghỉ việc", ST_SOON)]),
+        ("06", "users", "相談できる専門家がいない", "Thiếu hỗ trợ chuyên môn",
+         "難しい場面に当たったとき、相談できる人や、他社の経験を聞ける場所がない。",
+         "Khi gặp tình huống khó, không có người để hỏi hay nơi để nghe kinh nghiệm của DN khác.",
+         "HR担当者どうしが聞き合える場所と、専門家に短時間で相談できるサービスを準備しています。",
+         "Đang chuẩn bị nơi người làm HR hỏi đáp lẫn nhau và dịch vụ tư vấn ngắn với chuyên gia.",
+         [("index.html#learn", "HRコミュニティ・ライブ勉強会（2027年〜）", "Cộng đồng HR · Hội thảo trực tuyến (từ 2027)", ST_SOON),
+          ("index.html#learn", "専門家に短時間で相談（2028年〜）", "Tư vấn ngắn với chuyên gia (từ 2028)", ST_SOON)]),
+    ]
+    ph = "".join(
+        f'<article class="st-row"><div class="st-pb"><div class="st-no">{no}</div><div>{t(a, b, "h3")}{t(c, d, "p")}</div></div>'
+        f'<div class="st-ar">{ic("arrow", 26, "#279F9F", 2.4)}</div>'
+        f'<div class="st-sv"><div class="st-svh"><span class="ib">{ic(i, 22, "#FFFFFF")}</span>{t("このサイトでは", "Trên trang này", "span")}</div>{t(e, f, "p")}<div class="st-sols">{"".join(lk(*x) for x in sols)}</div></div></article>'
+        for no, i, a, b, c, d, e, f, sols in probs)
+    extra = (f'<div class="st-extra"><span class="ib">{ic("msg", 22, "#B9722E")}</span><div>{t("外国人の上司や本社に説明しにくい", "Khó giải thích quy định Việt Nam cho quản lý người nước ngoài", "b")}'
+             f'{t("すべてのページを日本語とベトナム語で読めます。改正の影響チェックの報告書も、日越を切り替えて作れます。", "Mọi trang đều có tiếng Nhật và tiếng Việt. Báo cáo của công cụ kiểm tra ảnh hưởng cũng chuyển được hai ngôn ngữ.", "p")}</div></div>')
+    qs = [("今月、会社に影響する法令の変更はある？", "Tháng này có quy định nào thay đổi ảnh hưởng đến công ty không?", "updates/index.html", "最新の法令", "Pháp luật mới", ST_OK),
+          ("この規定は、うちの会社に当てはまる？", "Quy định này có áp dụng cho doanh nghiệp của tôi không?", "tools/impact/index.html", "改正の影響チェック", "Kiểm tra ảnh hưởng", ST_OK),
+          ("どんな書類を用意して、どんな手順で進める？", "Tôi cần chuẩn bị hồ sơ nào và thực hiện các bước nào?", "articles/index.html", "実務の解説", "Hướng dẫn thực hành", ST_OK),
+          ("すぐ使える契約書・決定書・報告書の書式はある？", "Có mẫu hợp đồng, quyết định, báo cáo dùng được ngay không?", "tools/docs/index.html", "書類のかんたん作成", "Lập văn bản nhanh", ST_OK),
+          ("この社員の給与・税金・社会保険はどう計算する？", "Trường hợp nhân viên này thì lương, thuế, BHXH tính như thế nào?", "tools/calc/index.html", "計算ツール", "Công cụ tính toán", ST_OK),
+          ("今月、どの報告を出す必要がある？", "Tháng này công ty cần nộp những báo cáo nào?", "tools/reports/index.html", "HRカレンダー", "Lịch HR", ST_OK),
+          ("社員との労働契約を終了したいとき、何をする？", "Công ty muốn chấm dứt hợp đồng với nhân viên thì phải làm gì?", "articles/A-007.html", "従業員が辞めるときの実務", "Thực hành khi nhân viên nghỉ việc", ST_OK),
+          ("他社のHRは、この問題をどう処理している？", "HR ở doanh nghiệp khác xử lý vấn đề này như thế nào?", "index.html#learn", "HRコミュニティ（2027年〜）", "Cộng đồng HR (từ 2027)", ST_SOON)]
+    qh = "".join(f'<a class="st-q" href="{up}{h}"><span class="qm">Q</span>{t(a, b, "b")}<span class="go">{t(c, d)}{badge(st[0], st[1], st[2])}{ic("arrow", 16, "#336666", 2.2)}</span></a>'
+                 for a, b, h, c, d, st in qs)
+    areas = [("採用", "Tuyển dụng", "労働契約と試用期間のルール（採用活動そのものは扱っていません）", "Quy định về hợp đồng và thử việc (chưa hỗ trợ hoạt động tuyển dụng)", ST_PART, "articles/A-006.html"),
+             ("給与・福利厚生", "Lương & phúc lợi", "賃金・残業のルール、最低賃金チェック、計算ツール", "Quy định lương, làm thêm; kiểm tra lương tối thiểu; công cụ tính", ST_OK, "topics/wages.html"),
+             ("社会保険", "Bảo hiểm xã hội", "保険料・届出・期限のルールと計算", "Quy định và cách tính phí, hồ sơ, thời hạn", ST_OK, "topics/social-insurance.html"),
+             ("労使関係", "Quan hệ lao động", "労働契約・就業規則・懲戒・解雇と退職", "Hợp đồng, nội quy, kỷ luật, chấm dứt và nghỉ việc", ST_OK, "topics/labor-contract.html"),
+             ("人事総務", "Hành chính nhân sự", "行政への報告と期限、従業員の個人データ", "Báo cáo hành chính và thời hạn; dữ liệu cá nhân người lao động", ST_OK, "topics/reports.html"),
+             ("個人所得税", "Thuế TNCN", "控除・扶養・申告のルールと計算", "Quy định giảm trừ, người phụ thuộc, kê khai và cách tính", ST_OK, "topics/pit.html"),
+             ("外国人社員の管理", "Quản lý lao động nước ngoài", "労働許可などのルール（期限の管理は準備中）", "Quy định giấy phép lao động (quản lý thời hạn đang chuẩn bị)", ST_OK, "topics/foreign-workers.html"),
+             ("研修・能力開発", "Đào tạo & phát triển", "HR担当者向けの動画研修・少人数研修（2027年〜）", "Video đào tạo và đào tạo nhóm nhỏ cho người làm HR (từ 2027)", ST_SOON, "index.html#learn"),
+             ("評価", "Đánh giá hiệu suất", "法令の情報が中心のため、今は扱っていません", "Trang tập trung vào thông tin pháp luật nên hiện chưa hỗ trợ", ST_OUT, ""),
+             ("エンゲージメント", "Gắn kết nhân viên", "法令の情報が中心のため、今は扱っていません", "Trang tập trung vào thông tin pháp luật nên hiện chưa hỗ trợ", ST_OUT, ""),
+             ("人員計画・分析", "Hoạch định & phân tích", "法令の情報が中心のため、今は扱っていません", "Trang tập trung vào thông tin pháp luật nên hiện chưa hỗ trợ", ST_OUT, "")]
+    ah = "".join((f'<a class="st-ar2" href="{up}{h}">' if h else '<div class="st-ar2 off">') + f'{t(a, b, "b")}{t(c, d, "span")}{badge(st[0], st[1], st[2])}' + ('</a>' if h else '</div>')
+                 for a, b, c, d, st, h in areas)
+    steps = [("tools/check/index.html", "check", "自社チェックに答える", "Trả lời tự kiểm tra DN", "10の質問で、自社が見るべきテーマと期限がわかります。", "10 câu hỏi để biết chủ đề và thời hạn DN cần chú ý."),
+             ("updates/index.html", "spark", "最新の法令を確かめる", "Xem pháp luật mới", "これから施行される法令と、会社がやることを確認します。", "Xem văn bản sắp có hiệu lực và việc công ty cần làm."),
+             ("index.html#tools", "calc", "ツールで手を動かす", "Dùng công cụ", "計算・報告の準備・書類づくりを、その場で進めます。", "Tính toán, chuẩn bị báo cáo, soạn văn bản ngay tại chỗ.")]
+    sh = "".join(f'<a class="st-step" href="{up}{h}"><span class="n">{n}</span><span class="ib">{ic(i, 24, "#FFFFFF")}</span>{t(a, b, "b")}{t(c, d, "p")}</a>'
+                 for n, (h, i, a, b, c, d) in enumerate(steps, 1))
+    body = f"""<div class="page-head"><div class="wrap"><div class="kicker">FOR FIRST-TIME VISITORS</div>
+{t("はじめての方へ", "Dành cho người mới", "h1")}
+{t("ベトナムで働くHR担当者の悩みを調べて、6つにまとめました。それぞれの悩みに、このサイトで何ができるかを紹介します。", "Chúng tôi đã tìm hiểu những khó khăn của người làm HR tại Việt Nam và gom thành 6 nhóm. Dưới đây là những gì trang này giúp được cho từng khó khăn.", "p", ' class="sub"')}
+</div></div>
+<section class="st-sec"><div class="wrap">
+<div class="sec-head"><div><div class="kicker">PROBLEMS &amp; SOLUTIONS</div>{t("HR担当者の6つの悩みと、このサイトの解決策", "6 khó khăn của người làm HR và giải pháp trên trang này", "h2")}</div>
+<div class="st-legend">{badge(*ST_OK[:2], ST_OK[2])}{badge(*ST_SOON[:2], ST_SOON[2])}</div></div>
+<div class="st-rows">{ph}</div>
+{extra}
+</div></section>
+<section class="st-sec alt"><div class="wrap">
+<div class="sec-head"><div><div class="kicker">COMMON QUESTIONS</div>{t("よくある質問から探す", "Tìm theo câu hỏi thường gặp", "h2")}</div>{t("HR担当者からよく出る質問と、答えが見つかる場所です。", "Những câu hỏi người làm HR hay gặp và nơi tìm câu trả lời.", "p")}</div>
+<div class="st-qs">{qh}</div>
+</div></section>
+<section class="st-sec"><div class="wrap">
+<div class="sec-head"><div><div class="kicker">HR AREAS</div>{t("HRの分野ごとの対応状況", "Mức hỗ trợ theo lĩnh vực HR", "h2")}</div>{t("法令にかかわる分野を中心に扱っています。扱っていない分野も、正直にお示しします。", "Chúng tôi tập trung vào các lĩnh vực liên quan đến pháp luật. Lĩnh vực chưa hỗ trợ cũng được ghi rõ.", "p")}</div>
+<div class="st-areas">{ah}</div>
+</div></section>
+<section class="st-sec alt"><div class="wrap">
+<div class="sec-head"><div><div class="kicker">GET STARTED</div>{t("まずは、この3つから", "Bắt đầu với 3 bước", "h2")}</div>{t("登録はいりません。入力した内容は、お使いのブラウザの中だけで処理します。", "Không cần đăng ký. Dữ liệu nhập chỉ được xử lý trong trình duyệt của bạn.", "p")}</div>
+<div class="st-steps">{sh}</div>
+<p class="st-note">{ic("check", 15, "#4A5656", 2.4)}{t(f"もとにした資料：SPACE AスタッフによるHR担当者の業務と悩みの調査（2026年12月）。最終更新 {UPDATED}。掲載内容は一般的な情報で、法的助言ではありません。最終的な判断と責任はご利用の会社にあります。「準備中」の機能は、内容や時期が変わることがあります。", f"Tài liệu tham khảo: khảo sát của nhân viên SPACE A về công việc và khó khăn của người làm HR (12/2026). Cập nhật {UPDATED}. Nội dung là thông tin chung, không phải tư vấn pháp lý. Quyết định cuối cùng và trách nhiệm thuộc về doanh nghiệp sử dụng. Các chức năng “đang chuẩn bị” có thể thay đổi nội dung và thời gian.")}</p>
+</div></section>"""
+    return page("はじめての方へ", "Dành cho người mới", body, "start/index.html",
+                "ベトナムのHR担当者のよくある悩みと、このサイトでできること（法令の情報・最新の法令・ツール・書式）をまとめました。",
+                "Những khó khăn thường gặp của người làm HR tại Việt Nam và những gì trang này giúp được (thông tin pháp luật, văn bản mới, công cụ, biểu mẫu).")
+
+
 def main():
     global LANG
     items = load_articles()
@@ -1499,7 +1622,8 @@ def main():
              "tools/check/index.html": check_page,
              "tools/check/result.html": lambda: check_result_page(topics),
              "tools/impact/index.html": lambda: impact_page(UPDATES),
-             "updates/index.html": lambda: updates_index_page(UPDATES)}
+             "updates/index.html": lambda: updates_index_page(UPDATES),
+             "start/index.html": start_page}
     for d in UPDATES:
         pages[f'updates/{d["id"]}.html'] = (lambda d=d: update_page(d, topics))
     for d in items:
