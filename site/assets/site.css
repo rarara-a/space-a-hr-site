@@ -756,3 +756,9 @@ body .ht .views{display:flex;width:100%;border-radius:16px}body .ht .views butto
 #tools .tg .tool .tp{grid-row:1/span 2;margin:0}
 #tools .tg .tool b{font-size:14.5px;line-height:1.4}#tools .tg .tool small{font-size:12.5px;line-height:1.5}
 @media(max-width:900px){#tools .cal .list,#tools .toolbox{grid-template-columns:minmax(0,1fr)}}
+
+/* 「今日は、どれから始めますか？」をテーマの上に（2026-12-31） */
+.quick-sec{padding:28px 0 0}
+.quick-sec .quick{display:flex;align-items:center;gap:18px 24px;flex-wrap:wrap;padding:20px 24px}
+.quick-sec .quick .chips{margin-top:0;flex:1;min-width:280px}
+.quick-sec+.topics-home{padding-top:40px}

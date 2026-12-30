@@ -370,19 +370,10 @@ def index_page(items, topics=None):
     body = f"""
 <section class="hero"><div class="wrap">
 <div class="left">
-{t("ベトナムで働く人事担当者のために", "Dành cho người làm nhân sự tại Việt Nam", "span", ' class="pill"')}
+{t("人事担当者のために", "Dành cho người làm nhân sự", "span", ' class="pill"')}
 <h1>{t("人事の悩み、", "Những trăn trở về nhân sự,")}<br>{t("ひとりで抱えこまなくて", "bạn không cần")}<br>{t("大丈夫です。", "gánh một mình.")}</h1>
 <p class="lead">{t("新しい法令を図解でかみくだいてお届けします。すべての解説に政府の出典と確認日を付けます。計算ツールや報告の準備も、無料で使えます。", "Chúng tôi giải thích luật mới bằng hình minh họa dễ hiểu. Mọi bài đều có nguồn chính thức và ngày kiểm tra. Công cụ tính toán và chuẩn bị báo cáo dùng miễn phí.")}</p>
 <a class="first-link" href="start/index.html"><span class="ib">{ic("users", 22, "#FFFFFF")}</span><span>{t("はじめての方へ", "Dành cho người mới", "b")}{t("HR担当者のよくある悩みと、このサイトでできること", "Khó khăn thường gặp của người làm HR và những gì trang này giúp được", "small")}</span>{ic("arrow", 18, "#336666", 2.2)}</a>
-<div class="quick">
-<div class="q-title"><span class="ai">{ic("spark", 24, "#279F9F")}</span>{t("今日は、どれから始めますか？", "Hôm nay bạn muốn bắt đầu từ đâu?")}</div>
-<div class="chips">
-<a href="tools/check/index.html">{t("うちの会社が見るべき法令は？", "Công ty tôi cần xem luật nào?")}</a>
-<a href="tools/payroll/index.html">{t("最低賃金を下回っていない？", "Lương có thấp hơn mức tối thiểu?")}</a>
-<a href="tools/calc/index.html">{t("残業代・退職手当を計算", "Tính làm thêm giờ, trợ cấp thôi việc")}</a>
-<a href="tools/calendar/index.html">{t("1月の行政報告の期限", "Hạn báo cáo tháng 1")}</a>
-<a href="tools/docs/index.html">{t("同意書・通知書を作る", "Soạn văn bản đồng ý, thông báo")}</a>
-</div></div>
 </div>
 <div class="right">
 <div class="focus">
@@ -400,6 +391,18 @@ def index_page(items, topics=None):
 </div>
 </div></section>
 
+
+<section class="quick-sec"><div class="wrap">
+<div class="quick">
+<div class="q-title"><span class="ai">{ic("spark", 24, "#279F9F")}</span>{t("今日は、どれから始めますか？", "Hôm nay bạn muốn bắt đầu từ đâu?")}</div>
+<div class="chips">
+<a href="tools/check/index.html">{t("うちの会社が見るべき法令は？", "Công ty tôi cần xem luật nào?")}</a>
+<a href="tools/payroll/index.html">{t("最低賃金を下回っていない？", "Lương có thấp hơn mức tối thiểu?")}</a>
+<a href="tools/calc/index.html">{t("残業代・退職手当を計算", "Tính làm thêm giờ, trợ cấp thôi việc")}</a>
+<a href="tools/calendar/index.html">{t("1月の行政報告の期限", "Hạn báo cáo tháng 1")}</a>
+<a href="tools/docs/index.html">{t("同意書・通知書を作る", "Soạn văn bản đồng ý, thông báo")}</a>
+</div></div>
+</div></section>
 
 <section class="pad topics-home" id="topics"><div class="wrap">
 <div class="sec-head"><div>{t("テーマから探す", "Tìm theo chủ đề", "h2")}{t("知りたいことの絵を押すと、いまのルールと会社がやることが分かります。", "Bấm vào hình điều bạn muốn biết để xem quy định hiện hành và việc cần làm.", "p", ' class="sec-sub"')}</div><a href="topics/index.html" style="font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;gap:6px;align-items:center">{t("テーマの一覧", "Danh sách chủ đề")}{ic("arrow", 16, "#336666", 2.2)}</a></div>
