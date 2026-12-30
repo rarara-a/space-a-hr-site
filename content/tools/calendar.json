@@ -1,0 +1,453 @@
+{
+ "_note": "HRカレンダーのデータ。法令データベース「義務・期限一覧」「HR年間カレンダー2027」の確定分と、公開済みの「行政報告の提出準備」の報告から作る。候補のもの（個人所得税の四半期申告、テト休暇の通知、定期対話、健康診断など）は入れない。2026-12-30 作成",
+ "holidays": {
+  "2027": [
+   [
+    "01-01",
+    "元日（新暦の正月）",
+    "Tết Dương lịch",
+    ""
+   ],
+   [
+    "02-04",
+    "テト（旧正月）休暇の開始",
+    "Bắt đầu nghỉ Tết Nguyên đán",
+    "元日（旧暦1月1日）は2月6日。企業は5日間＋振替休日を各社で決める",
+    "Mùng 1 Tết là 06/02. Doanh nghiệp tự quyết 5 ngày nghỉ và ngày nghỉ bù"
+   ],
+   [
+    "04-30",
+    "南部解放・国家統一記念日",
+    "Ngày Giải phóng miền Nam, thống nhất đất nước",
+    ""
+   ],
+   [
+    "05-01",
+    "メーデー（国際労働者の日）",
+    "Ngày Quốc tế Lao động",
+    "土曜のため振替休日の扱いを確認",
+    "Rơi vào thứ Bảy, kiểm tra ngày nghỉ bù"
+   ],
+   [
+    "07-27",
+    "祖国感謝の日（2027年から新しい祝日）",
+    "Ngày Thương binh – Liệt sĩ (ngày lễ mới từ 2027)",
+    "有給の祝日は年13日に増える",
+    "Số ngày nghỉ lễ hưởng lương tăng lên 13 ngày/năm"
+   ],
+   [
+    "09-02",
+    "国慶節（9/2〜9/5の4連休）",
+    "Quốc khánh (nghỉ 4 ngày 02–05/9)",
+    ""
+   ],
+   [
+    "11-24",
+    "ベトナム文化の日（2027年から新しい祝日）",
+    "Ngày Văn hóa Việt Nam (ngày lễ mới từ 2027)",
+    ""
+   ]
+  ]
+ },
+ "shift_days": {
+  "2027": [
+   "01-01",
+   "04-30",
+   "05-01",
+   "07-27",
+   "09-02",
+   "09-03",
+   "11-24"
+  ]
+ },
+ "rules": [
+  {
+   "id": "O-02",
+   "type": "pay",
+   "rec": "monthly",
+   "ja": "社会保険・健康保険・失業保険の納付",
+   "vi": "Đóng BHXH, BHYT, BHTN",
+   "who": [
+    "全社",
+    "Mọi doanh nghiệp"
+   ],
+   "period": "prev_month",
+   "basis": "社会保険法2024 第34条4項（L-006・L-008）",
+   "basisV": "Khoản 4 Điều 34 Luật BHXH 2024",
+   "src": "https://luatvietnam.vn/bao-hiem/cham-dong-bhxh-bao-lau-thi-bi-tinh-lai-va-xu-phat-563-103169-article.html",
+   "tip": [
+    "遅れると遅納額の12〜15%の罰金と1日0.03%の延滞金",
+    "Chậm đóng bị phạt 12–15% số tiền chậm đóng và lãi 0,03%/ngày"
+   ]
+  },
+  {
+   "id": "O-03",
+   "type": "pay",
+   "rec": "monthly",
+   "ja": "労働組合費（算定給与総額の2%）の納付",
+   "vi": "Đóng kinh phí công đoàn (2% quỹ lương đóng BHXH)",
+   "who": [
+    "全社（組合がなくても対象）",
+    "Mọi DN (kể cả chưa có công đoàn)"
+   ],
+   "period": "prev_month",
+   "basis": "政令105/2026（L-010・L-011）",
+   "basisV": "Nghị định 105/2026/NĐ-CP",
+   "src": "https://thuvienphapluat.vn/lao-dong-tien-luong/dong-kinh-phi-cong-doan-cham-nhat-vao-ngay-nao-58478.html",
+   "tip": [
+    "社会保険料と同じ日に払うと忘れにくい",
+    "Nên đóng cùng ngày với BHXH"
+   ]
+  },
+  {
+   "id": "O-07",
+   "type": "report",
+   "rec": "dates",
+   "dates": [
+    [
+     "06-05",
+     "上半期",
+     "6 tháng đầu năm"
+    ],
+    [
+     "12-05",
+     "年次",
+     "Cả năm"
+    ]
+   ],
+   "before": true,
+   "ja": "労働者の使用状況の報告",
+   "vi": "Báo cáo tình hình sử dụng lao động",
+   "who": [
+    "全社",
+    "Mọi doanh nghiệp"
+   ],
+   "basis": "労働法典2019 第12条・政令145/2020 第4条（様式01/PLI）",
+   "basisV": "Điều 12 BLLĐ 2019; Điều 4 Nghị định 145/2020/NĐ-CP (Mẫu 01/PLI)",
+   "src": "https://luatvietnam.vn/lao-dong-tien-luong/bao-cao-tinh-hinh-su-dung-lao-dong-562-30588-article.html",
+   "prep": true,
+   "tip": [
+    "提出先は内務局。国の公共サービスポータルでオンライン提出",
+    "Nộp Sở Nội vụ qua Cổng Dịch vụ công quốc gia"
+   ]
+  },
+  {
+   "id": "O-08",
+   "type": "report",
+   "rec": "dates",
+   "dates": [
+    [
+     "01-10",
+     "前年の年次",
+     "Cả năm trước"
+    ],
+    [
+     "07-05",
+     "上半期",
+     "6 tháng đầu năm"
+    ]
+   ],
+   "before": true,
+   "ja": "労働衛生（医療）の報告",
+   "vi": "Báo cáo y tế lao động",
+   "who": [
+    "全社",
+    "Mọi doanh nghiệp"
+   ],
+   "basis": "保健省 通達19/2016/TT-BYT",
+   "basisV": "Thông tư 19/2016/TT-BYT",
+   "src": "https://ebh.vn/tin-tuc/bao-cao-y-te-lao-dong",
+   "prep": true,
+   "tip": [
+    "健康診断・労災・職業病の記録をそろえておく",
+    "Chuẩn bị hồ sơ khám sức khỏe, TNLĐ, bệnh nghề nghiệp"
+   ]
+  },
+  {
+   "id": "O-09",
+   "type": "report",
+   "rec": "dates",
+   "dates": [
+    [
+     "01-10",
+     "前年の年次",
+     "Cả năm trước"
+    ],
+    [
+     "07-05",
+     "上半期",
+     "6 tháng đầu năm"
+    ]
+   ],
+   "before": true,
+   "ja": "労働災害の統計報告",
+   "vi": "Báo cáo thống kê tai nạn lao động",
+   "who": [
+    "全社（労災ゼロでも報告）",
+    "Mọi DN (kể cả không có tai nạn)"
+   ],
+   "basis": "政令39/2016 第24条（政令129/2025 第47条）",
+   "basisV": "Điều 24 Nghị định 39/2016/NĐ-CP",
+   "src": "https://thuvienphapluat.vn/lao-dong-tien-luong/thoi-diem-bao-cao-tai-nan-lao-dong-la-khi-nao-6234.html",
+   "prep": true,
+   "tip": [
+    "2027年3月以降の期限は後継規定を確認",
+    "Kiểm tra quy định thay thế từ 03/2027"
+   ]
+  },
+  {
+   "id": "R-03",
+   "type": "report",
+   "rec": "dates",
+   "dates": [
+    [
+     "01-10",
+     "前年の年次",
+     "Cả năm trước"
+    ]
+   ],
+   "before": true,
+   "ja": "労働安全衛生（ATVSLĐ）の年次報告",
+   "vi": "Báo cáo công tác an toàn, vệ sinh lao động năm",
+   "who": [
+    "全社",
+    "Mọi doanh nghiệp"
+   ],
+   "basis": "通達07/2016/TT-BLĐTBXH（付録II）",
+   "basisV": "Thông tư 07/2016/TT-BLĐTBXH (Phụ lục II)",
+   "src": "https://jobsgo.vn/blog/bao-cao-cong-tac-an-toan-ve-sinh-lao-dong/",
+   "prep": true,
+   "tip": [
+    "提出先は内務局・保健局",
+    "Nộp Sở Nội vụ, Sở Y tế"
+   ]
+  },
+  {
+   "id": "R-07",
+   "type": "report",
+   "rec": "dates",
+   "dates": [
+    [
+     "01-15",
+     "前年分",
+     "Năm trước"
+    ]
+   ],
+   "before": false,
+   "ja": "失業保険の加入状況の報告",
+   "vi": "Báo cáo tình hình tham gia bảo hiểm thất nghiệp",
+   "who": [
+    "全社",
+    "Mọi doanh nghiệp"
+   ],
+   "basis": "政令374/2025 第32条第7項",
+   "basisV": "Khoản 7 Điều 32 Nghị định 374/2025/NĐ-CP",
+   "src": "https://dhtaxlaw.com.vn/bao-cao-tinh-hinh-tham-gia-bhtn-2026-han-nop-va-mau-bao-cao?lang=us",
+   "prep": true,
+   "tip": [
+    "提出先は内務局",
+    "Nộp Sở Nội vụ"
+   ]
+  },
+  {
+   "id": "R-08",
+   "type": "report",
+   "rec": "dates",
+   "dates": [
+    [
+     "06-15",
+     "上半期",
+     "6 tháng đầu năm"
+    ],
+    [
+     "12-15",
+     "下半期",
+     "6 tháng cuối năm"
+    ]
+   ],
+   "before": false,
+   "cond": "fire",
+   "ja": "消防（PCCC）の定期報告",
+   "vi": "Báo cáo định kỳ công tác PCCC",
+   "who": [
+    "消防の対象施設の一覧に入っている会社",
+    "Cơ sở thuộc danh mục quản lý PCCC"
+   ],
+   "basis": "政令105/2025 第14条第2項",
+   "basisV": "Khoản 2 Điều 14 Nghị định 105/2025/NĐ-CP",
+   "src": "https://thuvienphapluat.vn/lao-dong-tien-luong/mau-bao-cao-pccc-6-thang-cuoi-nam-2025-o-dau-52529.html",
+   "prep": true,
+   "tip": [
+    "提出先は消防のデータベース（公安）",
+    "Nộp qua Cơ sở dữ liệu PCCC (Công an)"
+   ]
+  },
+  {
+   "id": "R-06",
+   "type": "report",
+   "rec": "dates",
+   "dates": [
+    [
+     "12-20",
+     "年次",
+     "Cả năm"
+    ]
+   ],
+   "before": false,
+   "cond": "dispatch",
+   "ja": "労働者派遣（cho thuê lại）の年次報告",
+   "vi": "Báo cáo tình hình cho thuê lại lao động năm",
+   "who": [
+    "労働者派遣の許可を持つ会社",
+    "DN có giấy phép cho thuê lại lao động"
+   ],
+   "basis": "政令145/2020 第31条",
+   "basisV": "Điều 31 Nghị định 145/2020/NĐ-CP",
+   "src": "https://thuvienphapluat.vn/lao-dong-tien-luong/nop-bao-cao-tinh-hinh-cho-thue-lai-lao-dong-o-dau-60394.html",
+   "prep": true,
+   "tip": [
+    "提出先は省・市の人民委員会／内務局",
+    "Nộp UBND tỉnh/thành phố, Sở Nội vụ"
+   ]
+  },
+  {
+   "id": "O-05",
+   "type": "tax",
+   "rec": "dates",
+   "dates": [
+    [
+     "03-31",
+     "前年分",
+     "Năm trước"
+    ]
+   ],
+   "before": false,
+   "noshift": true,
+   "ja": "個人所得税の年末調整（会社が代行）",
+   "vi": "Quyết toán thuế TNCN (DN quyết toán thay)",
+   "who": [
+    "給与を支払う全社",
+    "Mọi DN trả lương"
+   ],
+   "basis": "税務管理法（L-009）",
+   "basisV": "Luật Quản lý thuế",
+   "src": "https://doanhnhan.baophapluat.vn/quyet-toan-thue-tndn-va-tncn-nam-2026-han-cuoi-ngay-31-3-2027-luu-y-nguong-chung-tu-5-trieu-dong-va-thue-suat-15-17.html",
+   "tip": [
+    "2月中に委任状と扶養の届出を集めておく",
+    "Thu giấy ủy quyền và đăng ký người phụ thuộc trong tháng 2"
+   ]
+  }
+ ],
+ "province": [
+  {
+   "id": "R-09",
+   "ja": "賃金・未払い賃金・テト賞与の報告",
+   "vi": "Báo cáo tiền lương, nợ lương, thưởng Tết",
+   "months": [
+    11
+   ],
+   "note": [
+    "期限は省・市ごとに違う。地元の内務局の通知を確認",
+    "Hạn khác nhau theo tỉnh/thành phố. Xem văn bản của Sở Nội vụ địa phương"
+   ],
+   "basis": "内務省 公文12421/BNV-CTL&BHXH（2026年分）",
+   "basisV": "Công văn 12421/BNV-CTL&BHXH (năm 2026)",
+   "src": "https://baophapluat.vn/yeu-cau-bao-cao-tinh-hinh-luong-thuong-tet-nam-2027-truoc-25-11.html"
+  }
+ ],
+ "events": [
+  {
+   "id": "O-14",
+   "ja": "労働者名簿を更新する",
+   "vi": "Cập nhật sổ quản lý lao động",
+   "when": [
+    "採用・退職・変更のたび",
+    "Mỗi khi tuyển, nghỉ việc, thay đổi"
+   ],
+   "basis": "労働法典2019 第12条",
+   "basisV": "Điều 12 BLLĐ 2019"
+  },
+  {
+   "id": "O-06",
+   "ja": "源泉徴収証明書を電子で発行する",
+   "vi": "Cấp chứng từ khấu trừ thuế điện tử",
+   "when": [
+    "従業員の求め・退職のとき",
+    "Khi người lao động yêu cầu, khi nghỉ việc"
+   ],
+   "basis": "政令254/2026（L-022）",
+   "basisV": "Nghị định 254/2026/NĐ-CP"
+  },
+  {
+   "id": "O-17",
+   "ja": "個人データの同意を取り、記録する",
+   "vi": "Lấy và lưu sự đồng ý xử lý dữ liệu cá nhân",
+   "when": [
+    "従業員・応募者のデータを集める前",
+    "Trước khi thu thập dữ liệu người lao động, ứng viên"
+   ],
+   "basis": "法91/2025（L-012）",
+   "basisV": "Luật 91/2025/QH15"
+  },
+  {
+   "id": "O-11",
+   "cond": "size10",
+   "ja": "就業規則を登録する",
+   "vi": "Đăng ký nội quy lao động",
+   "when": [
+    "作成・変更から10日以内",
+    "Trong 10 ngày kể từ khi ban hành, sửa đổi"
+   ],
+   "basis": "労働法典2019 第118・119条",
+   "basisV": "Điều 118, 119 BLLĐ 2019"
+  },
+  {
+   "id": "O-12",
+   "cond": "ot",
+   "ja": "残業時間を確かめ、本人の同意を取る",
+   "vi": "Kiểm tra giờ làm thêm và lấy sự đồng ý",
+   "when": [
+    "毎月末（月40時間・年200時間）",
+    "Cuối mỗi tháng (40 giờ/tháng, 200 giờ/năm)"
+   ],
+   "basis": "労働法典2019 第107条・政令145/2020 第59〜60条",
+   "basisV": "Điều 107 BLLĐ 2019; Điều 59–60 Nghị định 145/2020"
+  },
+  {
+   "id": "O-13",
+   "cond": "ot_over",
+   "ja": "年200時間を超える残業の届出",
+   "vi": "Thông báo làm thêm trên 200 giờ/năm",
+   "when": [
+    "200時間を超える残業を始めてから15日以内",
+    "Trong 15 ngày kể từ khi bắt đầu làm thêm trên 200 giờ"
+   ],
+   "basis": "政令145/2020 第61・62条",
+   "basisV": "Điều 61, 62 Nghị định 145/2020"
+  },
+  {
+   "id": "O-15",
+   "cond": "foreign",
+   "ja": "外国人の労働許可を取得・延長する",
+   "vi": "Xin, gia hạn giấy phép lao động cho người nước ngoài",
+   "when": [
+    "就労開始前・期限が切れる前（2か月前に準備）",
+    "Trước khi làm việc, trước khi hết hạn (chuẩn bị trước 2 tháng)"
+   ],
+   "basis": "政令219/2025（L-005）",
+   "basisV": "Nghị định 219/2025/NĐ-CP"
+  },
+  {
+   "id": "O-18",
+   "cond": "not_sme",
+   "ja": "データ保護の担当（DPO）を決める",
+   "vi": "Chỉ định bộ phận, nhân sự bảo vệ dữ liệu cá nhân (DPO)",
+   "when": [
+    "法律の施行（2026年1月）から。中小企業は2031年1月まで猶予",
+    "Từ khi luật có hiệu lực (01/2026); DN nhỏ và vừa được lùi đến 01/2031"
+   ],
+   "basis": "政令356/2025 第41条（L-013）",
+   "basisV": "Điều 41 Nghị định 356/2025/NĐ-CP"
+  }
+ ]
+}
