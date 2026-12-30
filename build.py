@@ -48,6 +48,7 @@ TOOL_LIST = [  # ツール・書式の一覧（メニュー・フッター・ツ
     ("tools/minwage/index.html", "scale", "最低賃金チェック", "Kiểm tra lương tối thiểu", "社員の賃金を地域の最低賃金と比べる", "So lương nhân viên với mức tối thiểu vùng", "calc"),
     ("tools/calc/index.html", "calc", "計算ツール", "Công cụ tính toán", "手取り・残業代・退職手当・社会保険", "Thực nhận · làm thêm · trợ cấp thôi việc · BHXH", "calc"),
     ("tools/calendar/index.html", "cal", "HRカレンダー", "Lịch HR", "1年分の納付・報告の期限、祝日、法改正", "Hạn đóng, báo cáo, ngày lễ, văn bản mới trong 1 năm", "do"),
+    ("tools/onboard/index.html", "users", "入社・退職のチェックリスト", "Danh sách kiểm tra vào làm · nghỉ việc", "人が入るとき・辞めるときにやることを順番に", "Việc cần làm theo thứ tự khi vào làm, nghỉ việc", "do"),
     ("tools/docs/index.html", "doc", "書類のかんたん作成", "Lập văn bản nhanh", "日越の社内書類10種（Word・PDF）", "10 mẫu văn bản song ngữ (Word · PDF)", "do"),
 ]
 TOOL_KICKER = {"calc": "CALCULATOR", "reports": "REPORT PREP", "docs": "DOCUMENTS"}
@@ -1656,7 +1657,7 @@ def start_page():
          "Tổng hợp hạn, nơi nộp và số liệu cần nhập của báo cáo hành chính; biểu mẫu theo thể thức Việt Nam.",
          [("tools/calendar/index.html", "HRカレンダー（期限と提出先）", "Lịch HR (hạn và nơi nộp)", ST_OK),
           ("tools/docs/index.html", "書類のかんたん作成", "Lập văn bản nhanh", ST_OK),
-          ("", "入社・退職のチェックリスト", "Danh sách kiểm tra vào/nghỉ việc", ST_SOON)]),
+          ("tools/onboard/index.html", "入社・退職のチェックリスト", "Danh sách kiểm tra vào/nghỉ việc", ST_OK)]),
         ("06", "users", "相談できる専門家がいない", "Thiếu hỗ trợ chuyên môn",
          "難しい場面に当たったとき、相談できる人や、他社の経験を聞ける場所がない。",
          "Khi gặp tình huống khó, không có người để hỏi hay nơi để nghe kinh nghiệm của DN khác.",
@@ -1734,6 +1735,7 @@ TOOL_MORE = {  # ツール一覧のカードに書く「できること」（日
     "tools/impact/index.html": [("新しい法令ごとに「対応する／確認／対象外」", "Mỗi văn bản mới: cần xử lý / kiểm tra / không áp dụng"), ("対応の記録と報告書（日越）", "Ghi tình trạng xử lý và báo cáo (song ngữ)")],
     "tools/minwage/index.html": [("Excelから賃金の一覧を貼り付けて一度に確認", "Dán danh sách lương từ Excel để kiểm tra một lần"), ("2026年・2027年、月給・時給", "Năm 2026 · 2027, lương tháng · giờ")],
     "tools/calc/index.html": [("最低賃金・手取りと会社負担・残業代と深夜・退職手当", "Lương tối thiểu · thực nhận và chi phí DN · làm thêm, ban đêm · trợ cấp thôi việc"), ("最新の法令の数字で計算", "Tính theo số liệu pháp luật mới nhất")],
+    "tools/onboard/index.html": [("試用期間・社会保険・個人データの同意・予告期間・退職手当", "Thử việc · BHXH · đồng ý dữ liệu · báo trước · trợ cấp thôi việc"), ("試用期間の終わりと予告期間の目安の日も出る", "Có ngày dự kiến hết thử việc và hết báo trước")],
     "tools/calendar/index.html": [("期限は毎年自動で計算、休日なら前倒しの日も", "Tự tính hạn mỗi năm, có ngày nộp sớm khi rơi vào ngày nghỉ"), ("自社の条件で絞り込み、.icsで自分のカレンダーへ", "Lọc theo DN, thêm vào lịch của bạn bằng .ics")],
     "tools/docs/index.html": [("同意書・通知書・付属書など10種", "10 mẫu: đồng ý, thông báo, phụ lục…"), ("日越の対訳とベトナムの書式（A4）", "Song ngữ và thể thức Việt Nam (A4)")],
 }
@@ -1932,6 +1934,111 @@ draw();
                 "Lịch HR tổng hợp trong một năm hạn đóng BHXH, báo cáo hành chính, ngày lễ và ngày văn bản mới có hiệu lực tại Việt Nam. Lọc theo điều kiện DN, thêm vào lịch bằng tệp .ics.")
 
 
+# ---------- 入社・退職のチェックリスト（2026-12-30） ----------
+ONBOARD = json.loads((ROOT / "content" / "tools" / "onboard.json").read_text(encoding="utf-8"))
+
+
+def onboard_page():
+    data = json.dumps({"o": ONBOARD, "lang": LANG}, ensure_ascii=False)
+    body = f"""<div class="page-head"><div class="wrap"><div class="kicker">ONBOARDING &amp; OFFBOARDING</div>
+{t("入社・退職のチェックリスト", "Danh sách kiểm tra khi vào làm và nghỉ việc", "h1")}
+{t("人が入るとき・辞めるときにやることを、順番どおりに確かめられます。自社の条件に合わせて項目が変わり、試用期間の終わりや予告期間の目安の日も出ます。", "Kiểm tra theo thứ tự những việc cần làm khi có người vào làm hoặc nghỉ việc. Mục sẽ thay đổi theo điều kiện của DN, kèm ngày dự kiến hết thử việc và hết thời hạn báo trước.", "p", ' class="sub"')}
+</div></div>
+<section class="pad"><div class="wrap ob">
+<div class="ob-tabs" role="tablist"><button type="button" role="tab" id="obJ" aria-selected="true">{t("入社のとき", "Khi vào làm")}</button><button type="button" role="tab" id="obL" aria-selected="false">{t("退職のとき", "Khi nghỉ việc")}</button></div>
+<div class="ob-grid">
+<aside class="ob-side">
+<div class="ob-box" id="obCondJ"><b>{t("この人の条件", "Điều kiện của người này")}</b>
+<label class="ob-cb"><input type="checkbox" data-c="prob" checked><span>{t("試用期間を置く", "Có thử việc")}</span></label>
+<label class="ob-cb"><input type="checkbox" data-c="econ"><span>{t("電子の労働契約を使う", "Dùng hợp đồng lao động điện tử")}</span></label>
+<label class="ob-cb"><input type="checkbox" data-c="foreign"><span>{t("外国人", "Người nước ngoài")}</span></label>
+<label class="ob-cb"><input type="checkbox" data-c="size10" checked><span>{t("会社の従業員が10人以上", "DN có từ 10 người lao động")}</span></label>
+<label class="ob-l">{t("入社日", "Ngày vào làm")}<input type="date" id="obStart"></label>
+<label class="ob-l">{t("職の区分（試用期間の上限）", "Loại công việc (mức thử việc tối đa)")}<select id="obCat">
+<option value="180">{t("企業の管理者（180日まで）", "Quản lý DN (≤180 ngày)")}</option>
+<option value="60" selected>{t("短大卒以上が要る職（60日まで）", "Cần trình độ cao đẳng trở lên (≤60 ngày)")}</option>
+<option value="30">{t("中級・技術職（30日まで）", "Trung cấp, kỹ thuật (≤30 ngày)")}</option>
+<option value="6">{t("その他（6営業日まで）", "Công việc khác (≤6 ngày làm việc)")}</option></select></label>
+</div>
+<div class="ob-box" id="obCondL" hidden><b>{t("この人の条件", "Điều kiện của người này")}</b>
+<label class="ob-l">{t("契約の種類", "Loại hợp đồng")}<select id="obCt">
+<option value="45">{t("期間の定めのない契約（予告45日）", "Không xác định thời hạn (báo trước 45 ngày)")}</option>
+<option value="30">{t("12〜36か月の契約（予告30日）", "12–36 tháng (báo trước 30 ngày)")}</option>
+<option value="3">{t("12か月未満の契約（予告3営業日）", "Dưới 12 tháng (báo trước 3 ngày làm việc)")}</option></select></label>
+<label class="ob-l">{t("予告した日", "Ngày báo trước")}<input type="date" id="obNotice"></label>
+</div>
+<div class="ob-box"><div class="ob-prog"><span id="obPct">0%</span><i><b id="obBar"></b></i></div>
+<div class="ob-acts"><button type="button" class="btn btn-line" id="obCopy">{t("一覧をコピー", "Sao chép danh sách")}</button><button type="button" class="btn btn-line" id="obPrint">{t("印刷する", "In")}</button><button type="button" class="ob-reset" id="obReset">{t("チェックを消す", "Xóa đánh dấu")}</button></div>
+<p class="hc-hint">{ic("lock", 14, "#4A5656")} {t("名前は入れません。チェックはこのブラウザの中だけに保存します。", "Không nhập tên. Dấu kiểm chỉ lưu trong trình duyệt này.")}</p></div>
+</aside>
+<div class="ob-main" id="obList"></div>
+</div>
+<div class="hc-note">{t("根拠：労働法典2019、政令145/2020、政令158/2025、政令318/2025、法91/2025ほか（各項目に記載）。内容は承認済みの実務の解説と、法令データベース「義務・期限一覧」の確定分から作っています。", "Căn cứ: BLLĐ 2019, Nghị định 145/2020, 158/2025, 318/2025, Luật 91/2025… (ghi ở từng mục). Nội dung lấy từ các bài hướng dẫn đã duyệt và phần đã xác nhận của “Danh sách nghĩa vụ, thời hạn”.")}<br>
+{t("試用期間の終わりと予告期間の日付は、暦日で数えた目安です（営業日の場合は自社の営業日で数えてください）。掲載内容は一般的な情報で、法的助言ではありません。最終的な判断と責任はご利用の会社にあります。", "Ngày hết thử việc và hết thời hạn báo trước là ngày dự kiến tính theo ngày lịch (với ngày làm việc, hãy tính theo ngày làm việc của DN). Nội dung là thông tin chung, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng.")} {t("最終更新 " + UPDATED, "Cập nhật " + UPDATED)}</div>
+</div></section>
+<script>
+(function(){{
+var D={data},O=D.o,J=D.lang==='ja',K='spacea_onboard',up='../../';
+function T(a,b){{return J?a:b}}
+var S={{m:'join',c:{{prob:true,econ:false,foreign:false,size10:true}},d:{{}},start:'',cat:'60',ct:'45',notice:''}};
+try{{var o=JSON.parse(localStorage.getItem(K)||'null');if(o)S=Object.assign(S,o)}}catch(e){{}}
+try{{var im=JSON.parse(localStorage.getItem('spacea_impact')||'null'),A=(im&&im.a)||JSON.parse(sessionStorage.getItem('spacea_check')||'null');if(A&&!S.cInit){{if(A.size)S.c.size10=A.size!=='s1';S.cInit=1}}}}catch(e){{}}
+function save(){{try{{localStorage.setItem(K,JSON.stringify(S))}}catch(e){{}}}}
+function esc(s){{var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}}
+function addDays(iso,n){{var p=iso.split('-'),d=new Date(+p[0],p[1]-1,+p[2]);d.setDate(d.getDate()+n);return d}}
+var WJ=['日','月','火','水','木','金','土'],WV=['CN','T2','T3','T4','T5','T6','T7'];
+function fmt(d){{return J?d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日（'+WJ[d.getDay()]+'）':('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()+' ('+WV[d.getDay()]+')'}}
+function list(){{return (S.m==='join'?O.join:O.leave)}}
+function vis(it){{return !it.cond||S.c[it.cond]}}
+function extra(it){{
+  if(it.probcalc){{if(S.cat==='6')return T('上限は6営業日。終わりの日は自社の営業日で数える','Tối đa 6 ngày làm việc; ngày kết thúc tính theo ngày làm việc của DN');
+    if(!S.start)return T('入社日を入れると、試用期間の終わりの上限の目安が出ます','Nhập ngày vào làm để thấy ngày hết thử việc tối đa (dự kiến)');
+    return T('試用期間の終わりの上限の目安：','Ngày hết thử việc tối đa (dự kiến): ')+fmt(addDays(S.start,+S.cat-1))}}
+  if(it.noticecalc){{if(S.ct==='3')return T('予告は3営業日。自社の営業日で数える','Báo trước 3 ngày làm việc; tính theo ngày làm việc của DN');
+    if(!S.notice)return T('予告した日を入れると、予告期間が終わる日の目安が出ます','Nhập ngày báo trước để thấy ngày hết thời hạn báo trước (dự kiến)');
+    return T('予告期間が終わる日の目安：','Ngày hết thời hạn báo trước (dự kiến): ')+fmt(addDays(S.notice,+S.ct))}}
+  return '';
+}}
+function draw(){{
+  document.getElementById('obJ').setAttribute('aria-selected',S.m==='join');document.getElementById('obL').setAttribute('aria-selected',S.m==='leave');
+  document.getElementById('obCondJ').hidden=S.m!=='join';document.getElementById('obCondL').hidden=S.m!=='leave';
+  document.querySelectorAll('[data-c]').forEach(function(e){{e.checked=!!S.c[e.dataset.c]}});
+  document.getElementById('obStart').value=S.start;document.getElementById('obCat').value=S.cat;document.getElementById('obCt').value=S.ct;document.getElementById('obNotice').value=S.notice;
+  var tot=0,done=0,html='',n=0;
+  list().forEach(function(g){{var its=g.items.filter(vis);if(!its.length)return;
+    html+='<div class="ob-stage"><h2><span>'+(++n)+'</span>'+esc(T(g.stage[0],g.stage[1]))+'</h2>';
+    its.forEach(function(it){{tot++;var ck=!!S.d[it.id];if(ck)done++;var ex=extra(it),dt=it.d&&it.d[0]?T(it.d[0],it.d[1]):'';
+      var links='';if(it.tool)links+='<a class="ob-tool" href="'+up+it.tool[0]+'">'+esc(T(it.tool[1],it.tool[2]))+' →</a>';if(it.l)links+='<a class="ob-lk" href="'+up+it.l[0]+'">'+esc(T(it.l[1],it.l[2]))+' →</a>';
+      html+='<label class="ob-it'+(ck?' done':'')+'"><input type="checkbox" data-k="'+it.id+'"'+(ck?' checked':'')+'><span class="ob-x"><b>'+esc(T(it.ja,it.vi))+'</b>'+(dt?'<span class="ob-d">'+esc(dt)+'</span>':'')+(ex?'<span class="ob-ex">'+esc(ex)+'</span>':'')+'<span class="ob-f"><small>'+T('根拠：','Căn cứ: ')+esc(it.b)+'</small>'+links+'</span></span></label>'}});
+    html+='</div>'}});
+  document.getElementById('obList').innerHTML=html;
+  var pct=tot?Math.round(done*100/tot):0;document.getElementById('obPct').textContent=T('完了 ','Hoàn thành ')+done+' / '+tot+'（'+pct+'%）';document.getElementById('obBar').style.width=pct+'%';
+}}
+document.getElementById('obJ').addEventListener('click',function(){{S.m='join';save();draw()}});
+document.getElementById('obL').addEventListener('click',function(){{S.m='leave';save();draw()}});
+document.addEventListener('change',function(e){{var t=e.target;
+  if(t.dataset.k){{if(t.checked)S.d[t.dataset.k]=1;else delete S.d[t.dataset.k]}}
+  else if(t.dataset.c){{S.c[t.dataset.c]=t.checked;S.cInit=1}}
+  else if(t.id==='obStart')S.start=t.value;else if(t.id==='obCat')S.cat=t.value;else if(t.id==='obCt')S.ct=t.value;else if(t.id==='obNotice')S.notice=t.value;else return;
+  save();draw()}});
+document.getElementById('obReset').addEventListener('click',function(){{list().forEach(function(g){{g.items.forEach(function(it){{delete S.d[it.id]}})}});save();draw()}});
+document.getElementById('obPrint').addEventListener('click',function(){{window.print()}});
+document.getElementById('obCopy').addEventListener('click',function(){{
+  var L=[(S.m==='join'?T('【入社のチェックリスト】','[Danh sách kiểm tra khi vào làm]'):T('【退職のチェックリスト】','[Danh sách kiểm tra khi nghỉ việc]'))];
+  list().forEach(function(g){{var its=g.items.filter(vis);if(!its.length)return;L.push('','■ '+T(g.stage[0],g.stage[1]));its.forEach(function(it){{var ex=extra(it);L.push((S.d[it.id]?'☑ ':'☐ ')+T(it.ja,it.vi)+(ex&&/[0-9]/.test(ex)&&(S.start||S.notice)?'（'+ex+'）':''))}})}});
+  L.push('',T('※一般的な情報で、法的助言ではありません。最終的な判断と責任は会社にあります。','* Thông tin chung, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về DN.'));
+  var txt=L.join('\\n'),b=document.getElementById('obCopy');
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){{b.textContent=T('コピーしました','Đã sao chép')}},function(){{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();b.textContent=T('コピーしました','Đã sao chép')}});
+  setTimeout(function(){{b.textContent=T('一覧をコピー','Sao chép danh sách')}},1800)}});
+if(location.hash==='#leave')S.m='leave';
+draw();
+}})();
+</script>"""
+    return page("入社・退職のチェックリスト", "Danh sách kiểm tra khi vào làm và nghỉ việc", body, "tools/onboard/index.html",
+                "ベトナムで人を採用するとき・辞めるときにやること（労働契約・試用期間・個人データの同意・社会保険・予告期間・退職手当）を順番に確かめるチェックリスト。",
+                "Danh sách kiểm tra theo thứ tự khi tuyển dụng và khi nghỉ việc tại Việt Nam (hợp đồng, thử việc, đồng ý dữ liệu cá nhân, BHXH, báo trước, trợ cấp thôi việc).")
+
+
 def main():
     global LANG
     items = load_articles()
@@ -1952,7 +2059,8 @@ def main():
              "updates/index.html": lambda: updates_index_page(UPDATES),
              "start/index.html": start_page,
              "tools/index.html": tools_index_page,
-             "tools/calendar/index.html": lambda: calendar_page(UPDATES)}
+             "tools/calendar/index.html": lambda: calendar_page(UPDATES),
+             "tools/onboard/index.html": onboard_page}
     for d in UPDATES:
         pages[f'updates/{d["id"]}.html'] = (lambda d=d: update_page(d, topics))
     for d in items:

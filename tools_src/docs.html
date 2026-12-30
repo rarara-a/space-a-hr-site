@@ -343,7 +343,7 @@ function render(){const d=DOCS[cur],raw=vals[cur],v={};
  plainJa=rows.map(r=>strip(r[0])).join('\n');plainVi=rows.map(r=>strip(r[1])).join('\n');plainBoth=rows.map(r=>strip(r[0])+'\t'+strip(r[1])).join('\n');
  const c=CHK[d.id](Object.assign({},raw,{c:v.c}));document.getElementById('check').innerHTML=`<div class="check ${c[0]}">${esc(c[1])}</div>`;
  document.getElementById('notes').innerHTML=L(d.notes,VI[d.id].notes).map(n=>`<li>${esc(n)}</li>`).join('');renderA4()}
-tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.id.slice(1);form()});
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.id.slice(1);form()});addEventListener('load',()=>{setTimeout(()=>{const h=location.hash.slice(1);if(!h)return;const i=DOCS.findIndex(d=>d.id===h);if(i>=0){cur=i;form()}},50)});
 document.getElementById('fields').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;vals[cur][k]=e.target.value;render()});
 const msg=document.getElementById('msg');
 const cp=async t=>{try{await navigator.clipboard.writeText(t);msg.textContent=L(...UI.ok)}catch(e){msg.textContent=L(...UI.ng)}};

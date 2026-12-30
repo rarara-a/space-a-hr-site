@@ -660,3 +660,30 @@ body .ht .views{display:flex;width:100%;border-radius:16px}body .ht .views butto
 .hc-note{margin-top:28px;font-size:12.5px;color:var(--mute);line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
 @media(max-width:760px){.hc-kpis{grid-template-columns:1fr 1fr}.hc-k.wide{grid-column:1/-1}.hc-it{grid-template-columns:52px 1fr}.hc-ac{grid-column:2;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px}.hc-evs{grid-template-columns:minmax(0,1fr)}}
 @media print{.hc-bar,.rt,.hc-ac{display:none!important}.hc-it{break-inside:avoid}}
+
+/* 入社・退職のチェックリスト（2026-12-30） */
+.ob-tabs{display:flex;gap:8px;margin-bottom:18px}
+.ob-tabs button{font:inherit;font-size:16px;font-weight:800;border:1.5px solid var(--line);background:#fff;color:var(--mute);border-radius:14px;padding:10px 22px;cursor:pointer}
+.ob-tabs button[aria-selected=true]{background:var(--main);border-color:var(--main);color:#fff}
+.ob-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:start}
+.ob-side{display:flex;flex-direction:column;gap:12px;position:sticky;top:12px}
+.ob-box{background:var(--soft);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.ob-box>b{font-size:15px;color:var(--main)}
+.ob-cb{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.ob-l{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.ob-l input,.ob-l select{font:inherit;font-size:14px;font-weight:500;color:var(--ink);padding:7px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.ob-prog span{font-size:14px;font-weight:700;color:var(--main)}.ob-prog i{display:block;height:8px;border-radius:99px;background:#fff;margin-top:6px;overflow:hidden}.ob-prog i b{display:block;height:100%;background:var(--teal);width:0}
+.ob-acts{display:flex;flex-wrap:wrap;gap:6px}.ob-acts .btn{font-size:13.5px;padding:8px 14px}
+.ob-reset{font:inherit;font-size:13px;border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer}
+.ob-stage{margin-bottom:22px}.ob-stage h2{display:flex;align-items:center;gap:10px;font-size:18px;color:var(--main);margin:0 0 10px}
+.ob-stage h2 span{width:28px;height:28px;border-radius:50%;background:var(--main);color:#fff;display:inline-flex;align-items:center;justify-content:center;font:800 14px "Be Vietnam Pro",sans-serif}
+.ob-it{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.ob-it input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--teal)}
+.ob-it.done{background:#F6FAF9}.ob-it.done b{text-decoration:line-through;color:var(--mute)}
+.ob-x{display:flex;flex-direction:column;gap:4px;min-width:0}.ob-x b{font-size:15.5px;line-height:1.5}
+.ob-d{font-size:13.5px;color:#2E3A3A;line-height:1.6}
+.ob-ex{font-size:13.5px;font-weight:700;color:#B9722E}
+.ob-f{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}.ob-f small{font-size:12px;color:var(--mute)}
+.ob-tool,.ob-lk{font-size:13px;font-weight:700;text-decoration:none}.ob-tool{color:var(--teal)}
+@media(max-width:860px){.ob-grid{grid-template-columns:minmax(0,1fr)}.ob-side{position:static}}
+@media print{.ob-side .ob-acts,.ob-tabs,.rt{display:none!important}.ob-grid{grid-template-columns:1fr}.ob-it{break-inside:avoid}}
