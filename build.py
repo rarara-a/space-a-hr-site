@@ -95,7 +95,7 @@ def badge(ja, vi, kind="ok", icon=""):
 
 
 # ---------- ページの外枠（ヘッダー・フッター） ----------
-def page(title_ja, title_vi, body, path, desc_ja="", desc_vi=""):
+def page(title_ja, title_vi, body, path, desc_ja="", desc_vi="", head_extra=""):
     """path：言語のルートからの場所（例 articles/L-001.html）。深さもここから決める"""
     depth = path.count("/")
     up = "../" * depth
@@ -151,6 +151,7 @@ def page(title_ja, title_vi, body, path, desc_ja="", desc_vi=""):
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}{A()}assets/site.css">
 <script src="{up}{A()}assets/lang.js"></script>
+{head_extra}
 </head>
 <body>
 <div class="trust"><div class="wrap"><div class="items">{titems}</div>
@@ -833,28 +834,94 @@ document.addEventListener('langchange',draw);document.addEventListener('DOMConte
 HAND_MARK = re.compile(r"<!--hrlang-->.*?<!--/hrlang-->", re.S)
 
 
+def scope_css(css, scope=".ht"):
+    """手作りツールのCSSを、ツールの中（.ht）だけに効くようにする。
+    body・:root は .ht に、header は .tool-head に、main は [data-m] に置き換える"""
+    out, i, n = [], 0, len(css)
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    n = len(css)
+    def fix(sel):
+        parts = []
+        for x in sel.split(","):
+            x = x.strip()
+            if not x:
+                continue
+            x = re.sub(r"(?<![\w.#-])header(?![\w-])", ".tool-head", x)
+            x = re.sub(r"(?<![\w.#-])main(?![\w-])", "[data-m]", x)
+            m = re.match(r"^(html(?:\[[^\]]*\])?\s*)?(body|:root)?(.*)$", x)
+            pre, root, rest = (m.group(1) or ""), m.group(2), m.group(3)
+            if root:
+                parts.append(f"{pre}{scope}{rest}")
+            elif pre:
+                parts.append(f"{pre}{scope} {rest.strip()}")
+            else:
+                parts.append(f"{scope} {x}")
+        return ",".join(parts)
+    while i < n:
+        j = css.find("{", i)
+        if j < 0:
+            break
+        sel = css[i:j].strip()
+        if sel.startswith("@media") or sel.startswith("@supports"):
+            depth, k = 1, j + 1
+            while k < n and depth:
+                depth += {"{": 1, "}": -1}.get(css[k], 0)
+                k += 1
+            out.append(sel + "{" + scope_css(css[j + 1:k - 1], scope) + "}")
+            i = k
+            continue
+        k = css.find("}", j)
+        body = css[j + 1:k]
+        if sel.startswith("@"):
+            if sel.startswith("@keyframes") or sel.startswith("@font-face"):
+                depth, k = 1, j + 1
+                while k < n and depth:
+                    depth += {"{": 1, "}": -1}.get(css[k], 0)
+                    k += 1
+                out.append(css[i:k])
+                i = k
+                continue
+        out.append(fix(sel) + "{" + body + "}")
+        i = k + 1
+    return "\n".join(out)
+
+
+TOOL_LEADS = {  # ツールのページの説明（検索・共有用）
+    "calc": ("手取り・残業代・退職手当・最低賃金を、ベトナムの最新の法令で計算します。", "Tính thực nhận, làm thêm giờ, trợ cấp thôi việc, lương tối thiểu theo quy định mới nhất của Việt Nam."),
+    "reports": ("年次の労務報告の期限・提出先・写す数字をまとめたHRカレンダーです。", "Lịch HR tổng hợp hạn, nơi nộp và số liệu cần nhập của các báo cáo lao động định kỳ."),
+    "docs": ("項目を入れるだけで、日越を並べた社内書類ができます。", "Chỉ cần nhập thông tin để tạo văn bản song ngữ Nhật–Việt."),
+}
+
+
 def hand_tool(name):
-    """手で作ったツールページに、言語の設定・hreflang・canonical を差し込み、日本語版の写しを作る。
-    元は site/tools/<name>/index.html（ベトナム語版として上書きする）。ツールの中の切り替えボタンはそのまま使える"""
-    src = SITE / "tools" / name / "index.html"
-    raw = HAND_MARK.sub("", src.read_text(encoding="utf-8"))
+    """手で作ったツール（tools_src/<name>.html）を、サイト共通のヘッダー・フッター（page()）の中に入れて書き出す。
+    ツールのCSSは .ht の中だけに効くようにし、ツール自身の言語ボタンは隠す（言語はURLで切り替える）"""
+    raw = (ROOT / "tools_src" / f"{name}.html").read_text(encoding="utf-8")
+    head, body = raw.split("<body", 1)
+    body = body.split(">", 1)[1].rsplit("</body>", 1)[0]
+    styles = re.findall(r"<style[^>]*>(.*?)</style>", raw, flags=re.S)
+    links = [l for l in re.findall(r"<link[^>]+>", head) if "fonts.googleapis.com/css2" in l and "Tinos" in l]
+    body = re.sub(r"<style[^>]*>.*?</style>", "", body, flags=re.S)
+    body = re.sub(r'^\s*<div style="background:#336666;padding:8px 16px[^"]*">.*?</div>', "", body, count=1, flags=re.S)
+    body = re.sub(r"<header>", '<div class="tool-head">', body, count=1).replace("</header>", "</div>", 1)
+    body = re.sub(r"<main([^>]*)>", r"<div data-m\1>", body, count=1).replace("</main>", "</div>", 1)
+    css = scope_css("\n".join(styles))
     path = f"tools/{name}/index.html"
     for lang in LANGS:
-        alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{abs_url(l, path)}">' for l in LANGS)
-        alts += f'<link rel="alternate" hreflang="x-default" href="{abs_url(LANGS[0], path)}">'
-        head = (f'<!--hrlang--><link rel="canonical" href="{abs_url(lang, path)}">{alts}'
-                f'<script>document.documentElement.lang="{lang}";'
-                f'try{{localStorage.setItem("dg-lang","{lang}");localStorage.setItem("rep26-lang","{lang}")}}catch(e){{}}</script><!--/hrlang-->')
-        tail = ('<!--hrlang--><script>addEventListener("load",function(){setTimeout(function(){try{'
+        global LANG
+        LANG = lang
+        pre = (f'<script>document.documentElement.lang="{lang}";'
+               f'try{{localStorage.setItem("dg-lang","{lang}");localStorage.setItem("rep26-lang","{lang}")}}catch(e){{}}</script>')
+        tail = ('<script>addEventListener("load",function(){setTimeout(function(){try{'
                 f'if(typeof setLang26==="function")setLang26("{lang}");else if(typeof setLang==="function")setLang("{lang}")'
-                '}catch(e){}},0)})</script><!--/hrlang-->')
-        out = raw.replace("</head>", head + "</head>", 1).replace("</body>", tail + "</body>", 1)
-        out = re.sub(r'<html lang="[a-z]+"', f'<html lang="{lang}"', out, count=1)
-        ttl = TOOL_TITLES[name][0 if lang == "ja" else 1]
-        out = re.sub(r"<title>.*?</title>", f"<title>{E(ttl)} | HR insight</title>", out, count=1, flags=re.S)
-        dest = (SITE / "ja" / path) if lang == "ja" else src
+                '}catch(e){}},0)})</script>')
+        extra = "".join(links) + f"<style>{css}</style>" + pre
+        ttl = TOOL_TITLES[name]
+        html = page(ttl[0], ttl[1], f'<div class="ht ht-{name}">{body}</div>{tail}', path, *TOOL_LEADS[name], head_extra=extra)
+        dest = (SITE / "ja" / path) if lang == "ja" else (SITE / path)
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(out, encoding="utf-8")
+        dest.write_text(html, encoding="utf-8")
+    LANG = LANGS[0]
 
 
 def sitemap(paths):
