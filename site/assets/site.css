@@ -554,3 +554,7 @@ a.st-ar2:hover{border-color:var(--teal);color:var(--ink)}
 .gn-menu{display:block;position:static;box-shadow:none;border:0;padding:0 0 4px 8px;min-width:0}
 .gn-dd.on>.gn-top,.gn-top[aria-current="page"]{box-shadow:none}
 }
+
+/* 地域の分け方へのリンク */
+.reg-help{display:inline-block;margin:8px 0 2px;font-size:13.5px;font-weight:700;color:var(--main)}
+.im-q .reg-help{margin-top:6px}

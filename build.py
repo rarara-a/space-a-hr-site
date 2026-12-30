@@ -727,6 +727,14 @@ def legal_page():
                 "Lưu ý khi sử dụng HR insight (vận hành: SPACE A) (không phải tư vấn pháp lý).")
 
 
+REG_HELP = ("どの地域か分からないときは → 地域I〜IVの分け方と調べ方", "Chưa biết thuộc vùng nào? → Cách phân vùng I–IV và cách tra cứu")
+
+
+def reg_help(up):
+    """「勤務地の地域」を選ぶ所のすぐ下に置く、地域の分け方の解説（A-001）へのリンク"""
+    return f'<a class="reg-help" href="{up}articles/A-001.html">{t(*REG_HELP)}</a>'
+
+
 def minwage_page():
     data = '{"2026":{"I":[5310000,25500],"II":[4730000,22700],"III":[4140000,20000],"IV":[3700000,17800]},"2027":{"I":[5700000,27400],"II":[5080000,24400],"III":[4450000,21400],"IV":[4040000,19400]}}'
     body = rf"""<div class="page-head"><div class="wrap"><div class="kicker">MINIMUM WAGE CHECK</div>
@@ -739,6 +747,7 @@ def minwage_page():
 <div class="seg" id="mwYear"><button type="button" data-v="2027" aria-pressed="true">{t("2027年1月1日から", "Từ 01/01/2027")}</button><button type="button" data-v="2026" aria-pressed="false">{t("2026年（いま）", "Năm 2026 (hiện hành)")}</button></div>
 <label class="mw-l">{t("勤務地の地域", "Vùng nơi làm việc")}</label>
 <div class="seg" id="mwReg"><button type="button" data-v="I" aria-pressed="true">{t("第1地域", "Vùng I")}</button><button type="button" data-v="II" aria-pressed="false">{t("第2地域", "Vùng II")}</button><button type="button" data-v="III" aria-pressed="false">{t("第3地域", "Vùng III")}</button><button type="button" data-v="IV" aria-pressed="false">{t("第4地域", "Vùng IV")}</button></div>
+{reg_help("../../")}
 <label class="mw-l">{t("賃金の種類", "Hình thức trả lương")}</label>
 <div class="seg" id="mwType"><button type="button" data-v="m" aria-pressed="true">{t("月給", "Theo tháng")}</button><button type="button" data-v="h" aria-pressed="false">{t("時給", "Theo giờ")}</button></div>
 <div class="mw-min" id="mwMin"></div>
@@ -1012,7 +1021,7 @@ def check_page():
     for i, (k, qja, qvi, icon, opts) in enumerate(CHECK_Q):
         os_ = "".join(f'<label class="opt"><input type="radio" name="{k}" value="{v}" required><span>{t(a, b)}</span></label>' for v, a, b in opts)
         qs += (f'<fieldset class="q"><legend><span class="qn">{i + 1}</span><img src="../../{A()}assets/icons/act-{icon}.svg" width="44" height="44" alt="">'
-               f'{t(qja, qvi)}</legend><div class="opts">{os_}</div></fieldset>')
+               f'{t(qja, qvi)}</legend><div class="opts">{os_}</div>{reg_help("../../") if k == "region" else ""}</fieldset>')
     body = f"""<div class="page-head"><div class="wrap"><div class="ph-row"><div><div class="kicker">SELF CHECK</div>
 {t("自社チェック：うちの会社が見るべき法令は？", "Tự kiểm tra: công ty tôi cần xem luật nào?", "h1")}
 {t("10個の質問に答えると、自社に関係するテーマと、会社がやることの一覧が出ます。3分ほどで終わります。", "Trả lời 10 câu hỏi để xem các chủ đề liên quan và danh sách việc doanh nghiệp cần làm. Khoảng 3 phút.", "p", ' class="sub"')}
@@ -1325,7 +1334,7 @@ def impact_page(updates):
           ["2027-06-05", "労働者の使用状況の報告（この日より前に）", "Báo cáo tình hình sử dụng lao động (trước ngày này)"]]
     data = json.dumps({"ups": ups, "labels": labels, "dl": dl, "sample": CHECK_SAMPLE, "lang": LANG, "up": "../../" + A()}, ensure_ascii=False)
     qsel = "".join(f'<label class="im-q"><span>{t(qja, qvi)}</span><select name="{k}"><option value="">{t("選んでください", "Chọn")}</option>'
-                   + "".join(f'<option value="{v}">{L(a, b)}</option>' for v, a, b in opts) + "</select></label>"
+                   + "".join(f'<option value="{v}">{L(a, b)}</option>' for v, a, b in opts) + "</select>" + (reg_help("../../") if k == "region" else "") + "</label>"
                    for k, qja, qvi, _, opts in CHECK_Q)
     body = f"""<div class="page-head"><div class="wrap"><div class="ph-row"><div><div class="kicker">IMPACT CHECK</div>
 {t("改正の影響チェック：うちの会社は何をする？", "Kiểm tra ảnh hưởng: công ty tôi cần làm gì?", "h1")}

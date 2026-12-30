@@ -327,7 +327,7 @@ const tabs=document.getElementById('tabs');
 function drawTabs(){tabs.innerHTML=DOCS.map((d,i)=>`<button role="tab" type="button" id="t${i}" aria-selected="${i===cur}">${L(d.tab,VI[d.id].tab)}</button>`).join('')}
 const vals=DOCS.map(d=>Object.fromEntries(d.fields.map(f=>[f[0],f[2]])));
 function form(){editing=false;const d=DOCS[cur],tr=VI[d.id];drawTabs();document.getElementById('ftitle').textContent=L(d.title,tr.title);document.getElementById('fdesc').textContent=L(d.desc,tr.desc);
- document.getElementById('fields').innerHTML=d.fields.map(([k,l,def,t,opts])=>`<label for="x-${d.id}-${k}">${L(l,tr.labels[k]||l)}</label>`+(t==='sel'?`<select id="x-${d.id}-${k}" data-k="${k}">${opts.map(o=>`<option ${vals[cur][k]===o?'selected':''}>${o}</option>`).join('')}</select>`:`<input id="x-${d.id}-${k}" data-k="${k}" ${t==='date'?'type="date"':t==='time'?'type="time"':'inputmode="text"'} value="${esc(vals[cur][k])}">`)).join('');
+ document.getElementById('fields').innerHTML=d.fields.map(([k,l,def,t,opts])=>`<label for="x-${d.id}-${k}">${L(l,tr.labels[k]||l)}</label>`+(t==='sel'?`<select id="x-${d.id}-${k}" data-k="${k}">${opts.map(o=>`<option ${vals[cur][k]===o?'selected':''}>${o}</option>`).join('')}</select>`+(k==='region'?`<a href="../../articles/A-001.html" style="display:inline-block;margin:6px 0 2px;font-size:13.5px;font-weight:700;color:#336666">${L('どの地域か分からないときは → 地域I〜IVの分け方と調べ方','Chưa biết thuộc vùng nào? → Cách phân vùng I–IV và cách tra cứu')}</a>`:''):`<input id="x-${d.id}-${k}" data-k="${k}" ${t==='date'?'type="date"':t==='time'?'type="time"':'inputmode="text"'} value="${esc(vals[cur][k])}">`)).join('');
  render()}
 let plainJa='',plainVi='',plainBoth='';
 function render(){const d=DOCS[cur],raw=vals[cur],v={};
