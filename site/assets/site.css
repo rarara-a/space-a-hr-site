@@ -574,3 +574,36 @@ body .ht-docs .tabs button{background:rgba(51,102,102,.08);color:var(--main)}
 body .ht-docs .tabs button[aria-selected=true]{background:#fff;color:var(--main);box-shadow:inset 0 3px 0 var(--teal)}
 @media print{.trust{display:none!important}}
 body .ht-docs .tool-head p{margin-bottom:18px}
+
+/* ツール一覧・ほかのツール（2026-12-30） */
+[hidden]{display:none!important}
+.ti-group{margin-bottom:36px}.ti-group h2{font-size:20px;color:var(--main);margin:0 0 14px}
+.ti-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ti-card{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:20px;text-decoration:none;color:var(--ink);position:relative}
+.ti-card:hover{border-color:var(--teal);color:var(--ink)}
+.ti-card .ib{width:52px;height:52px;border-radius:16px;background:var(--main);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ti-card .tx{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.ti-card b{font-size:18px}.ti-card .lead{font-size:14.5px;color:var(--mute)}
+.ti-card ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13.5px}
+.ti-card li{display:flex;gap:6px;align-items:flex-start}.ti-card li svg{margin-top:4px;flex:none}
+.ti-card .go{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:700;color:var(--main);align-self:center;white-space:nowrap}
+.rt{background:var(--soft);padding:40px 0;margin-top:40px}
+.rt-hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.rt-hd h2{font-size:20px;color:var(--main);margin:0}.rt-hd a{font-size:14px;font-weight:700;text-decoration:none}
+.rt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.rt-card{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.rt-card:hover{border-color:var(--teal);color:var(--ink)}
+.rt-card .ib{width:36px;height:36px;border-radius:10px;background:var(--mint);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.rt-card>span:last-child{display:flex;flex-direction:column}.rt-card b{font-size:14.5px}.rt-card small{font-size:12.5px;color:var(--mute);line-height:1.5}
+.ck-prog{font-size:14px;font-weight:700;color:var(--mute);background:var(--soft);border-radius:99px;padding:6px 14px}
+.ck-prog.done{background:#E3F2EC;color:#1E6B4E}
+.ck-go{position:sticky;bottom:0;background:rgba(255,255,255,.96);padding:12px 0;z-index:5;flex-wrap:wrap;gap:12px}
+body .ht .tool-head .kicker{margin-bottom:6px}
+body .ht .plang,body .ht .lang{display:none}
+@media(max-width:760px){.ti-grid{grid-template-columns:minmax(0,1fr)}.ti-card .go{display:none}
+body .ht-docs .tabs,body .ht-calc .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+body .ht-docs .tabs button,body .ht-calc .tabs button{white-space:nowrap;flex:none}
+body .ht .views{display:flex;width:100%;border-radius:16px}body .ht .views button{flex:1;border-radius:12px}}
+@media(max-width:640px){.ph-row{flex-direction:column-reverse;align-items:flex-start;gap:8px}.ph-row .ph-ill{width:84px;height:auto}}
+@media(max-width:640px){.trust .wrap{flex-wrap:nowrap}.trust .items>span:nth-child(n+2){display:none}.trust .items{font-size:12px;min-width:0}}
+.lang a{white-space:nowrap}.trust .lang{flex:none}

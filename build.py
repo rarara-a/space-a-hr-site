@@ -41,9 +41,19 @@ SITE_URL = os.environ.get("SITE_URL", "https://space-a-hr.pages.dev").rstrip("/"
 LANGS = ("vi", "ja")  # 先頭がメイン（サイトのルートに置く）
 LANG = "vi"  # いま書き出している言語。main() が切り替える
 HAND_TOOLS = ("calc", "reports", "docs")  # 手で作ったツールページ（build.py は言語の設定だけ差し込む）
+TOOL_LIST = [  # ツール・書式の一覧（メニュー・フッター・ツール一覧・「ほかのツール」で共通に使う）
+    # (場所, アイコン, 名前（日・越）, 一言（日・越）, グループ)
+    ("tools/check/index.html", "check", "自社チェック（10問）", "Tự kiểm tra DN (10 câu)", "自社が見るべきテーマと期限がわかる", "Biết chủ đề và thời hạn DN cần chú ý", "know"),
+    ("tools/impact/index.html", "spark", "改正の影響チェック", "Kiểm tra ảnh hưởng", "新しい法令ごとの対応と報告書", "Việc cần làm và báo cáo theo văn bản mới", "know"),
+    ("tools/minwage/index.html", "scale", "最低賃金チェック", "Kiểm tra lương tối thiểu", "社員の賃金を地域の最低賃金と比べる", "So lương nhân viên với mức tối thiểu vùng", "calc"),
+    ("tools/calc/index.html", "calc", "計算ツール", "Công cụ tính toán", "手取り・残業代・退職手当・社会保険", "Thực nhận · làm thêm · trợ cấp thôi việc · BHXH", "calc"),
+    ("tools/reports/index.html", "cal", "HRカレンダー・報告の準備", "Lịch HR · chuẩn bị báo cáo", "行政報告の期限・提出先・写す数字", "Hạn, nơi nộp, số liệu của báo cáo hành chính", "do"),
+    ("tools/docs/index.html", "doc", "書類のかんたん作成", "Lập văn bản nhanh", "日越の社内書類10種（Word・PDF）", "10 mẫu văn bản song ngữ (Word · PDF)", "do"),
+]
+TOOL_KICKER = {"calc": "CALCULATOR", "reports": "HR CALENDAR", "docs": "DOCUMENTS"}
 TOOL_TITLES = {  # 手で作ったツールページの <title>（日, 越）
-    "calc": ("HR計算ツール（手取り・残業代・退職手当）", "Công cụ tính lương HR (thực nhận, làm thêm, trợ cấp thôi việc)"),
-    "reports": ("2026年 年次の労務・コンプライアンス報告スケジュール", "Lịch báo cáo lao động và tuân thủ năm 2026"),
+    "calc": ("計算ツール（手取り・残業代・退職手当）", "Công cụ tính (thực nhận, làm thêm giờ, trợ cấp thôi việc)"),
+    "reports": ("HRカレンダー（年末〜1月の行政報告の期限と準備）", "Lịch HR (hạn và chuẩn bị báo cáo hành chính cuối năm – tháng 1)"),
     "docs": ("書類のかんたん作成（日越・ベトナム書式）", "Lập văn bản nhanh (song ngữ Nhật–Việt, thể thức Việt Nam)"),
 }
 
@@ -95,6 +105,17 @@ def badge(ja, vi, kind="ok", icon=""):
 
 
 # ---------- ページの外枠（ヘッダー・フッター） ----------
+def related_tools(path, up):
+    """ツールのページの下に「ほかのツール」を並べる（ツール一覧のページには出さない）"""
+    if not path.startswith("tools/") or path == "tools/index.html":
+        return ""
+    cards = "".join(f'<a class="rt-card" href="{up}{x[0]}"><span class="ib">{ic(x[1], 20)}</span><span>{t(x[2], x[3], "b")}{t(x[4], x[5], "small")}</span></a>'
+                    for x in TOOL_LIST if not path.startswith(x[0].rsplit("/", 1)[0] + "/"))
+    return (f'<section class="rt"><div class="wrap"><div class="rt-hd">{t("ほかのツール・書式", "Công cụ · biểu mẫu khác", "h2")}'
+            f'<a href="{up}tools/index.html">{t("ツール一覧 →", "Tất cả công cụ →")}</a></div><div class="rt-grid">{cards}</div></div></section>')
+
+
+
 def page(title_ja, title_vi, body, path, desc_ja="", desc_vi="", head_extra=""):
     """path：言語のルートからの場所（例 articles/L-001.html）。深さもここから決める"""
     depth = path.count("/")
@@ -118,20 +139,16 @@ def page(title_ja, title_vi, body, path, desc_ja="", desc_vi="", head_extra=""):
                   ("updates/index.html", "最新の法令", "Pháp luật mới", "これから施行される法令の要点", "Ý chính văn bản sắp có hiệu lực"),
                   ("articles/index.html", "実務の解説", "Hướng dẫn thực hành", "手順とチェックリスト", "Các bước và danh sách kiểm tra"),
                   ("glossary/index.html", "用語集", "Thuật ngữ", "労働・社会保険・税の用語", "Thuật ngữ lao động, BHXH, thuế")]),
-              ("", "ツール・書式", "Công cụ · Biểu mẫu", [
-                  ("tools/check/index.html", "自社チェック（10問）", "Tự kiểm tra DN (10 câu)", "自社が見るべきテーマと期限", "Chủ đề và thời hạn DN cần chú ý"),
-                  ("tools/impact/index.html", "改正の影響チェック", "Kiểm tra ảnh hưởng", "新しい法令ごとの対応と報告書", "Việc cần làm và báo cáo theo văn bản mới"),
-                  ("tools/minwage/index.html", "最低賃金チェック", "Kiểm tra lương tối thiểu", "地域別・月給／時給", "Theo vùng · lương tháng/giờ"),
-                  ("tools/calc/index.html", "計算ツール", "Công cụ tính toán", "手取り・残業代・退職手当", "Thực nhận · làm thêm · trợ cấp thôi việc"),
-                  ("tools/reports/index.html", "HRカレンダー・報告の準備", "Lịch HR · chuẩn bị báo cáo", "期限・提出先・写す数字", "Hạn, nơi nộp, số liệu cần nhập"),
-                  ("tools/docs/index.html", "書類のかんたん作成", "Lập văn bản nhanh", "日越・ベトナムの書式", "Song ngữ · thể thức Việt Nam")]),
+              ("", "ツール・書式", "Công cụ · Biểu mẫu",
+               [("tools/index.html", "ツール一覧", "Tất cả công cụ", "目的から選ぶ（すべて無料・登録なし）", "Chọn theo mục đích (miễn phí, không cần đăng ký)")]
+               + [(x[0], x[2], x[3], x[4], x[5]) for x in TOOL_LIST]),
               ("index.html#learn", "学ぶ・つながる", "Học · Kết nối", None)]
     cur = path
     def gitem(h, a, b, sub):
         if not sub:
             on = ' aria-current="page"' if h == cur else ""
             return f'<a class="gn-top" href="{up}{h}"{on}>{t(a, b)}</a>'
-        on = " on" if any(x[0] == cur or cur.startswith(x[0].split("/")[0] + "/") and x[0].split("/")[0] in ("topics", "updates", "articles", "glossary") and cur.split("/")[0] == x[0].split("/")[0] for x in sub) else ""
+        on = " on" if any(x[0] == cur or (x[0].split("/")[0] in ("topics", "updates", "articles", "glossary") and cur.split("/")[0] == x[0].split("/")[0]) for x in sub) else ""
         links = "".join(f'<a href="{up}{x[0]}">{t(x[1], x[2], "b")}{t(x[3], x[4], "small")}</a>' for x in sub)
         return (f'<div class="gn-dd{on}"><button type="button" class="gn-top" aria-haspopup="true">{t(a, b)}'
                 f'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
@@ -164,13 +181,14 @@ def page(title_ja, title_vi, body, path, desc_ja="", desc_vi="", head_extra=""):
 </div></header>
 <main>
 {body}
+{related_tools(path, up)}
 </main>
 <footer class="site-foot"><div class="wrap">
 <div class="cols">
 <div><div class="brand">HR insight</div><div class="lines" style="margin-top:10px">{t("運営：", "Vận hành: ")}SPACE A Co.,Ltd<br>132 Le Quang Dao, Ngu Hanh Son, Da Nang</div></div>
 <div><b>{t("信頼への取り組み", "Cam kết tin cậy")}</b><div class="lines"><a href="{up}index.html#team">{t("つくっている人", "Đội ngũ")}</a><br><a href="{up}legal/index.html">{t("ご利用について", "Điều khoản sử dụng")}</a>{('<br><a href="' + up + 'glossary/index.html">' + t("用語集", "Thuật ngữ") + '</a>') if GLOSSARY else ""}</div></div>
 <div><b>{t("データの扱い", "Xử lý dữ liệu")}</b><div class="lines">{t("個人情報は集めていません", "Không thu thập thông tin cá nhân")}<br>{t("入力はブラウザの中だけで処理", "Dữ liệu nhập chỉ xử lý trong trình duyệt")}</div></div>
-<div><b>{t("無料の道具", "Công cụ miễn phí")}</b><div class="lines"><a href="{up}tools/impact/index.html">{t("改正の影響チェック", "Kiểm tra ảnh hưởng")}</a><br><a href="{up}tools/minwage/index.html">{t("最低賃金チェック", "Kiểm tra lương tối thiểu")}</a><br><a href="{up}tools/calc/index.html">{t("計算ツール", "Công cụ tính toán")}</a><br><a href="{up}tools/reports/index.html">{t("年次報告の提出準備", "Chuẩn bị báo cáo định kỳ")}</a><br><a href="{up}tools/docs/index.html">{t("書類のかんたん作成", "Lập văn bản nhanh")}</a></div></div>
+<div><b>{t("ツール・書式（無料）", "Công cụ · Biểu mẫu (miễn phí)")}</b><div class="lines">{"<br>".join(f'<a href="{up}{x[0]}">{t(x[2], x[3])}</a>' for x in TOOL_LIST)}<br><a href="{up}tools/index.html">{t("ツール一覧 →", "Tất cả công cụ →")}</a></div></div>
 </div>
 <div class="legal">{t("掲載内容は公開されている法令にもとづく一般的な情報と、書類作成の補助です。法的助言ではありません。最終的な判断と提出の責任はご利用の会社にあります。重要な判断は社内の担当者や専門家にご確認ください。", "Nội dung là thông tin chung dựa trên văn bản pháp luật đã công bố và công cụ hỗ trợ soạn hồ sơ, không phải tư vấn pháp lý. Quyết định cuối cùng và trách nhiệm nộp hồ sơ thuộc về doanh nghiệp sử dụng. Vui lòng xác nhận với người phụ trách nội bộ hoặc chuyên gia trước khi quyết định.")}<br>{t("写真：Unsplash（TRAN NHU TUAN、BaljkanN4、Mimi Thian）。写真はイメージです。", "Ảnh: Unsplash (TRAN NHU TUAN, BaljkanN4, Mimi Thian). Ảnh minh họa.")}</div>
 </div></footer>
@@ -333,8 +351,8 @@ def index_page(items, topics=None):
         for d, w, wv, a, b, c, e in deadlines)
     tools = [("check", "tools/impact/index.html", "改正の影響チェック", "Kiểm tra ảnh hưởng của thay đổi", "自社に必要な対応と報告書", "Việc cần làm và báo cáo nội bộ", "無料", "Miễn phí", "ok"),
              ("calc", "tools/minwage/index.html", "最低賃金チェック", "Kiểm tra lương tối thiểu", "地域別・月給／時給", "Theo vùng · lương tháng/giờ", "無料", "Miễn phí", "ok"),
-             ("calc", "tools/calc/index.html", "手取り・残業代・退職手当", "Thực nhận · làm thêm · trợ cấp thôi việc", "社会保険・深夜労働も", "Kèm BHXH, làm đêm", "無料", "Miễn phí", "ok"),
-             ("cal", "tools/reports/index.html", "年次報告の提出準備", "Chuẩn bị báo cáo định kỳ", "期限・提出先・写す数字", "Hạn, nơi nộp, số liệu cần nhập", "無料", "Miễn phí", "ok"),
+             ("calc", "tools/calc/index.html", "計算ツール", "Công cụ tính toán", "手取り・残業代・退職手当", "Thực nhận · làm thêm · trợ cấp thôi việc", "無料", "Miễn phí", "ok"),
+             ("cal", "tools/reports/index.html", "HRカレンダー・報告の準備", "Lịch HR · chuẩn bị báo cáo", "期限・提出先・写す数字", "Hạn, nơi nộp, số liệu cần nhập", "無料", "Miễn phí", "ok"),
              ("doc", "tools/docs/index.html", "書類のかんたん作成", "Lập văn bản nhanh", "日越・ベトナム書式・Word/PDF", "Song ngữ · thể thức VN · Word/PDF", "試用中", "Đang dùng thử", "deep")]
     toolh = "".join(f'<a class="tool" href="{h}"><span class="tp"><span class="ib">{ic(i, 20)}</span>{badge(bj, bv, k)}</span>{t(a, b, "b")}{t(c, d, "small")}</a>'
                     for i, h, a, b, c, d, bj, bv, k in tools)
@@ -398,7 +416,7 @@ def index_page(items, topics=None):
 <section style="padding:8px 0 56px" id="tools"><div class="wrap two">
 <div class="cal"><div class="hd"><h2>{ic("cal", 24)}{t("来月までにやること", "Việc cần làm trước tháng sau")}</h2><a href="tools/reports/index.html" style="font-size:13px;font-weight:700;text-decoration:none">{t("報告の一覧 →", "Danh sách báo cáo →")}</a></div>
 <div class="list">{dlh}</div></div>
-<div class="toolbox"><div class="hd"><h2>{ic("calc", 24)}{t("すぐ使えるツール", "Công cụ dùng ngay")}</h2></div>
+<div class="toolbox"><div class="hd"><h2>{ic("calc", 24)}{t("すぐ使えるツール", "Công cụ dùng ngay")}</h2><a href="tools/index.html" style="font-size:13px;font-weight:700;text-decoration:none">{t("ツール一覧 →", "Tất cả công cụ →")}</a></div>
 <div class="tools">{toolh}</div>
 <p style="margin:14px 0 0;font-size:12.5px;color:#4A5656;display:flex;gap:6px;align-items:flex-start">{ic("lock", 16, "#4A5656")}{t("入力した内容はお使いのブラウザの中だけで計算・保存され、SPACE Aのサーバーには送られません。", "Dữ liệu bạn nhập chỉ được tính và lưu trong trình duyệt, không gửi về máy chủ của SPACE A.")}</p>
 </div>
@@ -760,7 +778,7 @@ def minwage_page():
 </div>
 <div class="mw-out">
 <div id="mwSum" class="mw-sum"></div>
-<div style="overflow-x:auto"><table class="mw-table"><thead><tr><th>#</th><th>{t("名前", "Tên")}</th><th>{t("賃金", "Lương")}</th><th>{t("最低賃金", "Tối thiểu")}</th><th>{t("判定", "Kết quả")}</th></tr></thead><tbody id="mwRows"></tbody></table></div>
+<div style="overflow-x:auto" id="mwTblW" hidden><table class="mw-table"><thead><tr><th>#</th><th>{t("名前", "Tên")}</th><th>{t("賃金", "Lương")}</th><th>{t("最低賃金", "Tối thiểu")}</th><th>{t("判定", "Kết quả")}</th></tr></thead><tbody id="mwRows"></tbody></table></div>
 <div class="mw-btns"><button type="button" class="btn btn-line" id="mwCsv" hidden>{t("結果をCSVで保存", "Lưu kết quả (CSV)")}</button></div>
 <div class="mw-note">
 {t("根拠と注意", "Căn cứ và lưu ý", "b")}
@@ -818,7 +836,7 @@ function draw(){{
  else if(bad.length){{sum.className='mw-sum ng';sum.innerHTML='<big>'+bad.length+'</big> / '+rows.length+tx(' 人が最低賃金を下回っています。不足の合計は'+(S.k==='m'?'月 ':'1時間あたり '),' người thấp hơn mức tối thiểu. Tổng phần thiếu '+(S.k==='m'?'mỗi tháng ':'mỗi giờ '))+fmt(bad.reduce(function(a,r){{return a-r.d}},0))+tx(' ドンです。',' đồng.');}}
  else{{sum.className='mw-sum ok';sum.innerHTML='<big>'+rows.length+'</big>'+tx(' 人全員が最低賃金以上です。',' người đều đạt mức tối thiểu trở lên.');}}
  document.getElementById('mwRows').innerHTML=rows.map(function(r){{var n=document.createElement('span');n.textContent=r.name;return '<tr class="'+(r.ok?'':'bad')+'"><td>'+r.i+'</td><td>'+n.innerHTML+'</td><td class="n">'+fmt(r.w)+'</td><td class="n">'+fmt(mm)+'</td><td>'+(r.ok?'<span class="badge b-ok">OK</span>':'<span class="badge b-warn">'+tx('不足 ','Thiếu ')+fmt(-r.d)+'</span>')+'</td></tr>'}}).join('');
- document.getElementById('mwCsv').hidden=!rows.length;
+ document.getElementById('mwCsv').hidden=!rows.length;document.getElementById('mwTblW').hidden=!rows.length;
 }}
 document.getElementById('mwRun').addEventListener('click',function(){{last=parse();draw()}});
 document.getElementById('mwSample').addEventListener('click',function(){{document.getElementById('mwIn').value='Nguyen Van A\t5800000\nTran Thi B\t5500000\nLe Van C\t6200000\nPham Thi D\t5650000';last=parse();draw()}});
@@ -904,6 +922,7 @@ def hand_tool(name):
     body = re.sub(r"<style[^>]*>.*?</style>", "", body, flags=re.S)
     body = re.sub(r'^\s*<div style="background:#336666;padding:8px 16px[^"]*">.*?</div>', "", body, count=1, flags=re.S)
     body = re.sub(r"<header>", '<div class="tool-head">', body, count=1).replace("</header>", "</div>", 1)
+    body = re.sub(r"(<h1[ >])", f'<div class="kicker">{TOOL_KICKER[name]}</div>' + r"\1", body, count=1)
     body = re.sub(r"<main([^>]*)>", r"<div data-m\1>", body, count=1).replace("</main>", "</div>", 1)
     css = scope_css("\n".join(styles))
     path = f"tools/{name}/index.html"
@@ -1096,7 +1115,7 @@ def check_page():
 <section class="pad"><div class="wrap">
 <div class="safe">{t("会社名や個人の名前は聞きません。答えはこのブラウザの中だけで使い、SPACE Aには送られません。", "Chúng tôi không hỏi tên công ty hay tên cá nhân. Câu trả lời chỉ dùng trong trình duyệt này, không gửi cho SPACE A.")}</div>
 <form id="ck" class="ck">{qs}
-<div class="ck-go"><button type="submit" class="btn btn-main">{t("結果を見る", "Xem kết quả")}</button>
+<div class="ck-go"><span class="ck-prog" id="ckProg" aria-live="polite"></span><button type="submit" class="btn btn-main">{t("結果を見る", "Xem kết quả")}</button>
 <a href="result.html?sample=1">{t("先にサンプルの結果を見る →", "Xem kết quả mẫu trước →")}</a></div>
 <p class="ck-err" id="ckErr" hidden>{t("まだ答えていない質問があります。", "Còn câu hỏi chưa trả lời.")}</p>
 </form>
@@ -1107,10 +1126,17 @@ def check_page():
   var f=document.getElementById('ck'), keys={json.dumps([q[0] for q in CHECK_Q])};
   try{{var old=JSON.parse(sessionStorage.getItem('spacea_check')||'null');
     if(old) keys.forEach(function(k){{var r=f.querySelector('input[name="'+k+'"][value="'+old[k]+'"]'); if(r) r.checked=true;}});}}catch(e){{}}
+  var J=document.documentElement.lang==='ja';
+  function prog(){{var n=keys.filter(function(k){{return f.querySelector('input[name="'+k+'"]:checked');}}).length;
+    var el=document.getElementById('ckProg'); el.textContent=(J?'回答 ':'Đã trả lời ')+n+' / '+keys.length; el.className='ck-prog'+(n===keys.length?' done':'');
+    if(n===keys.length) document.getElementById('ckErr').hidden=true;}}
+  f.addEventListener('change',prog); prog();
   f.addEventListener('submit',function(e){{
     e.preventDefault(); var a={{}}, miss=false;
     keys.forEach(function(k){{var r=f.querySelector('input[name="'+k+'"]:checked'); if(r) a[k]=r.value; else miss=true;}});
-    if(miss){{document.getElementById('ckErr').hidden=false; return;}}
+    if(miss){{document.getElementById('ckErr').hidden=false;
+      var first=keys.filter(function(k){{return !f.querySelector('input[name="'+k+'"]:checked');}})[0];
+      var q=f.querySelector('input[name="'+first+'"]'); if(q) q.closest('fieldset').scrollIntoView({{behavior:'smooth',block:'center'}}); return;}}
     try{{sessionStorage.setItem('spacea_check',JSON.stringify(a));}}catch(e){{}}
     location.href='result.html';
   }});
@@ -1670,7 +1696,7 @@ def start_page():
                  for a, b, c, d, st, h in areas)
     steps = [("tools/check/index.html", "check", "自社チェックに答える", "Trả lời tự kiểm tra DN", "10の質問で、自社が見るべきテーマと期限がわかります。", "10 câu hỏi để biết chủ đề và thời hạn DN cần chú ý."),
              ("updates/index.html", "spark", "最新の法令を確かめる", "Xem pháp luật mới", "これから施行される法令と、会社がやることを確認します。", "Xem văn bản sắp có hiệu lực và việc công ty cần làm."),
-             ("index.html#tools", "calc", "ツールで手を動かす", "Dùng công cụ", "計算・報告の準備・書類づくりを、その場で進めます。", "Tính toán, chuẩn bị báo cáo, soạn văn bản ngay tại chỗ.")]
+             ("tools/index.html", "calc", "ツールで手を動かす", "Dùng công cụ", "計算・報告の準備・書類づくりを、その場で進めます。", "Tính toán, chuẩn bị báo cáo, soạn văn bản ngay tại chỗ.")]
     sh = "".join(f'<a class="st-step" href="{up}{h}"><span class="n">{n}</span><span class="ib">{ic(i, 24, "#FFFFFF")}</span>{t(a, b, "b")}{t(c, d, "p")}</a>'
                  for n, (h, i, a, b, c, d) in enumerate(steps, 1))
     body = f"""<div class="page-head"><div class="wrap"><div class="kicker">FOR FIRST-TIME VISITORS</div>
@@ -1701,6 +1727,42 @@ def start_page():
                 "Những khó khăn thường gặp của người làm HR tại Việt Nam và những gì trang này giúp được (thông tin pháp luật, văn bản mới, công cụ, biểu mẫu).")
 
 
+# ---------- ツール一覧（2026-12-30） ----------
+TOOL_MORE = {  # ツール一覧のカードに書く「できること」（日・越）
+    "tools/check/index.html": [("10の質問に答えるだけ", "Chỉ cần trả lời 10 câu"), ("見るべきテーマ・期限・会社がやること", "Chủ đề, thời hạn, việc cần làm")],
+    "tools/impact/index.html": [("新しい法令ごとに「対応する／確認／対象外」", "Mỗi văn bản mới: cần xử lý / kiểm tra / không áp dụng"), ("対応の記録と報告書（日越）", "Ghi tình trạng xử lý và báo cáo (song ngữ)")],
+    "tools/minwage/index.html": [("Excelから賃金の一覧を貼り付けて一度に確認", "Dán danh sách lương từ Excel để kiểm tra một lần"), ("2026年・2027年、月給・時給", "Năm 2026 · 2027, lương tháng · giờ")],
+    "tools/calc/index.html": [("最低賃金・手取りと会社負担・残業代と深夜・退職手当", "Lương tối thiểu · thực nhận và chi phí DN · làm thêm, ban đêm · trợ cấp thôi việc"), ("最新の法令の数字で計算", "Tính theo số liệu pháp luật mới nhất")],
+    "tools/reports/index.html": [("自社が出す報告と期限を一覧に", "Danh sách báo cáo và thời hạn của DN"), ("報告ごとに写す数字と提出の方法", "Số liệu cần nhập và cách nộp từng báo cáo")],
+    "tools/docs/index.html": [("同意書・通知書・付属書など10種", "10 mẫu: đồng ý, thông báo, phụ lục…"), ("日越の対訳とベトナムの書式（A4）", "Song ngữ và thể thức Việt Nam (A4)")],
+}
+
+
+def tools_index_page():
+    groups = [("know", "まず、自社に関係することを知る", "Trước tiên, biết điều gì liên quan đến DN"),
+              ("calc", "賃金を計算・確認する", "Tính và kiểm tra tiền lương"),
+              ("do", "期限を守り、書類をつくる", "Đúng hạn và soạn văn bản")]
+    sec = ""
+    for g, gja, gvi in groups:
+        cards = ""
+        for x in [y for y in TOOL_LIST if y[6] == g]:
+            more = "".join(f'<li>{ic("check", 15, "#279F9F", 2.4)}{t(a, b)}</li>' for a, b in TOOL_MORE.get(x[0], []))
+            cards += (f'<a class="ti-card" href="../{x[0]}"><span class="ib">{ic(x[1], 26, "#FFFFFF")}</span>'
+                      f'<span class="tx">{t(x[2], x[3], "b")}{t(x[4], x[5], "span", " class=lead")}<ul>{more}</ul></span>'
+                      f'<span class="go">{t("使う", "Dùng")}{ic("arrow", 16, "#336666", 2.2)}</span></a>')
+        sec += f'<div class="ti-group">{t(gja, gvi, "h2")}<div class="ti-grid">{cards}</div></div>'
+    body = f"""<div class="page-head"><div class="wrap"><div class="kicker">TOOLS &amp; TEMPLATES</div>
+{t("ツール・書式", "Công cụ · Biểu mẫu", "h1")}
+{t("すべて無料で、登録はいりません。入力した内容はお使いのブラウザの中だけで処理し、SPACE Aには送られません。", "Tất cả đều miễn phí, không cần đăng ký. Dữ liệu nhập chỉ xử lý trong trình duyệt của bạn, không gửi cho SPACE A.", "p", ' class="sub"')}
+</div></div>
+<section class="pad"><div class="wrap">{sec}
+<p class="st-note">{ic("check", 15, "#4A5656", 2.4)}{t(f"計算と判定は公開されている法令にもとづく目安で、法的助言ではありません。最終的な判断と責任はご利用の会社にあります。最終更新 {UPDATED}。", f"Kết quả tính và đánh giá là tham khảo dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định cuối cùng và trách nhiệm thuộc về doanh nghiệp sử dụng. Cập nhật {UPDATED}.")}</p>
+</div></section>"""
+    return page("ツール・書式", "Công cụ · Biểu mẫu", body, "tools/index.html",
+                "ベトナムのHR担当者向けの無料ツール：自社チェック・改正の影響チェック・最低賃金チェック・計算ツール・HRカレンダー・書類のかんたん作成。",
+                "Công cụ miễn phí cho người làm HR tại Việt Nam: tự kiểm tra, kiểm tra ảnh hưởng, lương tối thiểu, công cụ tính, lịch HR, lập văn bản nhanh.")
+
+
 def main():
     global LANG
     items = load_articles()
@@ -1719,7 +1781,8 @@ def main():
              "tools/check/result.html": lambda: check_result_page(topics),
              "tools/impact/index.html": lambda: impact_page(UPDATES),
              "updates/index.html": lambda: updates_index_page(UPDATES),
-             "start/index.html": start_page}
+             "start/index.html": start_page,
+             "tools/index.html": tools_index_page}
     for d in UPDATES:
         pages[f'updates/{d["id"]}.html'] = (lambda d=d: update_page(d, topics))
     for d in items:
