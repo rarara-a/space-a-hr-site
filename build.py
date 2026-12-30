@@ -371,7 +371,7 @@ def index_page(items, topics=None):
 <section class="hero"><div class="wrap">
 <div class="left">
 {t("ベトナムで働く人事担当者のために", "Dành cho người làm nhân sự tại Việt Nam", "span", ' class="pill"')}
-<h1>{t("ベトナムの労働法、", "Luật lao động Việt Nam,")}<br>{t("ひとりで抱えこまなくて", "bạn không cần")}<br>{t("大丈夫です。", "gánh một mình.")}</h1>
+<h1>{t("人事の悩み、", "Những trăn trở về nhân sự,")}<br>{t("ひとりで抱えこまなくて", "bạn không cần")}<br>{t("大丈夫です。", "gánh một mình.")}</h1>
 <p class="lead">{t("新しい法令を図解でかみくだいてお届けします。すべての解説に政府の出典と確認日を付けます。計算ツールや報告の準備も、無料で使えます。", "Chúng tôi giải thích luật mới bằng hình minh họa dễ hiểu. Mọi bài đều có nguồn chính thức và ngày kiểm tra. Công cụ tính toán và chuẩn bị báo cáo dùng miễn phí.")}</p>
 <a class="first-link" href="start/index.html"><span class="ib">{ic("users", 22, "#FFFFFF")}</span><span>{t("はじめての方へ", "Dành cho người mới", "b")}{t("HR担当者のよくある悩みと、このサイトでできること", "Khó khăn thường gặp của người làm HR và những gì trang này giúp được", "small")}</span>{ic("arrow", 18, "#336666", 2.2)}</a>
 <div class="quick">
