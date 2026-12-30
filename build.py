@@ -46,7 +46,7 @@ TOOL_LIST = [  # ツール・書式の一覧（メニュー・フッター・ツ
     ("tools/check/index.html", "check", "自社チェック（10問）", "Tự kiểm tra DN (10 câu)", "自社が見るべきテーマと期限がわかる", "Biết chủ đề và thời hạn DN cần chú ý", "know"),
     ("tools/impact/index.html", "spark", "改正の影響チェック", "Kiểm tra ảnh hưởng", "新しい法令ごとの対応と報告書", "Việc cần làm và báo cáo theo văn bản mới", "know"),
     ("tools/payroll/index.html", "check", "給与チェック", "Kiểm tra lương", "最低賃金・保険の上限・残業を、1人でも全員分でも確かめる", "Kiểm tra lương tối thiểu, trần bảo hiểm, làm thêm cho 1 người hoặc cả công ty", "calc"),
-    ("tools/calc/index.html", "calc", "計算ツール", "Công cụ tính toán", "1人分の手取り・会社負担・残業代・退職手当の金額を出す", "Tính số tiền thực nhận, chi phí DN, làm thêm, trợ cấp thôi việc cho 1 người", "calc"),
+    ("tools/calc/index.html", "calc", "手取り・残業代・退職手当の計算", "Tính thực nhận, làm thêm, trợ cấp thôi việc", "1人分の手取り・会社負担・残業代・退職手当の金額を出す", "Tính số tiền thực nhận, chi phí DN, làm thêm, trợ cấp thôi việc cho 1 người", "calc"),
     ("tools/calendar/index.html", "cal", "HRカレンダー", "Lịch HR", "1年分の納付・報告の期限、祝日、法改正", "Hạn đóng, báo cáo, ngày lễ, văn bản mới trong 1 năm", "do"),
     ("tools/onboard/index.html", "users", "入社・退職のチェックリスト", "Danh sách kiểm tra vào làm · nghỉ việc", "人が入るとき・辞めるときにやることを順番に", "Việc cần làm theo thứ tự khi vào làm, nghỉ việc", "do"),
     ("tools/rules/index.html", "scale", "就業規則・労働契約の改正点チェック", "Rà soát nội quy, hợp đồng", "新しい法令に合わせて直すところを確かめる", "Kiểm tra chỗ cần sửa theo luật mới", "do"),
@@ -187,12 +187,13 @@ def page(title_ja, title_vi, body, path, desc_ja="", desc_vi="", head_extra=""):
 </main>
 <footer class="site-foot"><div class="wrap">
 <div class="cols">
-<div><div class="brand">HR insight</div><div class="lines" style="margin-top:10px">{t("運営：", "Vận hành: ")}SPACE A Co.,Ltd<br>132 Le Quang Dao, Ngu Hanh Son, Da Nang</div></div>
-<div><b>{t("信頼への取り組み", "Cam kết tin cậy")}</b><div class="lines"><a href="{up}index.html#team">{t("つくっている人", "Đội ngũ")}</a><br><a href="{up}legal/index.html">{t("ご利用について", "Điều khoản sử dụng")}</a>{('<br><a href="' + up + 'glossary/index.html">' + t("用語集", "Thuật ngữ") + '</a>') if GLOSSARY else ""}</div></div>
-<div><b>{t("データの扱い", "Xử lý dữ liệu")}</b><div class="lines">{t("個人情報は集めていません", "Không thu thập thông tin cá nhân")}<br>{t("入力はブラウザの中だけで処理", "Dữ liệu nhập chỉ xử lý trong trình duyệt")}</div></div>
+<div><div class="brand">HR insight</div><div class="lines" style="margin-top:10px">{t("運営：", "Vận hành: ")}SPACE A Co.,Ltd<br>132 Le Quang Dao, Ngu Hanh Son, Da Nang</div>
+<div class="lines" style="margin-top:12px">{t("個人情報は集めていません", "Không thu thập thông tin cá nhân")}<br>{t("入力はブラウザの中だけで処理", "Dữ liệu nhập chỉ xử lý trong trình duyệt")}</div></div>
+<div><b>{t("法令を知る", "Tìm hiểu pháp luật")}</b><div class="lines"><a href="{up}start/index.html">{t("はじめての方へ", "Dành cho người mới")}</a><br><a href="{up}topics/index.html">{t("法令を調べる（15テーマ）", "Tra cứu pháp luật (15 chủ đề)")}</a><br><a href="{up}updates/index.html">{t("最新の法令", "Pháp luật mới")}</a><br><a href="{up}articles/index.html">{t("実務の解説", "Hướng dẫn thực hành")}</a>{('<br><a href="' + up + 'glossary/index.html">' + t("用語集", "Thuật ngữ") + '</a>') if GLOSSARY else ""}</div></div>
 <div><b>{t("ツール・書式（無料）", "Công cụ · Biểu mẫu (miễn phí)")}</b><div class="lines">{"<br>".join(f'<a href="{up}{x[0]}">{t(x[2], x[3])}</a>' for x in TOOL_LIST)}<br><a href="{up}tools/index.html">{t("ツール一覧 →", "Tất cả công cụ →")}</a></div></div>
+<div><b>{t("サイトについて", "Về trang web")}</b><div class="lines"><a href="{up}index.html#learn">{t("学ぶ・つながる（2027年〜）", "Học · Kết nối (từ 2027)")}</a><br><a href="{up}legal/index.html">{t("ご利用について", "Điều khoản sử dụng")}</a></div></div>
 </div>
-<div class="legal">{t("掲載内容は公開されている法令にもとづく一般的な情報と、書類作成の補助です。法的助言ではありません。最終的な判断と提出の責任はご利用の会社にあります。重要な判断は社内の担当者や専門家にご確認ください。", "Nội dung là thông tin chung dựa trên văn bản pháp luật đã công bố và công cụ hỗ trợ soạn hồ sơ, không phải tư vấn pháp lý. Quyết định cuối cùng và trách nhiệm nộp hồ sơ thuộc về doanh nghiệp sử dụng. Vui lòng xác nhận với người phụ trách nội bộ hoặc chuyên gia trước khi quyết định.")}<br>{t("写真：Unsplash（TRAN NHU TUAN、BaljkanN4、Mimi Thian）。写真はイメージです。", "Ảnh: Unsplash (TRAN NHU TUAN, BaljkanN4, Mimi Thian). Ảnh minh họa.")}</div>
+<div class="legal">{t("掲載内容は公開されている法令にもとづく一般的な情報と、書類作成の補助です。法的助言ではありません。最終的な判断と提出の責任はご利用の会社にあります。重要な判断は社内の担当者や専門家にご確認ください。", "Nội dung là thông tin chung dựa trên văn bản pháp luật đã công bố và công cụ hỗ trợ soạn hồ sơ, không phải tư vấn pháp lý. Quyết định cuối cùng và trách nhiệm nộp hồ sơ thuộc về doanh nghiệp sử dụng. Vui lòng xác nhận với người phụ trách nội bộ hoặc chuyên gia trước khi quyết định.")}</div>
 </div></footer>
 </body>
 </html>
@@ -351,13 +352,10 @@ def index_page(items, topics=None):
         f'<a class="row" href="tools/calendar/index.html"><span class="d"><b>{t(d, "Tỉnh" if d == "各省" else "/".join(d.split("/")[::-1]))}</b>'
         f'{t(f"（{w}）", f"({wv})", "small") if w else ""}</span><span class="x">{t(a, b, "b")}{t(c, e, "small")}</span>{ic("arrow", 18, "#336666", 2.2)}</a>'
         for d, w, wv, a, b, c, e in deadlines)
-    tools = [("check", "tools/impact/index.html", "改正の影響チェック", "Kiểm tra ảnh hưởng của thay đổi", "自社に必要な対応と報告書", "Việc cần làm và báo cáo nội bộ", "無料", "Miễn phí", "ok"),
-             ("check", "tools/payroll/index.html", "給与チェック", "Kiểm tra lương", "最低賃金・保険の上限・残業", "Lương tối thiểu · trần bảo hiểm · làm thêm", "無料", "Miễn phí", "ok"),
-             ("calc", "tools/calc/index.html", "計算ツール", "Công cụ tính toán", "手取り・残業代・退職手当", "Thực nhận · làm thêm · trợ cấp thôi việc", "無料", "Miễn phí", "ok"),
-             ("cal", "tools/calendar/index.html", "HRカレンダー", "Lịch HR", "1年分の期限・祝日・法改正", "Hạn, ngày lễ, văn bản mới trong 1 năm", "無料", "Miễn phí", "ok"),
-             ("doc", "tools/docs/index.html", "書類のかんたん作成", "Lập văn bản nhanh", "日越・ベトナム書式・Word/PDF", "Song ngữ · thể thức VN · Word/PDF", "試用中", "Đang dùng thử", "deep")]
-    toolh = "".join(f'<a class="tool" href="{h}"><span class="tp"><span class="ib">{ic(i, 20)}</span>{badge(bj, bv, k)}</span>{t(a, b, "b")}{t(c, d, "small")}</a>'
-                    for i, h, a, b, c, d, bj, bv, k in tools)
+    tgroups = [("know", "自社に関係することを知る", "Biết điều gì liên quan"), ("calc", "賃金を確かめる・計算する", "Kiểm tra, tính tiền lương"), ("do", "期限を守り、書類をつくる", "Đúng hạn, soạn văn bản")]
+    toolh = "".join(f'<div class="tg">{t(gj, gv, "h3")}<div class="tools">'
+                    + "".join(f'<a class="tool" href="{x[0]}"><span class="tp"><span class="ib">{ic(x[1], 20)}</span></span>{t(x[2], x[3], "b")}{t(x[4], x[5], "small")}</a>' for x in TOOL_LIST if x[6] == g)
+                    + '</div></div>' for g, gj, gv in tgroups)
     svcs = [("play", "動画研修", "Video đào tạo", "法令・給与・社会保険を10〜20分の動画で。見たあとにテストと修了証。", "Video 10–20 phút về pháp luật, lương, BHXH. Có bài kiểm tra và chứng nhận.", "#F7F1E8"),
             ("users", "少人数研修", "Đào tạo nhóm nhỏ", "Zoomで90分、最大4名。講師と対話しながら、自社のケースで練習します。", "90 phút qua Zoom, tối đa 4 người. Thực hành với tình huống của công ty.", "#EAF3F2"),
             ("live", "ライブ勉強会", "Hội thảo trực tuyến", "毎月テーマを決めて、変わる法令と実務を専門家・経験者と話し合います。", "Mỗi tháng một chủ đề, trao đổi với chuyên gia và người có kinh nghiệm.", "#F7F1E8"),
@@ -418,8 +416,8 @@ def index_page(items, topics=None):
 <section style="padding:8px 0 56px" id="tools"><div class="wrap two">
 <div class="cal"><div class="hd"><h2>{ic("cal", 24)}{t("来月までにやること", "Việc cần làm trước tháng sau")}</h2><a href="tools/calendar/index.html" style="font-size:13px;font-weight:700;text-decoration:none">{t("HRカレンダー →", "Lịch HR →")}</a></div>
 <div class="list">{dlh}</div></div>
-<div class="toolbox"><div class="hd"><h2>{ic("calc", 24)}{t("すぐ使えるツール", "Công cụ dùng ngay")}</h2><a href="tools/index.html" style="font-size:13px;font-weight:700;text-decoration:none">{t("ツール一覧 →", "Tất cả công cụ →")}</a></div>
-<div class="tools">{toolh}</div>
+<div class="toolbox"><div class="hd"><h2>{ic("calc", 24)}{t("ツール・書式（すべて無料）", "Công cụ · Biểu mẫu (miễn phí)")}</h2><a href="tools/index.html" style="font-size:13px;font-weight:700;text-decoration:none">{t("ツール一覧 →", "Tất cả công cụ →")}</a></div>
+{toolh}
 <p style="margin:14px 0 0;font-size:12.5px;color:#4A5656;display:flex;gap:6px;align-items:flex-start">{ic("lock", 16, "#4A5656")}{t("入力した内容はお使いのブラウザの中だけで計算・保存され、SPACE Aのサーバーには送られません。", "Dữ liệu bạn nhập chỉ được tính và lưu trong trình duyệt, không gửi về máy chủ của SPACE A.")}</p>
 </div>
 </div></section>
@@ -431,25 +429,6 @@ def index_page(items, topics=None):
 {t("専門家に短時間で相談する", "Tư vấn ngắn với chuyên gia", "b")}{t("弁護士・税務の専門家に、Zoomで短時間から。細かい確認や、いまの判断へのセカンドオピニオンに。", "Trao đổi ngắn qua Zoom với luật sư, chuyên gia thuế. Phù hợp để kiểm tra chi tiết hoặc lấy ý kiến thứ hai.", "p")}</div></div>
 </div></section>
 
-<section class="team" id="team"><div class="wrap">
-<div><div class="kicker">OUR TEAM</div>
-<h2>{t("つくっているのは、", "Người làm ra trang này là")}<br>{t("ベトナムで働くHRの仲間です。", "những người làm HR tại Việt Nam.")}</h2>
-{t("私たち自身も、現場で法令の変化に戸惑ってきました。だからこそ、むずかしい条文を「今日なにをすればいいか」がわかる言葉に直してお届けします。", "Chính chúng tôi cũng từng bối rối trước những thay đổi của pháp luật. Vì vậy, chúng tôi chuyển các điều luật khó thành lời dễ hiểu: “hôm nay cần làm gì”.", "p")}
-<div style="margin-top:18px;font-size:13px;color:#4A5656">{t("運営：SPACE A Co.,Ltd（ダナン）", "Vận hành: SPACE A Co.,Ltd (Đà Nẵng)")}</div>
-<div style="margin-top:6px;font-size:11.5px;color:#6A7777">{t("※写真はイメージです（Unsplash）。公開時は実際のスタッフの写真に差し替えます。", "* Ảnh minh họa (Unsplash). Sẽ thay bằng ảnh nhân viên thật khi ra mắt chính thức.")}</div>
-</div>
-<div class="members">{teamh}</div>
-</div></section>
-
-<section class="pad" id="comm"><div class="wrap comm">
-<div class="dark"><img src="{A()}assets/img/community.jpg" alt="" loading="lazy"><div><div class="kicker" style="color:#9FD3D3">HR COMMUNITY</div>
-{t("同じ悩みを持つHR担当者と、気軽に聞き合える場所。", "Nơi người làm HR cùng chung trăn trở dễ dàng hỏi đáp lẫn nhau.", "b")}
-{t("2027年に開始予定です。始まったら、このサイトでお知らせします。", "Dự kiến bắt đầu năm 2027. Chúng tôi sẽ thông báo trên trang này.", "p")}</div></div>
-<div class="note">{t("SPACE Aのクライアントの皆さまへ", "Gửi khách hàng của SPACE A", "div", ' style="font-size:13px;font-weight:700;color:#B9722E"')}
-{t("このサイトは試用版です", "Trang này là bản dùng thử", "div", ' style="font-size:20px;font-weight:900;color:#336666"')}
-{t("使ってみて「ここが分かりにくい」「この書類もほしい」と感じたことを、SPACE Aの担当者にお知らせください。いただいたご意見をもとに改良していきます。", "Nếu thấy chỗ nào khó hiểu hoặc cần thêm loại văn bản nào, vui lòng báo cho người phụ trách của SPACE A. Chúng tôi sẽ cải tiến dựa trên ý kiến của bạn.", "div", ' style="font-size:14.5px;color:#4A5656;line-height:1.8"')}
-</div>
-</div></section>
 """
     return page("ベトナムのHR担当者のための法令と実務のサイト", "Pháp luật và nghiệp vụ cho người làm HR tại Việt Nam", body, "index.html",
                 "ベトナムのHR担当者向けに、最新の法令を日越で解説し、計算ツール・報告スケジュール・書類作成を提供します。",
@@ -1679,14 +1658,14 @@ def start_page():
           ("この規定は、うちの会社に当てはまる？", "Quy định này có áp dụng cho doanh nghiệp của tôi không?", "tools/impact/index.html", "改正の影響チェック", "Kiểm tra ảnh hưởng", ST_OK),
           ("どんな書類を用意して、どんな手順で進める？", "Tôi cần chuẩn bị hồ sơ nào và thực hiện các bước nào?", "articles/index.html", "実務の解説", "Hướng dẫn thực hành", ST_OK),
           ("すぐ使える契約書・決定書・報告書の書式はある？", "Có mẫu hợp đồng, quyết định, báo cáo dùng được ngay không?", "tools/docs/index.html", "書類のかんたん作成", "Lập văn bản nhanh", ST_OK),
-          ("この社員の給与・税金・社会保険はどう計算する？", "Trường hợp nhân viên này thì lương, thuế, BHXH tính như thế nào?", "tools/calc/index.html", "計算ツール", "Công cụ tính toán", ST_OK),
+          ("この社員の給与・税金・社会保険はどう計算する？", "Trường hợp nhân viên này thì lương, thuế, BHXH tính như thế nào?", "tools/calc/index.html", "手取り・残業代・退職手当の計算", "Tính thực nhận, làm thêm, trợ cấp thôi việc", ST_OK),
           ("今月、どの報告を出す必要がある？", "Tháng này công ty cần nộp những báo cáo nào?", "tools/calendar/index.html", "HRカレンダー", "Lịch HR", ST_OK),
           ("社員との労働契約を終了したいとき、何をする？", "Công ty muốn chấm dứt hợp đồng với nhân viên thì phải làm gì?", "articles/A-007.html", "従業員が辞めるときの実務", "Thực hành khi nhân viên nghỉ việc", ST_OK),
           ("他社のHRは、この問題をどう処理している？", "HR ở doanh nghiệp khác xử lý vấn đề này như thế nào?", "index.html#learn", "HRコミュニティ（2027年〜）", "Cộng đồng HR (từ 2027)", ST_SOON)]
     qh = "".join(f'<a class="st-q" href="{up}{h}"><span class="qm">Q</span>{t(a, b, "b")}<span class="go">{t(c, d)}{badge(st[0], st[1], st[2])}{ic("arrow", 16, "#336666", 2.2)}</span></a>'
                  for a, b, h, c, d, st in qs)
     areas = [("採用", "Tuyển dụng", "労働契約と試用期間のルール（採用活動そのものは扱っていません）", "Quy định về hợp đồng và thử việc (chưa hỗ trợ hoạt động tuyển dụng)", ST_PART, "articles/A-006.html"),
-             ("給与・福利厚生", "Lương & phúc lợi", "賃金・残業のルール、給与チェック、計算ツール", "Quy định lương, làm thêm; kiểm tra lương; công cụ tính", ST_OK, "topics/wages.html"),
+             ("給与・福利厚生", "Lương & phúc lợi", "賃金・残業のルール、給与チェック、手取り・残業代の計算", "Quy định lương, làm thêm; kiểm tra lương; công cụ tính", ST_OK, "topics/wages.html"),
              ("社会保険", "Bảo hiểm xã hội", "保険料・届出・期限のルールと計算", "Quy định và cách tính phí, hồ sơ, thời hạn", ST_OK, "topics/social-insurance.html"),
              ("労使関係", "Quan hệ lao động", "労働契約・就業規則・懲戒・解雇と退職", "Hợp đồng, nội quy, kỷ luật, chấm dứt và nghỉ việc", ST_OK, "topics/labor-contract.html"),
              ("人事総務", "Hành chính nhân sự", "行政への報告と期限、従業員の個人データ", "Báo cáo hành chính và thời hạn; dữ liệu cá nhân người lao động", ST_OK, "topics/reports.html"),
@@ -1765,7 +1744,7 @@ def tools_index_page():
 <p class="st-note">{ic("check", 15, "#4A5656", 2.4)}{t(f"計算と判定は公開されている法令にもとづく目安で、法的助言ではありません。最終的な判断と責任はご利用の会社にあります。最終更新 {UPDATED}。", f"Kết quả tính và đánh giá là tham khảo dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định cuối cùng và trách nhiệm thuộc về doanh nghiệp sử dụng. Cập nhật {UPDATED}.")}</p>
 </div></section>"""
     return page("ツール・書式", "Công cụ · Biểu mẫu", body, "tools/index.html",
-                "ベトナムのHR担当者向けの無料ツール：自社チェック・改正の影響チェック・最低賃金チェック・計算ツール・HRカレンダー・書類のかんたん作成。",
+                "ベトナムのHR担当者向けの無料ツール：自社チェック・改正の影響チェック・給与チェック・手取りと残業代の計算・HRカレンダー・書類のかんたん作成。",
                 "Công cụ miễn phí cho người làm HR tại Việt Nam: tự kiểm tra, kiểm tra ảnh hưởng, lương tối thiểu, công cụ tính, lịch HR, lập văn bản nhanh.")
 
 
@@ -2057,7 +2036,7 @@ def payroll_page():
     colh = "".join(f'<li><b>{i + 1}</b>{t(a, b)}</li>' for i, (a, b) in enumerate(cols))
     body = f"""<div class="page-head"><div class="wrap"><div class="kicker">PAYROLL CHECK</div>
 {t("給与チェック", "Kiểm tra lương", "h1")}
-{t("最低賃金・社会保険と失業保険の算定上限・残業時間の上限を確かめます。1人分なら手で入力、全員分ならExcelから貼り付けるだけ。問題のある人だけを一覧にできます。手取りや残業代などの金額を出すときは「計算ツール」を使ってください。", "Kiểm tra lương tối thiểu, mức trần đóng BHXH, BHTN và giới hạn làm thêm. 1 người thì nhập tay, cả công ty thì dán từ Excel. Có thể chỉ hiện người có vấn đề. Để tính số tiền thực nhận, làm thêm… hãy dùng “Công cụ tính toán”.", "p", ' class="sub"')}
+{t("最低賃金・社会保険と失業保険の算定上限・残業時間の上限を確かめます。1人分なら手で入力、全員分ならExcelから貼り付けるだけ。問題のある人だけを一覧にできます。手取りや残業代などの金額を出すときは「手取り・残業代・退職手当の計算」を使ってください。", "Kiểm tra lương tối thiểu, mức trần đóng BHXH, BHTN và giới hạn làm thêm. 1 người thì nhập tay, cả công ty thì dán từ Excel. Có thể chỉ hiện người có vấn đề. Để tính số tiền thực nhận, làm thêm… hãy dùng “Tính thực nhận, làm thêm, trợ cấp thôi việc”.", "p", ' class="sub"')}
 </div></div>
 <section class="pad"><div class="wrap">
 <div class="pr-grid">

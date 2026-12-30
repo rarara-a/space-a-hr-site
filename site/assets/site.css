@@ -744,3 +744,15 @@ body .ht .views{display:flex;width:100%;border-radius:16px}body .ht .views butto
 .pr-quick,.pr-or{grid-column:auto}
 .calc-x a{font-weight:700;margin-left:6px}
 @media(max-width:900px){.pr-in{grid-template-columns:minmax(0,1fr)}}
+
+/* トップのツール一覧（2026-12-30） */
+#tools .wrap.two{grid-template-columns:minmax(0,1fr);gap:18px}
+#tools .cal .list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#tools .toolbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px;align-items:start}
+#tools .toolbox>.hd,#tools .toolbox>p{grid-column:1/-1}
+#tools .tg h3{font-size:15px;color:var(--main);margin:0 0 8px}
+#tools .tg .tools{display:flex;flex-direction:column;gap:8px}
+#tools .tg .tool{display:grid;grid-template-columns:40px 1fr;column-gap:10px;align-items:center;padding:10px 12px}
+#tools .tg .tool .tp{grid-row:1/span 2;margin:0}
+#tools .tg .tool b{font-size:14.5px;line-height:1.4}#tools .tg .tool small{font-size:12.5px;line-height:1.5}
+@media(max-width:900px){#tools .cal .list,#tools .toolbox{grid-template-columns:minmax(0,1fr)}}
