@@ -187,7 +187,7 @@ def page(title_ja, title_vi, body, path, desc_ja="", desc_vi="", head_extra=""):
 </main>
 <footer class="site-foot"><div class="wrap">
 <div class="cols">
-<div><div class="brand">HR insight</div><div class="lines" style="margin-top:10px">{t("運営：", "Vận hành: ")}SPACE A Co.,Ltd<br>132 Le Quang Dao, Ngu Hanh Son, Da Nang</div>
+<div><div class="brand">HR insight</div><div class="lines" style="margin-top:10px">{t("運営：", "Vận hành: ")}SPACE A Co.,Ltd<br>30th, 7 Quang Trung, Hải Châu 1 Ward, Hải Châu District, Đà Nẵng</div>
 <div class="lines" style="margin-top:12px">{t("個人情報は集めていません", "Không thu thập thông tin cá nhân")}<br>{t("入力はブラウザの中だけで処理", "Dữ liệu nhập chỉ xử lý trong trình duyệt")}</div></div>
 <div><b>{t("法令を知る", "Tìm hiểu pháp luật")}</b><div class="lines"><a href="{up}start/index.html">{t("はじめての方へ", "Dành cho người mới")}</a><br><a href="{up}topics/index.html">{t("法令を調べる（15テーマ）", "Tra cứu pháp luật (15 chủ đề)")}</a><br><a href="{up}updates/index.html">{t("最新の法令", "Pháp luật mới")}</a><br><a href="{up}articles/index.html">{t("実務の解説", "Hướng dẫn thực hành")}</a>{('<br><a href="' + up + 'glossary/index.html">' + t("用語集", "Thuật ngữ") + '</a>') if GLOSSARY else ""}</div></div>
 <div><b>{t("ツール・書式（無料）", "Công cụ · Biểu mẫu (miễn phí)")}</b><div class="lines">{"<br>".join(f'<a href="{up}{x[0]}">{t(x[2], x[3])}</a>' for x in TOOL_LIST)}<br><a href="{up}tools/index.html">{t("ツール一覧 →", "Tất cả công cụ →")}</a></div></div>
