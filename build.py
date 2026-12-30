@@ -46,6 +46,7 @@ TOOL_LIST = [  # ツール・書式の一覧（メニュー・フッター・ツ
     ("tools/check/index.html", "check", "自社チェック（10問）", "Tự kiểm tra DN (10 câu)", "自社が見るべきテーマと期限がわかる", "Biết chủ đề và thời hạn DN cần chú ý", "know"),
     ("tools/impact/index.html", "spark", "改正の影響チェック", "Kiểm tra ảnh hưởng", "新しい法令ごとの対応と報告書", "Việc cần làm và báo cáo theo văn bản mới", "know"),
     ("tools/minwage/index.html", "scale", "最低賃金チェック", "Kiểm tra lương tối thiểu", "社員の賃金を地域の最低賃金と比べる", "So lương nhân viên với mức tối thiểu vùng", "calc"),
+    ("tools/payroll/index.html", "check", "給与の一括チェック", "Kiểm tra lương hàng loạt", "全員分の最低賃金・保険の上限・残業をまとめて", "Lương tối thiểu, trần bảo hiểm, làm thêm cho mọi người", "calc"),
     ("tools/calc/index.html", "calc", "計算ツール", "Công cụ tính toán", "手取り・残業代・退職手当・社会保険", "Thực nhận · làm thêm · trợ cấp thôi việc · BHXH", "calc"),
     ("tools/calendar/index.html", "cal", "HRカレンダー", "Lịch HR", "1年分の納付・報告の期限、祝日、法改正", "Hạn đóng, báo cáo, ngày lễ, văn bản mới trong 1 năm", "do"),
     ("tools/onboard/index.html", "users", "入社・退職のチェックリスト", "Danh sách kiểm tra vào làm · nghỉ việc", "人が入るとき・辞めるときにやることを順番に", "Việc cần làm theo thứ tự khi vào làm, nghỉ việc", "do"),
@@ -1649,7 +1650,7 @@ def start_page():
          "Tính ngay lương tối thiểu, thực nhận, làm thêm giờ, trợ cấp thôi việc. Soạn nhanh văn bản thường dùng bằng song ngữ.",
          [("tools/minwage/index.html", "最低賃金チェック", "Kiểm tra lương tối thiểu", ST_OK),
           ("tools/calc/index.html", "手取り・残業代・退職手当", "Thực nhận · làm thêm · trợ cấp thôi việc", ST_OK),
-          ("", "給与の一括チェック", "Kiểm tra lương hàng loạt", ST_SOON)]),
+          ("tools/payroll/index.html", "給与の一括チェック", "Kiểm tra lương hàng loạt", ST_OK)]),
         ("05", "check", "手順・書式がそろっていない", "Thiếu quy trình và biểu mẫu thống nhất",
          "決まった手順や書式、やり方の説明がなく、人によってやり方が違う。",
          "Không có quy trình, biểu mẫu, hướng dẫn thống nhất nên mỗi người làm một kiểu.",
@@ -1735,6 +1736,7 @@ TOOL_MORE = {  # ツール一覧のカードに書く「できること」（日
     "tools/impact/index.html": [("新しい法令ごとに「対応する／確認／対象外」", "Mỗi văn bản mới: cần xử lý / kiểm tra / không áp dụng"), ("対応の記録と報告書（日越）", "Ghi tình trạng xử lý và báo cáo (song ngữ)")],
     "tools/minwage/index.html": [("Excelから賃金の一覧を貼り付けて一度に確認", "Dán danh sách lương từ Excel để kiểm tra một lần"), ("2026年・2027年、月給・時給", "Năm 2026 · 2027, lương tháng · giờ")],
     "tools/calc/index.html": [("最低賃金・手取りと会社負担・残業代と深夜・退職手当", "Lương tối thiểu · thực nhận và chi phí DN · làm thêm, ban đêm · trợ cấp thôi việc"), ("最新の法令の数字で計算", "Tính theo số liệu pháp luật mới nhất")],
+    "tools/payroll/index.html": [("Excelから社員の一覧を貼り付けて一度に確認", "Dán danh sách từ Excel để kiểm tra một lần"), ("問題のある人だけを一覧に、CSVで保存", "Chỉ hiện người có vấn đề, lưu CSV")],
     "tools/onboard/index.html": [("試用期間・社会保険・個人データの同意・予告期間・退職手当", "Thử việc · BHXH · đồng ý dữ liệu · báo trước · trợ cấp thôi việc"), ("試用期間の終わりと予告期間の目安の日も出る", "Có ngày dự kiến hết thử việc và hết báo trước")],
     "tools/calendar/index.html": [("期限は毎年自動で計算、休日なら前倒しの日も", "Tự tính hạn mỗi năm, có ngày nộp sớm khi rơi vào ngày nghỉ"), ("自社の条件で絞り込み、.icsで自分のカレンダーへ", "Lọc theo DN, thêm vào lịch của bạn bằng .ics")],
     "tools/docs/index.html": [("同意書・通知書・付属書など10種", "10 mẫu: đồng ý, thông báo, phụ lục…"), ("日越の対訳とベトナムの書式（A4）", "Song ngữ và thể thức Việt Nam (A4)")],
@@ -2039,6 +2041,98 @@ draw();
                 "Danh sách kiểm tra theo thứ tự khi tuyển dụng và khi nghỉ việc tại Việt Nam (hợp đồng, thử việc, đồng ý dữ liệu cá nhân, BHXH, báo trước, trợ cấp thôi việc).")
 
 
+# ---------- 給与の一括チェック（2026-12-30） ----------
+# 数字は承認済みの解説（A-001 最低賃金・A-004 社会保険・A-005 残業）と政令の額だけを使う。入力はブラウザの中だけ。
+PAYROLL = {"mw": {"2026": {"I": 5310000, "II": 4730000, "III": 4140000, "IV": 3700000},
+                  "2027": {"I": 5700000, "II": 5080000, "III": 4450000, "IV": 4040000}},
+           "si_cap": 50600000, "ot_m": 40, "ot_y": 200, "ot_y_sp": 300}
+
+
+def payroll_page():
+    data = json.dumps({"p": PAYROLL, "lang": LANG}, ensure_ascii=False)
+    cols = [("名前", "Tên"), ("月給（最低賃金と比べる賃金）", "Lương tháng (để so với lương tối thiểu)"), ("社会保険の算定給与", "Tiền lương đóng BHXH"),
+            ("今月の残業時間", "Giờ làm thêm tháng này"), ("今年の残業時間（累計）", "Giờ làm thêm năm nay (lũy kế)"), ("地域（I〜IV・任意）", "Vùng (I–IV, không bắt buộc)")]
+    colh = "".join(f'<li><b>{i + 1}</b>{t(a, b)}</li>' for i, (a, b) in enumerate(cols))
+    body = f"""<div class="page-head"><div class="wrap"><div class="kicker">PAYROLL CHECK</div>
+{t("給与の一括チェック", "Kiểm tra lương hàng loạt", "h1")}
+{t("社員の一覧をExcelから貼り付けると、最低賃金・社会保険と失業保険の算定上限・残業時間の上限を、全員分まとめて確かめられます。問題のある人だけを一覧にできます。", "Dán danh sách nhân viên từ Excel để kiểm tra cùng lúc lương tối thiểu, mức trần đóng BHXH và BHTN, giới hạn giờ làm thêm cho mọi người. Có thể chỉ hiện người có vấn đề.", "p", ' class="sub"')}
+</div></div>
+<section class="pad"><div class="wrap">
+<div class="pr-grid">
+<div class="pr-in">
+<div class="pr-row"><label class="ob-l">{t("いつの最低賃金で比べますか", "So với lương tối thiểu nào")}<select id="prYear"><option value="2027">{t("2027年1月1日から", "Từ 01/01/2027")}</option><option value="2026">{t("2026年（いま）", "Năm 2026 (hiện hành)")}</option></select></label>
+<label class="ob-l">{t("勤務地の地域（列6が空のとき）", "Vùng (khi cột 6 trống)")}<select id="prReg"><option value="I">{t("第1地域", "Vùng I")}</option><option value="II">{t("第2地域", "Vùng II")}</option><option value="III">{t("第3地域", "Vùng III")}</option><option value="IV">{t("第4地域", "Vùng IV")}</option></select></label></div>
+{reg_help("../../")}
+<label class="hc-cb" style="margin-top:8px"><input type="checkbox" id="prSp"><span>{t("特例業種（繊維・電子など。年300時間まで）", "Ngành đặc thù (dệt may, điện tử… tối đa 300 giờ/năm)")}</span></label>
+<div class="pr-cols"><b>{t("貼り付ける列の順番（1行に1人）", "Thứ tự cột khi dán (mỗi dòng 1 người)")}</b><ol>{colh}</ol>
+<p class="hc-hint">{t("3〜6列目は空でもかまいません（空の列は確かめません）。社会保険の算定給与が空なら、月給と同じとして見ます。", "Cột 3–6 có thể để trống (cột trống không kiểm tra). Nếu trống tiền lương đóng BHXH thì coi bằng lương tháng.")}</p></div>
+<textarea id="prIn" rows="10" placeholder="Nguyen Van A	5500000	5500000	12	150&#10;Tran Thi B	52000000	52000000	42	210"></textarea>
+<div class="mw-btns"><button type="button" class="btn btn-main" id="prRun">{t("チェックする", "Kiểm tra")}</button><button type="button" class="btn btn-line" id="prSample">{t("見本を入れる", "Điền dữ liệu mẫu")}</button><button type="button" class="btn btn-line" id="prTpl">{t("入力用のCSVをダウンロード", "Tải CSV mẫu để nhập")}</button></div>
+<p class="hc-hint">{ic("lock", 14, "#4A5656")} {t("入力した内容はこのブラウザの中だけで計算し、どこにも送らず、保存もしません。", "Dữ liệu chỉ được tính trong trình duyệt này, không gửi đi và không lưu lại.")}</p>
+</div>
+<div class="pr-out">
+<div class="pr-rules" id="prRules"></div>
+<div id="prSum" class="pr-sum">{t("左に一覧を貼り付けて「チェックする」を押してください。", "Dán danh sách bên trái rồi bấm “Kiểm tra”.")}</div>
+<div id="prRes" hidden>
+<div class="pr-tools"><label class="hc-cb"><input type="checkbox" id="prOnly" checked><span>{t("問題のある人だけ表示", "Chỉ hiện người có vấn đề")}</span></label><button type="button" class="btn btn-line" id="prCsv">{t("結果をCSVで保存", "Lưu kết quả (CSV)")}</button></div>
+<div style="overflow-x:auto"><table class="pr-table"><thead><tr><th>#</th><th>{t("名前", "Tên")}</th><th>{t("最低賃金", "Lương tối thiểu")}</th><th>{t("社会保険の上限", "Trần BHXH")}</th><th>{t("失業保険の上限", "Trần BHTN")}</th><th>{t("今月の残業", "Làm thêm tháng")}</th><th>{t("今年の残業", "Làm thêm năm")}</th></tr></thead><tbody id="prRows"></tbody></table></div>
+</div>
+</div>
+</div>
+<div class="hc-note">{t("根拠：最低賃金 政令293/2025（2026年）・政令399/2026（2027年1月1日から）／社会保険・健康保険の算定上限 月50.6百万ドン（基礎給与の20倍、2026年7月分から。社会保険法2024 第31条・政令161/2026）／失業保険の算定上限 地域別最低賃金の20倍（雇用法2025）／残業の上限 月40時間・年200時間、特例業種は年300時間（労働法典2019 第107条・政令145/2020）。", "Căn cứ: lương tối thiểu NĐ 293/2025 (2026), NĐ 399/2026 (từ 01/01/2027) / trần đóng BHXH, BHYT 50,6 triệu đồng/tháng (20 lần lương cơ sở, từ tháng 7/2026; Luật BHXH 2024 Điều 31, NĐ 161/2026) / trần đóng BHTN 20 lần lương tối thiểu vùng (Luật Việc làm 2025) / giới hạn làm thêm 40 giờ/tháng, 200 giờ/năm, ngành đặc thù 300 giờ/năm (BLLĐ 2019 Điều 107, NĐ 145/2020).")}<br>
+{t("最低賃金は、通常の労働時間を働いた場合の職務・役職に応じた賃金で比べます。どの手当を含めてよいかは扱いが分かれるため、迷う場合は専門家に確認してください。1日12時間の上限は、日ごとの勤怠で確かめてください。掲載内容は一般的な情報で、法的助言ではありません。最終的な判断と責任はご利用の会社にあります。", "So sánh lương tối thiểu với tiền lương theo công việc, chức danh cho thời giờ làm việc bình thường. Việc tính phụ cấp nào có nhiều cách hiểu, nếu phân vân hãy hỏi chuyên gia. Giới hạn 12 giờ/ngày hãy kiểm tra theo chấm công từng ngày. Nội dung là thông tin chung, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về doanh nghiệp sử dụng.")} {t("最終更新 " + UPDATED, "Cập nhật " + UPDATED)}</div>
+</div></section>
+<script>
+(function(){{
+var D={data},P=D.p,J=D.lang==='ja',last=[];
+function T(a,b){{return J?a:b}}
+function fmt(n){{return Math.round(n).toString().replace(/\\B(?=(\\d{{3}})+(?!\\d))/g,J?',':'.')}}
+function esc(s){{var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}}
+function money(v){{v=(v||'').replace(/[^0-9]/g,'');return v?+v:null}}
+function hours(v){{v=(v||'').trim().replace(',','.').replace(/[^0-9.]/g,'');return v?parseFloat(v):null}}
+function sel(){{return {{y:document.getElementById('prYear').value,r:document.getElementById('prReg').value,sp:document.getElementById('prSp').checked}}}}
+function rules(){{var s=sel(),mw=P.mw[s.y][s.r];
+  document.getElementById('prRules').innerHTML='<span>'+T('最低賃金（第'+({{I:1,II:2,III:3,IV:4}})[s.r]+'地域・'+s.y+'年）','Lương tối thiểu (vùng '+s.r+', '+s.y+')')+'<b>'+fmt(mw)+'</b></span><span>'+T('社会保険の算定上限','Trần đóng BHXH')+'<b>'+fmt(P.si_cap)+'</b></span><span>'+T('失業保険の算定上限','Trần đóng BHTN')+'<b>'+fmt(mw*20)+'</b></span><span>'+T('残業の上限','Giới hạn làm thêm')+'<b>'+T('月'+P.ot_m+'時間・年'+(s.sp?P.ot_y_sp:P.ot_y)+'時間',P.ot_m+' giờ/tháng · '+(s.sp?P.ot_y_sp:P.ot_y)+' giờ/năm')+'</b></span>';}}
+function parse(){{var out=[];document.getElementById('prIn').value.split(/\\r?\\n/).forEach(function(line){{
+  if(!line.trim())return;var c=line.split(/\\t|;|,(?=\\s*[^0-9])/);if(c.length<2)c=line.split(',');
+  var w=money(c[1]);if(w===null)return;
+  var r=(c[5]||'').trim().toUpperCase();if(!/^(I|II|III|IV)$/.test(r))r='';
+  out.push({{name:(c[0]||'').trim(),w:w,si:money(c[2]),om:hours(c[3]),oy:hours(c[4]),r:r}});
+}});return out}}
+function check(x){{var s=sel(),reg=x.r||s.r,mw=P.mw[s.y][reg],res={{}},si=x.si===null?x.w:x.si,ycap=s.sp?P.ot_y_sp:P.ot_y;
+  res.mw=x.w>=mw?['ok',T('OK','Đạt')]:['ng',T('不足 ','Thiếu ')+fmt(mw-x.w)];
+  res.si=si>P.si_cap?['warn',T('上限超え：'+fmt(P.si_cap)+'で計算','Vượt trần: tính theo '+fmt(P.si_cap))]:['ok',T('上限内','Trong mức trần')];
+  res.ui=si>mw*20?['warn',T('上限超え：'+fmt(mw*20)+'で計算','Vượt trần: tính theo '+fmt(mw*20))]:['ok',T('上限内','Trong mức trần')];
+  res.om=x.om===null?['na','—']:x.om>P.ot_m?['ng',x.om+T('時間（上限超え）',' giờ (vượt)')]:['ok',x.om+T('時間',' giờ')];
+  res.oy=x.oy===null?['na','—']:x.oy>ycap?['ng',x.oy+T('時間（上限超え）',' giờ (vượt)')]:(x.oy>P.ot_y?['warn',x.oy+T('時間（200時間超の届出）',' giờ (thông báo >200 giờ)')]:['ok',x.oy+T('時間',' giờ')]);
+  res.bad=['mw','si','ui','om','oy'].some(function(k){{return res[k][0]==='ng'||res[k][0]==='warn'}});res.reg=reg;return res}}
+function draw(){{rules();if(!last.length)return;
+  var rows=last.map(function(x,i){{return {{i:i+1,x:x,c:check(x)}}}}),only=document.getElementById('prOnly').checked;
+  var cnt=function(k,t){{return rows.filter(function(r){{return r.c[k][0]===t}}).length}};
+  var bad=rows.filter(function(r){{return r.c.bad}}).length;
+  document.getElementById('prSum').className='pr-sum '+(bad?'ng':'ok');
+  document.getElementById('prSum').innerHTML=(bad?'<big>'+bad+'</big> / '+rows.length+T(' 人に確かめることがあります',' người cần kiểm tra'):'<big>'+rows.length+'</big>'+T(' 人全員、問題は見つかりませんでした',' người đều không có vấn đề'))+
+    '<div class="pr-k"><span class="'+(cnt('mw','ng')?'ng':'')+'">'+T('最低賃金を下回る','Thấp hơn tối thiểu')+' <b>'+cnt('mw','ng')+'</b></span><span>'+T('社会保険の上限超え','Vượt trần BHXH')+' <b>'+cnt('si','warn')+'</b></span><span>'+T('失業保険の上限超え','Vượt trần BHTN')+' <b>'+cnt('ui','warn')+'</b></span><span class="'+(cnt('om','ng')?'ng':'')+'">'+T('月の残業の上限超え','Vượt giới hạn làm thêm tháng')+' <b>'+cnt('om','ng')+'</b></span><span class="'+(cnt('oy','ng')?'ng':'')+'">'+T('年の残業の上限超え','Vượt giới hạn làm thêm năm')+' <b>'+cnt('oy','ng')+'</b></span><span>'+T('200時間超の届出','Thông báo >200 giờ')+' <b>'+cnt('oy','warn')+'</b></span></div>';
+  document.getElementById('prRows').innerHTML=rows.filter(function(r){{return !only||r.c.bad}}).map(function(r){{var c=r.c;function td(k){{return '<td><span class="pr-b b-'+c[k][0]+'">'+esc(c[k][1])+'</span></td>'}}
+    return '<tr class="'+(c.bad?'bad':'')+'"><td>'+r.i+'</td><td>'+esc(r.x.name)+'<small>'+fmt(r.x.w)+(r.x.r?' · '+r.x.r:'')+'</small></td>'+td('mw')+td('si')+td('ui')+td('om')+td('oy')+'</tr>'}}).join('')||'<tr><td colspan="7">'+T('問題のある人はいません','Không có người có vấn đề')+'</td></tr>';
+  document.getElementById('prRes').hidden=false;
+}}
+document.getElementById('prRun').addEventListener('click',function(){{last=parse();if(!last.length){{document.getElementById('prSum').className='pr-sum ng';document.getElementById('prSum').textContent=T('読み取れる行がありませんでした。2列目に月給の数字があるか確かめてください。','Không đọc được dòng nào. Hãy kiểm tra cột 2 có số lương tháng.');document.getElementById('prRes').hidden=true;return}}draw()}});
+document.getElementById('prSample').addEventListener('click',function(){{document.getElementById('prIn').value=['Nguyen Van A\\t5800000\\t5800000\\t12\\t96','Tran Thi B\t5500000\\t5500000\\t38\\t180','Le Van C\t62000000\\t62000000\\t8\\t60','Pham Thi D\t9500000\\t9500000\\t44\\t205','Hoang Van E\t4300000\\t4300000\\t20\\t150\\tIII'].join('\\n');last=parse();draw()}});
+['prYear','prReg','prSp','prOnly'].forEach(function(id){{document.getElementById(id).addEventListener('change',draw)}});
+function dl(name,txt){{var b=new Blob(['\ufeff'+txt],{{type:'text/csv'}}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove()}}
+document.getElementById('prTpl').addEventListener('click',function(){{dl('payroll-check-template.csv',[T('名前,月給,社会保険の算定給与,今月の残業時間,今年の残業時間,地域','Tên,Lương tháng,Tiền lương đóng BHXH,Giờ làm thêm tháng,Giờ làm thêm năm,Vùng'),'Nguyen Van A,5800000,5800000,12,96,I'].join('\\n'))}});
+document.getElementById('prCsv').addEventListener('click',function(){{var L=['#,name,wage,region,minimum_wage,si_cap,ui_cap,overtime_month,overtime_year'];
+  last.forEach(function(x,i){{var c=check(x);L.push([i+1,'"'+x.name.replace(/"/g,'""')+'"',x.w,c.reg,'"'+c.mw[1]+'"','"'+c.si[1]+'"','"'+c.ui[1]+'"','"'+c.om[1]+'"','"'+c.oy[1]+'"'].join(','))}});
+  dl('payroll-check-result.csv',L.join('\\n'))}});
+rules();
+}})();
+</script>"""
+    return page("給与の一括チェック（最低賃金・保険の上限・残業）", "Kiểm tra lương hàng loạt (tối thiểu, trần bảo hiểm, làm thêm)", body, "tools/payroll/index.html",
+                "社員の給与の一覧を貼り付けて、ベトナムの最低賃金・社会保険と失業保険の算定上限・残業時間の上限を全員分まとめて確かめるツール。",
+                "Dán danh sách lương để kiểm tra cùng lúc lương tối thiểu, mức trần đóng BHXH, BHTN và giới hạn giờ làm thêm tại Việt Nam.")
+
+
 def main():
     global LANG
     items = load_articles()
@@ -2060,7 +2154,8 @@ def main():
              "start/index.html": start_page,
              "tools/index.html": tools_index_page,
              "tools/calendar/index.html": lambda: calendar_page(UPDATES),
-             "tools/onboard/index.html": onboard_page}
+             "tools/onboard/index.html": onboard_page,
+             "tools/payroll/index.html": payroll_page}
     for d in UPDATES:
         pages[f'updates/{d["id"]}.html'] = (lambda d=d: update_page(d, topics))
     for d in items:
