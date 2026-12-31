@@ -780,7 +780,7 @@ body .ht .views{display:flex;width:100%;border-radius:16px}body .ht .views butto
 .st-vid-x small{display:inline-block;margin-top:10px;font-size:13px;color:var(--mute);background:var(--soft);border-radius:999px;padding:4px 12px}
 @media(max-width:900px){.st-vid{grid-template-columns:minmax(0,1fr);gap:16px;padding:14px}}
 
-/* ブランド HR Hands（2026-12-31） */
+/* ブランド HR Mate（2026-12-31） */
 .logo .lmark{flex:none;display:block}
 .logo .words b{letter-spacing:.01em;font-size:22px}
 .logo .words b .lh{color:#279F9F}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""HRサイト（HR Hands。運営 SPACE A）の静的ページを作るスクリプト。
+"""HRサイト（HR Mate。運営 SPACE A）の静的ページを作るスクリプト。
 
 デザインは、全体図のサイトデザインVer0.3（日本語・ベトナム語）と同じトーン。
 content/articles/*.json（承認済みの記事）から、次のファイルを site/ に書き出す。
@@ -162,7 +162,7 @@ def page(title_ja, title_vi, body, path, desc_ja="", desc_vi="", head_extra=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>{E(title)} | HR Hands</title>
+<title>{E(title)} | HR Mate</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{abs_url(LANG, path)}">
 {alts}
@@ -177,7 +177,7 @@ def page(title_ja, title_vi, body, path, desc_ja="", desc_vi="", head_extra=""):
 <div class="trust"><div class="wrap"><div class="items">{titems}</div>
 <nav class="lang" aria-label="言語 / Ngôn ngữ">{langsw}</nav></div></div>
 <header class="site-head"><div class="wrap">
-<a class="logo" href="{up}index.html" aria-label="HR Hands"><svg class="lmark" width="46" height="40" viewBox="0 0 116 100" aria-hidden="true"><circle cx="14" cy="16" r="10" fill="#279F9F"/><circle cx="58" cy="16" r="10" fill="#336666"/><circle cx="102" cy="16" r="10" fill="#E8A65D"/><path d="M14 58 Q36 70 58 58 Q80 70 102 58" fill="none" stroke="#336666" stroke-width="10" stroke-linecap="round"/><line x1="14" y1="38" x2="14" y2="94" stroke="#279F9F" stroke-width="14" stroke-linecap="round"/><line x1="58" y1="38" x2="58" y2="94" stroke="#336666" stroke-width="14" stroke-linecap="round"/><line x1="102" y1="38" x2="102" y2="94" stroke="#E8A65D" stroke-width="14" stroke-linecap="round"/></svg><span class="words"><b>HR <span class="lh">Hands</span></b></span></a>
+<a class="logo" href="{up}index.html" aria-label="HR Mate"><svg class="lmark" width="42" height="40" viewBox="-2 0 104 100" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="#279F9F"/><circle cx="86" cy="14" r="10" fill="#336666"/><line x1="14" y1="36" x2="14" y2="95" stroke="#279F9F" stroke-width="14" stroke-linecap="round"/><line x1="86" y1="36" x2="86" y2="95" stroke="#336666" stroke-width="14" stroke-linecap="round"/><path d="M14 44 L50 74" stroke="#279F9F" stroke-width="12" stroke-linecap="round"/><path d="M86 44 L50 74" stroke="#336666" stroke-width="12" stroke-linecap="round"/><circle cx="50" cy="74" r="10" fill="#E8A65D"/><circle cx="50" cy="74" r="4" fill="#FFFFFF"/></svg><span class="words"><b>HR <span class="lh">Mate</span></b></span></a>
 <input type="checkbox" id="gnT" class="gn-t"><label for="gnT" class="gn-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>{t("メニュー", "Menu")}</label>
 <nav class="gnav" aria-label="{"メインメニュー" if LANG == "ja" else "Menu chính"}">{navh}</nav>
 {t("試用版", "Bản dùng thử", "span", ' class="trial-pill"')}
@@ -188,7 +188,7 @@ def page(title_ja, title_vi, body, path, desc_ja="", desc_vi="", head_extra=""):
 </main>
 <footer class="site-foot"><div class="wrap">
 <div class="cols">
-<div><div class="brand"><svg class="lmark" width="40" height="34" viewBox="0 0 116 100" aria-hidden="true"><circle cx="14" cy="16" r="10" fill="#9FD3D3"/><circle cx="58" cy="16" r="10" fill="#FFFFFF"/><circle cx="102" cy="16" r="10" fill="#E8A65D"/><path d="M14 58 Q36 70 58 58 Q80 70 102 58" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/><line x1="14" y1="38" x2="14" y2="94" stroke="#9FD3D3" stroke-width="14" stroke-linecap="round"/><line x1="58" y1="38" x2="58" y2="94" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/><line x1="102" y1="38" x2="102" y2="94" stroke="#E8A65D" stroke-width="14" stroke-linecap="round"/></svg><span>HR <span class="lh">Hands</span></span></div><div class="lines" style="margin-top:10px">{t("運営：", "Vận hành: ")}SPACE A Co.,Ltd<br>30th, 7 Quang Trung, Hải Châu 1 Ward, Hải Châu District, Đà Nẵng</div>
+<div><div class="brand"><svg class="lmark" width="36" height="34" viewBox="-2 0 104 100" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="#9FD3D3"/><circle cx="86" cy="14" r="10" fill="#FFFFFF"/><line x1="14" y1="36" x2="14" y2="95" stroke="#9FD3D3" stroke-width="14" stroke-linecap="round"/><line x1="86" y1="36" x2="86" y2="95" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/><path d="M14 44 L50 74" stroke="#9FD3D3" stroke-width="12" stroke-linecap="round"/><path d="M86 44 L50 74" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/><circle cx="50" cy="74" r="10" fill="#E8A65D"/><circle cx="50" cy="74" r="4" fill="#336666"/></svg><span>HR <span class="lh">Mate</span></span></div><div class="lines" style="margin-top:10px">{t("運営：", "Vận hành: ")}SPACE A Co.,Ltd<br>30th, 7 Quang Trung, Hải Châu 1 Ward, Hải Châu District, Đà Nẵng</div>
 <div class="lines" style="margin-top:12px">{t("個人情報は集めていません", "Không thu thập thông tin cá nhân")}<br>{t("入力はブラウザの中だけで処理", "Dữ liệu nhập chỉ xử lý trong trình duyệt")}</div></div>
 <div><b>{t("法令を知る", "Tìm hiểu pháp luật")}</b><div class="lines"><a href="{up}start/index.html">{t("はじめての方へ", "Dành cho người mới")}</a><br><a href="{up}topics/index.html">{t("法令を調べる（15テーマ）", "Tra cứu pháp luật (15 chủ đề)")}</a><br><a href="{up}updates/index.html">{t("最新の法令", "Pháp luật mới")}</a><br><a href="{up}articles/index.html">{t("実務の解説", "Hướng dẫn thực hành")}</a>{('<br><a href="' + up + 'glossary/index.html">' + t("用語集", "Thuật ngữ") + '</a>') if GLOSSARY else ""}</div></div>
 <div><b>{t("ツール・書式（無料）", "Công cụ · Biểu mẫu (miễn phí)")}</b><div class="lines">{"<br>".join(f'<a href="{up}{x[0]}">{t(x[2], x[3])}</a>' for x in TOOL_LIST)}<br><a href="{up}tools/index.html">{t("ツール一覧 →", "Tất cả công cụ →")}</a></div></div>
@@ -728,8 +728,8 @@ def legal_page():
             f'<img class="ph-ill" src="../{A()}assets/illust/data.svg" alt=""></div></div></div>'
             f'<section class="pad"><div class="wrap"><ul class="icon-list">{lis}</ul></div></section>')
     return page("ご利用について", "Điều khoản sử dụng", body, "legal/index.html",
-                "HR Hands（運営：SPACE A）のご利用にあたっての注意（法的助言ではありません）。",
-                "Lưu ý khi sử dụng HR Hands (vận hành: SPACE A) (không phải tư vấn pháp lý).")
+                "HR Mate（運営：SPACE A）のご利用にあたっての注意（法的助言ではありません）。",
+                "Lưu ý khi sử dụng HR Mate (vận hành: SPACE A) (không phải tư vấn pháp lý).")
 
 
 REG_HELP = ("どの地域か分からないときは → 地域I〜IVの分け方と調べ方", "Chưa biết thuộc vùng nào? → Cách phân vùng I–IV và cách tra cứu")
@@ -1287,7 +1287,7 @@ def gl_link(doc, path, exclude=""):
         pat = re.compile("|".join(re.escape(k) for k, _ in keys))
     norm = (lambda k: k.lower()) if LANG == "vi" else (lambda k: k)
     bykey = {norm(k): d for k, d in keys}
-    m = re.search(r"<title>(.*?) \| HR Hands</title>", head)
+    m = re.search(r"<title>(.*?) \| HR Mate</title>", head)
     title = html.unescape(m.group(1)) if m else path
     done, stack, out = set(), [], []
 
@@ -1565,7 +1565,7 @@ function report(){{
   var lim=new Date(today); lim.setDate(lim.getDate()+90); var nx=[];
   D.dl.forEach(function(d){{var dt=new Date(d[0]+'T00:00:00'); if(dt>=today&&dt<=lim) nx.push('・'+fmt(d[0],R)+'　'+(JA?d[1]:d[2]));}});
   L.push(JA?'■ これからの期限（90日以内）':'■ Các mốc sắp tới (trong 90 ngày)'); L.push(nx.length?nx.join('\\n'):(JA?'・なし':'・Không có')); L.push('');
-  L.push(JA?'※ 公開されている法令をもとにした一般的な情報で、法的助言ではありません。最終的な判断と責任は当社にあります。根拠：HR Hands（SPACE A）の各法令ページ。':'※ Thông tin chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về công ty. Căn cứ: các trang văn bản trên HR Hands (SPACE A).');
+  L.push(JA?'※ 公開されている法令をもとにした一般的な情報で、法的助言ではありません。最終的な判断と責任は当社にあります。根拠：HR Mate（SPACE A）の各法令ページ。':'※ Thông tin chung dựa trên văn bản pháp luật đã công bố, không phải tư vấn pháp lý. Quyết định và trách nhiệm cuối cùng thuộc về công ty. Căn cứ: các trang văn bản trên HR Mate (SPACE A).');
   var txt=L.join('\\n'); document.getElementById('imRep').value=txt; document.getElementById('imPrintBox').textContent=txt; return txt; }}
 // 操作
 document.getElementById('imRange').addEventListener('change',function(e){{S.range=e.target.value; save(); render();}});
@@ -1692,7 +1692,7 @@ def start_page():
 <section class="st-sec st-video"><div class="wrap">
 <div class="st-vid">
 <video controls preload="metadata" playsinline poster="{up}{A()}assets/video/intro_{LANG}.jpg"><source src="{up}{A()}assets/video/intro_{LANG}.mp4" type="video/mp4"></video>
-<div class="st-vid-x"><div class="kicker">30-SECOND INTRO</div>{t("30秒でわかる HR Hands", "Hiểu HR Hands trong 30 giây", "h2")}{t("このサイトでできることを、30秒の動画にまとめました。法令の図解（15テーマ）、無料のツール・書式8つ、個人情報を集めない作りを紹介しています。", "Video 30 giây giới thiệu những gì trang này giúp được: luật bằng hình (15 chủ đề), 8 công cụ và biểu mẫu miễn phí, và cách chúng tôi không thu thập dữ liệu cá nhân.", "p")}{t("音楽のみ・ナレーションなし", "Chỉ có nhạc nền, không lời thoại", "small")}</div>
+<div class="st-vid-x"><div class="kicker">30-SECOND INTRO</div>{t("30秒でわかる HR Mate", "Hiểu HR Mate trong 30 giây", "h2")}{t("このサイトでできることを、30秒の動画にまとめました。法令の図解（15テーマ）、無料のツール・書式8つ、個人情報を集めない作りを紹介しています。", "Video 30 giây giới thiệu những gì trang này giúp được: luật bằng hình (15 chủ đề), 8 công cụ và biểu mẫu miễn phí, và cách chúng tôi không thu thập dữ liệu cá nhân.", "p")}{t("音楽のみ・ナレーションなし", "Chỉ có nhạc nền, không lời thoại", "small")}</div>
 </div>
 </div></section>
 <section class="st-sec"><div class="wrap">
@@ -1909,7 +1909,7 @@ document.getElementById('hcIcs').addEventListener('click',function(){{
   var items=ALL.filter(function(x){{return x.due>=now&&!x.nodate&&S.ty[x.ty]&&applies(x)}});
   function d8(d){{return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())}}
   function tx(s){{return String(s).replace(/\\\\/g,'\\\\\\\\').replace(/[,;]/g,function(c){{return '\\\\'+c}}).replace(/\\n/g,'\\\\n')}}
-  var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HR Hands//HR calendar//'+(J?'JA':'VI'),'CALSCALE:GREGORIAN','X-WR-CALNAME:'+T('HRカレンダー','Lịch HR')];
+  var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HR Mate//HR calendar//'+(J?'JA':'VI'),'CALSCALE:GREGORIAN','X-WR-CALNAME:'+T('HRカレンダー','Lịch HR')];
   items.forEach(function(x){{var nd=new Date(x.due);nd.setDate(nd.getDate()+1);
     var sum=x.hol?T(x.ja,x.vi):x.law?T('施行：','Hiệu lực: ')+T(x.law.ja,x.law.vi):T(x.r.ja,x.r.vi)+'（'+x.per+'）';
     var desc=x.r?T('根拠：','Căn cứ: ')+T(x.r.basis,x.r.basisV)+'\\n'+x.r.src:'';
@@ -2271,7 +2271,7 @@ def main():
             (root / old).parent.mkdir(parents=True, exist_ok=True)
             (root / old).write_text(f'<!DOCTYPE html><html lang="{LANG}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
                                     f'<link rel="canonical" href="{abs_url(LANG, new)}"><meta http-equiv="refresh" content="0; url={abs_url(LANG, new)}">'
-                                    f'<title>HR Hands</title></head><body><a href="{abs_url(LANG, new)}">{abs_url(LANG, new)}</a></body></html>', encoding="utf-8")
+                                    f'<title>HR Mate</title></head><body><a href="{abs_url(LANG, new)}">{abs_url(LANG, new)}</a></body></html>', encoding="utf-8")
             lines.append(f"{pre}{old} {pre}{new} 301")
     (SITE / "_redirects").write_text("\n".join(lines) + "\n", encoding="utf-8")
     LANG = LANGS[0]
