@@ -372,7 +372,7 @@ def index_page(items, topics=None):
 <div class="left">
 <h1>{t("人事の悩み、", "Những trăn trở về nhân sự,")}<br>{t("ひとりで抱えこまなくて", "bạn không cần")}<br>{t("大丈夫です。", "gánh một mình.")}</h1>
 <p class="lead">{t("新しい法令を図解でかみくだいてお届けします。すべての解説に政府の出典と確認日を付けます。計算ツールや報告の準備も、無料で使えます。", "Chúng tôi giải thích luật mới bằng hình minh họa dễ hiểu. Mọi bài đều có nguồn chính thức và ngày kiểm tra. Công cụ tính toán và chuẩn bị báo cáo dùng miễn phí.")}</p>
-<a class="first-link" href="start/index.html"><span class="ib">{ic("users", 22, "#FFFFFF")}</span><span>{t("はじめての方へ", "Dành cho người mới", "b")}{t("HR担当者のよくある悩みと、このサイトでできること", "Khó khăn thường gặp của người làm HR và những gì trang này giúp được", "small")}</span>{ic("arrow", 18, "#336666", 2.2)}</a>
+<a class="first-link" href="start/index.html"><span class="ib">{ic("users", 22, "#FFFFFF")}</span><span>{t("はじめての方へ", "Dành cho người mới", "b")}{t("HR担当者のよくある悩みと、このサイトでできること（30秒の紹介動画つき）", "Khó khăn thường gặp của người làm HR và những gì trang này giúp được (kèm video giới thiệu 30 giây)", "small")}</span>{ic("arrow", 18, "#336666", 2.2)}</a>
 </div>
 <div class="right">
 <div class="focus">
@@ -1688,6 +1688,12 @@ def start_page():
 {t("はじめての方へ", "Dành cho người mới", "h1")}
 {t("ベトナムで働くHR担当者の悩みを調べて、6つにまとめました。それぞれの悩みに、このサイトで何ができるかを紹介します。", "Chúng tôi đã tìm hiểu những khó khăn của người làm HR tại Việt Nam và gom thành 6 nhóm. Dưới đây là những gì trang này giúp được cho từng khó khăn.", "p", ' class="sub"')}
 </div></div>
+<section class="st-sec st-video"><div class="wrap">
+<div class="st-vid">
+<video controls preload="metadata" playsinline poster="{up}{A()}assets/video/intro_{LANG}.jpg"><source src="{up}{A()}assets/video/intro_{LANG}.mp4" type="video/mp4"></video>
+<div class="st-vid-x"><div class="kicker">30-SECOND INTRO</div>{t("30秒でわかる HR insight", "Hiểu HR insight trong 30 giây", "h2")}{t("このサイトでできることを、30秒の動画にまとめました。法令の図解（15テーマ）、無料のツール・書式8つ、個人情報を集めない作りを紹介しています。", "Video 30 giây giới thiệu những gì trang này giúp được: luật bằng hình (15 chủ đề), 8 công cụ và biểu mẫu miễn phí, và cách chúng tôi không thu thập dữ liệu cá nhân.", "p")}{t("音楽のみ・ナレーションなし", "Chỉ có nhạc nền, không lời thoại", "small")}</div>
+</div>
+</div></section>
 <section class="st-sec"><div class="wrap">
 <div class="sec-head"><div><div class="kicker">PROBLEMS &amp; SOLUTIONS</div>{t("HR担当者の6つの悩みと、このサイトの解決策", "6 khó khăn của người làm HR và giải pháp trên trang này", "h2")}</div>
 <div class="st-legend">{badge(*ST_OK[:2], ST_OK[2])}{badge(*ST_SOON[:2], ST_SOON[2])}</div></div>
